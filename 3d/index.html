@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Casa P20 en 3D</title>
-<meta name="claude:search" content="Modelo 3D navegable de una casa en L de dos plantas con living y comedor integrados, living en doble altura con muro de piedra, suite en planta baja, tres dormitorios arriba, lavandería, galería, pérgola y pileta. Se recorre por fuera y por dentro, se mueve el sol por hora y estación y se prueban materiales de fachada, madera, piedra, aberturas y pisos, y se comparan opciones de comedor y cochera. Parecido a un render arquitectónico interactivo o recorrido virtual.">
+<meta name="claude:search" content="Modelo 3D navegable de una casa en L de dos plantas con living y comedor integrados, living en doble altura con muro de piedra, suite en planta baja, tres dormitorios arriba, lavandería, patio-tendedero, galería, pérgola y pileta. Se recorre por fuera y por dentro, se mueve el sol por hora y estación y se prueban materiales de fachada, madera, piedra, aberturas y pisos, y desde un menú se comparan opciones de comedor, cochera, lavandería, patio, balcón y escalera. Parecido a un render arquitectónico interactivo o recorrido virtual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -87,11 +87,18 @@ const shot = location.search.includes('shot');
 if (shot) document.body.classList.add('shot');
 THREE.ColorManagement.legacyMode = false;
 const D = Math.PI / 180;
-// opciones: ?com=comp|full &coc=este|tandem|bahia (si no, lo último elegido)
+// opciones (si no vienen en la URL, lo último elegido): ?com=comp|full &coc=este|tandem|bahia &lav=ext|placard|frente &sui=actual|amplia
+// &pat=desc|medio|perg &bal=base|escritorio &esc=no|si
 const QV = new URLSearchParams(location.search);
 const OPC = (() => { try { return JSON.parse(localStorage.getItem('casaP20opc') || '{}'); } catch (e) { return {}; } })();
 const pickOpc = (k, ok, def) => [QV.get(k), shot ? null : OPC[k]].find(v => ok.includes(v)) || def;
-const COM = pickOpc('com', ['comp', 'full'], 'comp'), COC = pickOpc('coc', ['este', 'tandem', 'bahia'], 'bahia');
+const COM = pickOpc('com', ['comp', 'full'], 'comp'), COCr = pickOpc('coc', ['este', 'tandem', 'bahia'], 'bahia');
+const LAV = pickOpc('lav', ['ext', 'placard', 'frente'], 'placard'), PAT = pickOpc('pat', ['desc', 'medio', 'perg'], 'medio');
+const SUI = pickOpc('sui', ['actual', 'amplia'], 'actual'), SY = SUI === 'amplia' ? 21.2 : 19.8;   // fondo del ala de la suite
+const BAL = pickOpc('bal', ['base', 'escritorio'], 'base'), ESCr = pickOpc('esc', ['no', 'si'], 'no');
+// incompatibles: la lavandería adelante necesita la cochera 1 o 2; la escalera exterior choca con la cochera en tándem
+const COC = LAV === 'frente' && COCr === 'bahia' ? 'este' : COCr, ESC = COC === 'tandem' ? 'no' : ESCr;
+const PATIO = LAV !== 'ext';                       // el ex-lavadero junto a la escalera vuelve a ser patio
 const XC = COM === 'full' ? 11.8 : 11.1;           // borde este del comedor
 const GX = COC === 'tandem' ? 11.85 : 12.85;       // borde este de galería y terraza
 const cv = document.getElementById('c');
@@ -259,7 +266,7 @@ wall('y', 4.8, 4.0, 5.2, 0, C1, te, [], { out: -1, skin: M.anth });
 wall('x', 5.2, 3.0, 4.8, 0, C1, te, [[3.2, 4.35, FL, 2.95, 'D'], [4.42, 4.75, FL, 2.95, 'v']], { out: -1, skin: M.slat });
 // oeste (a 1 m del lindero: ciego) y este
 wall('y', 1.0, 4.0, 11.0, 0, S1, te, [], { out: -1 });
-wall('y', 9.0, 4.0, 7.6, 0, S1, te, [], { out: 1, skin: M.piedra });
+wall('y', 9.0, 4.0, 7.6, 0, S1, te, LAV === 'frente' ? [[4.95, 5.65, 1.0, 2.3, 'v'], [6.7, 7.45, FL, 2.15, 'd']] : COC !== 'bahia' && LAV === 'placard' ? [[5.2, 7.2, 1.0, 2.3, 'v']] : [], { out: 1, skin: M.piedra });
 // columna de piedra con hogar entre living y comedor, de piso a techo
 // living y comedor en un solo ambiente: el hogar va en el muro de piedra de la escalera
 // cantos del zaguán y pilar oscuro junto a la puerta
@@ -268,7 +275,7 @@ box(4.7, 3.7, 5.0, 4.02, 0, C1 - 0.15, M.anth, G.pb);
 // placard del recibidor
 box(4.85, 4.12, 6.35, 5.1, FL, 2.5, M.wood, G.pb);
 // norte: escalera al patio, puerta al pasillo, gran paño al jardín
-wall('x', 11.0, 1.0, 9.0, 0, S1, te, [[3.6, 4.5, FL, 2.3, 'd'], [5.2, 8.8, FL, 3.0, 'p']], { out: 1, open: 1.25 });
+wall('x', 11.0, 1.0, 9.0, 0, S1, te, [...(PATIO ? [[1.3, 2.8, 2.0, 3.0, 'v']] : []), LAV === 'placard' ? [3.9, 4.8, FL, 2.3, 'd'] : [3.6, 4.5, FL, 2.3, 'd'], [5.2, 8.8, FL, 3.0, 'p']], { out: 1, open: 1.25 });
 // interiores
 wall('y', 3.0, 5.2, 7.2, FL, C1, ti, [[5.7, 6.45, FL, 2.15, 'd']]);
 wall('x', 7.2, 1.0, 3.0, FL, C1, ti);
@@ -288,20 +295,29 @@ box(2.97, 8.3, 3.25, 10.95, FL, C2, M.piedra, G.pb);
 box(3.25, 9.1, 3.33, 10.0, 0.45, 1.05, M.dark, G.pb); box(3.25, 8.95, 3.65, 10.15, FL, 0.42, M.anth, G.pb);
 
 // ================= PLANTA BAJA · suite principal (x 1→5, y 11→20.8): pasillo → vestidor + baño → dormitorio =================
-slab(1.0, 11, 5.0, 13.6, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
-slab(1.0, 13.6, 5.0, 19.8, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
-wall('y', 1.0, 11.0, 19.8, 0, C1, te, [[11.4, 13.2, 1.8, 2.35, 'v'], [14.2, 15.6, 1.8, 2.35, 'v'], [17.4, 19.2, 1.8, 2.35, 'v']], { out: -1 });
-wall('y', 5.0, 11.0, 19.8, 0, C1, te, [[11.8, 12.1, 0.4, 2.75, 'v'], [12.8, 13.1, 0.4, 2.75, 'v'], [13.8, 14.1, 0.4, 2.75, 'v'], [15.0, 15.3, 0.4, 2.75, 'v'], [16.6, 19.5, FL, 2.7, 'p']], { out: 1 });
-wall('x', 19.8, 1.0, 5.0, 0, C1, te, [[1.4, 4.6, 0.6, 2.7, 'v']], { out: 1 });
-// lavandería (x1→3, y11→13.6) con puerta al pasillo
-wall('y', 3.0, 11.0, 13.6, FL, C1, ti, [[11.9, 12.7, FL, 2.15, 'd']], { open: 1.2 });
-wall('x', 13.6, 1.0, 3.0, FL, C1, ti);
-wall('x', 13.6, 3.0, 5.0, FL, C1, ti, [[3.95, 4.8, FL, 2.2, 'd']], { open: 1.2 });
+slab(PATIO ? 3.1 : 1.0, 11, 5.0, 13.6, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
+slab(1.0, 13.6, 5.0, SY, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
+if (PATIO) { wall('y', 1.0, 13.6, SY, 0, C1, te, [[14.2, 15.6, 1.8, 2.35, 'v'], [17.4, SY - 0.6, 1.8, 2.35, 'v']], { out: -1 }); wall('y', 1.0, 11.0, 13.6, 0, 2.0, te, [], { out: -1 }); }
+else wall('y', 1.0, 11.0, SY, 0, C1, te, [[11.4, 13.2, 1.8, 2.35, 'v'], [14.2, 15.6, 1.8, 2.35, 'v'], [17.4, SY - 0.6, 1.8, 2.35, 'v']], { out: -1 });
+wall('y', 5.0, 11.0, SY, 0, C1, te, [[11.8, 12.1, 0.4, 2.75, 'v'], [12.8, 13.1, 0.4, 2.75, 'v'], [13.8, 14.1, 0.4, 2.75, 'v'], [15.0, 15.3, 0.4, 2.75, 'v'], [16.6, SY - 0.3, FL, 2.7, 'p']], { out: 1 });
+wall('x', SY, 1.0, 5.0, 0, C1, te, [[1.4, 4.6, 0.6, 2.7, 'v']], { out: 1 });
+// x1→3.1, y11→13.6: lavandería cerrada (opción ext) o patio interno descubierto (placard: patio-tendedero; frente: patio de luz)
+if (!PATIO) { wall('y', 3.1, 11.0, 13.6, FL, C1, ti, [[11.9, 12.7, FL, 2.15, 'd']], { open: 1.2 }); wall('x', 13.6, 1.0, 3.1, FL, C1, ti); }
+else {
+  wall('y', 3.1, 11.0, 13.6, 0, C1, te, LAV === 'placard' ? [[12.7, 13.45, FL, 2.3, 'p']] : [[11.3, 13.4, FL, 2.6, 'p']], { out: -1 });
+  wall('x', 13.6, 1.0, 3.1, 0, C1, te, [[1.3, 2.7, 1.8, 2.35, 'v']], { out: -1 });
+}
+wall('x', 13.6, 3.1, 5.0, FL, C1, ti, [[3.95, 4.8, FL, 2.2, 'd']], { open: 1.2 });
 wall('y', 2.9, 13.6, 16.4, FL, C1, ti, [[15.4, 16.15, FL, 2.15, 'd']]);
 wall('x', 16.4, 1.0, 5.0, FL, C1, ti, [[3.4, 4.6, FL, 2.3, 'o']]);
 // techo ala + parapetos
-slab(0.9, 11.0, 5.1, 19.9, C1, S1, M.roofTop, M.int, M.rev, G.roof);
-[[0.9, 10.9, 1.1, 19.9], [4.9, 14.45, 5.1, 19.9], [0.9, 19.7, 5.1, 19.9]].forEach(q => box(q[0], q[1], q[2], q[3], S1, PW, M.rev, G.roof));
+if (PATIO) {
+  slab(3.0, 11.0, 5.1, 13.6, C1, S1, M.roofTop, M.int, M.rev, G.roof); slab(0.9, 13.5, 5.1, SY + 0.1, C1, S1, M.roofTop, M.int, M.rev, G.roof);
+  [[0.9, 13.5, 1.1, SY + 0.1], [4.9, 14.45, 5.1, SY + 0.1], [0.9, SY - 0.1, 5.1, SY + 0.1], [3.0, 10.9, 3.2, 13.6], [0.9, 13.5, 3.2, 13.7]].forEach(q => box(q[0], q[1], q[2], q[3], S1, PW, M.rev, G.roof));
+} else {
+  slab(0.9, 11.0, 5.1, SY + 0.1, C1, S1, M.roofTop, M.int, M.rev, G.roof);
+  [[0.9, 10.9, 1.1, SY + 0.1], [4.9, 14.45, 5.1, SY + 0.1], [0.9, SY - 0.1, 5.1, SY + 0.1]].forEach(q => box(q[0], q[1], q[2], q[3], S1, PW, M.rev, G.roof));
+}
 
 // ================= PLANTA ALTA (x 1→9.0, y 3.5→8.2; vacío y 8.2→11) =================
 slab(1.0, 3.5, 9.0, 7.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
@@ -321,7 +337,14 @@ slab(6.55, 7.2, 9.0, 11.0, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
 wall('y', 6.55, 7.2, 11.0, S1, C2, ti, [[7.32, 8.07, S1, S1 + 2.1, 'd']], { g: G.pa, open: -1.2 });
 const rail = (x1, y1, x2, y2) => { box(x1, y1, x2, y2, S1, S1 + 1.0, M.rail, G.pa, false); box(x1 - 0.01, y1 - 0.01, x2 + 0.01, y2 + 0.01, S1 + 1.0, S1 + 1.04, M.metal, G.pa); };
 box(1.0, 8.17, 2.0, 8.23, S1, S1 + 1.0, M.rail, G.pa, false);
-rail(3.03, 8.17, 6.49, 8.23);
+if (BAL === 'escritorio') {
+  // balcón de 1,5 m con escritorio corrido mirando al living (+1,7 m²)
+  slab(3.05, 8.2, 6.5, 8.7, C1, S1, M.pisoInt, M.int, M.rev, G.pa); rail(3.05, 8.67, 6.49, 8.73);
+  box(3.2, 8.15, 6.4, 8.62, S1 + 0.72, S1 + 0.76, M.wood, G.pa);
+  [3.25, 4.8, 6.35].forEach(x => box(x - 0.03, 8.18, x + 0.03, 8.6, S1, S1 + 0.72, M.wood, G.pa));
+  [4.0, 5.6].forEach(x => { box(x - 0.24, 7.72, x + 0.24, 8.15, S1, S1 + 0.46, M.fab, G.pa); box(x - 0.24, 7.66, x + 0.24, 7.73, S1 + 0.46, S1 + 0.92, M.fab, G.pa); });
+  box(5.0, 8.3, 5.4, 8.55, S1 + 0.76, S1 + 1.0, M.white, G.pa);
+} else rail(3.03, 8.17, 6.49, 8.23);
 // listones de madera en la fachada de planta alta (voladizo sobre el zaguán)
 { const L = []; for (let x = 6.32; x < 9.0; x += 0.17) L.push([x, 3.41, (3.85 + C2) / 2, 0.06, 0.12, C2 - 3.85]); inst(L, M.slat, G.pa); }
 box(6.2, 3.35, 9.05, 3.5, C2, C2 + 0.04, M.metal, G.pa);
@@ -346,8 +369,19 @@ slab(5.0, 11.0, GX, 14.45, C1 - 0.2, S1, M.roofTop, M.int, M.anth, G.gal);
 [[8.95, 14.35], [GX - 0.1, 14.35], [GX - 0.1, 11.15]].forEach(([x, y]) => box(x - 0.06, y - 0.06, x + 0.06, y + 0.06, 0.12, C1 - 0.2, M.metal, G.gal));
 // ================= TERRAZA MIRADOR (nivel planta alta, borde oeste a 3 m del lindero) =================
 box(3.1, 11.0, GX, 14.45, S1, S1 + 0.05, M.deck, G.gal);
-{ const RL = [[3.0, 11.0, 3.06, 14.45], [3.0, 14.39, GX, 14.45], [GX - 0.06, 11.0, GX, 14.45], [XC - 0.2, 11.0, GX, 11.06]];
+{ const RL = [[3.0, 11.0, 3.06, 14.45], [3.0, 14.39, GX, 14.45], ...(ESC === 'si' ? [] : [[GX - 0.06, 11.0, GX, 14.45]]), [XC - 0.2, 11.0, GX, 11.06]];
   RL.forEach(q => { box(q[0], q[1], q[2], q[3], S1 + 0.05, S1 + 1.05, M.rail, G.gal, false); box(q[0] - 0.01, q[1] - 0.01, q[2] + 0.01, q[3] + 0.01, S1 + 1.05, S1 + 1.09, M.metal, G.gal); }); }
+// opción: escalera exterior desde el jardín a la terraza, al este de la galería
+if (ESC === 'si') {
+  const R2 = (S1 + 0.05) / 18, x0 = GX + 0.12, rt = q => { box(q[0], q[1], q[2], q[3], S1 + 0.05, S1 + 1.05, M.rail, G.gal, false); box(q[0] - 0.01, q[1] - 0.01, q[2] + 0.01, q[3] + 0.01, S1 + 1.05, S1 + 1.09, M.metal, G.gal); };
+  box(GX, 11.0, GX + 1.1, 14.45, S1 - 0.15, S1 + 0.05, M.deck, G.gal);
+  for (let i = 1; i < 18; i++) { const y = 14.45 + (18 - i) * 0.27;
+    box(x0, y, x0 + 0.96, y + 0.28, R2 * i - 0.05, R2 * i, M.deck, G.ext);
+    [x0 - 0.02, x0 + 0.96].forEach(x => box(x, y, x + 0.04, y + 0.28, R2 * i - 0.3, R2 * i - 0.05, M.metal, G.ext));
+    box(x0 + 0.96, y, x0 + 0.99, y + 0.28, R2 * i, R2 * i + 0.9, M.rail, G.ext, false); }
+  [[GX + 1.0, 11.05], [GX + 1.0, 14.3], [GX + 0.05, 11.05]].forEach(([x, y]) => box(x, y, x + 0.1, y + 0.1, 0, S1 - 0.15, M.metal, G.ext));
+  rt([GX + 1.04, 11.0, GX + 1.1, 14.45]); rt([GX, 11.0, GX + 1.1, 11.06]);
+}
 // reposeras y maceteros mirando a la cordillera
 [[4.0, 12.2], [4.0, 13.3]].forEach(([x, y]) => { box(x, y, x + 1.8, y + 0.65, S1 + 0.05, S1 + 0.35, M.wood, G.gal); box(x, y + 0.05, x + 0.5, y + 0.6, S1 + 0.35, S1 + 0.75, M.sofa, G.gal); });
 box(7.5, 12.3, 9.3, 13.3, S1 + 0.05, S1 + 0.45, M.sofa, G.gal); box(9.6, 12.5, 10.4, 13.1, S1 + 0.05, S1 + 0.42, M.wood, G.gal);
@@ -384,7 +418,7 @@ function car(x0, y0, k) {
 const post = (x, y, h = 2.85, m = M.anth, s = 0.15) => box(x - s, y - s, x + s, y + s, 0, h, m, G.gal);
 // comedor ampliado hacia el este, alineado con la cocina en y7.6 (sin quiebre en L), con paño a la galería
 slab(9.0, 7.6, XC, 11.0, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
-wall('x', 7.6, 9.0, XC, 0, C1, te, [], { out: -1, skin: M.piedra });
+wall('x', 7.6, 9.0, XC, 0, C1, te, COC === 'bahia' || LAV !== 'placard' ? [] : [[9.2, Math.min(XC, 11.85) - 0.2, FL, 2.75, 'p']], { out: -1, skin: M.piedra });
 wall('y', XC, 7.6, 11.0, 0, C1, te, [[8.6, 10.4, 1.5, 2.5, 'v']], { out: 1 });
 wall('x', 11.0, 9.0, XC, 0, C1, te, [[9.15, XC - 0.15, FL, 2.75, 'p']], { out: 1 });
 slab(9.0, 7.6, XC + 0.1, 11.0, C1, S1 + 0.1, M.roofTop, M.int, M.anth, G.roof);
@@ -396,7 +430,28 @@ function tend(x1, y1, x2, y2, sides) {
   if (sides.includes('e')) for (let y = y1 + 0.1; y < y2; y += 0.12) L.push([x2 - 0.05, y, 1.0, 0.05, 0.05, 2.0]);
   inst(L, M.slat, G.ext);
 }
+// patio-tendedero (reglamento 3.14: ≥4,5 m², lado ≥1,75 m, hasta 50% semicubierto): techo a medias, pérgola o descubierto, con sogas
+function tendPatio(x1, y1, x2, y2, sides, half, zc) {
+  tend(x1, y1, x2, y2, sides);
+  const along = x2 - x1 >= y2 - y1;
+  for (let i = 1; i <= 3; i++) { const t = i / 4; if (along) { const y = y1 + (y2 - y1) * t; box(x1 + 0.15, y, x2 - 0.15, y + 0.012, 1.74, 1.752, M.dark, G.ext, false); } else { const x = x1 + (x2 - x1) * t; box(x, y1 + 0.15, x + 0.012, y2 - 0.15, 1.74, 1.752, M.dark, G.ext, false); } }
+  if (PAT === 'medio') { const xm = (x1 + x2) / 2, ym = (y1 + y2) / 2, c = { n: [x1, ym, x2, y2], s: [x1, y1, x2, ym], e: [xm, y1, x2, y2], w: [x1, y1, xm, y2] }[half]; box(c[0], c[1], c[2], c[3], zc, zc + 0.15, M.anth, G.gal); }
+  if (PAT === 'perg') { const L = []; if (along) for (let x = x1 + 0.15; x < x2; x += 0.3) L.push([x, (y1 + y2) / 2, zc + 0.07, 0.06, y2 - y1, 0.14]); else for (let y = y1 + 0.15; y < y2; y += 0.3) L.push([(x1 + x2) / 2, y, zc + 0.07, x2 - x1, 0.06, 0.14]); inst(L, M.perg, G.gal); }
+}
+const plants = (x1, y1, x2, y2) => { box(x1, y1, x2, y2, 0.06, 0.5, M.anth, G.ext); const lx = x2 - x1 > y2 - y1; for (let u = 0.3; u < (lx ? x2 - x1 : y2 - y1) - 0.1; u += 0.5) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.3, 0.42), 0), M.leafA); m.position.set(lx ? x1 + u : (x1 + x2) / 2, 0.85, -(lx ? (y1 + y2) / 2 : y1 + u)); m.scale.y = 1.8; m.castShadow = true; G.ext.add(m); } };
 const LBX = [];   // etiquetas que dependen de la opción
+// ex-lavadero junto a la escalera
+if (LAV === 'placard') { tendPatio(1.0, 11.0, 3.1, 13.6, '', 'e', C1 - 0.15); LBX.push(['Patio-tendedero', 1.8, 12.3, 1], ['Lavadero', 3.5, 11.9, 1]); }
+else if (LAV === 'frente') { box(1.0, 11.0, 3.1, 13.6, 0, 0.06, M.pisoExt, G.ext); plants(1.15, 11.15, 1.6, 13.45); LBX.push(['Patio interno', 2.1, 12.3, 1]); }
+else LBX.push(['Lavandería', 2.05, 12.3, 1]);
+// lavandería adelante, junto a la cocina (opción frente): x9→11.85, y5.8→7.6, puerta desde la cocina y al patio-tendedero
+if (LAV === 'frente') {
+  slab(9.0, 5.8, 11.85, 7.6, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
+  wall('x', 5.8, 9.0, 11.85, 0, C1, te, [[9.3, 10.15, FL, 2.3, 'D'], [10.5, 11.55, 1.2, 2.3, 'v']], { out: -1 });
+  wall('y', 11.85, 5.8, 7.6, 0, C1, te, [[6.3, 7.2, 1.6, 2.3, 'v']], { out: 1 });
+  slab(9.0, 5.7, 11.95, 7.6, C1, S1 + 0.1, M.roofTop, M.int, M.anth, G.roof);
+  LBX.push(['Lavandería', 10.5, 6.7, 1]);
+}
 let luzCoch;
 if (COC === 'bahia') {
   // 3: la cochera de siempre (fondo y7.6) y el auto del este con 1 m más de fondo, hasta y8.6
@@ -409,13 +464,17 @@ if (COC === 'bahia') {
   if (XC < 11.7) { box(11.7, 7.6, 11.9, 8.6, 0, 2.85, M.piedra, G.gal); box(XC + 0.1, 7.6, 11.7, 11.0, 0, 0.05, M.walk, G.ext); }
   box(9.6, 4.0, 13.2, 7.3, 2.83, 2.85, M.led, G.gal, false);
   car(9.6, 3.15, 0); car(11.9, 4.15, 1);
-  tend(11.9, 8.8, 14.1, 11.0, 'e');
-  LBX.push(['Cochera', 11.6, 5.4, 1], ['Tendedero', 13.0, 9.9, 1]); luzCoch = [11.4, 5.5, 2.5];
+  // atrás (x11.9→14.1, y8.8→11): tendedero exterior (opción ext) o patio junto a la parrilla
+  if (LAV === 'ext') { tendPatio(11.9, 8.8, 14.1, 11.0, 'e', 'n', 2.4); LBX.push(['Tendedero', 13.0, 9.9, 1]); }
+  else { box(11.9, 8.8, 14.1, 11.0, 0, 0.06, M.pisoExt, G.ext); LBX.push(['Patio de la parrilla', 13.0, 9.9, 1]); }
+  LBX.push(['Cochera', 11.6, 5.4, 1]); luzCoch = [11.4, 5.5, 2.5];
 } else {
-  // 1 y 2: el frente bajo la franja (x9→11.85, y3.5→7.5) queda para el tendedero, cerrado con listones
-  tend(9.0, 3.5, 11.85, 7.6, 'se');
+  // 1 y 2: el frente bajo la franja (x9→11.85, y3.5→7.6), cerrado con listones:
+  // ext = tendedero; placard = patio de luz de cocina y comedor; frente = lavandería + patio-tendedero
+  if (LAV === 'ext') { tendPatio(9.0, 3.5, 11.85, 7.6, 'se', 'n', 2.4); LBX.push(['Tendedero', 10.4, 5.6, 1]); }
+  else if (LAV === 'frente') { tendPatio(9.0, 3.5, 11.85, 5.8, 'se', 'n', 2.4); LBX.push(['Patio-tendedero', 10.4, 4.6, 1]); }
+  else { tend(9.0, 3.5, 11.85, 7.6, 'se'); plants(9.3, 4.6, 9.9, 7.2); LBX.push(['Patio de luz', 10.6, 5.6, 1]); }
   if (XC < 11.85) box(XC + 0.1, 7.6, 11.85, 11.0, 0, 0.05, M.walk, G.ext);
-  LBX.push(['Tendedero', 10.4, 5.6, 1]);
   if (COC === 'este') {
     // 1: dos autos lado a lado al fondo (y5.4→11): uno bajo techo (x11.9→14.2) y otro bajo pérgola metálica sin techo, h 2,5, en el retiro este
     box(11.9, 5.4, 14.2, 11.0, 2.85, 3.35, M.anth, G.gal);
@@ -497,13 +556,24 @@ box(8.1, 9.45, 10.5, 10.45, 0.88, 0.93, M.wood, F); box(8.3, 9.65, 8.4, 10.25, F
 // suite: cama de 2 plazas mirando al jardín, vestidor de paso, baño con doble bacha
 box(1.5, 16.5, 3.3, 18.6, FL, 0.6, M.bed, F); box(1.4, 16.45, 3.4, 16.55, FL, 1.2, M.wood, F);
 box(1.0, 16.5, 1.45, 16.95, FL, 0.6, M.wood, F); box(3.35, 16.5, 3.8, 16.95, FL, 0.6, M.wood, F);
-box(1.6, 18.7, 3.2, 19.5, FL, FL + 0.01, M.rug, F);
+box(1.6, SY - 1.1, 3.2, SY - 0.3, FL, FL + 0.01, M.rug, F);
 box(2.98, 13.7, 3.55, 15.3, FL, 2.4, M.wood, F); box(4.4, 15.4, 4.92, 16.3, FL, 2.4, M.wood, F); box(3.8, 14.5, 4.3, 15.1, FL, 0.45, M.fab, F);
 box(1.05, 13.75, 1.55, 15.1, FL, 0.9, M.white, F); box(1.05, 15.6, 1.95, 16.33, FL, 2.1, M.glass, F);
-// lavandería: lavarropas, secarropas, pileta y mesada
-box(1.1, 11.1, 1.7, 11.7, FL, 0.95, M.white, F); box(1.1, 11.75, 1.7, 12.35, FL, 0.95, M.white, F);
-box(1.1, 12.4, 1.7, 13.5, FL, 0.92, M.wood, F); box(1.08, 12.38, 1.72, 13.52, 0.92, 0.96, M.top, F);
-box(1.1, 11.1, 1.5, 13.5, 1.6, 2.3, M.wood, F);
+// lavandería: lavarropas, secarropas, pileta y mesada (según la opción)
+if (LAV === 'ext') {
+  box(1.1, 11.1, 1.7, 11.7, FL, 0.95, M.white, F); box(1.1, 11.75, 1.7, 12.35, FL, 0.95, M.white, F);
+  box(1.1, 12.4, 1.7, 13.5, FL, 0.92, M.wood, F); box(1.08, 12.38, 1.72, 13.52, 0.92, 0.96, M.top, F);
+  box(1.1, 11.1, 1.5, 13.5, 1.6, 2.3, M.wood, F);
+} else if (LAV === 'placard') {
+  // lavadero en placard sobre el pasillo (0,7 m): lavarropas + secarropas apilados, pileta y alacena
+  box(3.17, 11.12, 3.8, 11.75, FL, 1.85, M.white, F);
+  box(3.17, 11.8, 3.8, 12.6, FL, 0.9, M.wood, F); box(3.15, 11.78, 3.82, 12.62, 0.9, 0.94, M.top, F);
+  box(3.17, 11.8, 3.55, 12.6, 1.55, 2.4, M.wood, F); box(3.17, 11.1, 3.8, 12.62, 2.4, 2.5, M.wood, F);
+} else {
+  box(10.2, 6.95, 10.8, 7.5, FL, 1.8, M.white, F);
+  box(10.85, 6.95, 11.75, 7.5, FL, 0.9, M.wood, F); box(10.83, 6.93, 11.77, 7.52, 0.9, 0.94, M.top, F);
+  box(10.85, 7.15, 11.75, 7.5, 1.55, 2.3, M.wood, F);
+}
 // PA: dorm. 2 (cama 1,40), dorm. 3 (cama 1,60), dorm. 4 (cama 1,40), placares
 box(2.9, 4.6, 4.9, 6.0, S1, S1 + 0.55, M.bed, F); box(2.85, 4.55, 2.95, 6.05, S1, S1 + 1.1, M.wood, F); box(4.9, 6.55, 5.55, 7.1, S1, S1 + 2.4, M.wood, F); box(4.9, 3.6, 5.55, 4.2, S1, S1 + 2.4, M.wood, F);
 box(6.9, 4.2, 8.9, 5.8, S1, S1 + 0.55, M.bed, F); box(8.85, 4.15, 8.95, 5.85, S1, S1 + 1.1, M.wood, F); box(5.7, 3.6, 6.3, 5.6, S1, S1 + 2.4, M.wood, F);
@@ -564,10 +634,10 @@ const V = {
   terraza: ['Terraza mirador', 'w', [5.6, 12.8, S1 + 1.6], [-40, 22, 6]],
   balcon: ['Balcón al living', 'w', [6.2, 7.7, S1 + 1.6], [3.4, 11, 0.9]],
   dorm4: ['Dormitorio 4', 'w', [6.9, 7.6, S1 + 1.6], [8.4, 10.8, S1 + 0.4]],
-  lavanderia: ['Lavandería', 'w', [2.6, 13.35, 1.6], [1.3, 11.2, 1.0]],
+  lavanderia: LAV === 'ext' ? ['Lavandería', 'w', [2.6, 13.35, 1.6], [1.3, 11.2, 1.0]] : LAV === 'placard' ? ['Lavadero y patio', 'w', [4.75, 13.45, 1.6], [1.0, 11.4, 1.2]] : ['Lavandería', 'w', [9.3, 6.0, 1.6], [11.6, 7.4, 1.0]],
   comedor: ['Living y comedor', 'w', [10.8, 10.6, 1.6], [3.3, 9.0, 2.2]],
   pasillo: ['Pasillo a la suite', 'w', [4.45, 11.4, 1.6], [4.45, 18, 1.25]],
-  suite: ['Suite', 'w', [4.6, 16.8, 1.6], [1.6, 20.4, 1.0]],
+  suite: ['Suite', 'w', [4.6, 16.8, 1.6], [1.6, SY + 0.6, 1.0]],
   planta: ['Planta baja', 'o', [8.6, -4, 26], [8, 14, 0], 2],
   plantaalta: ['Planta alta', 'o', [6.0, -2.5, 20], [5.5, 8, 2], 1],
 };
@@ -577,9 +647,9 @@ const nav = document.getElementById('views');
 nav.innerHTML = Object.entries(V).map(([k, v]) => `<button class="chip" id="v-${k}" data-v="${k}">${v[0]}</button>`).join('');
 const LB = [
   ['Recibidor', 3.9, 6.0, 1], ['Toilette', 2.0, 5.0, 1], ['Cocina con isla', 7.7, 5.3, 1], ['Living', 4.5, 10.2, 1], ['Comedor', 9.3, 9.9, 1], ['Escalera', 2.0, 8.8, 1],
-  ['Pasillo', 4.0, 12.6, 1], ['Lavandería', 2.0, 12.3, 1], ['Vestidor', 4.0, 15.0, 1], ['Baño suite', 1.95, 15.0, 1], ['Suite', 3.0, 18.2, 1],
-  ['Galería', 10.6, 13.6, 1], ['Pérgola', 7.5, 16.3, 1], ['Parrilla', COC === 'tandem' ? 11.4 : 12.1, COC === 'tandem' ? 12.8 : 11.5, 1], ...LBX,  ['Pileta', 10.5, 23, 1],
-  ['Baño PA', 1.9, 5.3, 2], ['Dorm. 2', 4.2, 5.3, 2], ['Dorm. 3', 7.3, 5.3, 2], ['Balcón', 4.8, 7.7, 2], ['Dorm. 4', 7.8, 9.6, 2], ['Terraza mirador', 8.0, 12.9, 2],
+  ['Pasillo', 4.0, 12.6, 1], ['Vestidor', 4.0, 15.0, 1], ['Baño suite', 1.95, 15.0, 1], ['Suite', 3.0, (16.4 + SY) / 2, 1],
+  ['Galería', 10.6, 13.6, 1], ['Pérgola', 7.5, 16.3, 1], ['Parrilla', COC === 'tandem' ? 11.4 : 12.1, COC === 'tandem' ? 12.8 : 11.5, 1], ...LBX, ...(ESC === 'si' ? [['Escalera a la terraza', GX + 0.6, 17.0, 1]] : []),  ['Pileta', 10.5, 23, 1],
+  ['Baño PA', 1.9, 5.3, 2], ['Dorm. 2', 4.2, 5.3, 2], ['Dorm. 3', 7.3, 5.3, 2], [BAL === 'escritorio' ? 'Balcón-escritorio' : 'Balcón', 4.8, 7.7, 2], ['Dorm. 4', 7.8, 9.6, 2], ['Terraza mirador', 8.0, 12.9, 2],
 ];
 const lab = document.getElementById('labels');
 lab.innerHTML = LB.map(l => `<span>${l[0]}</span>`).join('');
@@ -657,22 +727,33 @@ function pick(gi, oi) {
 }
 matsEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.g, +b.dataset.o); });
 MATS.forEach((g, gi) => pick(gi, sel[gi] ?? 0));
-// ---------- opciones (comedor y cochera): se guardan y recargan la página ----------
-{
+// ---------- opciones: se guardan y recargan la página ----------
+{ const f = v => v.toFixed(1).replace('.', ',');
+  const pb = 56 + 35.2 - 2.16 + (XC - 9) * 3.4 - (PATIO ? 5.46 : 0) + (LAV === 'frente' ? 5.13 : 0) + (SY - 19.8) * 4, pa = 43.76 + (BAL === 'escritorio' ? 1.73 : 0), tot = pb + pa;
+  const ter = (GX - 3.1) * 3.45;
+  document.getElementById('sup').innerHTML = `Planta baja ≈ ${f(pb)} m² · alta ≈ ${f(pa)} m² (3 dorm.) · total ≈ ${f(tot)} m²${tot > 140.05 ? ' <b style="color:#ffb46b">(excede 140)</b>' : ''} + galería, terraza ≈ ${Math.round(ter)} m² y cochera`;
   const el = document.getElementById('opc');
-  const grp = (k, t, opts, cur) => `<div class="grp"><b>${t}</b><div class="sw">${opts.map(([v, l]) => `<button data-k="${k}" data-o="${v}" class="${v === cur ? 'on' : ''}">${l}</button>`).join('')}</div></div>`;
-  el.innerHTML = grp('com', 'Comedor hasta la cocina', [['comp', 'Compensado · total ≈ 139,9 m²'], ['full', 'Sin compensar · total ≈ 142,3 m² (excede 140)']], COM)
-    + grp('coc', 'Cochera', [['este', '1 · Corrida al este, al fondo'], ['tandem', '2 · En tándem'], ['bahia', '3 · Fondo este más largo']], COC);
-  document.getElementById('opcNote').textContent = {
-    este: 'Cochera 1: 2 autos de 5,6 m al fondo, a la altura del comedor. Un auto bajo techo y el otro bajo pérgola metálica sin techo en el retiro este (lo que permite el reglamento). El tendedero pasa adelante, detrás de listones.',
-    tandem: 'Cochera 2: un auto detrás del otro, en una franja de 2,3 m × 9,6 m. La galería y la terraza se acortan ≈1 m al este y la parrilla se corre. El tendedero pasa adelante.',
-    bahia: 'Cochera 3: el auto del este tiene 5,6 m de fondo y el del oeste 4,5 m. El tendedero queda atrás, como antes.',
-  }[COC];
-  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const o = { com: COM, coc: COC, [b.dataset.k]: b.dataset.o }; try { localStorage.setItem('casaP20opc', JSON.stringify(o)); } catch (er) { } const u = new URL(location.href); u.searchParams.delete('com'); u.searchParams.delete('coc'); location.href = u.toString(); });
+  const want = { com: COM, coc: COCr, lav: LAV, pat: PAT, sui: SUI, bal: BAL, esc: ESCr };
+  const grp = (k, t, opts) => `<div class="grp"><b>${t}</b><div class="sw">${opts.map(([v, l]) => `<button data-k="${k}" data-o="${v}" class="${v === want[k] ? 'on' : ''}">${l}</button>`).join('')}</div></div>`;
+  el.innerHTML = `<div class="grp"><b>Superficie con lo elegido</b><div style="font-size:20px">${f(tot)} m² ${tot > 140.05 ? '<span style="color:#ffb46b">· excede 140</span>' : '· dentro de 140'}</div></div>`
+    + grp('com', 'Comedor hasta la cocina', [['comp', 'Compensado (ancho 2,1 m)'], ['full', 'Completo (2,8 m, +2,4 m²)']])
+    + grp('coc', 'Cochera', [['este', '1 · Al este, al fondo'], ['tandem', '2 · En tándem'], ['bahia', '3 · Fondo este más largo']])
+    + grp('lav', 'Lavandería y tendedero', [['ext', 'A · Lavandería cerrada + tendedero afuera'], ['placard', 'B · Patio-tendedero junto a la escalera + lavadero en placard'], ['frente', 'C · Lavandería junto a la cocina + patio-tendedero']])
+    + grp('pat', 'Techo del patio-tendedero', [['desc', 'Descubierto'], ['medio', '50% techado'], ['perg', 'Pérgola']])
+    + grp('sui', 'Suite', [['actual', 'Dormitorio 4 × 3,4 m'], ['amplia', 'Dormitorio 4 × 4,8 m (+5,6 m²)']])
+    + grp('bal', 'Balcón al living', [['base', '1 m'], ['escritorio', '1,5 m con escritorio (+1,7 m²)']])
+    + grp('esc', 'Escalera exterior a la terraza', [['no', 'No (solo desde el dorm. 4)'], ['si', 'Sí, desde el jardín']]);
+  const N = [
+    { este: 'Cochera 1: 2 autos de 5,6 m al fondo. Uno bajo techo y el otro bajo pérgola metálica sin techo en el retiro este.', tandem: 'Cochera 2: un auto detrás del otro (2,3 × 9,6 m). La galería y la terraza se acortan ≈1 m y la parrilla se corre.', bahia: 'Cochera 3: el auto del este con 5,6 m de fondo y el del oeste con 4,5 m.' }[COC],
+    { ext: 'A: lavandería cerrada junto al pasillo (como antes) y tendedero al aire libre lejos de ella; el reglamento pide que esté vinculado a la zona de servicio.', placard: 'B: el ex-lavadero vuelve a ser patio interno (≈5 m² descubiertos) y es el tendedero; el lavadero va en un placard de 0,7 m sobre el pasillo, con puerta al patio. Libera ≈5,5 m² cubiertos. Preguntar al IPV si el placard vale como "lavadero cubierto".', frente: 'C: lavandería de ≈5 m² con puerta desde la cocina y salida al patio-tendedero del frente (≈6,5 m², tras listones). El ex-lavadero queda como patio interno de luz.' }[LAV],
+    { desc: 'Patio descubierto.', medio: 'Mitad techada (semicubierta): el máximo que permite el reglamento.', perg: 'Pérgola de listones: cuenta como descubierto.' }[PAT],
+  ];
+  if (LAV === 'frente' && COCr === 'bahia') N.push('La opción C no entra con la cochera 3: se muestra con la cochera 1.');
+  if (ESCr === 'si' && COC === 'tandem') N.push('La escalera exterior no entra con la cochera en tándem: no se muestra.');
+  if (ESC === 'si') N.push('Escalera exterior: el IPV puede leerla como "crecimiento futuro".');
+  document.getElementById('opcNote').innerHTML = N.map(t => `<p style="margin:0 0 6px">${t}</p>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const o = { ...want, [b.dataset.k]: b.dataset.o }; try { localStorage.setItem('casaP20opc', JSON.stringify(o)); } catch (er) { } const u = new URL(location.href); ['com', 'coc', 'lav', 'pat', 'sui', 'bal', 'esc'].forEach(k => u.searchParams.delete(k)); location.href = u.toString(); });
 }
-{ const pb = 56 + 35.2 - 2.16 + (XC - 9) * 3.4, pa = 43.76, f = v => v.toFixed(1).replace('.', ',');
-  const ter = (GX - 3.1) * 3.45 - 0;
-  document.getElementById('sup').innerHTML = `Planta baja ≈ ${f(pb)} m² (suite + lavandería) · alta ≈ ${f(pa)} m² (3 dorm.) · total ≈ ${f(pb + pa)} m²${pb + pa > 140 ? ' <b style="color:#ffb46b">(excede 140)</b>' : ''} + galería, terraza ≈ ${Math.round(ter)} m² y cochera`; }
 const seasEl = document.getElementById('seas');
 seasEl.innerHTML = SEAS.map((s, i) => `<button data-s="${i}">${s[1]}</button>`).join('');
 const markSeas = () => seasEl.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.s === seas));
