@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa P20 · 3D realista</title>
+<meta name="claude:search" content="Modelo 3D navegable de una casa en L con luz realista precalculada: doble altura, galería, pérgola, patio interno y pileta. Se recorre por fuera girando la cámara o caminando por dentro con flechas, como un recorrido virtual de arquitectura.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--panel:rgba(20,22,20,.8);--acc:#e9a65b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#9fbfdc;color:#f4f1ea;font:15px/1.4 Outfit,system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:fixed;top:12px;left:12px;background:var(--panel);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px}
+h1{margin:0;font-size:19px;font-weight:600;line-height:1.1}
+.sub{color:#cfc8ba;font-size:13px;margin-top:3px}
+nav{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--panel);backdrop-filter:blur(8px);white-space:nowrap}
+.chip.on{background:var(--acc);color:#1d1a15;font-weight:600}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#1c1e1b;font-size:17px;z-index:5;text-align:center;padding:20px}
+#pad{position:fixed;left:14px;bottom:74px;display:none;grid-template-columns:repeat(3,52px);gap:6px}
+#pad.on{display:grid}
+#pad button,#floors button{height:52px;min-width:52px;border-radius:12px;border:0;background:var(--panel);font-size:18px;touch-action:none;user-select:none;padding:0 12px}
+#floors{position:fixed;right:14px;bottom:74px;display:none;gap:6px;flex-direction:column}
+#floors.on{display:flex}
+#floors button{font-size:15px}
+#hint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);font-size:13px;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:20px;white-space:nowrap;pointer-events:none;transition:opacity .8s}
+</style>
+</head>
+<body>
+<div id="load">Cargando la casa… <span id="pct"></span></div>
+<canvas id="c"></canvas>
+<header><h1>Casa P20 · 3D realista</h1><div class="sub">Luz real de otoño, 16:30 h · ≈ 139 m² cubiertos</div></header>
+<div id="hint"></div>
+<div id="pad"><span></span><button data-k="f" aria-label="Adelante">▲</button><span></span><button data-k="l" aria-label="Izquierda">◀</button><button data-k="b" aria-label="Atrás">▼</button><button data-k="r" aria-label="Derecha">▶</button></div>
+<div id="floors"><button id="fPA">Planta alta</button><button id="fPB">Planta baja</button></div>
+<nav id="nav"></nav>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.outputEncoding = THREE.sRGBEncoding;
+const S = new THREE.Scene();
+S.background = new THREE.Color('#9fbfdc');
+S.fog = new THREE.Fog('#c9d6e0', 120, 900);
+const cam = new THREE.PerspectiveCamera(60, 1, 0.08, 3000);
+cam.rotation.order = 'YXZ';
+const S1 = 3.35;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshBasicMaterial({ color: '#b3a684' }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; S.add(ground);
+const pct = document.getElementById('pct');
+let got = [0, 0];
+const prog = (i, e) => { if (e.total) got[i] = e.loaded / e.total; pct.textContent = Math.round((got[0] + got[1]) * 50) + ' %'; };
+const tex = new Promise(ok => new THREE.TextureLoader().load('luz.jpg', t => { t.encoding = THREE.sRGBEncoding; t.flipY = false; t.anisotropy = R.capabilities.getMaxAnisotropy(); ok(t); }, e => prog(0, e)));
+new THREE.GLTFLoader().load('casa_luz.glb', async g => {
+  const t = await tex;
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    const n = (o.name + ' ' + (o.parent && o.parent.name)).toLowerCase();
+    if (n.includes('vidrio')) o.material = new THREE.MeshBasicMaterial({ color: '#cfe0e6', transparent: true, opacity: 0.16, depthWrite: false });
+    else if (n.includes('agua')) o.material = new THREE.MeshBasicMaterial({ color: '#3f9fbf', transparent: true, opacity: 0.85 });
+    else o.material = new THREE.MeshBasicMaterial({ map: t });
+  });
+  S.add(g.scene);
+  document.getElementById('load').remove();
+}, e => prog(1, e), () => { document.getElementById('load').textContent = 'No se pudo cargar el modelo.'; });
+
+const ctr = new THREE.OrbitControls(cam, R.domElement);
+ctr.enableDamping = true; ctr.maxPolarAngle = 88 * Math.PI / 180; ctr.minDistance = 1; ctr.maxDistance = 120;
+const V = {
+  inicio: ['Inicio', 'o', [23, 36, 10], [6, 13, 2.5]],
+  frente: ['Frente', 'o', [11.5, -11, 1.7], [5.5, 6, 3.2]],
+  jardin: ['Jardín', 'o', [12.5, 28.5, 1.7], [6, 12, 3]],
+  galeria: ['Galería', 'w', [12.0, 15.8, 1.7], [5.5, 9.5, 3.4]],
+  living: ['Living doble altura', 'w', [9.2, 10.7, 1.65], [2.8, 6.8, 3.4]],
+  balcon: ['Balcón interior', 'w', [5.0, 7.75, S1 + 1.6], [7.6, 13, 1.2]],
+  pasillo: ['Pasillo a la suite', 'w', [4.45, 11.4, 1.6], [4.45, 18, 1.25]],
+  suite: ['Suite', 'w', [4.7, 19.35, 1.6], [1.6, 21.9, 0.8]],
+  patio: ['Patio interno', 'w', [4.6, 12.5, 1.6], [1.2, 12.3, 2.0]],
+};
+let mode = 'o', yaw = 0, pitch = 0; const pos = new THREE.Vector3();
+const nav = document.getElementById('nav');
+nav.innerHTML = Object.entries(V).map(([k, v]) => `<button class="chip" data-v="${k}">${v[0]}</button>`).join('');
+let hintT; const hint = t => { const h = document.getElementById('hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => h.style.opacity = 0, 4000); };
+function go(k) {
+  if (!V[k]) k = 'inicio'; const v = V[k];
+  nav.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.v === k));
+  if (v[1] === 'o') { cam.position.set(v[2][0], v[2][2], -v[2][1]); ctr.target.set(v[3][0], v[3][2], -v[3][1]); ctr.update(); }
+  else { pos.set(v[2][0], v[2][2], -v[2][1]); const d = new THREE.Vector3(v[3][0], v[3][2], -v[3][1]).sub(pos).normalize(); yaw = Math.atan2(-d.x, -d.z); pitch = Math.asin(d.y); }
+  mode = v[1]; ctr.enabled = mode === 'o';
+  document.getElementById('pad').classList.toggle('on', mode === 'w');
+  document.getElementById('floors').classList.toggle('on', mode === 'w');
+  hint(mode === 'w' ? 'Arrastrá para mirar · flechas o W A S D para caminar' : 'Arrastrá para girar · pellizcá o rueda para acercar');
+}
+nav.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; if (location.hash === '#' + b.dataset.v) go(b.dataset.v); else location.hash = b.dataset.v; });
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+document.getElementById('fPA').onclick = () => pos.y = S1 + 1.6;
+document.getElementById('fPB').onclick = () => pos.y = 1.65;
+const cv = R.domElement; let drag = null;
+cv.addEventListener('pointerdown', e => { if (mode === 'w') { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); } });
+cv.addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - drag[0]) * 0.005; pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - drag[1]) * 0.005)); drag = [e.clientX, e.clientY]; });
+addEventListener('pointerup', () => drag = null);
+cv.addEventListener('wheel', e => { if (mode === 'w') { e.preventDefault(); pos.addScaledVector(new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), -e.deltaY * 0.004); } }, { passive: false });
+const keys = {}, padK = {};
+addEventListener('keydown', e => keys[e.key.toLowerCase()] = 1);
+addEventListener('keyup', e => keys[e.key.toLowerCase()] = 0);
+document.querySelectorAll('#pad button').forEach(b => {
+  b.addEventListener('pointerdown', e => { e.preventDefault(); padK[b.dataset.k] = 1; });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => padK[b.dataset.k] = 0));
+});
+function size() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = innerWidth < innerHeight ? 72 : 58; cam.updateProjectionMatrix(); }
+addEventListener('resize', size); size();
+const clock = new THREE.Clock();
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (mode === 'w') {
+    const f = (keys.w || keys.arrowup || padK.f ? 1 : 0) - (keys.s || keys.arrowdown || padK.b ? 1 : 0);
+    const s = (keys.d || keys.arrowright || padK.r ? 1 : 0) - (keys.a || keys.arrowleft || padK.l ? 1 : 0);
+    pos.addScaledVector(new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), f * 2.2 * dt).addScaledVector(new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), s * 2.2 * dt);
+    cam.position.copy(pos); cam.rotation.set(pitch, yaw, 0);
+  } else ctr.update();
+  R.render(S, cam); requestAnimationFrame(frame);
+}
+go(location.hash.slice(1) || 'inicio'); frame();
+}
+</script>
+</body>
+</html>

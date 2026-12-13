@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa P20 · recorrido 360</title>
+<meta name="claude:search" content="Recorrido virtual 360 de una casa en L con doble altura, galería, pérgola y pileta, con fotos renderizadas hiperrealistas. Se gira la vista arrastrando y se pasa de un ambiente a otro tocando las flechas, como un tour inmobiliario.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--panel:rgba(20,22,20,.78);--acc:#e9a65b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#111;color:#f4f1ea;font:15px/1.4 Outfit,system-ui,sans-serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{position:fixed;top:12px;left:12px;background:var(--panel);backdrop-filter:blur(8px);border-radius:14px;padding:10px 14px;pointer-events:none}
+h1{margin:0;font-size:19px;font-weight:600;line-height:1.1}
+#room{color:#d9d2c4;font-size:14px;margin-top:3px}
+nav{position:fixed;left:0;right:0;bottom:12px;display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--panel);backdrop-filter:blur(8px);white-space:nowrap}
+.chip.on{background:var(--acc);color:#1d1a15;font-weight:600}
+#hs{position:fixed;inset:0;pointer-events:none}
+.hot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:0}
+.hot i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;font-style:normal;color:#1d1a15;font-size:22px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hot span{font-size:13px;font-weight:500;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:8px;white-space:nowrap}
+.hot:hover i{background:var(--acc)}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
+#load{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--panel);padding:10px 16px;border-radius:12px;display:none}
+#hint{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);font-size:13px;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:20px;white-space:nowrap;pointer-events:none;transition:opacity .8s}
+@media(prefers-reduced-motion:reduce){#fade{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<header><h1>Casa P20 · recorrido 360°</h1><div id="room">Cargando…</div></header>
+<div id="hs"></div>
+<div id="fade"></div>
+<div id="load">Cargando foto…</div>
+<div id="hint">Arrastrá para mirar alrededor · tocá las flechas para moverte</div>
+<nav id="nav"></nav>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>
+{
+// x, y en metros del lote (x este, y norte), z altura de ojos
+const N = {
+  frente:  ['Frente', 6.5, -4.5, 1.6, ['hall']],
+  hall:    ['Hall de entrada', 3.9, 6.4, 1.6, ['frente', 'cocina', 'living']],
+  cocina:  ['Cocina', 7.6, 5.35, 1.6, ['hall', 'living']],
+  living:  ['Living doble altura', 4.7, 10.15, 1.6, ['hall', 'cocina', 'galeria', 'pasillo', 'balcon', 'patio']],
+  galeria: ['Galería', 9.6, 12.9, 1.6, ['living', 'jardin', 'terraza']],
+  jardin:  ['Jardín y pileta', 10.6, 19.4, 1.6, ['galeria']],
+  patio:   ['Patio interno', 4.2, 12.2, 1.6, ['living', 'pasillo']],
+  pasillo: ['Pasillo a la suite', 4.45, 15.2, 1.6, ['patio', 'dorm2', 'suite', 'living']],
+  dorm2:   ['Dormitorio 2', 2.4, 15.0, 1.6, ['pasillo']],
+  suite:   ['Suite', 3.0, 20.9, 1.6, ['pasillo']],
+  balcon:  ['Balcón interior', 6.0, 7.7, 4.95, ['living', 'dorm3', 'estudio', 'terraza']],
+  dorm3:   ['Dormitorio 3', 4.6, 5.6, 4.95, ['balcon']],
+  estudio: ['Estudio / dorm. 4', 7.9, 5.6, 4.95, ['balcon']],
+  terraza: ['Terraza mirador', 6.2, 12.7, 4.95, ['balcon', 'galeria']],
+};
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2));
+R.outputEncoding = THREE.sRGBEncoding;
+const S = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+cam.rotation.order = 'YXZ';
+const geo = new THREE.SphereGeometry(500, 72, 36); geo.scale(-1, 1, 1);
+const mat = new THREE.MeshBasicMaterial();
+const sph = new THREE.Mesh(geo, mat); sph.rotation.y = -Math.PI / 2; S.add(sph);
+const loader = new THREE.TextureLoader(), cache = {};
+const tex = k => cache[k] || (cache[k] = new Promise((ok, no) => loader.load('pano/' + k + '.jpg', t => { t.encoding = THREE.sRGBEncoding; t.anisotropy = 4; ok(t); }, undefined, no)));
+let cur = null, yaw = 0, pitch = 0, fov = 75;
+const dir = (a, b) => { const A = N[a], B = N[b]; return new THREE.Vector3(B[1] - A[1], B[3] - A[3], -(B[2] - A[2])); };
+const hs = document.getElementById('hs'), fade = document.getElementById('fade'), load = document.getElementById('load');
+const nav = document.getElementById('nav');
+nav.innerHTML = Object.entries(N).map(([k, n]) => `<button class="chip" data-k="${k}">${n[0]}</button>`).join('');
+let hots = [];
+async function go(k, from) {
+  if (!N[k]) k = 'frente';
+  if (k === cur) return;
+  fade.style.opacity = 1; load.style.display = 'block';
+  let t; try { t = await tex(k); } catch (e) { load.textContent = 'No se pudo cargar la foto'; return; }
+  load.style.display = 'none';
+  setTimeout(() => {
+    mat.map = t; mat.needsUpdate = true; cur = k;
+    if (from) { const d = dir(from, k); d.y = 0; yaw = Math.atan2(-d.x, -d.z); pitch = 0; }
+    else if (k === 'frente') { yaw = 0; pitch = 0.05; }
+    document.getElementById('room').textContent = N[k][0];
+    nav.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+    hs.innerHTML = N[k][4].map(n => `<button class="hot" data-k="${n}"><i>${N[n][3] > N[k][3] + 1 ? '⤒' : N[n][3] < N[k][3] - 1 ? '⤓' : '➜'}</i><span>${N[n][0]}</span></button>`).join('');
+    hots = [...hs.children].map(b => { const d = dir(k, b.dataset.k).normalize(); if (Math.abs(d.y) < 0.3) d.y -= 0.18; return [b, d.normalize().multiplyScalar(100)]; });
+    if (location.hash.slice(1) !== k) history.replaceState(null, '', '#' + k);
+    fade.style.opacity = 0;
+    N[k][4].forEach(tex);
+  }, 220);
+}
+hs.addEventListener('click', e => { const b = e.target.closest('.hot'); if (b) go(b.dataset.k, cur); });
+nav.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) go(b.dataset.k); });
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+// mirar
+const cv = R.domElement; let drag = null, pinch = null; const pts = new Map();
+cv.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = [Math.hypot(a[0] - b[0], a[1] - b[1]), fov]; } });
+cv.addEventListener('pointermove', e => {
+  if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()]; fov = Math.max(35, Math.min(95, pinch[1] * pinch[0] / Math.hypot(a[0] - b[0], a[1] - b[1]))); return; }
+  if (!drag) return; const k = fov / 75 * 0.004;
+  yaw += (e.clientX - drag[0]) * k; pitch += (e.clientY - drag[1]) * k; pitch = Math.max(-1.45, Math.min(1.45, pitch)); drag = [e.clientX, e.clientY];
+});
+const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); fov = Math.max(35, Math.min(95, fov + e.deltaY * 0.04)); }, { passive: false });
+addEventListener('keydown', e => { if (e.key === 'ArrowLeft') yaw += 0.08; if (e.key === 'ArrowRight') yaw -= 0.08; });
+setTimeout(() => document.getElementById('hint').style.opacity = 0, 5000);
+function size() { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; }
+addEventListener('resize', size); size();
+const v = new THREE.Vector3();
+function frame() {
+  cam.fov = innerWidth < innerHeight ? Math.min(110, fov * 1.25) : fov; cam.updateProjectionMatrix();
+  cam.rotation.set(pitch, yaw, 0); R.render(S, cam);
+  const W = innerWidth, H = innerHeight;
+  hots.forEach(([b, d]) => { v.copy(d).project(cam); if (v.z > 1 || Math.abs(v.x) > 1.2 || Math.abs(v.y) > 1.2) { b.style.display = 'none'; return; } b.style.display = 'flex'; b.style.left = (v.x + 1) / 2 * W + 'px'; b.style.top = (1 - v.y) / 2 * H + 'px'; });
+  requestAnimationFrame(frame);
+}
+go(location.hash.slice(1) || 'frente'); frame();
+}
+</script>
+</body>
+</html>
