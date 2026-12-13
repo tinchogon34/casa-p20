@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Casa P20 en 3D</title>
-<meta name="claude:search" content="Modelo 3D navegable de una casa en L de dos plantas con living y comedor integrados, living en doble altura con muro de piedra, suite en planta baja, tres dormitorios arriba, lavandería, patio-tendedero, galería, pérgola y pileta. Se recorre por fuera y por dentro, se mueve el sol por hora y estación y se prueban materiales de fachada, madera, piedra, aberturas y pisos, y desde un menú se comparan opciones de comedor, cochera, lavandería, patio, balcón y escalera. Parecido a un render arquitectónico interactivo o recorrido virtual.">
+<meta name="claude:search" content="Modelo 3D navegable de una casa en L de dos plantas con living y comedor integrados, living en doble altura con muro de piedra, suite en planta baja, tres dormitorios arriba, lavandería, patio-tendedero, galería, pérgola y pileta. Se recorre por fuera y por dentro, se camina en primera persona con físicas (WASD, mouse, joystick táctil y giroscopio), se mueve el sol por hora y estación y se prueban materiales de fachada, madera, piedra, aberturas y pisos, y desde un menú se comparan opciones de comedor, cochera, lavandería, patio, balcón y escalera. Parecido a un render arquitectónico interactivo o recorrido virtual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +47,18 @@ input[type=range]{width:100%;accent-color:var(--acc);height:36px}
 #labels{position:fixed;inset:0;pointer-events:none}
 #labels span{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:500;background:rgba(20,20,20,.72);color:#fff;padding:2px 8px;border-radius:8px;white-space:nowrap}
 .note{font-size:12px;color:var(--mute);margin-top:8px}
-body.shot header,body.shot nav,body.shot #hint,body.shot #pad,body.shot #floors,body.shot aside{display:none!important}
+body.shot header,body.shot nav,body.shot #hint,body.shot #pad,body.shot #floors,body.shot aside,body.shot #walk{display:none!important}
+#walk{position:fixed;inset:0;pointer-events:none;display:none}
+#walk.on{display:block}
+#cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+#stick{position:absolute;left:22px;bottom:84px;width:132px;height:132px;border-radius:50%;background:rgba(20,20,20,.35);border:2px solid rgba(255,255,255,.4);pointer-events:auto;touch-action:none;display:none}
+#stick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(255,255,255,.78)}
+#wbtns{position:absolute;right:14px;bottom:84px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#wbtns button{min-height:48px;padding:0 16px;border-radius:12px;border:0;background:var(--panel);backdrop-filter:blur(8px);touch-action:none}
+#wbtns button[aria-pressed=true]{background:rgba(233,166,91,.45)}
+#wGyro,#wJump{display:none}
+.coarse #stick,.coarse #wGyro,.coarse #wJump{display:block}
+#c{touch-action:none}
 @media(max-width:600px){h1{font-size:17px}.sub{font-size:12px}.tools button{padding:0 12px}}
 </style>
 </head>
@@ -61,6 +72,7 @@ body.shot header,body.shot nav,body.shot #hint,body.shot #pad,body.shot #floors,
     <button id="bSol" aria-pressed="false">Sol</button>
     <button id="bMat" aria-pressed="false">Materiales</button>
     <button id="bOpc" aria-pressed="false">Opciones</button>
+    <button id="bWalk" aria-pressed="false">Caminar</button>
   </div>
 </header>
 <aside id="pSol" class="card">
@@ -77,6 +89,8 @@ body.shot header,body.shot nav,body.shot #hint,body.shot #pad,body.shot #floors,
   <span></span><button data-k="f" aria-label="Adelante">▲</button><span></span>
   <button data-k="l" aria-label="Izquierda">◀</button><button data-k="b" aria-label="Atrás">▼</button><button data-k="r" aria-label="Derecha">▶</button>
 </div>
+<div id="walk"><i id="cross"></i><div id="stick"><i></i></div>
+  <div id="wbtns"><button id="wGyro" aria-pressed="false">Giroscopio</button><button id="wJump">Saltar</button><button id="wExit">Salir</button></div></div>
 <div id="floors"><button id="fPA">Planta alta</button><button id="fPB">Planta baja</button></div>
 <div id="labels"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -90,7 +104,8 @@ const D = Math.PI / 180;
 // opciones (si no vienen en la URL, lo último elegido): ?com=comp|full &coc=este|tandem|bahia &lav=ext|placard|frente &sui=actual|amplia
 // &pat=desc|medio|perg &bal=base|escritorio &esc=no|si
 const QV = new URLSearchParams(location.search);
-const OPC = (() => { try { return JSON.parse(localStorage.getItem('casaP20opc') || '{}'); } catch (e) { return {}; } })();
+const OPC = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('casaP20opc') || '{}'); } catch (e) { }
+  try { if (window.name.startsWith('casaP20opc:')) o = { ...o, ...JSON.parse(window.name.slice(11)) }; } catch (e) { } return o; })();
 const pickOpc = (k, ok, def) => [QV.get(k), shot ? null : OPC[k]].find(v => ok.includes(v)) || def;
 const COM = pickOpc('com', ['comp', 'full'], 'comp'), COCr = pickOpc('coc', ['este', 'tandem', 'bahia'], 'bahia');
 const LAV = pickOpc('lav', ['ext', 'placard', 'frente'], 'placard'), PAT = pickOpc('pat', ['desc', 'medio', 'perg'], 'medio');
@@ -661,11 +676,19 @@ function applyCut() {
   const t = ['Techos: sí', 'Techos: no', 'Solo planta baja'][cut];
   const b = document.getElementById('bCut'); b.textContent = t; b.setAttribute('aria-pressed', cut ? 'true' : 'false');
 }
+const COARSE = matchMedia('(pointer: coarse)').matches;
+if (COARSE) document.body.classList.add('coarse');
 function setMode(m) {
   mode = m; ctr.enabled = m === 'o';
   document.getElementById('pad').classList.toggle('on', m === 'w');
   document.getElementById('floors').classList.toggle('on', m === 'w');
-  hint(m === 'w' ? 'Arrastrá para mirar · flechas o W A S D para caminar' : 'Arrastrá para girar · pellizcá o rueda para acercar');
+  document.getElementById('walk').classList.toggle('on', m === 'p');
+  document.getElementById('bWalk').setAttribute('aria-pressed', m === 'p');
+  document.getElementById('bWalk').textContent = m === 'p' ? 'Dejar de caminar' : 'Caminar';
+  if (m !== 'p' && document.pointerLockElement) document.exitPointerLock();
+  if (m !== 'p') gyroOff();
+  hint(m === 'p' ? (COARSE ? 'Joystick para caminar · deslizá a la derecha para mirar' : 'Clic para mirar con el mouse · W A S D caminar · Shift correr · Espacio saltar · Esc suelta el mouse')
+    : m === 'w' ? 'Arrastrá para mirar · flechas o W A S D para caminar' : 'Arrastrá para girar · pellizcá o rueda para acercar');
 }
 function lookAt(p, t) {
   pos.set(p[0], p[2], -p[1]);
@@ -692,14 +715,115 @@ document.getElementById('fPB').onclick = () => { pos.y = 1.65; };
 
 let hintT; function hint(t) { const h = document.getElementById('hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => h.style.opacity = 0, 4000); }
 
-// caminar: arrastrar para mirar
-let drag = null;
-cv.addEventListener('pointerdown', e => { if (mode === 'w') { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); } });
-cv.addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - drag[0]) * 0.005; pitch += (e.clientY - drag[1]) * 0.005; pitch = Math.max(-1.4, Math.min(1.4, pitch)); drag = [e.clientX, e.clientY]; });
-addEventListener('pointerup', () => drag = null);
+// mirar: arrastrar (vista libre y táctil) o mouse con pointer lock (modo caminar en la compu)
+let drag = null, plFail = false;
+const clampP = () => { pitch = Math.max(-1.45, Math.min(1.45, pitch)); };
+cv.addEventListener('pointerdown', e => {
+  if (mode === 'p' && e.pointerType === 'mouse' && !plFail && !document.pointerLockElement) {
+    try { const r = cv.requestPointerLock(); if (r && r.catch) r.catch(() => { plFail = true; hint('El visor no deja capturar el mouse: arrastrá para mirar'); }); } catch (er) { plFail = true; }
+    if (!plFail) return;
+  }
+  if ((mode === 'w' || mode === 'p') && !drag) { drag = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId); } catch (er) { } }
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+  if (mode === 'p') { const k = COARSE ? 0.006 : 0.004; if (gyro.on) gyro.off -= dx * k; else { yaw -= dx * k; pitch -= dy * k; } }
+  else { yaw += dx * 0.005; pitch += dy * 0.005; }
+  clampP();
+});
+const endDrag = e => { if (drag && e.pointerId === drag.id) drag = null; };
+addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+document.addEventListener('pointerlockerror', () => { plFail = true; hint('El visor no deja capturar el mouse: arrastrá para mirar'); });
+document.addEventListener('mousemove', e => { if (mode === 'p' && document.pointerLockElement === cv) { yaw -= e.movementX * 0.0022; pitch -= e.movementY * 0.0022; clampP(); } });
+// joystick táctil
+const stick = { x: 0, y: 0, id: null }, stEl = document.getElementById('stick'), knob = stEl.firstElementChild;
+const stMove = e => { const r = stEl.getBoundingClientRect(), R0 = r.width / 2; let ox = e.clientX - r.left - R0, oy = e.clientY - r.top - R0; const l = Math.hypot(ox, oy), mx = R0 - 18; if (l > mx) { ox *= mx / l; oy *= mx / l; }
+  knob.style.transform = `translate(${ox}px,${oy}px)`; stick.x = ox / mx; stick.y = -oy / mx; };
+stEl.addEventListener('pointerdown', e => { e.preventDefault(); stick.id = e.pointerId; stEl.setPointerCapture(e.pointerId); stMove(e); });
+stEl.addEventListener('pointermove', e => { if (e.pointerId === stick.id) stMove(e); });
+['pointerup', 'pointercancel'].forEach(ev => stEl.addEventListener(ev, e => { if (e.pointerId !== stick.id) return; stick.id = null; stick.x = stick.y = 0; knob.style.transform = ''; }));
+// giroscopio: la cámara sigue al celular (el joystick/arrastre corrige el rumbo)
+const gyro = { on: false, e: null, off: null }, gE = new THREE.Euler(), gE2 = new THREE.Euler(), gQ = new THREE.Quaternion(), gQ0 = new THREE.Quaternion(), gQ1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5)), gZ = new THREE.Vector3(0, 0, 1);
+const onOri = e => { if (e.alpha != null) gyro.e = e; };
+function gyroOff() { gyro.on = false; gyro.e = null; gyro.off = null; removeEventListener('deviceorientation', onOri); document.getElementById('wGyro').setAttribute('aria-pressed', 'false'); }
+async function gyroOn() {
+  try { if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function' && await DeviceOrientationEvent.requestPermission() !== 'granted') throw 0; }
+  catch (er) { hint('No hay permiso para el giroscopio: mirá deslizando a la derecha'); return; }
+  gyro.on = true; gyro.e = null; gyro.off = null; addEventListener('deviceorientation', onOri);
+  document.getElementById('wGyro').setAttribute('aria-pressed', 'true');
+  setTimeout(() => { if (gyro.on && !gyro.e) { gyroOff(); hint('El giroscopio no responde en este visor: mirá deslizando a la derecha'); } }, 1500);
+}
+function gyroLook() {
+  if (!gyro.on || !gyro.e) return;
+  const e = gyro.e, o = ((screen.orientation && screen.orientation.angle) || window.orientation || 0) * D;
+  gE.set(e.beta * D, e.alpha * D, -e.gamma * D, 'YXZ'); gQ.setFromEuler(gE).multiply(gQ1).multiply(gQ0.setFromAxisAngle(gZ, -o));
+  gE2.setFromQuaternion(gQ, 'YXZ');
+  if (gyro.off == null) gyro.off = yaw - gE2.y;
+  yaw = gE2.y + gyro.off; pitch = gE2.x; clampP();
+}
+document.getElementById('wGyro').onclick = () => gyro.on ? gyroOff() : gyroOn();
+const wJ = document.getElementById('wJump');
+wJ.addEventListener('pointerdown', e => { e.preventDefault(); keys[' '] = 1; }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => wJ.addEventListener(ev, () => keys[' '] = 0));
+document.getElementById('wExit').onclick = () => walkToggle();
+
+// ---------- caminar con físicas: pegado al piso, sube escalones, choca con paredes y muebles ----------
+const EYE = 1.6, RAD = 0.22, STEP = 0.3, HEAD = 1.8;
+let COL = null; const P = { x: 0, z: 0, feet: 0, vy: 0, eye: 0, bob: 0, jumped: 0 };
+function buildCol() {
+  COL = [];
+  const skip = new Set([M.door, M.extDoor, M.aber, M.led]), m4 = new THREE.Matrix4(), unit = new THREE.Box3(new THREE.Vector3(-0.5, -0.5, -0.5), new THREE.Vector3(0.5, 0.5, 0.5)), bb = new THREE.Box3();
+  S.updateMatrixWorld(true);
+  [G.pb, G.pa, G.gal, G.furn, G.ext, G.roof].forEach(g => g.traverse(o => {
+    if (!o.isMesh || !o.geometry || o.geometry.type !== 'BoxGeometry') return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    if (mats.some(m => skip.has(m))) return;
+    const glass = mats.includes(M.glass);
+    const add = b => { if (glass && (b.min.y < 0.35 || (b.min.y > S1 - 0.05 && b.min.y < S1 + 0.35))) return;   // paños hasta el piso: se pasa (son puertas)
+      COL.push([b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]); };
+    if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); m4.premultiply(o.matrixWorld); add(bb.copy(unit).applyMatrix4(m4)); } }
+    else add(bb.setFromObject(o));
+  }));
+}
+const hits = (x, z, feet) => { for (const c of COL) if (c[4] > feet + STEP && c[1] < feet + HEAD && x + RAD > c[0] && x - RAD < c[3] && z + RAD > c[2] && z - RAD < c[5]) return true; return false; };
+const groundAt = (x, z, feet) => { let g = 0; const r = 0.12; for (const c of COL) if (c[4] <= feet + STEP && c[4] > g && x + r > c[0] && x - r < c[3] && z + r > c[2] && z - r < c[5]) g = c[4]; return g; };
+function walkToggle(at) {
+  if (mode === 'p') { pos.copy(cam.position); setMode('w'); return; }
+  if (!COL) buildCol();
+  if (at) { P.x = at[0]; P.z = -at[1]; yaw = at[2] || 0; pitch = 0; P.feet = 0; }
+  else if (mode === 'w') { P.x = pos.x; P.z = pos.z; P.feet = Math.max(0, pos.y - EYE - 0.1); }
+  else { P.x = 3.9; P.z = 2.0; yaw = 0; pitch = 0; P.feet = 0; }   // en la vereda, mirando la casa
+  P.feet = groundAt(P.x, P.z, P.feet); P.vy = 0; P.eye = P.feet + EYE;
+  cut = 0; applyCut(); document.querySelectorAll('.chip').forEach(b => b.classList.remove('on'));
+  setMode('p');
+}
+document.getElementById('bWalk').onclick = () => walkToggle();
+function stepWalk(dt) {
+  gyroLook();
+  let f = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0) + stick.y, s = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0) + stick.x;
+  const L = Math.hypot(f, s); if (L > 1) { f /= L; s /= L; }
+  const sp = keys.shift ? 3.4 : 1.5, dx = (-Math.sin(yaw) * f + Math.cos(yaw) * s) * sp * dt, dz = (-Math.cos(yaw) * f - Math.sin(yaw) * s) * sp * dt;
+  const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.06));
+  for (let i = 0; i < n; i++) {
+    const nx = P.x + dx / n; if (!hits(nx, P.z, P.feet)) P.x = nx;
+    const nz = P.z + dz / n; if (!hits(P.x, nz, P.feet)) P.z = nz;
+    const g = groundAt(P.x, P.z, P.feet); if (g > P.feet && P.vy <= 0) P.feet = g;      // sube el escalón
+  }
+  const g = groundAt(P.x, P.z, P.feet);
+  if (P.feet > g + 0.001) {
+    if (P.vy <= 0 && P.feet - g < 0.25) { P.feet = g; P.vy = 0; }                         // baja escalones sin "saltar"
+    else { P.vy -= 9.8 * dt; P.feet = Math.max(g, P.feet + P.vy * dt); if (P.feet === g) P.vy = 0; }
+  } else { P.feet = g; P.vy = 0; if (keys[' '] && !P.jumped) { P.vy = 3.4; P.feet += 0.002; P.jumped = 1; } }
+  if (!keys[' ']) P.jumped = 0;
+  const moving = Math.hypot(dx, dz) > 1e-4 && P.vy === 0;
+  P.bob = moving ? P.bob + dt * (keys.shift ? 11 : 8) : P.bob * 0.9;
+  P.eye += (P.feet + EYE - P.eye) * (1 - Math.exp(-14 * dt));
+  cam.position.set(P.x, P.eye + (moving ? Math.sin(P.bob) * 0.025 : 0), P.z); cam.rotation.set(pitch, yaw, 0);
+}
 cv.addEventListener('wheel', e => { if (mode === 'w') { e.preventDefault(); const f = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)); pos.addScaledVector(f, -e.deltaY * 0.004); } }, { passive: false });
 const keys = {};
-addEventListener('keydown', e => { keys[e.key.toLowerCase()] = 1; });
+addEventListener('keydown', e => { keys[e.key.toLowerCase()] = 1; if (mode === 'p' && [' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(e.key.toLowerCase())) e.preventDefault(); });
+addEventListener('blur', () => { for (const k in keys) keys[k] = 0; });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = 0; });
 const padK = {};
 document.querySelectorAll('#pad button').forEach(b => {
@@ -752,7 +876,9 @@ MATS.forEach((g, gi) => pick(gi, sel[gi] ?? 0));
   if (ESCr === 'si' && COC === 'tandem') N.push('La escalera exterior no entra con la cochera en tándem: no se muestra.');
   if (ESC === 'si') N.push('Escalera exterior: el IPV puede leerla como "crecimiento futuro".');
   document.getElementById('opcNote').innerHTML = N.map(t => `<p style="margin:0 0 6px">${t}</p>`).join('');
-  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const o = { ...want, [b.dataset.k]: b.dataset.o }; try { localStorage.setItem('casaP20opc', JSON.stringify(o)); } catch (er) { } const u = new URL(location.href); ['com', 'coc', 'lav', 'pat', 'sui', 'bal', 'esc'].forEach(k => u.searchParams.delete(k)); location.href = u.toString(); });
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const o = { ...want, [b.dataset.k]: b.dataset.o }; try { localStorage.setItem('casaP20opc', JSON.stringify(o)); } catch (er) { } try { window.name = 'casaP20opc:' + JSON.stringify(o); } catch (er) { }
+    el.style.opacity = 0.5; const u = new URL(location.href), had = ['com', 'coc', 'lav', 'pat', 'sui', 'bal', 'esc'].some(k => u.searchParams.has(k));
+    if (had) { ['com', 'coc', 'lav', 'pat', 'sui', 'bal', 'esc'].forEach(k => u.searchParams.delete(k)); location.replace(u.toString()); } else location.reload(); });
 }
 const seasEl = document.getElementById('seas');
 seasEl.innerHTML = SEAS.map((s, i) => `<button data-s="${i}">${s[1]}</button>`).join('');
@@ -768,7 +894,8 @@ addEventListener('resize', size); size();
 const clock = new THREE.Clock(), tmp = new THREE.Vector3();
 function frame() {
   const dt = Math.min(clock.getDelta(), 0.1);
-  if (mode === 'w') {
+  if (mode === 'p') stepWalk(dt);
+  else if (mode === 'w') {
     const f = (keys.w || keys.arrowup || padK.f ? 1 : 0) - (keys.s || keys.arrowdown || padK.b ? 1 : 0);
     const s = (keys.d || keys.arrowright || padK.r ? 1 : 0) - (keys.a || keys.arrowleft || padK.l ? 1 : 0);
     const fw = new THREE.Vector3(-Math.sin(yaw), 0, -Math.cos(yaw)), rt = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
@@ -788,6 +915,7 @@ function frame() {
 }
 go(location.hash.slice(1) || 'inicio');
 document.getElementById('load').remove();
+if (QV.get('walk')) { const [x, y, a, t, f] = QV.get('walk').split(',').map(Number); walkToggle([x, y, a]); if (f) P.feet = groundAt(P.x, P.z, f); keys.w = 1; const tr = []; for (let i = 0; i < t * 60; i++) { stepWalk(1 / 60); if (i % 60 === 59) tr.push(`${P.x.toFixed(1)},${(-P.z).toFixed(1)},${P.feet.toFixed(2)}`); } keys.w = 0; document.title = 'P ' + tr.join(' '); }
 frame();
 }
 </script>
