@@ -1,6 +1,6 @@
 # Casa P20 · Estudio interactivo
 
-La base es `3d/index_v11.html` de la revisión `6c0981b`. Este visor es una variante de anteproyecto. El script de despliegue incluye este visor en `/visor/`. La portada y las láminas originales mantienen su versión anterior. La referencia de diseño aportada es [Dimasi LXXVIII](https://dimasials.com/construccion-llave-en-mano-modelo-lxxviii/).
+La base es `3d/index_v11.html` de la revisión `6c0981b`. Este visor es una variante de anteproyecto. El script de despliegue publica este visor en la raíz de https://casa-p20.pages.dev; el modelo 3D v11 original queda en `/v11/` y `/visor/` redirige a la raíz. La referencia de diseño aportada es [Dimasi LXXVIII](https://dimasials.com/construccion-llave-en-mano-modelo-lxxviii/).
 
 Abrir `index.html` en un navegador con WebGL o servir esta carpeta con `python -m http.server 3000`. No requiere CDN. Para recomponer la escena desde la carpeta visor ejecutar `python preparar.py`. Para exportar el HTML autónomo ejecutar `python empaquetar.py` y buscar Casa-P20.html en la carpeta superior al repositorio. Las miniaturas son capturas de las cámaras y deben renovarse si se cambia la geometría. Las bibliotecas de Three.js r147 incluyen la licencia en lib/LICENSE.
 

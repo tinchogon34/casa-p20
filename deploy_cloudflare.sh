@@ -1,7 +1,12 @@
 #!/bin/sh
-# Publica el modelo 3D como PWA en Cloudflare Pages: https://casa-p20.pages.dev
+# Publica en Cloudflare Pages (https://casa-p20.pages.dev):
+#   /      → visor (visor/)
+#   /v11/  → modelo 3D v11 como PWA (3d/index.html + web/)
+#   /visor/* redirige a la raíz.
 set -e
 R=$(cd "$(dirname "$0")" && pwd); D=$(mktemp -d)
-cp "$R/3d/index.html" "$D/index.html"; cp "$R"/web/* "$D/"
-mkdir "$D/visor"; (cd "$R/visor" && cp -r index.html *.js *.css *.pdf lib vistas renders materiales descargas "$D/visor/"); rm -f "$D/visor/verificar.mjs"
+(cd "$R/visor" && cp -r index.html *.js *.css *.pdf lib vistas renders materiales descargas "$D/")
+mkdir "$D/v11"; cp "$R/3d/index.html" "$D/v11/index.html"; cp "$R"/web/* "$D/v11/"; rm "$D/v11/sw-raiz.js"
+cp "$R/web/sw-raiz.js" "$D/sw.js"
+printf '/visor / 301\n/visor/* /:splat 301\n' > "$D/_redirects"
 cd "$D" && WRANGLER_HIDE_BANNER=true npx wrangler pages deploy . --project-name casa-p20 --branch main --commit-dirty=true
