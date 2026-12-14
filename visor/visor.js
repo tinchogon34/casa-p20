@@ -1,4 +1,5 @@
 const $=id=>document.getElementById(id);
+// LUCES
 const orbit=new THREE.OrbitControls(cam,cv);
 orbit.maxPolarAngle=1.545;orbit.minDistance=1.2;orbit.maxDistance=165;
 const views=[
@@ -23,7 +24,7 @@ const awning=box(1.36,20.2,4.94,21.04,2.91,3.04,M.anth,G.roof);
 const fins=[];
 for(let y=4.12;y<6.6;y+=.47)fins.push(box(9.13,y,9.25,y+.04,4.63,5.85,M.slat,G.pa));
 for(let i=0;i<3;i++){
- const ring=new THREE.Mesh(new THREE.TorusGeometry(.44+i*.07,.019,6,48),new THREE.MeshBasicMaterial({color:0xffdf9e}));
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(.44+i*.07,.019,6,48),circuits[1].face);
  ring.position.set(4.97,4.15+i*.48,-9.65);ring.rotation.x=1.2+i*.38;G.pa.add(ring)
 }
 // ESTUDIO
@@ -49,6 +50,7 @@ function lighting(){
 function fit(){
  const w=innerWidth,h=innerHeight;
  cam.aspect=w/h;
+ if(walking){cam.clearViewOffset();cam.fov=w<h?85:68;cam.updateProjectionMatrix();R.setSize(w,h,false);draw();return}
  const base=views[index][4],portrait=w<h,free=w-(study&&w>800?350:0);
  cam.fov=Math.min(106,2*Math.atan(Math.tan(base*D/2)*Math.max(1,(index===0?1.45:1.22)*h/free))/D);
  if(w<=800&&index>=12&&index<=13)cam.fov=study?61:44;if(w<=800&&index===0)cam.fov=2*Math.atan(.28*h/w)/D;const offset=study&&w<=800?h*.155:w<=800?0:36;
@@ -87,6 +89,9 @@ function update(){
  $('alt').textContent=fmt(p.alt/D)+'°';
  $('az').textContent=fmt(p.az/D)+'° '+['N','NE','E','SE','S','SO','O','NO'][Math.round(p.az/D/45)%8];
  $('year').value=dayOfYear;
+ $('walkDay').value=dayOfYear;$('walkHour').value=hour*60;
+ $('walkSun').querySelector('summary').textContent=$('dateText').textContent+' · '+clock(hour)+' h';
+ $('angles').textContent=p.alt<0?'Sol bajo el horizonte':'Altura '+$('alt').textContent+' · Azimut '+$('az').textContent;
  const x=h=>h*300/24,y=h=>68-Math.max(0,solar(dayOfYear,h,rotation).alt/D)*.69;
  const arc=Array.from({length:193},(_,i)=>x(i/8)+','+y(i/8)).join(' ');
  $('curve').innerHTML='<polyline points="'+arc+'" fill="#fbefd6" stroke="#d49939"/><circle cx="'+x(hour)+'" cy="'+y(hour)+'" r="5" fill="#d78611"/>';
@@ -161,5 +166,6 @@ $('deciduous').onchange=lighting;
 $('shade').onchange=e=>{[awning,...fins].forEach(m=>m.visible=e.target.checked);lighting()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('detail')}};
 if(!document.fullscreenEnabled)$('full').style.display='none';
+// PASEO
 choose(0);update();
 $('loading').remove();

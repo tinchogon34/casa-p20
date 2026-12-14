@@ -1,8 +1,17 @@
 # Casa P20 · Estudio interactivo
 
-La base es `3d/index_v11.html` de la revisión `6c0981b`. Este visor es una variante de anteproyecto. El despliegue original y las láminas del repositorio no se han actualizado. La referencia de diseño aportada es [Dimasi LXXVIII](https://dimasials.com/construccion-llave-en-mano-modelo-lxxviii/).
+La base es `3d/index_v11.html` de la revisión `6c0981b`. Este visor es una variante de anteproyecto. El script de despliegue incluye este visor en `/visor/`. La portada y las láminas originales mantienen su versión anterior. La referencia de diseño aportada es [Dimasi LXXVIII](https://dimasials.com/construccion-llave-en-mano-modelo-lxxviii/).
 
 Abrir `index.html` en un navegador con WebGL o servir esta carpeta con `python -m http.server 3000`. No requiere CDN. Para recomponer la escena desde la carpeta visor ejecutar `python preparar.py`. Para exportar el HTML autónomo ejecutar `python empaquetar.py` y buscar Casa-P20.html en la carpeta superior al repositorio. Las miniaturas son capturas de las cámaras y deben renovarse si se cambia la geometría. Las bibliotecas de Three.js r147 incluyen la licencia en lib/LICENSE.
+
+## Recorrer la casa
+
+Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el control circular táctil. Shift acelera. El selector superior permite saltar a 20 destinos. Para volver a la maqueta usá Salir o Esc.
+
+- Tocá una hoja o usá E con la indicación en pantalla. La hoja retrocede si se encuentra con el visitante. Desde Controles se pueden accionar las 21 aberturas, incluidas las mamparas telescópicas. Las ventanas opacas del retiro siguen fijas.
+- L alterna la luz cercana. También podés tocar luminarias, teclas y televisor. En Controles se manejan 18 zonas de iluminación, la TV y las cortinas. Los botones destacados señalan luces encendidas y aberturas con orden de apertura. Automática restablece el encendido al bajar la altura solar de 3°.
+- Desplegá la fecha bajo el selector de ambiente para cambiar día y hora mirando desde adentro. El horario corresponde a Mendoza. En la maqueta se mantiene el estudio solar completo.
+- Renders abre cinco perspectivas estáticas calculadas en Cycles. Ver en 3D vuelve a la cámara del mismo ambiente. Los encuadres, acabados y la luz artística de estas imágenes pueden diferir de la escena navegable. El fondo de cordillera es ilustrativo y no obstruye el sol.
 
 ## Qué probar
 
@@ -18,3 +27,20 @@ Abrir `index.html` en un navegador con WebGL o servir esta carpeta con `python -
 Se usaron las secciones del reglamento provisorio R02, la planimetría de Las Palmas, el marco legal IPV (págs. 59, 62, 63 y 96 del PDF), la grilla y la memoria. Las discrepancias sobre superficie, reserva de agua, pluviales y pileta requieren resolución escrita. Las instalaciones indican necesidades y posiciones de estudio. No habilitan ejecución, compra de equipos ni solicitud de crédito.
 
 [Descargar las 12 láminas y planillas de instalaciones](P20-Instalaciones.pdf)
+
+
+## Pruebas y regeneración
+
+En esta carpeta ejecutá `python preparar.py`, `node --check escena.js`, `node verificar.mjs` y `node comprobar.cjs`. La última prueba usa la geometría Three.js anterior a la optimización por material. Comprueba destinos con las hojas abiertas y cerradas, bloqueo del acceso, reapertura al obstruir una hoja, subida y bajada de la escalera y conectividad en grilla de 10 cm con las puertas abiertas, incluidas ambas duchas.
+
+Se modela al visitante como un cilindro de 38 cm de diámetro con avance por subpasos, apoyo en el piso, límite de desnivel, altura libre y colisiones con cajas envolventes y hojas orientadas. Se excluyen algunos detalles decorativos. El borde de la pileta limita el recorrido virtual. Estos ensayos no certifican accesibilidad, seguridad de uso ni gálibos de obra. Revisar en detalle la perfilería, el espacio para las hojas embutidas y las sogas elevadas del tendedero. Confirmar circuitos reales y llaves con el proyectista eléctrico. La luz puntual se aproxima por distancia y piso, con posibles filtraciones a través de tabiques. El visor no calcula lux ni demanda térmica.
+
+Las perspectivas se pueden regenerar en Linux con Node, Blender 4.3, Pillow, NumPy e Intel Open Image Denoise 2.3 en PATH. El proceso escribe la malla en `/tmp/casa.json` y los PNG en `/tmp/p20`. La exportación usa la escena actual, por lo que pueden variar los detalles respecto de los primeros renders.
+
+```sh
+node exportar.cjs
+blender -b -t 2 -P fotografia.py -- 1280 40 frente jardin
+blender -b -t 2 -P fotografia.py -- 1152 16 living suite galeria
+python revelar.py frente jardin living suite galeria
+python empaquetar.py
+```

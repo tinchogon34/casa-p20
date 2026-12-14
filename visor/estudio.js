@@ -12,17 +12,18 @@ $('blinds').onchange=e=>{
  blinds.forEach((o,i)=>o.visible=!!(mask&(i?2:1)));lighting();
 };
 S.updateMatrixWorld(true);
+// FISICA
 const blockers=[];
 S.traverse(o=>{
  if(!o.isMesh||!o.castShadow||[M.rail,M.glass,M.led].includes(o.material))return;
  const geo=o.geometry;if(!geo.boundingBox)geo.computeBoundingBox();
  const matrix=new THREE.Matrix4();
- for(let j=0;j<(o.count||1);j++){
+ for(let j=0;j<(o.count??1);j++){
   if(o.isInstancedMesh){o.getMatrixAt(j,matrix);matrix.premultiply(o.matrixWorld)}
   else matrix.copy(o.matrixWorld);
   const b=geo.boundingBox.clone().applyMatrix4(matrix);
   if(b.max.y<.26)continue;
-  blockers.push({b,o});
+  blockers.push({b,o,moving:o.parent?.parent?.parent===doorRoot});
  }
 });
 const sampleGroups=[
