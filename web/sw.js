@@ -8,6 +8,7 @@ self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.a
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
+  if (new URL(r.url).pathname.startsWith('/visor/')) return; // el visor va siempre a la red y no toca la caché de la casa
   const page = r.mode === 'navigate' || new URL(r.url).pathname.endsWith('/index.html');
   if (page) {
     e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(C).then(c => c.put('./', cp)); return res; })
