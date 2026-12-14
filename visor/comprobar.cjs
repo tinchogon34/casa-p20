@@ -1,5 +1,7 @@
 const assert=require('node:assert/strict');
-const {support,doors,arrange,person,stride,stops,advanceDoor,start}=require('./modelo.cjs');
+const {GEO,support,doors,arrange,person,stride,stops,advanceDoor,start}=require('./modelo.cjs');
+assert.equal(GEO.box.filter(b=>b[8]==="cama").length,3);
+assert(GEO.box.some(b=>b[8]==="escritorio" && b[4]>3.35));
 const entrada=doors.find(d=>d.label==='Entrada');
 function verifyStops(){
  for(const [name,x,n,y] of stops)assert.notEqual(support(x,-n,y),null,name);
@@ -42,7 +44,7 @@ console.log('OK ·',stops.length,'destinos,',doors.length,'aberturas, escalera, 
 // Probar sólo las puertas que usa cada visita y desplazamiento a 30 Hz.
 const visits=require('node:vm').runInNewContext(require('node:fs').readFileSync('ruta.js','utf8')+';tours');
 for(const [i,[name,...route]] of visits.entries()){
- const labels=['Entrada',...[['Living'],['Pasillo privado','Vestidor'],['Dormitorio 4','Terraza']][i]];
+ const labels=['Entrada',...[['Living'],['Pasillo privado','Vestidor'],['Estudio','Terraza']][i]];
  for(const d of doors)arrange(d,labels.includes(d.label)?1:0);
  Object.assign(person,{x:3.81,y:.05,z:-3.3});
  for(const [x,n] of route){

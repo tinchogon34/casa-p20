@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461389.4633217594
+2461389.535462963
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461389.4633217594
+2461389.535462963
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{13B5B131-067B-4E48-8EC7-6281368CEFA3}
+{F9CB4E96-D68F-4146-943C-F24BE4BACD14}
   9
 $VERSIONGUID
   2
-{9D48DE97-EC21-4127-B14A-175B0B5DA8AF}
+{8848DA7F-30F1-486E-84C3-C53CCEF77A00}
   9
 $EXTNAMES
 290
@@ -7791,7 +7791,7 @@ AcDbText
  40
 2.4139999999999997
   1
-Dormitorio 4
+Estudio
  11
 92.0
  21
@@ -8605,7 +8605,7 @@ AcDbText
  40
 2.4495
   1
-AC1 alimenta el banco A del estar. AC2 agrupa suite y dormitorio 2. AC3 agrupa dormitorios 3 y 4. Confirmar longitudes admisibles, alimentación de interiores y esquema
+AC1 alimenta el banco A del estar. AC2 agrupa suite y dormitorio 2. AC3 agrupa dormitorio 3 y estudio. Confirmar longitudes admisibles, alimentación de interiores y
  11
 160.0
  21
@@ -8635,7 +8635,7 @@ AcDbText
  40
 2.4495
   1
-del fabricante antes de definir circuitos.
+esquema del fabricante antes de definir circuitos.
  11
 160.0
  21
@@ -9837,7 +9837,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T11:07:11.467768+00:00
+1.4.5 @ 2026-12-14T12:51:04.449808+00:00
   0
 VISUALSTYLE
   5
@@ -10549,7 +10549,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T11:07:11.484028+00:00
+1.4.5 @ 2026-12-14T12:51:04.487980+00:00
   0
 ENDSEC
   0

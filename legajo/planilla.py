@@ -90,7 +90,7 @@ for wall in geo['wall']:
   if glass and glass[0]=='op':desc+=' opaca fija'
   row(seq,[f'K{seq:02}','PA' if level>1 else 'PB','Eje '+wall['dir'].upper(),wall['c'],a,z,(f'F{n}-E{n}',z-a),hi-lo,lo-level,(f'G{n}*H{n}',(z-a)*(hi-lo)),desc+'. Descontar marco y verificar apertura útil.'])
 sheet('Luz','Ambiente|Área ensayo m²|Objetivo lx|FU|FM|Flujo lm|lm por luminaria|Cantidad de ensayo|Criterio',[26,14,14,10,10,16,14,15,52])
-for j,(name,a,lux,lum) in enumerate([('Estar',15,200,1100),('Cocina',8.2,300,1200),('Comedor',6.1,200,950),('Dormitorio 2',8.5,150,950),('Dormitorio 3',8.75,150,950),('Dormitorio 4',8.12,150,950),('Suite',12,150,950),('Baño suite',4.3,200,900),('Baño PA',5.4,200,900),('Toilette',2,150,700),('Lavadero',3,300,900),('Galería',27.08,100,1000),('Escalera',6,120,600),('Vestidor',5,200,800),('Cochera',25,100,1400)],1):
+for j,(name,a,lux,lum) in enumerate([('Estar',15,200,1100),('Cocina',8.2,300,1200),('Comedor',6.1,200,950),('Dormitorio 2',8.5,150,950),('Dormitorio 3',8.75,150,950),('Estudio',8.12,300,1800),('Suite',12,150,950),('Baño suite',4.3,200,900),('Baño PA',5.4,200,900),('Toilette',2,150,700),('Lavadero',3,300,900),('Galería',27.08,100,1000),('Escalera',6,120,600),('Vestidor',5,200,800),('Cochera',25,100,1400)],1):
  n=j+1;flow=a*lux/.48
- row(j,[name,a,lux,.6,.8,(f'B{n}*C{n}/D{n}/E{n}',flow),lum,(f'ROUNDUP(F{n}/G{n},0)',math.ceil(flow/lum)),'Método de lúmenes. Objetivo de confort, confirmar con fotometrías y reflectancias reales.'])
+ row(j,[name,a,lux,.6,.8,(f'B{n}*C{n}/D{n}/E{n}',flow),lum,(f'ROUNDUP(F{n}/G{n},0)',math.ceil(flow/lum)),'General regulable. Completar con luz de tarea hasta 500 lx en la mesa. Verificar reflejos.' if name=='Estudio' else 'Método de lúmenes. Objetivo de confort, confirmar con fotometrías y reflectancias reales.'])
 b.close()

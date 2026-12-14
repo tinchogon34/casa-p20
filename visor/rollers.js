@@ -11,7 +11,7 @@ const linenMap=ctex(256,256,(ctx,w,h)=>{
 const cassette=std('#dfd7ca',{roughness:.52}),hem=std('#b8ad9c',{metalness:.18,roughness:.44});
 const voile=std('#e0d3b9',{map:linenMap,transparent:true,opacity:.68,depthWrite:false,side:THREE.FrontSide});
 const opaque=std('#dccfb9',{map:linenMap,bumpMap:linenMap,bumpScale:.0018});
-const roomsShade=['Suite','Dormitorio 2','Dormitorio 3','Dormitorio 4 · Estudio','Living','Comedor','Cocina'];
+const roomsShade=['Suite','Dormitorio 2','Dormitorio 3','Estudio','Living','Comedor','Cocina'];
 const shadeGroups=['Toda la casa','Dormitorios y estudio','Área social',...roomsShade];
 const shadeModes=['Abierta','Filtro solar','Blackout'];
 const ambientShade={value:new Float32Array(7).fill(1)};

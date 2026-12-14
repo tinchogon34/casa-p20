@@ -77,7 +77,7 @@ def base(level=1,rooms=False):
  if level==2:
   box(3.1,11,12.85,14.45);box(3.56,8.3,5.99,11,'REFERENCIA')
   if rooms:
-   for x,y,t in [(1.48,5,'Baño'),(3.46,5,'Dorm. 2'),(6.31,5,'Dorm. 3'),(7.29,9,'Dorm. 4'),(3.78,9,'Vacío'),(6.78,12,'Terraza')]:tag(x,y,t)
+   for x,y,t in [(1.48,5,'Baño'),(3.46,5,'Dorm. 2'),(6.31,5,'Dorm. 3'),(7.29,9,'Estudio'),(3.78,9,'Vacío'),(6.78,12,'Terraza')]:tag(x,y,t)
  if level==3:
   for r in proj:box(*r,'PROYECCION')
   box(1,3.5,9,11,'MURO');box(2,7.35,8,10.35,'AGUA')
@@ -98,7 +98,7 @@ def base(level=1,rooms=False):
      a=j
    wall(a,w['b'])
   for a,b,c,d,z,h,mat,g,t in geo['box']:
-   if t in ['escalon','descanso'] or (t in ['mesa','mesada','isla','cama','placard_c','lavarropas'] and (2 if z>=3.3 else 1)==level):box(a,b,c,d,'EQUIPO')
+   if t in ['escalon','descanso'] or (t in ['mesa','mesada','isla','cama','placard_c','lavarropas','escritorio','archivo','silla'] and (2 if z>=3.3 else 1)==level):box(a,b,c,d,'EQUIPO')
   if level==1:box(3.27,8.3,3.55,10.95,'MURO',True)
  north()
  txt(16,30,'* Norte de estudio. Fondo a +13° del norte real. Lote rectangular de referencia, sustituir con mensura.',2.6)
@@ -184,7 +184,7 @@ def electrical():
   if j==0:
    line(26,80,35,80);rect(35,76,31,8,'E_E');txt(37,79,'Q-TS',3.2,'E_E',True);txt(75,79,'Alimentador TS    /    3F + N + PE    /    10 m    /    Cu 10 mm² de ensayo    /    ver E08',3.45)
   else:
-   notes(160,[('Montantes y reservas','R5. Separar energía, comunicaciones y refrigeración. Prever paso estanco y registros. Mantener el acceso a R2 desde circulación común sin reducir el paso. Validar la posición sobre tabique accesible.'),('Fotovoltaica futura','R3. Sólo reserva de superficie de 6 x 3 m. Inversor, topología de conexión, corte CC/CA, protecciones y trámite de generación distribuida pendientes. No se descontó generación de la demanda.'),('Aire acondicionado','AC1 alimenta el banco A del estar. AC2 agrupa suite y dormitorio 2. AC3 agrupa dormitorios 3 y 4. Confirmar longitudes admisibles, alimentación de interiores y esquema del fabricante antes de definir circuitos.')],364,290)
+   notes(160,[('Montantes y reservas','R5. Separar energía, comunicaciones y refrigeración. Prever paso estanco y registros. Mantener el acceso a R2 desde circulación común sin reducir el paso. Validar la posición sobre tabique accesible.'),('Fotovoltaica futura','R3. Sólo reserva de superficie de 6 x 3 m. Inversor, topología de conexión, corte CC/CA, protecciones y trámite de generación distribuida pendientes. No se descontó generación de la demanda.'),('Aire acondicionado','AC1 alimenta el banco A del estar. AC2 agrupa suite y dormitorio 2. AC3 agrupa dormitorio 3 y estudio. Confirmar longitudes admisibles, alimentación de interiores y esquema del fabricante antes de definir circuitos.')],364,290)
   txt(22,60,'Q = protección de ramal con diferencial individual de referencia 30 mA y sobrecorriente. Definir tipo, polos, curva, poder de corte y selectividad según red, carga y fabricante.',3.5)
   txt(22,49,'Cabecera y DPS pendientes de esquema de tierra y cortocircuito. PE continuo independiente. Las secciones son escenarios de cálculo de caída, sin verificación térmica.',3.5,'CONTROL')
   txt(22,38,'VE y variadores requieren evaluar componente continua. No mezclar neutros de ramales. Dimensionar barras y envolventes con reserva y evaluar gestión de carga.',3.5)
@@ -221,7 +221,7 @@ def architecture():
    for i in range(6):tag(2.63,9.7-i*.265,str(i+12),h=1.85)
    groups=[('01   /   Programa','Acceso al sur, doble altura del estar y salida al norte. Cocina sectorizable y comedor junto a galería. Suite en PB con vestidor, bidet, ducha y dos accesos de servicio próximos. Patio descubierto 1,76 x 2,68 m libres, aproximadamente 4,72 m². Verificar el ancho terminado mínimo de 1,75 m.'),('02   /   Líneas de trazos','Proyección de PA, baño alto y cubierta superior. La huella de semicubiertos se detalla en U01. Muros gris oscuro, equipamiento gris claro. Aberturas según el modelo. Confirmar modulación, ventilación y superficies iluminantes con código municipal.'),('03   /   Crédito','Alternativa II sólo como hipótesis. Área por ejes 135,66 m². Si se admiten 120 m² de crédito, diferencia 15,66 m². Falta decisión IPV sobre galería, aleros, perímetro y doble altura. No marcar un contorno de crédito definitivo sin respuesta. En plano aprobado se exige fibra de color.'),('04   /   Circulación','Escalera interior de dos tramos. Desnivel 3,20 m en 18 alzadas de 17,78 cm, huella 26,5 cm. Descanso 11 y llegada 18. Dos alzadas más huella = 62,06 cm. Comprobar gálibos, barandas y seguridad infantil. Prever veredín vinculado a la fundación en perímetro, ver D01.')]
   elif level==2:
-   tag(2.66,7.87,'18');groups=[('01   /   Niveles del modelo','PB +0,15 m. PA +3,35 m. Deck de terraza +3,40 m. Verificar el resalto de 5 cm, pendiente y desagües antes de definir carpinterías. Mantener el umbral transitable y el rebalse hacia el exterior.'),('02   /   Aberturas y retiro','Dormitorio 2 con abertura sur. Dormitorio 3 con ventana sur y apoyo este protegido. Dormitorio 4 con puerta vidriada al norte y ventana este. Los paños del oeste en retiro angosto se mantienen fijos y opacos. Evitar vistas a vecinos.'),('03   /   Vacíos','El distribuidor separa escalera y doble altura. Coordinar barandas, protección solar del vidrio alto, acceso de limpieza y anclajes sísmicos. No cerrar el vacío sin recalcular superficie, rigidez y comportamiento térmico.'),('04   /   Instalaciones','R2 seccional de planta, R5 paso vertical. No invadir ancho del paso. Validar desagüe del baño alto sin cortar vigas. Climatización por dormitorio con drenaje accesible y extracción independiente.') ]
+   tag(2.66,7.87,'18');groups=[('01   /   Niveles del modelo','PB +0,15 m. PA +3,35 m. Deck de terraza +3,40 m. Verificar el resalto de 5 cm, pendiente y desagües antes de definir carpinterías. Mantener el umbral transitable y el rebalse hacia el exterior.'),('02   /   Aberturas y retiro','Dormitorio 2 con abertura sur. Dormitorio 3 con ventana sur y apoyo este protegido. Estudio con puerta vidriada al norte y ventana este. Los paños del oeste en retiro angosto se mantienen fijos y opacos. Evitar vistas a vecinos.'),('03   /   Vacíos','El distribuidor separa escalera y doble altura. Coordinar barandas, protección solar del vidrio alto, acceso de limpieza y anclajes sísmicos. No cerrar el vacío sin recalcular superficie, rigidez y comportamiento térmico.'),('04   /   Instalaciones','R2 seccional de planta, R5 paso vertical. No invadir ancho del paso. Validar desagüe del baño alto sin cortar vigas. Climatización por ambiente con drenaje accesible y extracción independiente.') ]
   else:
    for x,y,t in [(1.35,10.6,'BP1'),(8.5,10.6,'BP2'),(4.35,19.8,'BP3'),(12.1,14.1,'BP4'),(13.5,8,'BP5')]:
     tag(x,y,t,'LLUVIA');net('LLUVIA',(x,y-2),(x,y-.1),(x-.15,y-.4))
@@ -379,12 +379,12 @@ def enlarged():
    piece(start,w['b'])
   if lev==1:box(3.27,8.3,3.55,10.95,'MURO',True)
   for a,b,c,d,v,h,mat,g,t in geo['box']:
-   if t in ['escalon','descanso'] or (t in ['mesa','mesada','isla','cama','placard_c','lavarropas'] and (2 if v>=3.3 else 1)==lev):box(a,b,c,d,'REFERENCIA')
+   if t in ['escalon','descanso'] or (t in ['mesa','mesada','isla','cama','placard_c','lavarropas','escritorio','archivo','silla'] and (2 if v>=3.3 else 1)==lev):box(a,b,c,d,'REFERENCIA')
   if lev==1:
    box(5,11,12.85,14.45);box(6.2,14.45,10,18.2);box(9,3,14.2,8.6)
    labels=[(3.6,6.45,'Acceso'),(1.38,4.53,'Toilette'),(7,5.28,'Cocina'),(4.35,9.55,'Estar'),(9.29,9.55,'Comedor'),(1.5,12.5,'Tendido'),(3.5,12.65,'Lavado'),(3.48,15.64,'Vestidor'),(1.45,15.28,'Baño'),(2.5,18.6,'Suite'),(7.2,12.6,'Galería'),(7.13,16,'Pérgola'),(10.75,5,'Cochera')]
   else:
-   box(3.1,11,12.85,14.45);labels=[(1.42,5.23,'Baño PA'),(3.7,5.38,'Dormitorio 2'),(6.36,5.1,'Dormitorio 3'),(7.2,9.4,'Dormitorio 4'),(3.9,9.5,'Doble altura'),(7.15,12.45,'Terraza')]
+   box(3.1,11,12.85,14.45);labels=[(1.42,5.23,'Baño PA'),(3.7,5.38,'Dormitorio 2'),(6.36,5.1,'Dormitorio 3'),(7.2,9.4,'Estudio'),(3.9,9.5,'Doble altura'),(7.15,12.45,'Terraza')]
   for x,y,t in labels:tag(x,y,t,h=3.2)
   def dim(axis,c,seq):
    for a,b in zip(seq,seq[1:]):

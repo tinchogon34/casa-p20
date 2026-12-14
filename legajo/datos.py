@@ -31,7 +31,7 @@ for i,(name,ids,p,l) in enumerate([
  ('Suite y vestidor','19 20 21 22 23 24 25',2200,26),('Frente y cochera','1 30 31',2000,20),
  ('Galería y servicio','18 26 27 28 29',2100,29),('Jardín','32 33',1700,34),
  ('Paso y baño PA','34 35',1600,12),('Dormitorio 2','36 37 38 39 40',1800,14),
- ('Dormitorio 3','41 42 43 44 45',1800,14),('Dormitorio 4','46 47 48 49 50',1800,15),('Terraza','51 52',1800,18)],1):
+ ('Dormitorio 3','41 42 43 44 45',1800,14),('Estudio','46 47 48 49 50',1800,15),('Terraza','51 52',1800,18)],1):
  branch('T%02d'%i,name,' '.join('T'+n for n in ids.split()),p,.45 if i in (3,4) else .25,.95,l,4 if l>22 else 2.5,16,'TS' if i>=10 else 'TG')
 for i,(name,p,k,fp,l,s,a) in enumerate([
  ('Heladera',400,.7,.85,12,2.5,10),('Lavavajillas',2000,.5,.98,13,2.5,16),
