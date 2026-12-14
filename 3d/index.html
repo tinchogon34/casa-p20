@@ -58,7 +58,7 @@ body.shot header,body.shot nav,body.shot #hint,body.shot #pad,body.shot #floors,
 #cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
 #stick{position:absolute;left:22px;bottom:84px;width:132px;height:132px;border-radius:50%;background:rgba(20,20,20,.35);border:2px solid rgba(255,255,255,.4);pointer-events:auto;touch-action:none;display:none}
 #stick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(255,255,255,.78)}
-#wbtns{position:absolute;right:14px;bottom:84px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+#wbtns{position:absolute;right:14px;bottom:84px;max-height:calc(100vh - 170px);display:flex;flex-direction:column;gap:8px;pointer-events:auto}
 #wbtns button{min-height:48px;padding:0 16px;border-radius:12px;border:0;background:var(--panel);backdrop-filter:blur(8px);touch-action:none}
 #wbtns button[aria-pressed=true]{background:rgba(233,166,91,.45)}
 #wGyro,#wJump{display:none}
@@ -95,7 +95,7 @@ body.shot header,body.shot nav,body.shot #hint,body.shot #pad,body.shot #floors,
   <button data-k="l" aria-label="Izquierda">◀</button><button data-k="b" aria-label="Atrás">▼</button><button data-k="r" aria-label="Derecha">▶</button>
 </div>
 <div id="walk"><i id="cross"></i><div id="stick"><i></i></div>
-  <div id="wbtns"><button id="wGyro" aria-pressed="false">Giroscopio</button><button id="wJump">Saltar</button><button id="wExit">Salir</button></div></div>
+  <div id="wbtns"><button id="wGyro" aria-pressed="false">Giroscopio</button><button id="wJump">Saltar</button><button id="wAlt" title="Altura de la persona">1,70 m</button><button id="wExit">Salir</button></div></div>
 <div id="floors"><button id="fPA">Planta alta</button><button id="fPB">Planta baja</button></div>
 <div id="labels"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
@@ -692,6 +692,7 @@ function setMode(m) {
   document.getElementById('bWalk').textContent = m === 'p' ? 'Dejar de caminar' : 'Caminar';
   if (m !== 'p' && document.pointerLockElement) document.exitPointerLock();
   if (m !== 'p') gyroOff();
+  if (typeof setFov === 'function') setFov();
   hint(m === 'p' ? (COARSE ? 'Joystick para caminar · deslizá a la derecha para mirar' : 'Clic para mirar con el mouse · W A S D caminar · Shift correr · Espacio saltar · Esc suelta el mouse')
     : m === 'w' ? 'Arrastrá para mirar · flechas o W A S D para caminar' : 'Arrastrá para girar · pellizcá o rueda para acercar');
 }
@@ -773,7 +774,13 @@ wJ.addEventListener('pointerdown', e => { e.preventDefault(); keys[' '] = 1; });
 document.getElementById('wExit').onclick = () => walkToggle();
 
 // ---------- caminar con físicas: pegado al piso, sube escalones, choca con paredes y muebles ----------
-const EYE = 1.6, RAD = 0.22, STEP = 0.3, HEAD = 1.8;
+// persona a escala real: altura elegible (1,70 m por defecto); ojos 11 cm debajo de la coronilla, hombros de 44 cm
+const ALTS = [1.50, 1.60, 1.70, 1.80, 1.90];
+let ALT = (() => { try { const v = +localStorage.getItem('casaP20alt'); return ALTS.includes(v) ? v : 1.70; } catch (e) { return 1.70; } })();
+let EYE = ALT - 0.11, HEAD = ALT + 0.05; const RAD = 0.22, STEP = 0.3;
+const altBtn = document.getElementById('wAlt'), showAlt = () => { altBtn.textContent = 'Persona ' + ALT.toFixed(2).replace('.', ',') + ' m'; };
+showAlt();
+altBtn.onclick = () => { ALT = ALTS[(ALTS.indexOf(ALT) + 1) % ALTS.length]; EYE = ALT - 0.11; HEAD = ALT + 0.05; showAlt(); try { localStorage.setItem('casaP20alt', ALT); } catch (e) { } hint(`Ojos a ${EYE.toFixed(2).replace('.', ',')} m del piso`); };
 let COL = null; const P = { x: 0, z: 0, feet: 0, vy: 0, eye: 0, bob: 0, jumped: 0 };
 function buildCol() {
   COL = [];
@@ -807,7 +814,7 @@ function stepWalk(dt) {
   gyroLook();
   let f = (keys.w || keys.arrowup ? 1 : 0) - (keys.s || keys.arrowdown ? 1 : 0) + stick.y, s = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0) + stick.x;
   const L = Math.hypot(f, s); if (L > 1) { f /= L; s /= L; }
-  const sp = keys.shift ? 3.4 : 1.5, dx = (-Math.sin(yaw) * f + Math.cos(yaw) * s) * sp * dt, dz = (-Math.cos(yaw) * f - Math.sin(yaw) * s) * sp * dt;
+  const sp = keys.shift ? 3.2 : 1.4, dx = (-Math.sin(yaw) * f + Math.cos(yaw) * s) * sp * dt, dz = (-Math.cos(yaw) * f - Math.sin(yaw) * s) * sp * dt;
   const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 0.06));
   for (let i = 0; i < n; i++) {
     const nx = P.x + dx / n; if (!hits(nx, P.z, P.feet)) P.x = nx;
@@ -894,7 +901,13 @@ hr.addEventListener('input', () => { hour = +hr.value; setSun(); });
 markSeas(); setSun();
 
 // ---------- bucle ----------
-function size() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 70 : 55; cam.updateProjectionMatrix(); }
+// campo visual: en modo caminar ≈80° horizontales (escala natural, como un juego en primera persona), con tope vertical en el celular parado
+function setFov() {
+  if (mode === 'p') { const v = 2 * Math.atan(Math.tan(40 * D) / cam.aspect) / D; cam.fov = Math.min(90, Math.max(45, v)); }
+  else cam.fov = cam.aspect < 1 ? 70 : 55;
+  cam.updateProjectionMatrix();
+}
+function size() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; setFov(); }
 addEventListener('resize', size); size();
 const clock = new THREE.Clock(), tmp = new THREE.Vector3();
 function frame() {
