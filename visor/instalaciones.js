@@ -281,7 +281,8 @@ function technicalPlan(level,filter='*'){
 function installPlan(){
  const titles=['','Planta baja','Planta alta','Cubierta'];
  const selectKind=Object.entries(kinds).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');
- openDoc('<h2>Instalaciones</h2><section class="tech"><strong>Legajo R03 · Anteproyecto</strong><p>30 láminas, 42 circuitos y 2 puestos de carga gestionados. Hipótesis para revisión profesional.</p><div><a download="P20-Planos.pdf" href="descargas/Planos.pdf">Planos PDF</a><a download="P20-CAD.zip" href="descargas/CAD.zip">CAD · DXF</a><a download="P20-Calculos.xlsx" href="descargas/Calculos.xlsx">Cálculos</a></div></section><div class="row controls"><select id="level"><option value="1">Planta baja</option><option value="2">Planta alta</option><option value="3">Cubierta</option></select><select id="kind"><option value="*">Todos los puntos</option>'+selectKind+'</select><button id="print">PDF ↗</button></div><div id="plan"></div><div id="explain">'+electricText+roofText+'</div>');
+ openDoc('<h2>Instalaciones</h2><section class="tech"><strong>Redes y canalizaciones · R04</strong><p>Seguí un recorrido, consultá sus tramos y revisá cruces. Ejes preliminares sin verificar para obra.</p><button class="netStart" id="openNets">Explorar redes en 3D</button><div><a download="P20-Redes.pdf" href="descargas/Redes.pdf">77 láminas</a><a download="P20-Redes.zip" href="descargas/Redes.zip">CAD + XYZ</a><a download="P20-Redes.xlsx" href="descargas/Redes.xlsx">Tramos y cómputo</a><a download="Casa-P20-R04.ifczip" href="descargas/Casa-P20-R04.ifczip">BIM · IFC4</a></div></section><section class="tech"><strong>Legajo R03 · Anteproyecto</strong><p>30 láminas, 42 circuitos y 2 puestos de carga gestionados. Hipótesis para revisión profesional.</p><div><a download="P20-Planos.pdf" href="descargas/Planos.pdf">Planos PDF</a><a download="P20-CAD.zip" href="descargas/CAD.zip">CAD · DXF</a><a download="P20-Calculos.xlsx" href="descargas/Calculos.xlsx">Cálculos</a></div></section><div class="row controls"><select id="level"><option value="1">Planta baja</option><option value="2">Planta alta</option><option value="3">Cubierta</option></select><select id="kind"><option value="*">Todos los puntos</option>'+selectKind+'</select><button id="print">PDF ↗</button></div><div id="plan"></div><div id="explain">'+electricText+roofText+'</div>');
+ el('openNets').onclick=()=>openNetworks();
  function render(){
  const l=+el('level').value,k=el('kind').value;
  const subset=needs.filter(p=>p.level===l&&(k==='*'||p.kind===k));
@@ -289,7 +290,8 @@ function installPlan(){
  el('zoomPlan').onclick=()=>{const z=document.querySelector('.drawing');z.classList.toggle('wide');z.scrollTop=z.scrollHeight/2-z.clientHeight/2;z.scrollLeft=z.scrollWidth/2-z.clientWidth/2;el('zoomPlan').textContent=z.classList.contains('wide')?'Ver completo':'Ampliar plano'};
  el('plan').querySelectorAll('[data-point]').forEach(g=>g.onclick=()=>{
  const p=needs.find(p=>p.id===g.dataset.point);
- el('picked').innerHTML='<b>'+p.id+' · '+p.name+'</b> '+p.note;
+ el('picked').innerHTML='<b>'+p.id+' · '+p.name+'</b> '+p.note+' <button class="netStart" id="netPoint">Seguir en 3D</button>';
+ el('netPoint').onclick=()=>openNetworks(p.id);
  el('plan').querySelectorAll('.picked').forEach(q=>q.classList.remove('picked'));g.classList.add('picked');
  });
  }

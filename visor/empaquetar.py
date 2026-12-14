@@ -13,7 +13,7 @@ def script(m):
     src=m.group(1)
     js=(root/src).read_text()
     if src=='instalaciones.js':
-        for name,mime in [('Planos.pdf','application/pdf'),('CAD.zip','application/zip'),('Calculos.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')]:
+        for name,mime in [('Casa-P20-R04.ifczip','application/zip'),('Redes.pdf','application/pdf'),('Redes.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('Redes.zip','application/zip'),('Planos.pdf','application/pdf'),('CAD.zip','application/zip'),('Calculos.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')]:
             path='descargas/'+name
             js=js.replace(path,'data:'+mime+';base64,'+base64.b64encode((root/path).read_bytes()).decode())
     if src=='escena.js':

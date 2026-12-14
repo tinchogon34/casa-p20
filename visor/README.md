@@ -68,3 +68,7 @@ En Recorrer, elegí una visita a jardín, suite o planta alta. Las tres comienza
 Los acabados proceden de Poly Haven, con créditos y licencia CC0 en materiales/LICENCIA.md. El render en vivo utiliza iluminación directa, sombras solares y mapas de contacto aproximados. Las vistas Cycles son fijas y no reflejan todos los cambios menores de equipamiento de cada revisión.
 
 En Instalaciones, Planos PDF, CAD y Cálculos son las copias publicables del [legajo R03](../legajo/README.md). El botón PDF imprime el inventario A4 de la web. Las reservas de recarga E9 y E20 y los puntos D36, D37 y D38 se coordinan con E09. No se presupone autorización de suministro ni se especifican componentes definitivos.
+
+## R04 · Redes 3D
+
+Desde Instalaciones, abrí el explorador o tocá un punto del plano. Buscá T46, D28 o E20. Podés seguir el recorrido, aislar cada red, seleccionar tramos y comparar cruces. Superponer en la casa mantiene visibles los ejes sobre la arquitectura. Ver [guía y regeneración](../legajo/REDES.md) para actualizar datos y descargas antes de empaquetar. Las posiciones y secciones son de coordinación, sin validar para ejecución.

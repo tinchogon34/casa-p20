@@ -174,3 +174,39 @@ body.paisaje .heading .eyebrow,body.paisaje .heading h1,body.paisaje .help{text-
 .shadeControls button[aria-pressed=true],#remote .shadeControls button[aria-pressed=true]{background:var(--pine);color:white}
 #remote .shadeControls button:before{display:none!important}
 .shadeControls small{color:#526052}.shadeStatus{font-size:12px;color:#a04823}.shadeStatus:empty{display:none}
+/* Explorador de redes R04 */
+#netView{width:100%;height:100dvh;overflow:hidden;background:#fafaf5}
+#netView[open]{display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:57px minmax(0,1fr)}
+.netTop{grid-column:1/-1;display:flex;align-items:center;gap:19px;padding:0 20px;border-bottom:1px solid #d4ded9;background:#1d4039;color:white}
+.netTop b{font-size:18px}.netTop span{opacity:.7;font-size:13px}
+.netTop button{margin-left:auto;padding:9px 13px;border-radius:24px;background:#ffffff20;color:white}
+#netSpace{position:relative;min-height:0;overflow:hidden;background:radial-gradient(#fff,#e1eae6)}
+#netCanvas,#netLabels{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#netCanvas{cursor:grab}#netLabels{pointer-events:none}
+#netLabels button{position:absolute;transform:translate(-50%,-120%);background:#fffef9;border:1px solid #cedad4;border-radius:7px;padding:4px 7px;font:bold 11px Arial;box-shadow:0 2px 6px #142c251a;pointer-events:auto}
+#netLabels button[hidden],#netLive[hidden]{display:none}
+#netTools,#netHint,#netLive{position:absolute;display:flex;left:50%;transform:translateX(-50%);border-radius:24px;background:#fffefaed;border:1px solid #cad8d1;padding:3px;white-space:nowrap;box-shadow:0 2px 12px #223b3310}
+#netTools{top:12px}#netHint{bottom:14px;font-size:12px;padding:7px 14px;color:#4f6860;pointer-events:none}
+#netTools button,#netLive button{padding:8px 11px;font-size:13px;border-radius:20px}
+#netLive{top:86px;z-index:30}
+#netSideBar{overflow:auto;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:max-content;gap:10px;padding:20px;border-left:1px solid var(--edge)}
+#netSideBar>*{grid-column:1/-1;min-width:0}
+#netSideBar>label:nth-child(-n+2){grid-column:auto}
+#netSideBar>label{font-size:12px;font-weight:bold;color:#47645c}
+#netSideBar select,#netQuery{display:block;background:white;width:100%;font:14px Arial;border:1px solid #ccdad5;border-radius:8px;min-width:0;height:37px;padding:0 8px;margin-top:5px;color:#223d33}
+#netSearch,.netOpts{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px}
+.netOpts label{display:flex;align-items:center;gap:2px}
+#netSearch button,.netStart{background:#205447;color:white;padding:10px 14px;border-radius:9px;font-weight:bold}
+#netSearch button:hover,.netStart:hover{background:#326b59;color:white}
+#netQuery{margin:0}#netMsg:empty{display:none}
+#netInfo{font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#netInfo h3{margin:6px 0 8px;font-size:18px}#netInfo p{margin:8px 0}
+.netLine{display:block;width:100%;text-align:left;border-bottom:1px solid var(--edge);padding:9px 10px;font-size:13px}
+.netWarn,#netFocus:not(:empty){background:#f7eedc;padding:12px;border-radius:9px;color:#76471c;font-size:13px;line-height:1.4}
+@media(max-width:760px){
+ #netView[open]{grid-template-columns:100%;grid-template-rows:45px 45dvh minmax(0,1fr)}
+ .netTop{padding:0 10px;gap:9px}.netTop b{font-size:15px}.netTop span{font-size:11px}
+ #netSideBar{padding:12px;gap:7px;border-top:1px solid var(--edge)}
+ #netTools button{padding:7px 8px;font-size:12px}#netHint{font-size:10px;bottom:6px}
+ #netLive{top:auto;bottom:100px}
+}
