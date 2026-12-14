@@ -23,7 +23,7 @@ TOL = 0.005
 
 OPC = {"com": ["comp", "full"], "coc": ["este", "tandem", "bahia"], "lav": ["ext", "placard", "frente"],
        "pat": ["desc", "medio", "perg"], "sui": ["actual", "amplia", "grande"], "bal": ["base", "escritorio"],
-       "esc": ["no", "si"], "esc2": ["u", "abierta", "balcon", "recta"]}
+       "esc": ["no", "si"], "esc2": ["u", "abierta"]}
 DEF = {"com": "comp", "coc": "bahia", "lav": "placard", "pat": "medio", "sui": "actual", "bal": "base", "esc": "no", "esc2": "abierta"}
 
 
@@ -60,10 +60,10 @@ def combos(modo, opciones=None):
 def qs(o): return "&".join(f"{k}={v}" for k, v in o.items())
 
 
-def cargar(lista_q, rutas=True):
+def cargar(lista_q, rutas=True, html="3d/index.html"):
     """Corre Chrome una sola vez y devuelve (q, geo) por cada combinación."""
     expr = ("JSON.stringify(Object.assign(window.__GEO,{walk:" + ("window.__GEO.rutas.map(r=>Object.assign({n:r[0]},window.__walkPath(r[1])))" if rutas else "[]") + "}))")
-    jobs = [{"url": f"file://{RAIZ}/3d/index.html?shot&geo&{q}", "wait": "!!window.__GEO", "expr": expr} for q in lista_q]
+    jobs = [{"url": f"file://{RAIZ}/{html}?shot&geo&{q}", "wait": "!!window.__GEO", "expr": expr} for q in lista_q]
     p = subprocess.Popen(["node", str(AQUI / "cdp.mjs")], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
     p.stdin.write(json.dumps(jobs)); p.stdin.close()
     for line in p.stdout:
@@ -399,10 +399,12 @@ class Casa:
                     r2 = s.wrect(w2)
                     if w["dir"] == "x":
                         if not (r2[1] - 0.001 <= w["c"] <= r2[3] + 0.001): continue
-                        g = (r2[0] - end) if sg > 0 else (end - r2[2])
+                        lo, hi = r2[0], r2[2]
                     else:
                         if not (r2[0] - 0.001 <= w["c"] <= r2[2] + 0.001): continue
-                        g = (r2[1] - end) if sg > 0 else (end - r2[3])
+                        lo, hi = r2[1], r2[3]
+                    if lo - 0.001 <= end <= hi + 0.001: best = 0; break     # la punta ya está dentro de otro muro
+                    g = (lo - end) if sg > 0 else (end - hi)
                     if g > -0.001: best = min(best, g)
                 if 0.006 < best < 0.30:
                     s.E("geometría", "muros", *s.P({"dir": w["dir"], "c": w["c"]}, end, 0), f"hueco de {n2(best)}", "0 (o ≥ 0,30)", "hueco entre muros")
@@ -469,7 +471,7 @@ class Casa:
                         ii, jj = np.nonzero(T)
                         for i_, j_ in zip(ii, jj):
                             xx, yy = s.xy(i_, j_); o_ = s.room_at(lv, xx + nx_, yy + ny_, 'cv')
-                            if o_ and o_[0] != nm: T[i_, j_] = False
+                            if o_: T[i_, j_] = False
                         # que el hueco atraviese: celdas libres también del lado de adentro
                         if T.sum() * s.res ** 2 > 0.04:
                             ii, jj = np.nonzero(T); x, y = s.xy(int(np.median(ii)), int(np.median(jj)))
@@ -483,7 +485,7 @@ class Casa:
         if d["k"] == "D" and any(n in ("recibidor",) for n in ns): return 0.90, 2.10, "acceso principal"
         if d["k"] == "c" and ("s" in ks or "d" in ks or len(ks) < 2): return 0.90, 2.05, "paño corredizo a galería/patio (por hoja)"
         if any(n.startswith(("baño",)) for n in ns): return 0.70, 2.05, "baño"
-        if any(n.startswith(("toilette", "lavand", "lavadero", "despensa")) for n in ns): return 0.70, 2.05, "toilette/lavadero/despensa"
+        if any(n.startswith(("toilette", "lavand", "lavadero", "despensa", "guardado")) for n in ns): return 0.70, 2.05, "toilette/lavadero/despensa"
         if any(n.startswith(("dorm", "suite", "vestidor", "pasillo")) for n in ns): return 0.80, 2.05, "dormitorio / circulación a dormitorios"
         if any(n.startswith("cochera") for n in ns): return 0.80, 2.05, "cochera a la casa"
         return 0.80, 2.05, "puerta"
@@ -793,7 +795,7 @@ class Casa:
                 pis = max([c.z2 for c in pisos if c is not b and c.x1 < z[2] and c.x2 > z[0] and c.y1 < z[3] and c.y2 > z[1] and c.z2 <= zt + 0.05] + [s.FL])
                 if zt - pis < 0.45: continue
                 prot = [c for c in s.box if c.x1 < z[2] + 0.03 and c.x2 > z[0] - 0.03 and c.y1 < z[3] + 0.03 and c.y2 > z[1] - 0.03 and c.z1 <= zt + 0.15 and c.z2 >= zt + 0.9 - 0.01
-                        and (c.m in SOLIDO | {"rail", "glass"}) and c.tag not in ("escalon", "descanso")]
+                        and (c.m in SOLIDO | {"rail", "glass", "wood"}) and c.tag not in ("escalon", "descanso")]
                 if not prot: s.E("escalera", "baranda", cx, cy, f"lado abierto con caída de {n2(zt - pis)}", "baranda ≥ 0,90", f"escalón a {n2(zt)}"); break
     def zona_libre(s, lv, z, nm, exi):
         f = s.piso(lv)
@@ -809,14 +811,15 @@ class Casa:
 
     # ---- bordes de PA y terraza sin baranda ----
     def bordes(s):
-        f = s.S1; FLR = s.grid(); BAR = s.grid(); LOW = s.grid()
+        f = s.S1; FLR = s.grid(); BAR = s.grid(); LOW = s.grid(); STP = s.grid()
         for b in s.box:
             if b.g in ("pa", "gal", "pb") and abs(b.z2 - f) < 0.12 and (b.m in PISOS or b.m in ("pisoInt",)) and b.x2 - b.x1 > 0.2 and b.y2 - b.y1 > 0.2: s.pinta(FLR, b.x1, b.y1, b.x2, b.y2)
             if b.g in ("pa", "gal", "pb", "roof") and b.z2 > f - 0.5 and b.z1 < f - 0.05: s.pinta(LOW, b.x1, b.y1, b.x2, b.y2)   # techos más bajos alrededor
             if b.g in ("pa", "gal", "pb") and b.z1 <= f + 0.2 and b.z2 >= f + 0.95 and (b.m in SOLIDO | {"rail", "glass", "wood"}): s.pinta(BAR, b.x1, b.y1, b.x2, b.y2)
-            if b.tag in ("escalon", "descanso") and b.z2 > f - 0.5: s.pinta(FLR, b.x1, b.y1, b.x2, b.y2)
-        Fv = FLR & ~BAR
-        vac = ~FLR & ~BAR & ~LOW
+            # los escalones no son borde de la PA ni vacío: sus barandas (0,90 desde la pedada) las controla escalera()
+            if b.tag in ("escalon", "descanso") and b.z2 > f - 1.2: s.pinta(STP, b.x1, b.y1, b.x2, b.y2)
+        Fv = FLR & ~BAR & ~STP
+        vac = ~FLR & ~BAR & ~LOW & ~STP
         for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nb = np.roll(vac, (-di, -dj), (0, 1))
             E_ = Fv & nb
@@ -847,7 +850,16 @@ class Casa:
                 if d["lv"] != lv: continue
                 p1, p2 = s.P(d, d["oa"] - 0.05, -d["t"] / 2 - 0.05), s.P(d, d["ob"] + 0.05, d["t"] / 2 + 0.05)
                 s.pinta(PUER, min(p1[0], p2[0]), min(p1[1], p2[1]), max(p1[0], p2[0]), max(p1[1], p2[1]))
-            H = R & ~BAJO & ARR & ~PUER
+            # guardados bajo escalera: no son paso; se informa la altura como aviso
+            GU = s.grid()
+            for nm, rr, k in s.rooms_lv(lv, "c"):
+                if nm.lower().startswith(("guardado", "despensa")):
+                    for r in rr: s.pinta(GU, *r)
+            H0 = R & ~BAJO & ARR & ~PUER & GU
+            if H0.any():
+                ii, jj = np.nonzero(H0); zz = min(b.z1 for b in s.box if f + 0.9 <= b.z1 < f + 2.1 and any(b.contiene(*s.xy(i, j)) for i, j in zip(ii[::7], jj[::7])))
+                s.A("altura", "guardado bajo escalera", *s.xy(int(np.median(ii)), int(np.median(jj))), f"h libre mín. {n2(zz - f)}", "no es local de paso", "")
+            H = R & ~BAJO & ARR & ~PUER & ~GU
             # quitar bordes de 1 celda (muebles colgados contra muros)
             n = int(H.sum())
             if n * s.res ** 2 > 0.03:
@@ -954,11 +966,19 @@ def informe(res, f=sys.stdout):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--todo", action="store_true"); ap.add_argument("--q"); ap.add_argument("--json"); ap.add_argument("--sin-rutas", action="store_true")
-    ap.add_argument("--solo", help="categorías separadas por coma")
+    ap.add_argument("--solo", help="categorías separadas por coma"); ap.add_argument("--html", default="3d/index.html")
+    ap.add_argument("--parte", help="k/n: corre solo una de n partes (para cortar --todo en tandas)")
+    ap.add_argument("--unir", nargs="+", help="une varios --json y saca el informe")
     a = ap.parse_args()
+    if a.unir:
+        res = [r for f in a.unir for r in json.loads(pathlib.Path(f).read_text())]
+        n = informe(res)
+        if a.json: pathlib.Path(a.json).write_text(json.dumps(res, ensure_ascii=False, indent=1))
+        sys.exit(1 if n else 0)
     lista = [a.q] if a.q else [qs(o) for o in combos("todo" if a.todo else "min")]
+    if a.parte: k, n_ = map(int, a.parte.split("/")); lista = lista[k - 1::n_]
     res = []
-    for q, g in cargar(lista, rutas=not a.sin_rutas):
+    for q, g in cargar(lista, rutas=not a.sin_rutas, html=a.html):
         if "_error" in g:
             res.append({"q": q, "err": [{"cat": "carga", "local": "-", "x": 0, "y": 0, "medido": g["_error"][:200], "exigido": "", "nota": ""}], "aviso": [], "sup": {"tot": 0}}); continue
         c = Casa(g).todo()
