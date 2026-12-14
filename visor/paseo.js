@@ -5,7 +5,6 @@ let yaw=0,pitch=0,action,closest,frameId,last=0,drag,padId,noticeUntil=0;
 function refreshPanel(){
  $('simclock').textContent=clock(hour);$('simtime').value=Math.round(hour*60);
  $('tv').textContent=tvOn?'Apagar TV':'Prender TV';
- $('shutters').textContent=+$('blinds').value?'Subir cortinas':'Bajar cortinas';
  circuits.forEach(({lamp},i)=>$('lights').children[i].setAttribute('aria-pressed',lamp.intensity>0));
  doors.forEach((d,i)=>$('openings').children[i].setAttribute('aria-pressed',!!d.target));
 }
@@ -35,13 +34,6 @@ $('tv').onclick=()=>{
  }
  tvOn=!tvOn;lighting();refreshPanel();
 };
-$('shutters').onclick=()=>{
- const b=$('blinds');
- if(!+b.value&&walking&&person.y<3&&Math.abs(person.z+11.16)<.22&&person.x>5&&person.x<11.3){
-  $('shutters').textContent='Alejate del vidrio';return;
- }
- b.value=+b.value?'0':'3';b.dispatchEvent(new Event('change'));refreshPanel();
-};
 $('walkDay').oninput=e=>{dayOfYear=+e.target.value;update()};
 $('walkHour').oninput=e=>sim(+e.target.value/60);
 function sim(h){hour=h;update();refreshPanel()}
@@ -51,7 +43,7 @@ $('midnight').onclick=()=>sim(22);
 $('simtime').oninput=e=>sim(e.target.value/60);
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('.control').forEach(b=>b.onclick=()=>{
- stopInput();pause();refreshPanel();remote.showModal();
+ stopInput();pause();refreshPanel();focusShades();remote.showModal();
 });
 remote.onclose=()=>{if(walking)hint()};
 const photos=[['frente',1],['jardin',2],['living',5],['suite',8],['galeria',7],['aerea',0],['pileta',10]];
@@ -81,7 +73,7 @@ function aimAt(x,y){
   if(o.material===tvMaterial)return $('tv').onclick;
   if(o.userData.circuit!=null)return ()=>toggleLight(o.userData.circuit);
   if(o.material===circuits[1].face)return ()=>toggleLight(1);
-  if(blinds.includes(o))return $('shutters').onclick;
+  if(o.userData.roller){const s=o.userData.roller;return ()=>commandShade([s],(s.mode+1)%3)}
   if(o.material!==M.rail)break;
  }
 }

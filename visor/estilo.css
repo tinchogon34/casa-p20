@@ -165,3 +165,10 @@ nav{gap:16px}
 .tech p{font-size:13px}.tech div{display:flex;flex-wrap:wrap;gap:7px}
 .tech a{font-size:13px;padding:7px 12px;background:var(--pine);border-radius:22px;color:white;text-decoration:none}
 .tech a:hover{background:#123327}
+.shadeControls{background:#f0eee5;padding:12px;border-radius:15px;margin:12px 0;display:grid;gap:8px}
+.shadeControls select{width:100%;min-width:0;height:36px;border-radius:8px;background:white;border:1px solid #d7d7ce;color:var(--ink);font:inherit;padding:0 7px}
+.shadeControls>div{display:flex;gap:4px}
+.shadeControls button,#remote .shadeControls button{background:#fffefa;border-radius:8px;min-height:35px;flex:1;padding:3px;font-size:12px;color:var(--pine)}
+.shadeControls button[aria-pressed=true],#remote .shadeControls button[aria-pressed=true]{background:var(--pine);color:white}
+#remote .shadeControls button:before{display:none!important}
+.shadeControls small{color:#526052}.shadeStatus{font-size:12px;color:#a04823}.shadeStatus:empty{display:none}

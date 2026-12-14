@@ -1,0 +1,37 @@
+// Usa la geometría y la matriz de muestreo del visor ya generado.
+const assert=require('node:assert/strict'),vm=require('node:vm');
+const src=require('node:fs').readFileSync('escena.js','utf8');
+const THREE=require('./lib/three.min.js');
+const world={THREE,S:new THREE.Scene(),ctex:()=>new THREE.Texture(),std:(color,o)=>new THREE.MeshStandardMaterial({color,...o}),
+ radius:.19,height:1.72,walking:true,person:{},document:{querySelectorAll:()=>[]},
+ R:{shadowMap:{}},draw(){},study:false,window:{matchMedia:()=>({matches:true})},performance,cancelAnimationFrame(){}};
+const take=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
+vm.runInNewContext(take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
+ ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
+const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
+assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),[16,9,7,3,1,2,3,3,3,1]);
+for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
+ commandShade(shades,mode);
+ for(const l of ambientShade.value)assert(Math.abs(l-(.025+.975*k))<1e-6);
+ sampleGroups.forEach(({points,name},i)=>{
+  if(i===4)return;
+  for(const p of points)assert.equal(shadeFactor(i,p),k,name);
+ });
+ for(const s of shades.filter(s=>s.pass)){
+  const m=(s.a+s.b)/2,e=s.face==='E';
+  assert.equal(blocksShade(e?s.c-.11:m,s.bottom,e?-m:-s.c+.11),!!mode,s.label);
+ }
+}
+const pass=shades.find(s=>s.room===4&&s.label.endsWith('paso'));
+Object.assign(world.person,{x:7.5,y:.15,z:-10.9});
+commandShade([pass],2);
+assert.equal(pass.mode,0);
+world.person.z=-8;
+commandShade([pass],2);
+assert(blocksShade(7.5,.15,-10.9));
+assert(!blocksShade(6,.15,-10.9));
+ray.origin.set(7.5,1,-8);ray.direction.set(0,0,-1);
+assert.equal(shadeFactor(4),0);
+ray.origin.x=6;
+assert.equal(shadeFactor(4),1);
+console.log('16 paños, 7 ambientes, 12 aberturas, rayos de TV y pasos independientes verificados.');

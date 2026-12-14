@@ -26,7 +26,7 @@ function contact(level,x,n,width,depth){
  const pen=tex.getContext('2d');
  pen.scale(density,density);
  for(const {b:{min:a,max:b},o} of solids){
-  if(a.y>level+.46||b.y<level+.12||a.y<level-.5||o.material===M.rail||blinds.includes(o))continue;
+  if(a.y>level+.46||b.y<level+.12||a.y<level-.5||o.material===M.rail)continue;
   if(b.x-a.x>6&&b.z-a.z>5)continue;
   const fade=a.y-level>.18?.12:.26;
   pen.fillStyle='rgba(30,18,11,'+fade+')';

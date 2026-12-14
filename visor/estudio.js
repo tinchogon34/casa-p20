@@ -1,16 +1,4 @@
 // Intersecciones de rayos contra sólidos opacos. Los vidrios claros dejan pasar el rayo.
-const curtain=std('#bba98b',{map:T.plaster});
-const blinds=[
- box(3.61,11.14,6.05,11.174,3.62,5.88,curtain,G.pa),
- box(5.16,11.14,8.85,11.174,.165,2.94,curtain,G.pb),
- box(9.12,11.14,11.05,11.174,.165,2.8,curtain,G.pb),
- box(11.24,8.55,11.274,10.45,1.46,2.54,curtain,G.pb)
-];
-blinds.forEach(m=>m.visible=false);
-$('blinds').onchange=e=>{
- const mask=+e.target.value;
- blinds.forEach((o,i)=>o.visible=!!(mask&(i?2:1)));lighting();
-};
 S.updateMatrixWorld(true);
 // FISICA
 const blockers=[];
@@ -38,7 +26,8 @@ const sampleGroups=[
  ['Dormitorio 2 sur',3.2,4.6,3.75,5.75,3.48,false,true],
  ['Dormitorio 3 sur',6.4,8.6,3.9,5.8,3.48,false,true],
  ['Dormitorio 4 norte',6.75,8.8,3.37,5.8,11.021],
- ['Dormitorio 4 este',9.2,10.7,3.65,5.8,9.021,true]
+ ['Dormitorio 4 este',9.2,10.7,3.65,5.8,9.021,true],
+ ['Cocina sur',6.8,8.6,1.15,2.25,3.98,false,true]
 ].map(([name,lo,hi,z1,z2,offset,east,south])=>{
  const points=[];
  for(let i=0;i<5;i++)for(let j=0;j<5;j++){
@@ -51,15 +40,15 @@ const ray=new THREE.Ray(),hit=new THREE.Vector3();
 function probes(p){
  ray.direction.set(p.x,p.y,p.z);
  const relevant=blockers.filter(({o,b})=>o.visible&&b.max.y>.55&&(p.x>0?b.max.x>1.7:b.min.x<9.03));
- $('probes').innerHTML=sampleGroups.slice(0,5).map(({name,points,east})=>{
+ $('probes').innerHTML=sampleGroups.map(({name,points,east,south},id)=>{
  let count=0;
- if(p.y>0&&(east?p.x>0:p.z<0)){
+ if(p.y>0&&(east?p.x>0:south?p.z>0:p.z<0)){
  for(const point of points){
  ray.origin.copy(point);
- if(!relevant.some(({b})=>ray.intersectBox(b,hit)!==null))count++;
+ if(!relevant.some(({b})=>ray.intersectBox(b,hit)!==null))count+=shadeFactor(id,point);
  }
  }
- return '<div><span>'+name+'</span><meter min="0" max="25" value="'+count+'"></meter><b>'+count*4+' %</b></div>';
+ return '<div><span>'+name+'</span><meter min="0" max="25" value="'+count+'"></meter><b>'+Math.round(count*4)+' %</b></div>';
  }).join('');
 }
 // Tapas de los muros cortados. No aportan sombra a la escena.
@@ -86,7 +75,7 @@ function batch(){
  S.updateMatrixWorld(true);
  for(const g of Object.values(G)){
  for(const o of g.children){
-  if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material.transparent||blinds.includes(o)||o===awning||fins.includes(o))continue;
+  if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material.transparent||o===awning||fins.includes(o))continue;
   const k=o.material.id+"-"+o.castShadow+"-"+Math.floor(o.position.z/9)+"-"+Math.floor(o.position.y/3.35);
   if(!groups.has(k))groups.set(k,[]);
   groups.get(k).push(o);

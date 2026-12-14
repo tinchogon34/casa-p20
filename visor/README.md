@@ -13,6 +13,16 @@ Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el c
 - Desplegá la fecha bajo el selector de ambiente para cambiar día y hora mirando desde adentro. El horario corresponde a Mendoza. En la maqueta se mantiene el estudio solar completo.
 - Renders abre siete perspectivas estáticas calculadas en Cycles. Ver en 3D vuelve a la cámara del mismo ambiente. Los encuadres, acabados y la luz artística de estas imágenes pueden diferir de la escena navegable. El fondo de cordillera es ilustrativo y no obstruye el sol.
 
+## Cortinas
+
+En **Controles** o **Estudio solar**, elegí la casa, una zona, un ambiente o un paño. En el recorrido también podés tocar la tela o el cajón para alternar Abierta, Filtro solar y Blackout. Las cuatro salidas tienen controles independientes para la hoja de paso y el fijo. La visita guiada recoge la tela del paso que necesita. Los parasoles verticales exteriores del este siguen siendo independientes.
+
+Se modelaron 16 paños en suite, dormitorios 2 a 4, living, comedor y cocina. Se considera el dormitorio 4 como estudio flexible. El filtro reduce el aporte estimado al 32 % del que tendría el punto descubierto. El blackout lo anula. El render aproxima la luz ambiental por área cubierta y conserva la iluminación eléctrica. No predice lux, pérdidas por rendijas ni desempeño térmico. Las vistas fijas Cycles son anteriores a esta incorporación.
+
+Para obra, coordinar guías y encuentros con carpinterías, manijas y mosquiteros. Prever mantenimiento del vidrio alto. Los 450 W previstos por planta en M01 y M02 son hipótesis del legajo R03. La simulación de dos telas independientes por paño no implica que estén dimensionados o cableados todos los motores. Revisar potencia, arranque, secuencias, cantidad de salidas y mandos locales con los equipos elegidos. La cocina no figura en esas reservas.
+
+Ejecutá `node verificar-rollers.cjs` después de regenerar la escena para comprobar agrupación, transmisión, rayos a la TV y bloqueo de pasos.
+
 ## Qué probar
 
 - En Estudio solar mover el día y el minuto o reproducir un ciclo. Al seleccionar planta baja o alta se recortan visualmente techos y paredes conservando sus sombras. La sección de la galería es un ensayo independiente y no modifica la estructura del 3D.
