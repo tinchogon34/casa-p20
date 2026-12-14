@@ -42,7 +42,7 @@ function bathroom(level,centers,showerY,sinkX,sinkY){
  if(!showerY)return;
  const dir=level===FL?1:-1;
  box(1.22,showerY,2.84,showerY+dir*.92,level,level+.034,M.pisoExt,G.furn);
- box(1.22,showerY,2.07,showerY+.015,level+.035,level+2.04,M.rail,G.furn,false);
+ fill('x',showerY,1.22,2.84,level+.034,level+2.04,.06,'mampara',G.furn);
  box(1.22,showerY,2.84,showerY+.02,level+2.04,level+2.07,M.metal,G.furn);
  box(1.23,showerY,1.25,showerY+.02,level,level+2.05,M.metal,G.furn);
  const y=showerY+dir*.5;
@@ -50,16 +50,6 @@ function bathroom(level,centers,showerY,sinkX,sinkY){
  soft(1.45,y,level+2.11,.38,.03,.035,M.metal);
  disk(1.63,y,level+2.07,.123,.04,M.metal);
  disk(1.55,y,level+.036,.052,.006,satin);
-}
-function sliding(dir,c,a,b,z,pocket){
- // Dos hojas telescópicas alojadas en el tabique, sin invadir el baño.
- const len=(b-a)/2+.018,center=pocket>0?b+len/2:a-len/2;
- for(const j of [-1,1]){
-  const h=dir==='x';
-  soft(h?center:c+j*.019,h?c+j*.019:center,z+1.11,h?len:.034,h?.034:len,2.22,oak,.008);
- }
- if(dir==='x')box(a,c-.035,b,c+.035,z+2.2,z+2.25,M.aber,G.furn);
- else box(c-.035,a,c+.035,b,z+2.2,z+2.25,M.aber,G.furn);
 }
 function car(x0,y0,k){
  const paint=std(k?'#edece6':'#577080',{metalness:.25,roughness:.22});
@@ -99,10 +89,11 @@ function chair(x,y,z,angle){
  soft(x+.2*c,y+.2*s,z+.68,.069,.45,.412,sage).rotation.y=angle;
  for(const dx of [-.17,.17])for(const dy of [-.17,.17])disk(x+dx,y+dy,z+.203,.019,.405,oak);
 }
+const tvMaterial=screen.clone();
 function living(){
  // TV lateral separada de la puerta y sin volumen saliente en la circulación.
  soft(3.578,9.12,1.27,.056,1.35,.773,M.metal,.019);
- soft(3.61,9.12,1.27,.014,1.314,.735,screen,.006);
+ soft(3.61,9.12,1.27,.014,1.314,.735,tvMaterial,.006);
  box(4.04,7.94,6.62,9.89,FL,FL+.018,M.rug,G.furn);
  soft(6.22,8.94,.365,.925,1.99,.31,sage,.082);
  soft(6.593,8.94,.71,.185,1.96,.71,sage,.085);

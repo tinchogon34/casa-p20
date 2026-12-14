@@ -1,0 +1,41 @@
+const assert=require('node:assert/strict');
+const {support,doors,arrange,person,stride,stops,advanceDoor,start}=require('./modelo.cjs');
+const entrada=doors.find(d=>d.label==='Entrada');
+function verifyStops(){
+ for(const [name,x,n,y] of stops)assert.notEqual(support(x,-n,y),null,name);
+}
+verifyStops();
+start();
+Object.assign(person,{x:1.73,z:-6.48,y:.15});
+for(const [x,n,h] of [[1.73,10.45,2.106],[2.78,10.45,2.106],[2.78,7.62,3.35],
+ [2.78,10.45,2.106],[1.73,10.45,2.106],[1.73,6.5,.15]]){
+ stride(x-person.x,-n-person.z);
+ assert(Math.hypot(person.x-x,person.z+n,person.y-h)<.01,'Escalera');
+}
+Object.assign(person,{x:3.82,z:-3.3,y:.05});
+stride(0,-3.3);assert(person.z> -5.2);
+entrada.target=1;assert(advanceDoor(entrada,1));
+stride(0,-5.2-person.z);assert(Math.abs(person.z+5.2)<.01);
+entrada.target=0;assert(!advanceDoor(entrada,1),'Detención ante una persona');
+assert.equal(entrada.target,1);advanceDoor(entrada,1);
+stride(0,-1.4);assert(Math.abs(person.z+6.6)<.01);
+assert.equal(support(10,-22,0),null,'Borde de pileta');
+for(const d of doors)arrange(d,1);
+verifyStops();
+// Alcanzabilidad por pasos de diez centímetros desde el frente, con las puertas abiertas.
+const queue=[[38,-33,.05]],seen=new Set();
+const id=(x,z,y)=>x+':'+z+':'+Math.round(y*4);
+for(let idx=0;idx<queue.length;idx++){
+ const [x,z,h]=queue[idx];
+ for(const [nx,nz] of [[x+1,z],[x-1,z],[x,z+1],[x,z-1]]){
+  const floor=support(nx/10,nz/10,h);
+  if(floor===null)continue;
+  const key=id(nx,nz,floor);
+  if(!seen.has(key)){seen.add(key);queue.push([nx,nz,floor])}
+ }
+}
+for(const [name,x,n,y] of [...stops,["Ducha suite",2,16.25,.18],["Ducha PA",2,4,3.38]]){
+ const near=queue.some(([a,b,h])=>Math.hypot(x-a/10,n+b/10,y-h)<.27);
+ assert(near,name+' inaccesible desde el frente');
+}
+console.log('OK ·',stops.length,'destinos,',doors.length,'aberturas, escalera, obstrucción y acceso a ambas duchas');

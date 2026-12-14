@@ -1,9 +1,6 @@
 bathroom(FL,[14.466,15.266],15.72,2.644,15.321);
 bathroom(S1,[5.0,5.81],4.52,1.42,6.564);
 bathroom(FL,[4.65],null,2.65,4.434);
-sliding('x',5.36,1.95,2.8,FL,-1);
-sliding('y',2.9,14.1,14.94,FL,1);
-sliding('x',7,1.85,2.72,S1,-1);
 living();dining();
 // Dormitorios, ropa de cama y apliques
 for(const [x,y,z,w,d,axis] of [[2.75,17.76,.6,1.6,2,0],[3.5,5.95,3.9,1,1.9,0],[7.9,5.25,3.9,1.6,2,1],[8.4,8.06,3.9,1,2,0]]){
