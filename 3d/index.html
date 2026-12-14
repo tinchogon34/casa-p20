@@ -223,9 +223,10 @@ function uvScale(geo, w, h, d) {
 }
 // caja en coordenadas de plano: x este, y norte, z altura
 // geometría para los planos 2D (fuente/planos.py la lee con ?geo)
+let TAG = null; const tag = (t, f) => { const o = TAG; TAG = t; try { f(); } finally { TAG = o; } };
 const GEO = { box: [], wall: [] }, gName = g => Object.keys(G).find(k => G[k] === g) || 'x';
 function box(x1, y1, x2, y2, z1, z2, mat, grp = G.pb, cast = true) {
-  { const mm = Array.isArray(mat) ? mat[2] : mat; GEO.box.push([+Math.min(x1, x2).toFixed(3), +Math.min(y1, y2).toFixed(3), +Math.max(x1, x2).toFixed(3), +Math.max(y1, y2).toFixed(3), +Math.min(z1, z2).toFixed(3), +Math.max(z1, z2).toFixed(3), Object.keys(M).find(k => M[k] === mm) || '?', gName(grp)]); }
+  { const mm = Array.isArray(mat) ? mat[2] : mat; GEO.box.push([+Math.min(x1, x2).toFixed(3), +Math.min(y1, y2).toFixed(3), +Math.max(x1, x2).toFixed(3), +Math.max(y1, y2).toFixed(3), +Math.min(z1, z2).toFixed(3), +Math.max(z1, z2).toFixed(3), Object.keys(M).find(k => M[k] === mm) || '?', gName(grp), TAG]); }
   const w = Math.abs(x2 - x1), d = Math.abs(y2 - y1), h = Math.abs(z2 - z1);
   const geo = new THREE.BoxGeometry(w, h, d); uvScale(geo, w, h, d);
   const m = new THREE.Mesh(geo, mat);
@@ -318,20 +319,23 @@ wall('x', 7.6, 6.4, 9.0, FL, C1, ti, [[6.5, 8.9, FL, 2.45, 'p']]);
 
 // escalera: 18 contrahuellas de 17,8 cm (IPV: ≤18 cm)
 const st = 3.2 / 18, run = 0.27;
-const tread = (x1, y1, x2, y2, z) => box(x1, y1, x2, y2, z - 0.07, z, M.tread, G.pb);
+const tread = (x1, y1, x2, y2, z) => tag('escalon', () => box(x1, y1, x2, y2, z - 0.07, z, M.tread, G.pb));
 // zanca central de chapa negra (no choca: el que camina pisa los escalones)
 function zanca(xa, ya, za, xb, yb, zb, w = 0.14, h = 0.22) {
   const A = new THREE.Vector3(xa, za, -ya), B = new THREE.Vector3(xb, zb, -yb);
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, A.distanceTo(B)), M.zanca);
   m.position.copy(A).add(B).multiplyScalar(0.5); m.lookAt(B); m.castShadow = true; G.pb.add(m);
+  const n = Math.max(2, Math.ceil(A.distanceTo(B) / 0.2));
+  for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = xa + (xb - xa) * t, y = ya + (yb - ya) * t, z = za + (zb - za) * t, hx = Math.abs(xb - xa) / n / 2 + (xa === xb ? w / 2 : 0), hy = Math.abs(yb - ya) / n / 2 + (ya === yb ? w / 2 : 0);
+    GEO.box.push([+(x - hx).toFixed(3), +(y - hy).toFixed(3), +(x + hx).toFixed(3), +(y + hy).toFixed(3), +(z - h / 2).toFixed(3), +(z + h / 2).toFixed(3), 'zanca', 'pb', 'zanca']); }
 }
 const hogar = (x, y0, y1) => { box(x, y0 + 0.15, x + 0.08, y1 - 0.15, 0.45, 1.05, M.dark, G.pb); box(x, y0, x + 0.4, y1, FL, 0.42, M.anth, G.pb); };
 const LBS = [];   // etiquetas de la escalera
 if (ESC2 === 'u') {
   // U cerrada con listones (la de siempre)
-  for (let i = 0; i < 9; i++) box(1.08, 7.5 + run * i, 1.98, 7.5 + run * (i + 1), FL + st * (i + 1) - 0.06, FL + st * (i + 1), M.wood, G.pb);
+  TAG = 'escalon'; for (let i = 0; i < 9; i++) box(1.08, 7.5 + run * i, 1.98, 7.5 + run * (i + 1), FL + st * (i + 1) - 0.06, FL + st * (i + 1), M.wood, G.pb);
   box(1.08, 9.93, 2.95, 10.9, FL + st * 9 - 0.12, FL + st * 9, M.wood, G.pb);
-  for (let j = 0; j < 9; j++) box(2.02, 9.93 - run * (j + 1), 2.95, 9.93 - run * j, FL + st * (10 + j) - 0.06, FL + st * (10 + j), M.wood, G.pb);
+  for (let j = 0; j < 9; j++) box(2.02, 9.93 - run * (j + 1), 2.95, 9.93 - run * j, FL + st * (10 + j) - 0.06, FL + st * (10 + j), M.wood, G.pb); TAG = null;
   box(1.98, 7.5, 2.02, 9.93, FL, FL + st * 9, M.int, G.pb);
   box(2.97, 8.3, 3.25, 10.95, FL, C2, M.piedra, G.pb); hogar(3.25, 8.95, 10.15);
   LBS.push(['Escalera', 2.0, 8.8, 1]);
@@ -501,8 +505,8 @@ box(9.93, 14.4, 10.07, 18.22, 2.75, 2.95, M.perg, G.gal);
 { const L = []; for (let x = 5.15; x < 10.0; x += 0.38) L.push([x, 16.3, 3.02, 0.06, 3.9, 0.14]); inst(L, M.perg, G.gal); }
 for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.5, 0.85), 0), M.vine); m.position.set(r(5.4, 9.8), 3.15, -r(14.7, 18)); m.scale.y = 0.35; m.castShadow = true; G.gal.add(m); }
 // mesa de galería
-box(8.4, 12.2, 10.4, 13.2, 0.84, 0.88, M.wood, G.furn); box(8.6, 12.5, 8.7, 12.9, 0.12, 0.84, M.wood, G.furn); box(10.1, 12.5, 10.2, 12.9, 0.12, 0.84, M.wood, G.furn);
-box(8.4, 11.7, 10.4, 12.0, 0.12, 0.46, M.wood, G.furn); box(8.4, 13.4, 10.4, 13.7, 0.12, 0.46, M.wood, G.furn);
+TAG = 'mesa'; box(8.4, 12.2, 10.4, 13.2, 0.84, 0.88, M.wood, G.furn); TAG = 'mueble'; box(8.6, 12.5, 8.7, 12.9, 0.12, 0.84, M.wood, G.furn); box(10.1, 12.5, 10.2, 12.9, 0.12, 0.84, M.wood, G.furn);
+box(8.4, 11.7, 10.4, 12.0, 0.12, 0.46, M.wood, G.furn); box(8.4, 13.4, 10.4, 13.7, 0.12, 0.46, M.wood, G.furn); TAG = null;
 
 // ================= COCHERA (3 opciones), COMEDOR ESTE (2 opciones), TENDEDERO =================
 // franja antracita al frente: alero sobre la entrada que sigue hacia la cochera
@@ -643,44 +647,45 @@ for (let i = 0; i < 26; i++) tree(r(-70, 90), rand() < .5 ? r(-40, -18) : r(42, 
 
 // ---------- muebles ----------
 const F = G.furn;
-box(6.9, 5.9, 8.5, 6.75, FL, 1.03, M.wood, F); box(6.8, 5.85, 8.6, 6.8, 1.03, 1.08, M.top, F);
-box(6.5, 4.12, 8.25, 4.72, FL, 1.03, M.white, F); box(6.5, 4.1, 8.25, 4.75, 1.03, 1.07, M.top, F);
-box(8.3, 4.12, 8.9, 4.82, FL, 2.05, M.steel, F);
-{ const y0 = ESC2 === 'balcon' ? 9.35 : 8.7; box(5.2, y0, 6.0, 10.7, FL, 0.55, M.sofa, F); box(5.85, y0, 6.05, 10.7, FL, 1.0, M.sofa, F); }
+tag('isla', () => { box(6.9, 5.9, 8.5, 6.75, FL, 1.03, M.wood, F); box(6.8, 5.85, 8.6, 6.8, 1.03, 1.08, M.top, F); });
+tag('mesada', () => { box(6.5, 4.12, 8.25, 4.72, FL, 1.03, M.white, F); box(6.5, 4.1, 8.25, 4.75, 1.03, 1.07, M.top, F); });
+tag('heladera', () => box(8.3, 4.12, 8.9, 4.82, FL, 2.05, M.steel, F));
+TAG = 'sofa'; { const y0 = ESC2 === 'balcon' ? 9.35 : 8.7; box(5.2, y0, 6.0, 10.7, FL, 0.55, M.sofa, F); box(5.85, y0, 6.05, 10.7, FL, 1.0, M.sofa, F); }
 if (ESC2 === 'recta') { box(4.35, 8.8, 5.1, 10.6, FL, FL + 0.01, M.rug, F); box(4.45, 9.3, 4.95, 10.1, FL, 0.45, M.wood, F); } else if (ESC2 === 'balcon') { box(3.9, 9.4, 5.1, 10.8, FL, FL + 0.01, M.rug, F); box(4.2, 9.7, 4.8, 10.4, FL, 0.45, M.wood, F); } else { box(3.8, 8.8, 5.1, 10.6, FL, FL + 0.01, M.rug, F); box(4.1, 9.3, 4.8, 10.1, FL, 0.45, M.wood, F); }
-box(8.1, 9.45, 10.5, 10.45, 0.88, 0.93, M.wood, F); box(8.3, 9.65, 8.4, 10.25, FL, 0.88, M.wood, F); box(10.2, 9.65, 10.3, 10.25, FL, 0.88, M.wood, F);
-[8.6, 9.3, 10.0].forEach(x => { [[9.1, 8.9], [10.8, 11.0]].forEach(([y, yb]) => { box(x - 0.22, y - 0.22, x + 0.22, y + 0.22, FL, 0.6, M.fab, F); box(x - 0.22, yb - 0.04, x + 0.22, yb + 0.04, 0.6, 1.0, M.fab, F); }); });
+TAG = 'mesa'; box(8.1, 9.45, 10.5, 10.45, 0.88, 0.93, M.wood, F); TAG = 'mueble'; box(8.3, 9.65, 8.4, 10.25, FL, 0.88, M.wood, F); box(10.2, 9.65, 10.3, 10.25, FL, 0.88, M.wood, F);
+TAG = 'silla'; [8.6, 9.3, 10.0].forEach(x => { [[9.1, 8.9], [10.8, 11.0]].forEach(([y, yb]) => { box(x - 0.22, y - 0.22, x + 0.22, y + 0.22, FL, 0.6, M.fab, F); box(x - 0.22, yb - 0.04, x + 0.22, yb + 0.04, 0.6, 1.0, M.fab, F); }); });
 
 // suite: cama de 2 plazas mirando al jardín, vestidor de paso, baño con doble bacha
-box(1.5, 16.5, 3.3, 18.6, FL, 0.6, M.bed, F); box(1.4, 16.45, 3.4, 16.55, FL, 1.2, M.wood, F);
+TAG = 'cama'; box(1.5, 16.5, 3.3, 18.6, FL, 0.6, M.bed, F); TAG = 'cabecera'; box(1.4, 16.45, 3.4, 16.55, FL, 1.2, M.wood, F); TAG = 'mesa_luz';
 box(1.0, 16.5, 1.45, 16.95, FL, 0.6, M.wood, F); box(3.35, 16.5, 3.8, 16.95, FL, 0.6, M.wood, F);
-box(1.6, SY - 1.1, 3.2, SY - 0.3, FL, FL + 0.01, M.rug, F);
-box(2.98, 13.7, 3.55, 15.3, FL, 2.4, M.wood, F); box(4.4, 15.4, 4.92, 16.3, FL, 2.4, M.wood, F); box(3.8, 14.5, 4.3, 15.1, FL, 0.45, M.fab, F);
-box(1.05, 13.75, 1.55, 15.1, FL, 0.9, M.white, F); box(1.05, 15.6, 1.95, 16.33, FL, 2.1, M.glass, F);
+TAG = null; box(1.6, SY - 1.1, 3.2, SY - 0.3, FL, FL + 0.01, M.rug, F);
+TAG = 'placard'; box(2.98, 13.7, 3.55, 15.3, FL, 2.4, M.wood, F); box(4.4, 15.4, 4.92, 16.3, FL, 2.4, M.wood, F); TAG = 'mueble'; box(3.8, 14.5, 4.3, 15.1, FL, 0.45, M.fab, F);
+TAG = 'lavatorio'; box(1.05, 13.75, 1.55, 15.1, FL, 0.9, M.white, F); TAG = 'ducha'; box(1.05, 15.6, 1.95, 16.33, FL, 2.1, M.glass, F); TAG = 'lavarropas';
 // lavandería: lavarropas, secarropas, pileta y mesada (según la opción)
 if (LAV === 'ext') {
-  box(1.1, 11.1, 1.7, 11.7, FL, 0.95, M.white, F); box(1.1, 11.75, 1.7, 12.35, FL, 0.95, M.white, F);
+  TAG = 'lavarropas'; box(1.1, 11.1, 1.7, 11.7, FL, 0.95, M.white, F); box(1.1, 11.75, 1.7, 12.35, FL, 0.95, M.white, F);
   box(1.1, 12.4, 1.7, 13.5, FL, 0.92, M.wood, F); box(1.08, 12.38, 1.72, 13.52, 0.92, 0.96, M.top, F);
-  box(1.1, 11.1, 1.5, 13.5, 1.6, 2.3, M.wood, F);
+  box(1.1, 11.1, 1.5, 13.5, 1.6, 2.3, M.wood, F); TAG = null;
 } else if (LAV === 'placard') {
   // lavadero en placard sobre el pasillo (0,7 m): lavarropas + secarropas apilados, pileta y alacena
-  box(3.17, 11.12, 3.8, 11.75, FL, 1.85, M.white, F);
+  TAG = 'lavarropas'; box(3.17, 11.12, 3.8, 11.75, FL, 1.85, M.white, F); TAG = 'mueble';
   box(3.17, 11.8, 3.8, 12.6, FL, 0.9, M.wood, F); box(3.15, 11.78, 3.82, 12.62, 0.9, 0.94, M.top, F);
-  box(3.17, 11.8, 3.55, 12.6, 1.55, 2.4, M.wood, F); box(3.17, 11.1, 3.8, 12.62, 2.4, 2.5, M.wood, F);
+  box(3.17, 11.8, 3.55, 12.6, 1.55, 2.4, M.wood, F); box(3.17, 11.1, 3.8, 12.62, 2.4, 2.5, M.wood, F); TAG = null;
 } else {
-  box(10.2, 6.95, 10.8, 7.5, FL, 1.8, M.white, F);
+  TAG = 'lavarropas'; box(10.2, 6.95, 10.8, 7.5, FL, 1.8, M.white, F); TAG = 'mueble';
   box(10.85, 6.95, 11.75, 7.5, FL, 0.9, M.wood, F); box(10.83, 6.93, 11.77, 7.52, 0.9, 0.94, M.top, F);
-  box(10.85, 7.15, 11.75, 7.5, 1.55, 2.3, M.wood, F);
+  box(10.85, 7.15, 11.75, 7.5, 1.55, 2.3, M.wood, F); TAG = null;
 }
+TAG = null;
 // PA: dorm. 2 (cama 1,40), dorm. 3 (cama 1,60), dorm. 4 (cama 1,40), placares
 if (ESC2 === 'recta') { box(3.0, 3.6, 5.5, 4.2, S1 + 0.72, S1 + 0.76, M.wood, F); box(4.6, 4.9, 5.5, 6.9, S1, S1 + 0.45, M.sofa, F); box(5.3, 4.9, 5.5, 6.9, S1, S1 + 0.85, M.sofa, F); }
-else { box(2.9, 4.6, 4.9, 6.0, S1, S1 + 0.55, M.bed, F); box(2.85, 4.55, 2.95, 6.05, S1, S1 + 1.1, M.wood, F); box(4.9, 6.55, 5.55, 7.1, S1, S1 + 2.4, M.wood, F); box(4.9, 3.6, 5.55, 4.2, S1, S1 + 2.4, M.wood, F); }
-box(6.9, 4.2, 8.9, 5.8, S1, S1 + 0.55, M.bed, F); box(8.85, 4.15, 8.95, 5.85, S1, S1 + 1.1, M.wood, F); box(5.7, 3.6, 6.3, 5.6, S1, S1 + 2.4, M.wood, F);
-box(7.5, 9.0, 8.9, 10.95, S1, S1 + 0.55, M.bed, F); box(7.45, 10.85, 8.95, 10.95, S1, S1 + 1.1, M.wood, F); box(8.35, 7.3, 8.95, 8.8, S1, S1 + 2.4, M.wood, F);
-box(1.05, 3.6, 1.55, 4.9, S1, S1 + 0.9, M.white, F);
+else { TAG = 'cama'; box(2.9, 4.6, 4.9, 6.0, S1, S1 + 0.55, M.bed, F); TAG = 'cabecera'; box(2.85, 4.55, 2.95, 6.05, S1, S1 + 1.1, M.wood, F); TAG = 'placard'; box(4.9, 6.55, 5.55, 7.1, S1, S1 + 2.4, M.wood, F); box(4.9, 3.6, 5.55, 4.2, S1, S1 + 2.4, M.wood, F); }
+TAG = 'cama'; box(6.9, 4.2, 8.9, 5.8, S1, S1 + 0.55, M.bed, F); TAG = 'cabecera'; box(8.85, 4.15, 8.95, 5.85, S1, S1 + 1.1, M.wood, F); TAG = 'placard'; box(5.7, 3.6, 6.3, 5.6, S1, S1 + 2.4, M.wood, F);
+TAG = 'cama'; box(7.5, 9.0, 8.9, 10.95, S1, S1 + 0.55, M.bed, F); TAG = 'cabecera'; box(7.45, 10.85, 8.95, 10.95, S1, S1 + 1.1, M.wood, F); TAG = 'placard'; box(8.35, 7.3, 8.95, 8.8, S1, S1 + 2.4, M.wood, F); TAG = null;
+TAG = 'lavatorio'; box(1.05, 3.6, 1.55, 4.9, S1, S1 + 0.9, M.white, F);
 // toilette de visitas: solo inodoro y lavamanos (sin ducha)
-box(1.1, 6.05, 1.6, 6.45, FL, 0.45, M.white, F); box(1.1, 6.0, 1.3, 6.5, 0.45, 0.85, M.white, F);
-box(1.1, 4.9, 1.55, 5.5, 0.78, 0.9, M.white, F); box(1.1, 4.95, 1.5, 5.45, FL, 0.78, M.wood, F); box(1.06, 4.9, 1.1, 5.5, 1.05, 1.85, M.steel, F);
+TAG = 'inodoro'; box(1.1, 6.05, 1.6, 6.45, FL, 0.45, M.white, F); box(1.1, 6.0, 1.3, 6.5, 0.45, 0.85, M.white, F); TAG = 'lavatorio';
+box(1.1, 4.9, 1.55, 5.5, 0.78, 0.9, M.white, F); box(1.1, 4.95, 1.5, 5.45, FL, 0.78, M.wood, F); box(1.06, 4.9, 1.1, 5.5, 1.05, 1.85, M.steel, F); TAG = null;
 
 // ---------- luces ----------
 const hemi = new THREE.HemisphereLight('#cfe3f5', '#d9d0bf', 0.55); S.add(hemi);
@@ -768,6 +773,20 @@ const XL = 3 + SW, ROOMS = [
   [BAL === 'escritorio' ? 'Pasillo y balcón-escritorio' : 'Pasillo y balcón', 2, { u: [[1, 7.2, 2, 8.2], [2, 7.2, 3, 7.5], [3, 7.2, 6.55, BAL === 'escritorio' ? 8.7 : 8.2]], abierta: [[1, 7.2, 2, 8.2], [2.1, 7.2, 3.12, 7.5], [3.12, 7.2, 6.55, BAL === 'escritorio' ? 8.7 : 8.2]],
     balcon: [[1, 7.2, 6.55, 8.2], [1, 8.2, 2.1, 9.25]], recta: [[4.25, 7.2, 6.55, 8.2]] }[ESC2], 'c'],
   ['Doble altura', 2, [[XL, BAL === 'escritorio' ? 8.7 : 8.2, 6.55, 11]], 'v'], ['Terraza', 2, [[3.1, 11, GX, 14.45]], 'd'],
+];
+// recorridos que tienen que poder hacerse caminando (los usa fuente/verificar.py); [nombre, [[x, y, pies?], ...]]
+const RUTAS = [
+  ['vereda → recibidor → living → galería', [[3.9, 1.0], [3.8, 4.6], [3.8, 6.4], [6.5, 8.0], [6.8, 10.6], [6.8, 12.6]]],
+  ['cocina → comedor', [[7.6, 5.3], [7.6, 5.4], [8.7, 5.4], [8.7, 7.3], [9.0, 8.3]]],
+  ['living → pasillo → suite → baño suite', [[6.5, 8.0], [4.95, 10.75], [4.3, 11.5], [4.4, 13.2], [4.4, 14.2], [4.0, 16.0], [3.0, 17.0], [3.4, 15.8], [2.4, 15.8]]],
+  ...({ u: [['PB → PA por la escalera', [[3.9, 6.6], [1.6, 7.3], [1.6, 9.5], [2.5, 10.4], [2.5, 7.4, S1], [4.0, 7.7, S1]]]],
+        abierta: [['PB → PA por la escalera', [[3.9, 6.6], [1.6, 7.3], [1.6, 9.4], [2.6, 10.3], [2.6, 7.4, S1], [4.0, 7.7, S1]]]],
+        balcon: [['PB → PA por la escalera', [[7.2, 8.0], [7.0, 8.75], [2.0, 8.75], [1.5, 8.7, S1], [1.5, 7.7, S1], [4.0, 7.7, S1]]]],
+        recta: [['PB → PA por la escalera', [[4.6, 8.0], [3.75, 10.9], [3.75, 6.1, S1], [3.75, 7.7, S1], [5.0, 7.7, S1]]]] }[ESC2]),
+  ['PA: dormitorio 3', [[5.0, 7.7, S1], [6.1, 7.7, S1], [6.1, 6.6, S1], [6.5, 6.2, S1]]],
+  ['PA: dormitorio 4 → terraza', [[5.0, 7.7, S1], [6.2, 7.7, S1], [7.0, 7.7, S1], [7.2, 9.0, S1], [7.2, 10.7, S1], [7.6, 11.6, S1], [7.6, 12.0, S1]]],
+  ...(ESC2 === 'recta' ? [['PA: baño', [[5.0, 7.7, S1], [6.0, 7.7, S1], [6.0, 7.0, S1], [4.0, 6.5, S1], [2.4, 5.7, S1], [1.9, 5.7, S1]]]] :
+    [['PA: baño', [[4.0, 7.7, S1], [1.5, 7.7, S1], [1.5, 6.8, S1], [1.9, 6.0, S1]]], ['PA: dormitorio 2', [[4.0, 7.7, S1], [3.7, 7.7, S1], [3.7, 6.6, S1], [4.2, 6.4, S1]]]]),
 ];
 const lab = document.getElementById('labels');
 lab.innerHTML = LB.map(l => `<span>${l[0]}</span>`).join('');
@@ -1059,9 +1078,26 @@ if (location.protocol === 'https:' && !/claude\.ai|claudeusercontent|claude\.sit
   [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'apple-touch-icon.png'], ['icon', 'icon-192.png']].forEach(([r, h]) => { const l = document.createElement('link'); l.rel = r; l.href = h; document.head.appendChild(l); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
-if (QV.has('geo')) { const pre = document.createElement('pre'); pre.id = 'geo'; pre.textContent = JSON.stringify({ ...GEO, rooms: ROOMS, opc: { com: COM, coc: COC, lav: LAV, pat: PAT, sui: SUI, bal: BAL, esc: ESC, esc2: ESC2 }, S1, FL, C1, SY, XC, GX }); document.body.appendChild(pre); }
+// ---------- verificación (fuente/verificar.py): recorridos con las físicas de Caminar ----------
+// pts: [[x, y, pies?], ...]; camina de punto en punto mirando al siguiente; si en 2 s no avanza 10 cm, se trabó
+window.__walkPath = (pts, maxT = 120) => {
+  if (!COL) buildCol();
+  P.x = pts[0][0]; P.z = -pts[0][1]; P.feet = groundAt(P.x, P.z, pts[0][2] ?? 0); P.vy = 0; P.eye = P.feet + EYE;
+  let i = 1, t = 0, chk = { x: P.x, z: P.z, t: 0 }, motivo = '';
+  for (const k in keys) keys[k] = 0; keys.w = 1;
+  while (i < pts.length && t < maxT) {
+    const [tx, ty, tf] = pts[i], dx = tx - P.x, dy = ty + P.z;
+    if (Math.hypot(dx, dy) < 0.18) { if (tf != null && Math.abs(P.feet - tf) > 0.35) { motivo = `llegó al punto ${i} con los pies a ${P.feet.toFixed(2)} y no a ${tf}`; break; } i++; continue; }
+    yaw = Math.atan2(-dx, dy); pitch = 0; stepWalk(1 / 60); t += 1 / 60;
+    if (t - chk.t > 2) { if (Math.hypot(P.x - chk.x, P.z - chk.z) < 0.1) { motivo = `trabado yendo a (${tx}, ${ty})`; break; } chk = { x: P.x, z: P.z, t }; }
+  }
+  keys.w = 0;
+  return { ok: i >= pts.length, seg: i, at: [+P.x.toFixed(2), +(-P.z).toFixed(2), +P.feet.toFixed(2)], t: +t.toFixed(1), motivo };
+};
+if (QV.has('geo')) { window.__GEO = { ...GEO, rooms: ROOMS, rutas: RUTAS, opc: { com: COM, coc: COC, lav: LAV, pat: PAT, sui: SUI, bal: BAL, esc: ESC, esc2: ESC2 }, S1, FL, C1, C2, SY, XC, GX };
+  const pre = document.createElement('pre'); pre.id = 'geo'; pre.textContent = JSON.stringify(window.__GEO); document.body.appendChild(pre); }
 if (QV.get('walk')) { const [x, y, a, t, f] = QV.get('walk').split(',').map(Number); walkToggle([x, y, a]); if (f) P.feet = groundAt(P.x, P.z, f); keys.w = 1; const tr = []; for (let i = 0; i < t * 60; i++) { stepWalk(1 / 60); if (i % 60 === 59) tr.push(`${P.x.toFixed(1)},${(-P.z).toFixed(1)},${P.feet.toFixed(2)}`); } keys.w = 0; document.title = 'P ' + tr.join(' '); }
-frame();
+if (!QV.has('geo')) frame();
 }
 </script>
 </body>
