@@ -13,6 +13,7 @@ for n,s in [('reg',''),('bold','-Bold')]:pdfmetrics.registerFont(TTFont(n,'/usr/
 pdf=canvas.Canvas(str(out/'01_Planos_A2.pdf'),pagesize=(594*mm,420*mm))
 pdf.setTitle('P20 | Arquitectura e instalaciones | Coordinación R03')
 layers={'ROTULO':'173C37','NOTAS':'344E53','MURO':'566861','ABERTURA':'7E9F9E','EQUIPO':'93968F','COTA':'708781','REFERENCIA':'B4BDB7','ESTRUCTURA':'B45632','PROYECCION':'907A4F','E_T':'125F52','E_L':'A3650C','E_A':'216298','E_D':'783E92','E_E':'AB422A','E_R':'314C6F','AGUA':'126D95','CLOACA':'9E4F34','LLUVIA':'248C85','GAS':'A8661C','CONTROL':'C23032'}
+revision='R03'
 sheets=[]
 def init(code,title,scale=100,offset=(27,51)):
  global doc,m,fac,ox,oy,code0
@@ -24,7 +25,7 @@ def init(code,title,scale=100,offset=(27,51)):
  rect(8,8,578,404,'ROTULO');line(8,380,586,380,'ROTULO');line(8,26,586,26,'ROTULO')
  txt(16,400,'P20   /   LAS PALMAS     •     CRUZ DE PIEDRA, MAIPÚ     /     MENDOZA',3,'ROTULO',True)
  txt(16,386,title,6,'ROTULO',True);txt(520,392,code,7,'ROTULO',True)
- txt(16,15,'R03    /    COORDINACIÓN PRELIMINAR     •     SIN VISAR     •     NO APTO PARA EJECUCIÓN',3,'CONTROL',True)
+ txt(16,15,revision+'    /    COORDINACIÓN PRELIMINAR     •     SIN VISAR     •     NO APTO PARA EJECUCIÓN',3,'CONTROL',True)
  txt(335,15,'Modelo CAD en metros     /     PDF A2 al 100%     /     '+('1:'+str(scale) if scale!=1000 else 'Sin escala'),3)
 def coord(x,y):return ((x-ox)/fac,(y-oy)/fac)
 def line(x,y,u,v,l='COTA',w=.22):

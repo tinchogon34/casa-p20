@@ -34,6 +34,12 @@ function draw(){
  requestAnimationFrame(()=>{
  dirty=false;
  R.render(S,cam);
+ if(trazado){
+  const saved=R.clippingPlanes,auto=R.autoClear;
+  R.clippingPlanes=[];R.autoClear=false;
+  R.render(serviceOverlay,cam);
+  R.autoClear=auto;R.clippingPlanes=saved;
+ }
  const arrow=$('needle');
  if(arrow){
  const angle=orbit.getAzimuthalAngle()/D-rotation;
@@ -169,5 +175,17 @@ if(!document.fullscreenEnabled)$('full').style.display='none';
 // AMBIENTE
 // ROLLERS
 // PASEO
+// La superposición usa los mismos ejes que el explorador y no participa en sombras ni colisiones.
+const serviceOverlay=new THREE.Scene();
+let trazado;
+window.overlayP20=(group,level)=>{
+ if(trazado)serviceOverlay.remove(trazado);
+ trazado=group;
+ if(group){
+  toggle(false);choose(level===2?4:level===3?14:3);
+  serviceOverlay.add(group);
+ }
+ draw();
+};
 choose(0);update();
 $('loading').remove();

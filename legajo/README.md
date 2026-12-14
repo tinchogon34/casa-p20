@@ -25,3 +25,7 @@ python ../visor/empaquetar.py
 ```
 
 El visor genera geometría mediante modelo.cjs. datos.py lee esos muros, algunas envolventes y los puntos de instalaciones.js. Los textos, hipótesis, recorridos, ejemplos de cargas, áreas, detalles y varias proyecciones se coordinan manualmente. Revisar su correspondencia antes de reemitir. Cambiar el libro de Excel no cambia ni los planos ni el modelo. publicar.py audita la lectura de CAD, los puntos del PDF y las sumas iniciales del libro, y copia las descargas al visor. El inventario A4 del botón de impresión se emite por separado.
+
+## Complemento R04
+
+Ver [Redes e instalaciones](REDES.md) para consultar los nuevos recorridos, sus hipótesis y validaciones. Regenerar R04 después de modificar la arquitectura o el inventario base. El anexo conserva los documentos R03 como antecedentes.
