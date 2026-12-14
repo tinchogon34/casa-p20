@@ -108,7 +108,7 @@ THREE.ColorManagement.legacyMode = false;
 const D = Math.PI / 180;
 // opciones (si no vienen en la URL, lo último elegido): ?com=comp|full &coc=este|tandem|bahia &lav=ext|placard|frente &sui=actual|amplia
 // &pat=desc|medio|perg &bal=base|escritorio &esc=no|si &esc2=u|abierta|balcon|recta
-const QV = new URLSearchParams(location.search);
+const QV = new URLSearchParams(location.search), PLANO = QV.get('plano'); let camO = null;
 const OPC = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('casaP20opc') || '{}'); } catch (e) { }
   try { if (window.name.startsWith('casaP20opc:')) o = { ...o, ...JSON.parse(window.name.slice(11)) }; } catch (e) { } return o; })();
 const pickOpc = (k, ok, def) => [QV.get(k), shot ? null : OPC[k]].find(v => ok.includes(v)) || def;
@@ -222,7 +222,10 @@ function uvScale(geo, w, h, d) {
   for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; uv.setXY(k, uv.getX(k) * dims[f][0], uv.getY(k) * dims[f][1]); }
 }
 // caja en coordenadas de plano: x este, y norte, z altura
+// geometría para los planos 2D (fuente/planos.py la lee con ?geo)
+const GEO = { box: [], wall: [] }, gName = g => Object.keys(G).find(k => G[k] === g) || 'x';
 function box(x1, y1, x2, y2, z1, z2, mat, grp = G.pb, cast = true) {
+  { const mm = Array.isArray(mat) ? mat[2] : mat; GEO.box.push([+Math.min(x1, x2).toFixed(3), +Math.min(y1, y2).toFixed(3), +Math.max(x1, x2).toFixed(3), +Math.max(y1, y2).toFixed(3), +Math.min(z1, z2).toFixed(3), +Math.max(z1, z2).toFixed(3), Object.keys(M).find(k => M[k] === mm) || '?', gName(grp)]); }
   const w = Math.abs(x2 - x1), d = Math.abs(y2 - y1), h = Math.abs(z2 - z1);
   const geo = new THREE.BoxGeometry(w, h, d); uvScale(geo, w, h, d);
   const m = new THREE.Mesh(geo, mat);
@@ -244,6 +247,7 @@ function inst(list, mat, grp, cast = true) {
 // ops: [desde, hasta, antepecho, dintel, tipo]  tipo v=ventana p=paño vidrio d=puerta interior D=puerta exterior o=vano
 function wall(dir, c, a, b, z1, z2, t, ops = [], o = {}) {
   const grp = o.g || G.pb, mat = o.m || M.int;
+  GEO.wall.push({ dir, c, a, b, z1, z2, t, ops, g: gName(grp), open: o.open ?? null });
   const pieces = []; let cur = a;
   ops.slice().sort((p, q) => p[0] - q[0]).forEach(([oa, ob, s, h, k]) => {
     if (oa > cur) pieces.push([cur, oa, z1, z2]);
@@ -735,6 +739,8 @@ const V = {
   suite: ['Suite', 'w', [4.6, 16.8, 1.6], [1.6, SY + 0.6, 1.0]],
   planta: ['Planta baja', 'o', [8.6, -4, 26], [8, 14, 0], 2],
   plantaalta: ['Planta alta', 'o', [6.0, -2.5, 20], [5.5, 8, 2], 1],
+  cenitalpb: ['PB desde arriba', 'o', [6.5, 12.0, 30], [6.5, 12.05, 0], 2],
+  cenitalpa: ['PA desde arriba', 'o', [6.0, 8.0, 22], [6.0, 8.05, 0], 1],
 };
 let mode = 'o', cut = 0, yaw = 0, pitch = 0;
 const pos = new THREE.Vector3();
@@ -745,6 +751,23 @@ const LB = [
   ['Pasillo', 4.0, 12.6, 1], ['Vestidor', 4.0, 15.0, 1], ['Baño suite', 1.95, 15.0, 1], ['Suite', 3.0, (16.4 + SY) / 2, 1],
   ['Galería', 10.6, 13.6, 1], ['Pérgola', 7.5, 16.3, 1], ['Parrilla', COC === 'tandem' ? 11.4 : 12.1, COC === 'tandem' ? 12.8 : 11.5, 1], ...LBX, ...(ESC === 'si' ? [['Escalera a la terraza', GX + 0.6, 17.0, 1]] : []),  ['Pileta', 10.5, 23, 1],
   ['Baño PA', 1.9, 5.3, 2], [ESC2 === 'recta' ? 'Estar PA' : 'Dorm. 2', 4.2, 5.3, 2], ['Dorm. 3', 7.3, 5.3, 2], [BAL === 'escritorio' ? 'Balcón-escritorio' : 'Balcón', 4.8, 7.7, 2], ['Dorm. 4', 7.8, 9.6, 2], ['Terraza mirador', 8.0, 12.9, 2],
+];
+// locales para los planos: [nombre, planta, rectángulos por ejes, tipo c=cubierto s=semicubierto d=descubierto v=vacío]
+const XL = 3 + SW, ROOMS = [
+  ['Toilette', 1, [[1, 4, 3, 7.2]], 'c'], ['Recibidor', 1, [[3, 5.2, 6.4, 7.2], [4.8, 4, 6.4, 5.2]], 'c'], ['Zaguán', 1, [[3, 4, 4.8, 5.2]], 's'],
+  ['Cocina', 1, [[6.4, 4, 9, 7.6]], 'c'], ['Living', 1, [[XL, 7.2, 6.4, 11]], 'c'], ['Comedor', 1, [[6.4, 7.6, XC, 11]], 'c'],
+  [{ u: 'Escalera', abierta: 'Escalera y despensa', balcon: 'Escritorio', recta: 'Despensa / escritorio' }[ESC2], 1, [[1, 7.2, XL, 11]], 'c'],
+  ['Pasillo', 1, [[3.1, 11, 5, 13.6]], 'c'], [LAV === 'ext' ? 'Lavandería' : LAV === 'placard' ? 'Patio-tendedero' : 'Patio interno', 1, [[1, 11, 3.1, 13.6]], PATIO ? (LAV === 'placard' && PAT === 'medio' ? 's' : 'd') : 'c'],
+  ['Baño suite', 1, [[1, 13.6, 2.9, 16.4]], 'c'], ['Vestidor', 1, [[2.9, 13.6, 5, 16.4]], 'c'], ['Suite', 1, [[1, 16.4, 5, SY]], 'c'],
+  ...(LAV === 'frente' ? [['Lavandería', 1, [[9, 5.8, 11.85, 7.6]], 'c']] : []),
+  ['Galería', 1, [[5, 11, GX, 14.45]], 's'], ['Pérgola', 1, [[5, 14.45, 10, 18.2]], 'd'],
+  ['Cochera', 1, { bahia: [[9, 3.5, 13.7, 7.6], [11.8, 7.6, 13.7, 8.6]], este: [[11.9, 5.4, 14.2, 11]], tandem: [[11.9, 3.5, 14.2, 12.6]] }[COC], 's'],
+  ...(LAV === 'ext' ? [['Tendedero', 1, [COC === 'bahia' ? [11.9, 8.8, 14.1, 11] : [9, 3.5, 11.85, 7.6]], 'd']] : LAV === 'frente' ? [['Patio-tendedero', 1, [[9, 3.5, 11.85, 5.8]], 'd']] : []),
+  ['Baño PA', 2, [[1, 3.5, 2.8, ESC2 === 'recta' ? 8.2 : 7.2]], 'c'], [ESC2 === 'recta' ? 'Estar PA' : 'Dorm. 2', 2, [[2.8, 3.5, 5.6, 7.2]], 'c'],
+  ['Dorm. 3', 2, [[5.6, 3.5, 9, 7.2]], 'c'], ['Dorm. 4', 2, [[6.55, 7.2, 9, 11]], 'c'],
+  [BAL === 'escritorio' ? 'Pasillo y balcón-escritorio' : 'Pasillo y balcón', 2, { u: [[1, 7.2, 2, 8.2], [2, 7.2, 3, 7.5], [3, 7.2, 6.55, BAL === 'escritorio' ? 8.7 : 8.2]], abierta: [[1, 7.2, 2, 8.2], [2.1, 7.2, 3.12, 7.5], [3.12, 7.2, 6.55, BAL === 'escritorio' ? 8.7 : 8.2]],
+    balcon: [[1, 7.2, 6.55, 8.2], [1, 8.2, 2.1, 9.25]], recta: [[4.25, 7.2, 6.55, 8.2]] }[ESC2], 'c'],
+  ['Doble altura', 2, [[XL, BAL === 'escritorio' ? 8.7 : 8.2, 6.55, 11]], 'v'], ['Terraza', 2, [[3.1, 11, GX, 14.45]], 'd'],
 ];
 const lab = document.getElementById('labels');
 lab.innerHTML = LB.map(l => `<span>${l[0]}</span>`).join('');
@@ -942,6 +965,7 @@ MATS.forEach((g, gi) => pick(gi, sel[gi] ?? 0));
 { const f = v => v.toFixed(1).replace('.', ',');
   const pb = 56 + 35.2 - 2.16 + (XC - 9) * 3.4 - (PATIO ? 5.46 : 0) + (LAV === 'frente' ? 5.13 : 0) + (SY - 19.8) * 4, pa = 43.76 + (BAL === 'escritorio' ? 1.73 : 0) + ({ u: 0, abierta: 0, balcon: 1.86, recta: -1.32 }[ESC2]), tot = pb + pa;
   const ter = (GX - 3.1) * 3.45;
+  GEO.sup = { pb, pa, tot, ter };
   document.getElementById('sup').innerHTML = `Planta baja ≈ ${f(pb)} m² · alta ≈ ${f(pa)} m² (3 dorm.) · total ≈ ${f(tot)} m²${tot > 140.05 ? ' <b style="color:#ffb46b">(excede 140)</b>' : ''} + galería, terraza ≈ ${Math.round(ter)} m² y cochera`;
   const el = document.getElementById('opc');
   const want = { com: COM, coc: COCr, lav: LAV, pat: PAT, sui: SUI, bal: BALr, esc: ESCr, esc2: ESC2 };
@@ -1001,24 +1025,41 @@ function frame() {
     pos.addScaledVector(fw, f * 2.2 * dt).addScaledVector(rt, s * 2.2 * dt);
     cam.position.copy(pos); cam.rotation.set(pitch, yaw, 0);
   } else ctr.update();
-  R.render(S, cam);
+  R.render(S, camO || cam);
   const W = innerWidth, H = innerHeight;
   LB.forEach((l, i) => {
     const sp = spans[i], show = cut > 0 && (l[3] === 1 ? cut === 2 || true : cut === 1);
     if (!show || (l[3] === 1 && cut === 1 && l[1] < 9.7 && l[2] < 11 && l[2] > 3.4)) { sp.style.display = 'none'; return; }
-    tmp.set(l[1], l[3] === 2 ? S1 + 1.2 : 1.2, -l[2]).project(cam);
+    tmp.set(l[1], l[3] === 2 ? S1 + 1.2 : 1.2, -l[2]).project(camO || cam);
     if (tmp.z > 1) { sp.style.display = 'none'; return; }
     sp.style.display = 'block'; sp.style.left = (tmp.x + 1) / 2 * W + 'px'; sp.style.top = (1 - tmp.y) / 2 * H + 'px';
   });
   requestAnimationFrame(frame);
 }
 go(location.hash.slice(1) || 'inicio');
+// ---------- plano: ?plano=pb|pa → vista ortogonal desde arriba con corte horizontal a 1,2 m del piso, muros cortados en negro ----------
+if (PLANO) {
+  const zc = PLANO === 'pa' ? S1 + 1.2 : 1.2;
+  cut = PLANO === 'pa' ? 1 : 2; applyCut();
+  R.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), zc)];
+  const poche = new THREE.MeshBasicMaterial({ color: '#1d1d1f', side: THREE.DoubleSide }), vid = new THREE.MeshBasicMaterial({ color: '#7fc3e0', side: THREE.DoubleSide }),
+    hoja = new THREE.MeshBasicMaterial({ color: '#b98a5a', side: THREE.DoubleSide }), bb = new THREE.Box3();
+  S.updateMatrixWorld(true);
+  S.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; bb.setFromObject(o); if (!(bb.min.y < zc - 0.01 && bb.max.y > zc + 0.01)) return;
+    const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    o.material = m === M.glass || m === M.rail ? vid : m === M.door || m === M.extDoor ? hoja : o.geometry.type === 'BoxGeometry' ? poche : o.material; });
+  S.traverse(o => { if (o.isInstancedMesh) o.material = poche; });
+  const grid = new THREE.GridHelper(40, 40, '#9aa', '#c5cccc'); grid.position.set(10, (PLANO === 'pa' ? S1 : FL) + 0.012, -10); grid.material.transparent = true; grid.material.opacity = 0.45; S.add(grid);
+  const H = 11.6; camO = new THREE.OrthographicCamera(-H * cam.aspect, H * cam.aspect, H, -H, 0.1, 200);
+  camO.position.set(8.6, 60, -11.2); camO.up.set(0, 0, -1); camO.lookAt(8.6, 0, -11.2); camO.updateProjectionMatrix();
+}
 document.getElementById('load').remove();
 // PWA instalable (solo fuera del visor de Claude, que no permite service workers)
 if (location.protocol === 'https:' && !/claude\.ai|claudeusercontent|claude\.site/.test(location.hostname)) {
   [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'apple-touch-icon.png'], ['icon', 'icon-192.png']].forEach(([r, h]) => { const l = document.createElement('link'); l.rel = r; l.href = h; document.head.appendChild(l); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
 }
+if (QV.has('geo')) { const pre = document.createElement('pre'); pre.id = 'geo'; pre.textContent = JSON.stringify({ ...GEO, rooms: ROOMS, opc: { com: COM, coc: COC, lav: LAV, pat: PAT, sui: SUI, bal: BAL, esc: ESC, esc2: ESC2 }, S1, FL, C1, SY, XC, GX }); document.body.appendChild(pre); }
 if (QV.get('walk')) { const [x, y, a, t, f] = QV.get('walk').split(',').map(Number); walkToggle([x, y, a]); if (f) P.feet = groundAt(P.x, P.z, f); keys.w = 1; const tr = []; for (let i = 0; i < t * 60; i++) { stepWalk(1 / 60); if (i % 60 === 59) tr.push(`${P.x.toFixed(1)},${(-P.z).toFixed(1)},${P.feet.toFixed(2)}`); } keys.w = 0; document.title = 'P ' + tr.join(' '); }
 frame();
 }
