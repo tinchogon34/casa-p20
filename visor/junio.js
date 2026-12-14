@@ -3,7 +3,7 @@ function june(){
  const saved=canopy.visible,finState=fins[0].visible;fins.forEach(o=>o.visible=false);
  canopy.visible=!$('deciduous').checked;
  const rooms=[
- ['Estar',[0,1]],['Comedor',[5,6]],['Suite',[2,7]],['Dormitorio 2',[8]],['Dormitorio 3',[3,9]],['Dormitorio 4',[10,11]]
+ ['Estar',[0,1]],['Comedor',[5,6]],['Suite',[2,7]],['Dormitorio 2',[8]],['Dormitorio 3',[3,9]],['Estudio',[10,11]]
  ];
  const totals=rooms.map(()=>0);
  const active=blockers.filter(({o,b})=>o.visible&&b.max.y>.6);

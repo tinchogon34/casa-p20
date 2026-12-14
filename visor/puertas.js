@@ -18,7 +18,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,M.aber);
  frame(.019,H/2,.038,H);frame(w-.019,H/2,.038,H);frame(w/2,H-.019,w,.038);
  if(!hinge&&!pocket)frame(w/2,.014,w,.028);
- const label=shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===3.1?'Patio de servicio':c===11?'Pasillo privado':c===6.65?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Dormitorio 4':'Vestidor'):
+ const label=shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===3.1?'Patio de servicio':c===11?'Pasillo privado':c===6.65?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
  pocket?(c===9?'Despensa':c===7?'Baño PA':c===5.36?'Toilette':'Baño suite'):
  k==='v'?'Ventana · '+(s>3?'PA':'PB')+' '+(dir==='y'?'este':c<6?'sur':'norte'):
  c===7.6?'Cocina':dir==='y'?'Suite al jardín':s>3?'Terraza':a>9?'Comedor':'Living';

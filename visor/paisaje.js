@@ -3,7 +3,8 @@
 // Se orienta con el norte real (input "north"). No proyecta sombras, no bloquea el recorrido,
 // no intercepta clics y no entra en la exportación a Cycles (queda fuera de modelo.cjs).
 {
-let landscape=localStorage.getItem('p20paisaje')!=='0';
+let landscape=true;
+try{landscape=localStorage.getItem('p20paisaje')!=='0'}catch{/* Visor sin almacenamiento local. */}
 const env=new THREE.Group();env.visible=false;S.add(env);
 const trueNorth=new THREE.Group();env.add(trueNorth);
 const quiet=o=>{o.traverse(c=>{c.raycast=()=>{};c.castShadow=false});return o};
@@ -191,7 +192,7 @@ const syncLand=()=>{landBtn.setAttribute('aria-pressed',landscape);landBtn.class
 // La vista general baja a la altura de la vereda para mostrar la cordillera detrás de la casa.
 const general={maqueta:[views[0][2],views[0][3],views[0][4]],paisaje:[[45.7,6.9,-36],[6.5,3.6,-14],36]};
 const applyGeneral=()=>{[views[0][2],views[0][3],views[0][4]]=general[landscape?'paisaje':'maqueta'];window.p20Paisaje=landscape;if(index===0&&!walking)select(0);else lighting()};
-landBtn.onclick=()=>{landscape=!landscape;localStorage.setItem('p20paisaje',landscape?'1':'0');syncLand();applyGeneral()};
+landBtn.onclick=()=>{landscape=!landscape;try{localStorage.setItem('p20paisaje',landscape?'1':'0')}catch{/* Sólo durante esta visita. */}syncLand();applyGeneral()};
 $('photos').after(landBtn);syncLand();
 applyGeneral();
 }

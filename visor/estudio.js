@@ -25,8 +25,8 @@ const sampleGroups=[
  ['Suite este',17.6,19.8,.15,2.7,5.121,true],
  ['Dormitorio 2 sur',3.2,4.6,3.75,5.75,3.48,false,true],
  ['Dormitorio 3 sur',6.4,8.6,3.9,5.8,3.48,false,true],
- ['Dormitorio 4 norte',6.75,8.8,3.37,5.8,11.021],
- ['Dormitorio 4 este',9.2,10.7,3.65,5.8,9.021,true],
+ ['Estudio norte',6.75,8.8,3.37,5.8,11.021],
+ ['Estudio este',9.2,10.7,3.65,5.8,9.021,true],
  ['Cocina sur',6.8,8.6,1.15,2.25,3.98,false,true]
 ].map(([name,lo,hi,z1,z2,offset,east,south])=>{
  const points=[];

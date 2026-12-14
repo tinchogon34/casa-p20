@@ -3,7 +3,7 @@ bathroom(S1,[5.0,5.81],4.52,1.42,6.564);
 bathroom(FL,[4.65],null,2.65,4.434);
 living();dining();
 // Dormitorios, ropa de cama y apliques
-for(const [x,y,z,w,d,axis] of [[2.75,17.76,.6,1.6,2,0],[3.5,5.95,3.9,1,1.9,0],[7.9,5.25,3.9,1.6,2,1],[8.4,8.06,3.9,1,2,0]]){
+for(const [x,y,z,w,d,axis] of [[2.75,17.76,.6,1.6,2,0],[3.5,5.95,3.9,1,1.9,0],[7.9,5.25,3.9,1.6,2,1]]){
  const place=(a,b,h,W,D,H,mat)=>soft(x+(axis?-b:a),y+(axis?a:b),z+h,axis?D:W,axis?W:D,H,mat,.066);
  place(0,0,.067,w,d,.158,ceramic);
  place(0,.238,.171,w+.036,d-.49,.129,linen);

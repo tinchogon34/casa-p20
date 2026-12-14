@@ -9,7 +9,7 @@ function startTour(i){
  stopInput();
  // Las puertas del trayecto se abren antes de cruzarlas.
  jump(0);
- const names=[['Living'],['Pasillo privado','Vestidor'],['Dormitorio 4','Terraza']][i];
+ const names=[['Living'],['Pasillo privado','Vestidor'],['Estudio','Terraza']][i];
  if(i!==1)commandShade(shades.filter(s=>s.room===(i===0?4:3)&&s.label.endsWith('paso')),0);
  for(const d of doors)if(d.label==='Entrada'||names.includes(d.label))setDoor(d,1);
  tour={route:i,points:tours[i].slice(1),idx:0,pause:0};
@@ -18,12 +18,12 @@ function startTour(i){
 routeSelector.onchange=e=>{const i=e.target.value;e.target.blur();if(i!=='')startTour(+i)};
 $('cancelTour').onclick=finishTour;
 function guideStep(dt){
- const [x,n,angle,wait]=tour.points[tour.idx],vx=x-person.x,vz=-n-person.z,len=Math.hypot(vx,vz);
+ const [x,n,angle,wait,look=-.115]=tour.points[tour.idx],vx=x-person.x,vz=-n-person.z,len=Math.hypot(vx,vz);
  const arrived=len<.006;
  const target=arrived?angle:Math.atan2(-vx,-vz);
  const turn=Math.atan2(Math.sin(target-yaw),Math.cos(target-yaw));
  yaw+=turn*(1-Math.exp(-4.35*dt));
- pitch=THREE.MathUtils.damp(pitch,-.115,4,dt);
+ pitch=THREE.MathUtils.damp(pitch,arrived?look:-.115,4,dt);
  if(Math.abs(turn)>.62)return;
  if(arrived){
   tour.pause+=dt;

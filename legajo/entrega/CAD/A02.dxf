@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461389.4632986113
+2461389.535428241
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461389.4632986113
+2461389.535428241
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-12C
+12D
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{2418C128-F79E-4233-804A-AAFCFA86C31B}
+{908AAB2C-E943-43CB-917C-7F140041AA48}
   9
 $VERSIONGUID
   2
-{DED3B26A-3AD1-4715-A772-F74E521C80D2}
+{47AABF64-9048-4ACA-9296-3085A4FC5905}
   9
 $EXTNAMES
 290
@@ -1373,7 +1373,7 @@ AcDbSymbolTable
   0
 VPORT
   5
-128
+129
 330
 8
 100
@@ -3625,7 +3625,7 @@ ACAD
   0
 APPID
   5
-129
+12A
 330
 3
 100
@@ -3639,7 +3639,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-12A
+12B
 330
 3
 100
@@ -6245,7 +6245,7 @@ AcDbText
  40
 0.1846
   1
-Dorm. 4
+Estudio
  11
 7.290000000000001
  21
@@ -9179,21 +9179,21 @@ AcDbPolyline
  70
 1
  10
-7.9
+8.09
  20
-7.06
+7.32
  10
-8.9
+8.89
  20
-7.06
+7.32
  10
-8.9
+8.89
  20
-9.059999999999999
+9.12
  10
-7.9
+8.09
  20
-9.059999999999999
+9.12
   0
 LWPOLYLINE
   5
@@ -9211,25 +9211,57 @@ AcDbPolyline
  70
 1
  10
-6.05
+7.709999999999999
  20
-8.060000000000002
+7.99
  10
-6.65
+8.19
  20
-8.060000000000002
+7.99
  10
-6.65
+8.19
  20
-9.660000000000002
+8.45
  10
-6.05
+7.709999999999999
  20
-9.660000000000002
+8.45
+  0
+LWPOLYLINE
+  5
+108
+330
+17
+100
+AcDbEntity
+  8
+EQUIPO
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+6.06
+ 20
+8.219999999999999
+ 10
+6.4
+ 20
+8.219999999999999
+ 10
+6.4
+ 20
+9.849999999999998
+ 10
+6.06
+ 20
+9.849999999999998
   0
 LINE
   5
-108
+109
 330
 17
 100
@@ -9253,7 +9285,7 @@ AcDbLine
   0
 LINE
   5
-109
+10A
 330
 17
 100
@@ -9277,7 +9309,7 @@ AcDbLine
   0
 LINE
   5
-10A
+10B
 330
 17
 100
@@ -9301,7 +9333,7 @@ AcDbLine
   0
 TEXT
   5
-10B
+10C
 330
 17
 100
@@ -9331,7 +9363,7 @@ AcDbText
   0
 TEXT
   5
-10C
+10D
 330
 17
 100
@@ -9361,7 +9393,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-10D
+10E
 330
 17
 100
@@ -9393,7 +9425,7 @@ AcDbPolyline
   0
 SOLID
   5
-10E
+10F
 330
 17
 100
@@ -9426,38 +9458,6 @@ AcDbTrace
 -1.45
  33
 0.0
-  0
-LWPOLYLINE
-  5
-10F
-330
-17
-100
-AcDbEntity
-  8
-ROTULO
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-14.2
- 20
--1.6
- 10
-15.2
- 20
--1.6
- 10
-15.2
- 20
--1.45
- 10
-14.2
- 20
--1.45
   0
 LWPOLYLINE
   5
@@ -9475,6 +9475,38 @@ AcDbPolyline
  70
 1
  10
+14.2
+ 20
+-1.6
+ 10
+15.2
+ 20
+-1.6
+ 10
+15.2
+ 20
+-1.45
+ 10
+14.2
+ 20
+-1.45
+  0
+LWPOLYLINE
+  5
+111
+330
+17
+100
+AcDbEntity
+  8
+ROTULO
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
 15.2
  20
 -1.6
@@ -9493,7 +9525,7 @@ AcDbPolyline
   0
 SOLID
   5
-111
+112
 330
 17
 100
@@ -9529,7 +9561,7 @@ AcDbTrace
   0
 LWPOLYLINE
   5
-112
+113
 330
 17
 100
@@ -9561,7 +9593,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-113
+114
 330
 17
 100
@@ -9593,7 +9625,7 @@ AcDbPolyline
   0
 SOLID
   5
-114
+115
 330
 17
 100
@@ -9629,7 +9661,7 @@ AcDbTrace
   0
 TEXT
   5
-115
+116
 330
 17
 100
@@ -9659,7 +9691,7 @@ AcDbText
   0
 TEXT
   5
-116
+117
 330
 17
 100
@@ -9689,7 +9721,7 @@ AcDbText
   0
 TEXT
   5
-117
+118
 330
 17
 100
@@ -9719,7 +9751,7 @@ AcDbText
   0
 LINE
   5
-118
+119
 330
 17
 100
@@ -9743,7 +9775,7 @@ AcDbLine
   0
 TEXT
   5
-119
+11A
 330
 17
 100
@@ -9773,7 +9805,7 @@ AcDbText
   0
 TEXT
   5
-11A
+11B
 330
 17
 100
@@ -9803,7 +9835,7 @@ AcDbText
   0
 TEXT
   5
-11B
+11C
 330
 17
 100
@@ -9833,7 +9865,7 @@ AcDbText
   0
 LINE
   5
-11C
+11D
 330
 17
 100
@@ -9857,7 +9889,7 @@ AcDbLine
   0
 TEXT
   5
-11D
+11E
 330
 17
 100
@@ -9887,36 +9919,6 @@ AcDbText
   0
 TEXT
   5
-11E
-330
-17
-100
-AcDbEntity
-  8
-NOTAS
-100
-AcDbText
- 10
-21.4
- 20
-26.3
- 30
-0.0
- 40
-0.24495
-  1
-Dormitorio 2 con abertura sur. Dormitorio 3 con ventana sur y apoyo este protegido. Dormitorio 4 con puerta vidriada al norte y ventana este. Los
- 11
-21.4
- 21
-26.3
- 31
-0.0
-100
-AcDbText
-  0
-TEXT
-  5
 11F
 330
 17
@@ -9929,13 +9931,43 @@ AcDbText
  10
 21.4
  20
+26.3
+ 30
+0.0
+ 40
+0.24495
+  1
+Dormitorio 2 con abertura sur. Dormitorio 3 con ventana sur y apoyo este protegido. Estudio con puerta vidriada al norte y ventana este. Los paños
+ 11
+21.4
+ 21
+26.3
+ 31
+0.0
+100
+AcDbText
+  0
+TEXT
+  5
+120
+330
+17
+100
+AcDbEntity
+  8
+NOTAS
+100
+AcDbText
+ 10
+21.4
+ 20
 25.7
  30
 0.0
  40
 0.24495
   1
-paños del oeste en retiro angosto se mantienen fijos y opacos. Evitar vistas a vecinos.
+del oeste en retiro angosto se mantienen fijos y opacos. Evitar vistas a vecinos.
  11
 21.4
  21
@@ -9947,7 +9979,7 @@ AcDbText
   0
 LINE
   5
-120
+121
 330
 17
 100
@@ -9971,7 +10003,7 @@ AcDbLine
   0
 TEXT
   5
-121
+122
 330
 17
 100
@@ -10001,7 +10033,7 @@ AcDbText
   0
 TEXT
   5
-122
+123
 330
 17
 100
@@ -10031,7 +10063,7 @@ AcDbText
   0
 TEXT
   5
-123
+124
 330
 17
 100
@@ -10061,7 +10093,7 @@ AcDbText
   0
 LINE
   5
-124
+125
 330
 17
 100
@@ -10085,7 +10117,7 @@ AcDbLine
   0
 TEXT
   5
-125
+126
 330
 17
 100
@@ -10115,7 +10147,7 @@ AcDbText
   0
 TEXT
   5
-126
+127
 330
 17
 100
@@ -10133,7 +10165,7 @@ AcDbText
  40
 0.24495
   1
-R2 seccional de planta, R5 paso vertical. No invadir ancho del paso. Validar desagüe del baño alto sin cortar vigas. Climatización por dormitorio
+R2 seccional de planta, R5 paso vertical. No invadir ancho del paso. Validar desagüe del baño alto sin cortar vigas. Climatización por ambiente
  11
 21.4
  21
@@ -10145,7 +10177,7 @@ AcDbText
   0
 TEXT
   5
-127
+128
 330
 17
 100
@@ -11263,7 +11295,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-12B
+12C
   0
 DICTIONARYVAR
   5
@@ -11275,7 +11307,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T11:07:09.959048+00:00
+1.4.5 @ 2026-12-14T12:51:01.359017+00:00
   0
 VISUALSTYLE
   5
@@ -11979,7 +12011,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-12B
+12C
 330
 2D
 100
@@ -11987,7 +12019,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-14T11:07:09.978797+00:00
+1.4.5 @ 2026-12-14T12:51:01.380472+00:00
   0
 ENDSEC
   0

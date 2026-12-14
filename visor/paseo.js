@@ -123,7 +123,7 @@ function jump(id){
    if(ground!==null){Object.assign(person,{x:x+dx,y:ground,z:-n});break}
   }
  }else Object.assign(person,{x,y:level,z:-n});
- yaw=angle;pitch=-.075;$('dest').value=id;pose();
+ yaw=angle;pitch=stops[id][5]??-.075;$('dest').value=id;pose();
 }
 stops.forEach(([name],i)=>$('dest').add(new Option(name,i)));
 $('dest').onchange=e=>{jump(+e.target.value);e.target.blur()};

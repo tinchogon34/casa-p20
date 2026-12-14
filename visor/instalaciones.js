@@ -86,7 +86,12 @@ function bedroom(name,bed1,bed2,desk,tv,extra,air,light,blind){
 }
 bedroom('Dormitorio 2',[3.21,4.46],[4.23,4.69],[5.6,5.51],[5.58,6.36],[3.19,6.22],[3.84,6.49],[4.51,5.5],[4.55,3.76]);
 bedroom('Dormitorio 3',[8.62,4.03],[8.62,6.13],[6.88,3.83],[6.08,5.41],[7.35,6.42],[7.79,6.48],[7.51,5.24],[8.66,5.45]);
-bedroom('Dormitorio 4',[7.49,7.02],[8.71,6.99],[6.25,9.83],[6.24,10.69],[8.72,9.43],[7.74,6.80],[7.32,8.96],[8.5,10.72]);
+room(2,'Estudio',{
+ T:[[8.7,7.49,'Computadora y reserva para UPS ventilada'],[8.7,8.08,'Monitor y base de conexión'],[8.7,8.7,'Lámpara y cargadores sobre escritorio'],[6.24,8.56,'Impresora en mueble de archivo'],[6.24,9.63,'Reserva y limpieza']],
+ A:[[7.74,6.80,'Unidad interior independiente, evitar chorro sobre el puesto']],
+ L:[[7.74,9.04,'Iluminación general regulable y apoyo de tarea en escritorio']],
+ D:[[8.33,8.4,'Dos RJ45 al puesto, canal separado de potencia'],[6.24,9.08,'RJ45 para impresora de red'],[8.5,10.72,'Cortinas, contacto de ventana y mando manual']]
+});
 room(2,'Terraza',{T:[[9.37,11.54,'Toma estanca de apoyo en soporte a definir'],[5.28,11.26,'Iluminación auxiliar']],L:[[7.64,12.81,'Balizas de terraza y mando en acceso']],D:[[8.66,11.24,'Sensor de puerta y previsión de red exterior']]});
 room(3,'Cubierta',{
  R:[[4.79,9.07,'Área fotovoltaica futura, sin paneles instalados'],[8.39,5.73,'Acceso a mantenimiento y recorrido libre'],[6.09,6.51,'Montantes separados de potencia, datos y refrigeración']],
@@ -219,7 +224,7 @@ needs.push(...[
 const roofText=`<h2>Cubierta e instalaciones</h2>
 <p>Conservaría la terraza para uso diario. Sobre la planta alta reservaría una sola superficie de trabajo, con pendientes ocultas, paso de mantenimiento y dos sectores independientes. El volumen blanco del frente se resuelve como parapeto en el estudio. Evitaría dividir toda la cubierta en terrazas pequeñas.</p>
 <h3>Climatización</h3>
-<p>Prever cinco zonas interiores independientes para suite, tres dormitorios y estar-comedor. En el techo se ensayan tres posiciones de condensadoras para comparar multisplit y equipos independientes. La cantidad final depende de cargas, simultaneidad, largos, desniveles y fichas de equipos. La previsión de cinco zonas no garantiza que alcancen tres unidades exteriores.</p>
+<p>Prever cinco zonas interiores independientes para suite, dos dormitorios, estudio y estar-comedor. En el techo se ensayan tres posiciones de condensadoras para comparar multisplit y equipos independientes. La cantidad final depende de cargas, simultaneidad, largos, desniveles y fichas de equipos. La previsión de cinco zonas no garantiza que alcancen tres unidades exteriores.</p>
 <p>R02 §3.18 exige equipos sobre techo, invisibles desde el exterior, conexiones y desagües embutidos, mínimo 1,50 m a ejes divisorios y 40 dB máximos en la medianera más próxima a 1,20 m del piso. Presentar plano electromecánico, cálculo de ruido, pantallas con ventilación libre y soportes antivibratorios. Comprobar vistas de vecinos, evitar recirculación y evaluar vibración sobre dormitorios. Reservar registros y drenajes de condensados desde ahora.</p>
 <h3>Solar fotovoltaica futura</h3>
 <p>El contorno azul reserva unos 6 × 3 m hacia el fondo. La estructura, pesos, anclajes frente al Zonda, granizo, sismo, sombras de parapetos y separación entre filas deben calcularse antes de ejecutar. Estudiar orientación norte real, baja inclinación oculta y acceso para limpieza. La pendiente de desagüe del techo no determina la inclinación de los paneles.</p>
@@ -259,7 +264,7 @@ function technicalPlan(level,filter='*'){
  }
  const size=level===1?.25:.207;
  const used=[];
- const labels=level===1?[[2.78,19.56,'Suite'],[4.6,9.96,'Estar'],[8.87,8.21,'Comedor'],[11.39,6.58,'Cochera'],[6.46,12.86,'Galería'],[10.43,23.1,'Pileta'],[3.46,24,'Jardín'],[7.3,7.24,'Cocina']]:level===2?[[3.84,5.8,'Dorm. 2'],[7.5,4.7,'Dorm. 3'],[7.68,9.6,'Dorm. 4'],[6.54,13.8,'Terraza'],[1.97,5.91,'Baño']]:[[5,8.15,'Reserva FV'],[4.6,5.51,'Equipos']];
+ const labels=level===1?[[2.78,19.56,'Suite'],[4.6,9.96,'Estar'],[8.87,8.21,'Comedor'],[11.39,6.58,'Cochera'],[6.46,12.86,'Galería'],[10.43,23.1,'Pileta'],[3.46,24,'Jardín'],[7.3,7.24,'Cocina']]:level===2?[[3.84,5.8,'Dorm. 2'],[7.5,4.7,'Dorm. 3'],[7.68,9.6,'Estudio'],[6.54,13.8,'Terraza'],[1.97,5.91,'Baño']]:[[5,8.15,'Reserva FV'],[4.6,5.51,'Equipos']];
  for(const [x,y,title] of labels)out+='<text x="'+x+'" y="'+(-y)+'" font-size=".254" text-anchor="middle" fill="#576359">'+title+'</text>';
 
  for(const p of needs.filter(p=>p.level===level&&(filter==='*'||filter===p.kind))){
