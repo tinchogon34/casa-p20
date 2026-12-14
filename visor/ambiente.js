@@ -5,7 +5,7 @@ function surface(name,materials,size,scale){
   t.anisotropy=Math.min(4,R.capabilities.getMaxAnisotropy());
   for(const [m,color,exposure] of materials){
    m.color.set(color).multiplyScalar(exposure);m.map=t;
-   if(name.startsWith('wood'))m.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb=mix(vec3(1.23,1.,.79)*dot(diffuseColor.rgb,vec3(.30,.58,.12)),diffuseColor.rgb,.26);')};
+   if(name.startsWith('wood')){const prev=m.onBeforeCompile,key=m.customProgramCacheKey();m.onBeforeCompile=function(shader,renderer){prev.call(this,shader,renderer);shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb=mix(vec3(1.23,1.,.79)*dot(diffuseColor.rgb,vec3(.30,.58,.12)),diffuseColor.rgb,.26);')};m.customProgramCacheKey=()=>key+'-wood'}
    if(scale){m.bumpMap=t;m.bumpScale=scale}
    m.needsUpdate=true;
   }
