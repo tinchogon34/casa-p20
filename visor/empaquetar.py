@@ -17,6 +17,9 @@ def script(m):
             path='descargas/'+name
             js=js.replace(path,'data:'+mime+';base64,'+base64.b64encode((root/path).read_bytes()).decode())
     if src=='escena.js':
+        for name,mime in [('P20-Andes.pdf','application/pdf'),('P20-Andes.kml','application/vnd.google-earth.kml+xml'),('horizonte.csv','text/csv')]:
+            path='descargas/'+name
+            js=js.replace(path,'data:'+mime+';base64,'+base64.b64encode((root/path).read_bytes()).decode())
         js=js.replace("'materiales/'+name+'.jpg'",'('+str(textures)+')[name]')
         js=js.replace("'renders/'+file+'.jpg'",'('+str(photos)+')[file]')
         js='const thumbnails='+str(images)+';\n'+js.replace('vistas/\'+i+\'.webp',"'+thumbnails[i]+'")

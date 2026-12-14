@@ -1148,7 +1148,8 @@ const stops=[
  ['Estudio',6.72,9.96,S1,-2.40,-.32],['Terraza',7.38,11.79,S1,-1.52],['Cochera',10.65,1.35,0,0],
  ['Toilette',2.24,4.94,0,2.1],['Baño suite',2.18,14.55,0,.48],
  ['Baño PA',2.36,6.4,S1,2.9],['Lavandería',4.42,12.78,0,2.02],
- ['Vestidor',4.24,15.75,0,1.86],['Patio de servicio',1.92,12.2,0,-.6]
+ ['Vestidor',4.24,15.75,0,1.86],['Patio de servicio',1.92,12.2,0,-.6],
+ ['Mirador Andes',3.75,13.3,S1,103.5*Math.PI/180,.035]
 ];
 
 const blockers=[];
@@ -1266,6 +1267,7 @@ function draw(){
  if(dirty)return;dirty=true;
  requestAnimationFrame(()=>{
  dirty=false;
+ window.p20Horizonte?.();
  R.render(S,cam);
  if(trazado){
   const saved=R.clippingPlanes,auto=R.autoClear;
@@ -1943,7 +1945,7 @@ function stopInput(){
 addEventListener('blur',stopInput);
 addEventListener('keydown',e=>{
  if(gallery.open&&e.key.startsWith('Arrow'))showPhoto(photo+(e.key==='ArrowLeft'?-1:1));
- if(!walking||remote.open||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!walking||remote.open||$('doc').open||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Escape')return $('leave').click();
  if((e.target===$('dest')||e.target.type==='range')&&e.key.startsWith('Arrow'))return;
  if(!e.repeat&&e.code==='KeyE')$('use').click();
@@ -2026,8 +2028,8 @@ function june(){
 }
 $('june').onclick=june;
 
-// PAISAJE · Entorno ilustrativo de Maipú, Mendoza: cordillera nevada al oeste, llanura con
-// álamos y arboledas, la calle del frente con alumbrado y un bulevar de palmeras al sur.
+// PAISAJE · Perfil de terreno de Maipú, Mendoza, con ambientación ilustrativa, llanura con
+// álamos y arboledas, la calle del frente con alumbrado y la circulación 4 al norte.
 // Se orienta con el norte real (input "north"). No proyecta sombras, no bloquea el recorrido,
 // no intercepta clics y no entra en la exportación a Cycles (queda fuera de modelo.cjs).
 {
@@ -2036,20 +2038,7 @@ try{landscape=localStorage.getItem('p20paisaje')!=='0'}catch{/* Visor sin almace
 const env=new THREE.Group();env.visible=false;S.add(env);
 const trueNorth=new THREE.Group();env.add(trueNorth);
 const quiet=o=>{o.traverse(c=>{c.raycast=()=>{};c.castShadow=false});return o};
-const hash2=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
-const vnoise=(x,y)=>{
- const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,U=u*u*(3-2*u),V=v*v*(3-2*v);
- const a=hash2(i,j),b=hash2(i+1,j),c=hash2(i,j+1),d=hash2(i+1,j+1);
- return a+(b-a)*U+(c-a)*V+(a-b-c+d)*U*V;
-};
-const ridged=(x,y,oct)=>{
- let s=0,amp=.55,f=1,w=1;
- for(let k=0;k<oct;k++){let n=1-Math.abs(vnoise(x*f+k*17.3,y*f-k*9.1)*2-1);n*=n*w;w=Math.min(1,n*1.8);s+=n*amp;amp*=.5;f*=2.13}
- return s;
-};
 let pseed=11;const rnd=(a=0,b=1)=>{pseed=(pseed*16807)%2147483647;return a+(b-a)*(pseed-1)/2147483646};
-const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
-
 // Cielo: degradé del horizonte al cenit con halo alrededor del sol.
 const skyU={skyColor:{value:new THREE.Color()},sunColor:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3(0,1,0)},day:{value:1}};
 const skyDome=new THREE.Mesh(new THREE.SphereGeometry(4200,48,24),new THREE.ShaderMaterial({
@@ -2067,47 +2056,50 @@ const skyDome=new THREE.Mesh(new THREE.SphereGeometry(4200,48,24),new THREE.Shad
  }`}));
 skyDome.renderOrder=-2;env.add(quiet(skyDome));
 
-// Cordillera: relieve en anillo entre 2,1 y 3,4 km (escala comprimida), más alta al oeste-suroeste
-// (Cordón del Plata), con precordillera delante, nieve por altura y pendiente, y bruma por distancia.
-{
- const A0=170*D,A1=372*D,NA=460,R0=2050,R1=3450,NR=52,pos=[],idx=[];
- for(let i=0;i<=NA;i++){
-  const a=A0+(A1-A0)*i/NA,deg=a/D,sx=Math.sin(a),sz=-Math.cos(a);
-  const k=Math.max(0,Math.cos(a-262*D)),fade=smooth(170,196,deg)*(1-smooth(346,372,deg));
-  const amp=(118+92*Math.pow(k,1.4))*fade,front=(42+22*k)*fade;
-  const rm=3000+130*Math.sin(a*3.1),rf=2330+70*Math.sin(a*5.3+1);
-  for(let j=0;j<=NR;j++){
-   const r=R0+(R1-R0)*j/NR,u=a*2900/420,v=r/420;
-   const main=amp*Math.exp(-(((r-rm)/390)**2))*(.3+.95*ridged(u,v,5));
-   const fr=front*Math.exp(-(((r-rf)/170)**2))*(.35+.85*ridged(u*1.8+9,v*1.8,4));
-   pos.push(sx*r,Math.max(main,fr)-8,sz*r);
-   if(i&&j)idx.push((i-1)*(NR+1)+j-1,i*(NR+1)+j-1,(i-1)*(NR+1)+j,(i-1)*(NR+1)+j,i*(NR+1)+j-1,i*(NR+1)+j);
+// Seis bandas de distancia. La escala radial se comprime pero el ángulo de cada cresta se conserva.
+// El shader estiliza litología, nieve y bruma, no modifica la silueta.
+const HP=horizonteP20;
+HP.profile.forEach((band,b)=>{
+ const pos=[],idx=[],attrs=[],r=2560+260*b;
+ for(let i=0;i<=band.length;i++){
+  const [alt,km,h]=band[i%band.length],a=i*HP.step*D;
+  const y=r*Math.tan(alt*.001*D);
+  for(const y0 of [-85,y]){
+   pos.push(r*Math.sin(a),y0,-r*Math.cos(a));
+   attrs.push(h,km*.1,y-y0);
   }
+  if(i){const j=i*2;idx.push(j-2,j-1,j,j,j-1,j+1)}
  }
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
- const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:skyU,fog:false,
-  vertexShader:'varying vec3 vW,vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}',
-  fragmentShader:`uniform vec3 skyColor,sunColor,sunDir;uniform float day;varying vec3 vW,vN;
-  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute('crest',new THREE.Float32BufferAttribute(attrs,3));g.setIndex(idx);
+ const mat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:skyU,fog:false,
+  vertexShader:`attribute vec3 crest;varying vec3 vP,vC;
+  void main(){vC=crest;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform vec3 skyColor,sunColor,sunDir;uniform float day;varying vec3 vP,vC;
+  float hash(vec2 p){return fract(sin(dot(p,vec2(107.7,317.1)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
   void main(){
-   vec3 nn=normalize(vN);float d=length(vW.xz-cameraPosition.xz);
-   float line=112.+22.*n(vW.xz*.011)+10.*n(vW.xz*.047)-12.*nn.y;
-   float snow=smoothstep(line-5.,line+12.,vW.y)*smoothstep(.28,.62,nn.y+.18*n(vW.xz*.09));
-   vec3 rock=mix(vec3(.075,.07,.07),vec3(.16,.13,.1),n(vW.xz*.025))*mix(.8,1.15,n(vW.xz*.2));
-   vec3 base=mix(rock,vec3(.9,.92,.97),snow);
-   float lit=max(dot(nn,sunDir),0.);
-   vec3 col=base*(sunColor*lit*1.7+skyColor*(.5+.25*nn.y)+.015);
-   float haze=(1.-exp(-d/2300.))*mix(1.,.8,smoothstep(50.,190.,vW.y));
-   haze=max(haze,1.-smoothstep(0.,35.,vW.y));
-   col=mix(col,skyColor*mix(.95,1.06,day),haze);
-   gl_FragColor=vec4(col,1.);
-   #include <tonemapping_fragment>
-   #include <encodings_fragment>
-  }`}));
- m.renderOrder=-1;trueNorth.add(quiet(m));
-}
-
+   float x=atan(vP.x,-vP.z)*3200.,y=vP.y;
+   vec2 p=vec2(x+y*.37,y*.76);
+   float slope=n(p*.03)*.54+n(p*.08)*.26+n(p*.19)*.14+n(p*.5)*.06;
+   float rock=.72+.46*slope;
+   float snow=smoothstep(3760.,4550.,vC.x-vC.z*19.+(slope-.57)*3400.);
+   vec3 color=mix(vec3(.28,.285,.35)*rock,vec3(.94,.96,1.)*(.6+.6*slope),snow);
+   float haze=clamp(.14+vC.y*.0035+(.32-.32*smoothstep(0.,85.,y)),.15,.76);
+   vec3 lit=color*(.22+.78*day)*(.59+.52*clamp(sunDir.y,0.,1.));
+   vec3 col=mix(lit,skyColor,haze);
+   gl_FragColor=vec4(mix(skyColor,col,smoothstep(-3.,12.,y)),1.);
+  }`});
+ const mesh=new THREE.Mesh(g,mat);mesh.renderOrder=-1;trueNorth.add(quiet(mesh));
+});
+window.p20Horizonte=()=>{
+ trueNorth.position.copy(cam.position);
+ // Se conserva el ángulo aparente al mover la cámara.
+ if(walking){
+  const az=(rotation-(yaw/D)%360+720)%360;
+  $('viewAndes').textContent='Andes · '+(Math.round(az)%360)+'°';
+ }
+};
 // Suelo: tierra del barrio en obra con manchones de pasto. Se funde con la niebla en el horizonte.
 const dirt=ctex(512,512,(c,w,h)=>{
  c.fillStyle='#8c7e68';c.fillRect(0,0,w,h);
@@ -2127,24 +2119,30 @@ const slab=(x0,y0,x1,y1,z0,z1,m)=>{
  const o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,z1-z0,y1-y0),m);
  o.position.set((x0+x1)/2,(z0+z1)/2,-(y0+y1)/2);o.receiveShadow=true;env.add(quiet(o));
 };
-const L=1400;
+// Cruce con circulación 11, a unos 40 m al oeste del lindero. Ejes locales aproximados.
+const L=550;
+slab(-48,-100,-39,295,-.03,.01,asphalt);
+slab(-L,65,L,73,-.03,.005,asphalt);
+slab(-L,-84,L,-76,-.03,.005,asphalt);
 slab(-L,-11.4,L,-4.15,-.03,.005,asphalt);
 slab(-L,-4.15,9.1,-4,-.03,.13,curbM);slab(14.1,-4.15,L,-4,-.03,.13,curbM);slab(9.1,-4.15,14.1,-4,-.03,.03,curbM);
 slab(-L,-11.55,L,-11.4,-.03,.13,curbM);slab(-L,-13.4,L,-11.55,-.03,.1,concrete);
 for(const [a,b] of [[-L,0],[17.21,L]]){slab(a,-2,b,0,-.03,.035,concrete);slab(a,-4,b,-2,-.03,.02,verge)}
-// Bulevar al sur: dos manos, cantero central con vereda y palmeras.
-slab(-L,-55,L,-48,-.03,.005,asphalt);slab(-L,-68,L,-61,-.03,.005,asphalt);
-slab(-L,-61,L,-55,-.03,.1,verge);slab(-L,-58.9,L,-57.1,-.03,.11,concrete);
-for(const y of [-48,-55,-61,-68])slab(-L,y-.15,L,y+.15,-.03,.13,curbM);
+// Circulación 4 al norte. Entre la calle frente al P20 y la avenida hay otra manzana.
+// El ancho, la arboleda y los acabados se representan de manera esquemática.
+slab(-L,132,L,139,-.03,.005,asphalt);slab(-L,145,L,152,-.03,.005,asphalt);
+slab(-L,139,L,145,-.03,.1,verge);slab(-L,141.1,L,142.9,-.03,.11,concrete);
+for(const y of [132,139,145,152])slab(-L,y-.15,L,y+.15,-.03,.13,curbM);
 
+const ambientObjects=new THREE.Group();env.add(ambientObjects);
 const instanced=(geo,mat,list,color)=>{
  const m=new THREE.InstancedMesh(geo,mat,list.length),o=new THREE.Object3D();o.rotation.order='YXZ';
  list.forEach((t,i)=>{o.position.set(t.x,t.y??0,t.z);o.rotation.set(t.rx??0,t.ry??0,t.rz??0);o.scale.set(t.sx??1,t.sy??1,t.sz??t.sx??1);o.updateMatrix();m.setMatrixAt(i,o.matrix);if(color)m.setColorAt(i,new THREE.Color(color(t,i)))});
- env.add(quiet(m));return m;
+ ambientObjects.add(quiet(m));return m;
 };
 // Columnas de alumbrado negras con brazo, como las del barrio.
 const lamps=[];
-for(let x=-298.5;x<=300;x+=30)lamps.push({x,z:12.1,ry:0},{x:x+15,z:58,ry:Math.PI});
+for(let x=-298.5;x<=300;x+=30)lamps.push({x,z:12.1,ry:0},{x:x+15,z:-142,ry:Math.PI});
 const pole=std('#222426',{metalness:.5,roughness:.45});
 const lampHead=new THREE.MeshStandardMaterial({color:'#2a2c2e',emissive:'#ffd9a0',emissiveIntensity:0,roughness:.5});
 instanced(new THREE.CylinderGeometry(.055,.075,7.2,8).translate(0,3.6,0),pole,lamps);
@@ -2162,7 +2160,7 @@ const frondGeo=new THREE.PlaneGeometry(1.1,3.4,1,8);
 const frondM=new THREE.MeshStandardMaterial({color:'#6f8a45',alphaMap:frondTex,alphaTest:.45,side:THREE.DoubleSide,roughness:.85});
 const palms=[],fronds=[];
 for(let x=-404;x<=404;x+=9.2){
- const h=rnd(5.2,7.4),z=58+rnd(-.25,.25),lean=rnd(-.06,.06);
+ const h=rnd(5.2,7.4),z=-142+rnd(-.25,.25),lean=rnd(-.06,.06);
  palms.push({x,z,sy:h,rz:lean,sx:rnd(.9,1.15)});
  const n=13;for(let k=0;k<n;k++)fronds.push({x:x-Math.sin(lean)*h,y:h,z,ry:k/n*6.283+rnd(0,.4),rx:rnd(-.5,.35),sx:rnd(.85,1.1)});
 }
@@ -2173,10 +2171,10 @@ instanced(frondGeo,frondM,fronds,()=>['#6f8a45','#7c9150','#5f7c3c','#8d8f4f'][r
 
 // Álamos en hileras (cortinas rompevientos) y arboledas en la llanura; algunas casas del barrio.
 const poplars=[],crowns=[],trunks=[],houses=[],roofs=[];
-// Se despeja el oeste cercano para no tapar la cordillera desde el lote.
+// Arboledas sintéticas, desactivables al consultar una visual.
 const clear=(x,z)=>{
- const d=Math.hypot(x-8,z+14),az=(Math.atan2(x-8,-(z+14))/D+13+720)%360;
- return d>140&&Math.abs(z-58)>14&&Math.abs(z-8)>12&&!(az>195&&az<335&&d<750);
+ const d=Math.hypot(x-8,z+14);
+ return d>140&&Math.abs(x+43)>8&&Math.abs(z+69)>8&&Math.abs(z-80)>8&&Math.abs(z+142)>14&&Math.abs(z-8)>12;
 };
 for(let r=0;r<70;r++){
  const d=rnd(170,2100),a=rnd(0,6.283),len=rnd(60,340),dir=rnd(0,1)<.5?0:Math.PI/2,step=d<600?4.2:6;
@@ -2193,7 +2191,7 @@ for(let i=0;i<900;i++){
 }
 for(let i=0;i<26;i++){
  const d=rnd(70,520),a=rnd(0,6.283),x=Math.sin(a)*d+8,z=-Math.cos(a)*d-14;
- if(Math.hypot(x-8,z+14)<60||Math.abs(z-58)<16||Math.abs(z-8)<14)continue;
+ if(Math.abs(x+43)<16||Math.abs(z+69)<13||Math.abs(z-80)<13||Math.hypot(x-8,z+14)<60||Math.abs(z+142)<16||Math.abs(z-8)<14)continue;
  const w=rnd(9,15),dpt=rnd(8,12),h=rnd(0,1)<.6?rnd(5.6,6.6):rnd(3,3.6),ry=rnd(-.08,.08);
  houses.push({x,z,y:h/2,sx:w,sy:h,sz:dpt,ry});roofs.push({x,z,y:h+.12,sx:w+.5,sy:.24,sz:dpt+.5,ry});
 }
@@ -2223,6 +2221,75 @@ const applyGeneral=()=>{[views[0][2],views[0][3],views[0][4]]=general[landscape?
 landBtn.onclick=()=>{landscape=!landscape;try{localStorage.setItem('p20paisaje',landscape?'1':'0')}catch{/* Sólo durante esta visita. */}syncLand();applyGeneral()};
 $('photos').after(landBtn);syncLand();
 applyGeneral();
+// Se inserta en paisaje.js con las visuales muestreadas a 13°.
+const sites=[{"name":"Terraza","x":7.38,"n":11.79,"floor":3.400000000372529,"spans":[[154,159],[277,348]],"occluder":["piedra",3.95]},{"name":"Mirador","x":3.75,"n":13.3,"floor":3.400000000372529,"spans":[[244,358.5]],"occluder":null},{"name":"Terraza centro","x":6.7,"n":13.65,"floor":3.400000000372529,"spans":[[156.5,160],[162,164],[259,347.5]],"occluder":null},{"name":"Terraza este","x":11.8,"n":13.8,"floor":3.400000000372529,"spans":[[154,207.5],[269,332.5],[346.5,358.5]],"occluder":null},{"name":"Estudio","x":6.72,"n":9.96,"floor":3.350000001490116,"spans":[],"occluder":["int",0.69]},{"name":"Galería","x":7.36,"n":12,"floor":0.15000000298023225,"spans":[[186.5,188],[189.5,190],[191,196.5]],"occluder":["rev",2.31]},{"name":"Jardín","x":7.34,"n":26.8,"floor":0.029999999664723873,"spans":[[180.5,180.5],[190.5,191.5],[192.5,194],[238.5,239],[245.5,247],[254.5,255.5],[256.5,256.5],[258,259.5],[261,269.5],[271.5,273],[294,295],[297.5,298.5],[300,303],[304.5,309.5],[311.5,311.5]],"occluder":null},{"name":"Pileta norte","x":11,"n":25.8,"floor":0.07999999910593034,"spans":[[170.5,170.5],[171.5,171.5],[172.5,182.5],[191,192],[202,202.5],[203.5,203.5],[210.5,210.5],[254,277],[299.5,317.5],[319.5,320]],"occluder":null},{"name":"Pileta sur","x":10,"n":19.7,"floor":0.05000000037252903,"spans":[[201.5,203],[289,318],[334.5,336.5],[338,338]],"occluder":["int",9.06]},{"name":"Frente","x":3.81,"n":3.3,"floor":0.05000000037252903,"spans":[[154,277.5]],"occluder":null}];
+let site=1,bearing=269.5,nearHeight=0,nearDistance=12;
+const skyline=HP.profile[0].map((_,i)=>HP.profile.reduce((a,b)=>b[i][0]>a[0]?b[i]:a,HP.profile[0][i]));
+function andes(){
+ stopInput();pause();
+ openDoc(`<h2>Vista a los Andes</h2>
+ <p>El Cordón del Plata queda casi al oeste. Probá la punta oeste de la terraza y después la salida del estudio. El muro cambia lo que se alcanza a ver.</p>
+ <div id="hzn"><label>Lugar de observación<select id="eyeSite"></select></label>
+ <svg id="skyChart" viewBox="0 0 480 154" aria-label="Altura del relieve entre el sudeste y el norte"></svg>
+ <div class="hzlegend">Verde · cresta despejada en el modelo &nbsp; / &nbsp; Gris · fuera de vista o muy baja</div>
+ <div class="row"><label for="azSlider">Rumbo desde el norte</label><b id="azRead"></b></div>
+ <input id="azSlider" type="range" min="0" max="359.75" step=".25">
+ <div id="hzDirs">${['N','NE','E','SE','S','SO','O','NO'].map((s,i)=>'<button data-az="'+(i*45)+'">'+s+'</button>').join('')}</div>
+ <p id="skyReading"></p>
+ <button id="lookHere">Mirar desde acá en 3D</button>
+ <label class="check"><input type="checkbox" id="ambientView">Mostrar entorno ilustrativo. Desmarcá para aislar el relieve.</label>
+ <details><summary>Probar un obstáculo vecino</summary>
+ <p>Ensayo puntual a igual cota de terreno. No agrega una obra al modelo.</p>
+ <label>Altura desde el terreno <b id="hzHeight"></b><input type="range" id="nearHeight" min="0" max="15" step=".1"></label>
+ <label>Distancia horizontal <b id="hzDistance"></b><input type="range" id="nearDistance" min="2" max="100"></label>
+ <p id="hzLimit"></p></details></div>
+ <p><a download="P20-Andes.pdf" href="descargas/P20-Andes.pdf">Informe PDF</a> · <a download="P20-Andes.kml" href="descargas/P20-Andes.kml">Google Earth KML</a> · <a download="horizonte.csv" href="descargas/horizonte.csv">Perfil CSV</a></p>
+ <h3>Cómo se estimó</h3>
+ <p>Ubicación aproximada de P20 entre P21 y P19, frente a circulación 6. Se cotejaron la planimetría del barrio y la imagen satelital de Esri. La cota regional estimada es ${HP.base} m. <a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&map_action=map&center=${HP.lat},${HP.lon}&zoom=18&basemap=satellite">Ver sector en satélite ↗</a></p>
+ <p>Perfil cada 0,25° hasta 140 km con <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">AWS Terrain Tiles</a> y curvatura terrestre. Gráfico con altura ampliada. El paisaje 3D respeta el ángulo aparente. La nieve y la atmósfera son ilustrativas.</p>
+ <p>Ensayo estático de visuales cada 0,5° desde 1,58 m sobre el piso. Incluye la casa, los cercos y la vegetación del proyecto. No incluye edificios vecinos, árboles externos ni condiciones meteorológicas. Verificar con mensura y fotos desde la altura de terraza. El perfil no modifica el cálculo solar.</p>`);
+ sites.forEach((s,i)=>$('eyeSite').add(new Option(['Terraza · puerta del estudio','Terraza · punta oeste','Terraza · centro','Terraza · extremo este','Estudio · interior','Galería','Jardín','Pileta · borde norte','Pileta · borde sur','Frente'][i],i)));
+ $('eyeSite').value=site;$('azSlider').value=bearing;
+ $('ambientView').checked=ambientObjects.visible;
+ $('nearHeight').value=nearHeight;$('nearDistance').value=nearDistance;
+ function refreshSky(){
+  site=+$('eyeSite').value;bearing=+$('azSlider').value;
+  const s=sites[site],eye=s.floor+1.58,ok=rotation===13;
+  nearHeight=+$('nearHeight').value;nearDistance=+$('nearDistance').value;
+  const seen=a=>ok&&s.spans.some(([l,h])=>a>=l-.249&&a<=h+.249);
+  const [m,k]=skyline[Math.round(bearing*4)%1440],angle=m/1000,limit=eye+Math.tan(angle*D)*nearDistance;
+  const blocked=a=>nearHeight>eye+Math.tan(skyline[Math.round(a*4)%1440][0]*.001*D)*nearDistance;
+  $('azRead').textContent=bearing.toLocaleString('es-AR')+'°';
+  $('hzHeight').textContent=nearHeight.toFixed(1)+' m';$('hzDistance').textContent=nearDistance+' m';
+  $('hzLimit').textContent='A '+nearDistance+' m, la visual pasa a '+limit.toFixed(2)+' m sobre el terreno. '+(nearHeight>=limit?'El obstáculo taparía la cresta.':'Quedaría margen por encima del obstáculo.');
+  const status=!ok?'La prueba de obstáculos del lote sólo vale con el eje a 13°.':angle<.5?'Relieve bajo o llano en esta dirección.':!seen(bearing)?'La casa o el jardín obstruyen esta visual.':blocked(bearing)?'El obstáculo de ensayo taparía la cresta.':'Cresta despejada en el modelo.';
+  $('skyReading').innerHTML='<b>'+status+'</b><br>Altura de ojos '+eye.toFixed(2)+' m · Relieve '+angle.toFixed(2)+'°'+(angle>=.5?' a unos '+Math.round(k/10)+' km':'');
+  let html='';
+  for(const h of [0,2,4])html+='<path d="M30 '+(126-h*22)+'h440" stroke="#d4ded7"/><text x="5" y="'+(130-h*22)+'">'+h+'°</text>';
+  for(let i=0;i<440;i++){
+   const a=140+i*.5;
+   html+='<path d="M'+(30+i)+' 126v-'+Math.max(0,skyline[Math.round(a*4)][0]*.022).toFixed(2)+'" stroke="'+(seen(a)&&!blocked(a)?'#267262':'#b2bcb6')+'" stroke-width="1.2"/>';
+  }
+  for(const [deg,name] of [[180,'S'],[225,'SO'],[270,'O'],[315,'NO'],[360,'N']])html+='<text text-anchor="middle" x="'+(30+2*(deg-140))+'" y="145">'+name+'</text>';
+  if(bearing>=140||bearing===0)html+='<path stroke="#c76229" stroke-width="2" d="M'+(30+2*((bearing||360)-140))+' 10v119"/>';
+  $('skyChart').innerHTML=html;
+ }
+ for(const id of ['eyeSite','azSlider','nearHeight','nearDistance'])$(id).oninput=refreshSky;
+ $('hzDirs').onclick=e=>{if(e.target.dataset.az){$('azSlider').value=e.target.dataset.az;refreshSky()}};
+ $('skyChart').onclick=e=>{const box=e.currentTarget.getBoundingClientRect();$('azSlider').value=Math.max(140,Math.min(359.75,125+240*(e.clientX-box.left)/box.width));refreshSky()};
+ $('lookHere').onclick=()=>{
+  const s=sites[site],ambient=$('ambientView').checked;
+  $('doc').close();if(study)toggle(false);if(!walking)$('walk').click();
+  jump([12,20,12,12,11,4,5,5,5,0][site]);
+  Object.assign(person,{x:s.x,y:s.floor,z:-s.n});
+  yaw=(rotation-bearing)*D;pitch=.035;ambientObjects.visible=ambient;pose();
+ };
+ refreshSky();
+}
+$('openAndes').onclick=$('sunAndes').onclick=$('viewAndes').onclick=andes;
+$('leave').addEventListener('click',()=>{ambientObjects.visible=true;draw()});
+if(location.hash==='#andes')andes();
+
 }
 
 })();
