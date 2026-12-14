@@ -128,9 +128,11 @@ cambio('M.perg.map=T.planks;','M.perg.color.set("#514338");M.perg.metalness=.38;
 cambio('// Intersecciones de rayos',(base/'cubierta.js').read_text()+'\n// Intersecciones de rayos')
 s+='\n'+(base/'junio.js').read_text()
 cambio("1.74, 1.752, M.dark", "2.12, 2.132, M.dark")
+
 tramo("function fill(","// ---------- alturas",(base/"puertas.js").read_text())
-for key in ["fisica","luces","paseo"]:
+for key in ["fisica","luces","ambiente","paseo"]:
     cambio("// "+key.upper(),(base/(key+".js")).read_text())
+cambio('// GUIA',(base/'ruta.js').read_text()+'\n'+(base/'guia.js').read_text())
 tramo("const night =","S.fog =", "")
 tramo("  night.forEach","  R.toneMappingExposure","  power(nt,sky);")
 (base/'escena.js').write_text('(()=>{\n'+s+'\n})();')

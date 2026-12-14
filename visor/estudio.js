@@ -87,13 +87,13 @@ function batch(){
  for(const g of Object.values(G)){
  for(const o of g.children){
   if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material.transparent||blinds.includes(o)||o===awning||fins.includes(o))continue;
-  const k=o.material.id+'-'+o.castShadow;
+  const k=o.material.id+"-"+o.castShadow+"-"+Math.floor(o.position.z/9)+"-"+Math.floor(o.position.y/3.35);
   if(!groups.has(k))groups.set(k,[]);
   groups.get(k).push(o);
  }
  }
  for(const list of groups.values()){
-  if(list.length<4)continue;
+  if(list.length<2)continue;
   const parts=list.map(o=>o.geometry.clone().applyMatrix4(o.matrixWorld));
   const m=new THREE.BufferGeometry();
   for(const attr of ['position','normal','uv']){

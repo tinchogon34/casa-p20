@@ -7,11 +7,17 @@ s=(root/'index.html').read_text()
 s=s.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'estilo.css').read_text()+'</style>')
 images=['data:image/webp;base64,'+base64.b64encode((root/f'vistas/{n}.webp').read_bytes()).decode() for n in range(15)]
 photos={p.stem:'data:image/jpeg;base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted((root/'renders').glob('*.jpg'))}
-assert len(photos)==5
+assert len(photos)==7
+textures={p.stem:'data:image/jpeg;base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted((root/'materiales').glob('*.jpg'))}
 def script(m):
     src=m.group(1)
     js=(root/src).read_text()
+    if src=='instalaciones.js':
+        for name,mime in [('Planos.pdf','application/pdf'),('CAD.zip','application/zip'),('Calculos.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')]:
+            path='descargas/'+name
+            js=js.replace(path,'data:'+mime+';base64,'+base64.b64encode((root/path).read_bytes()).decode())
     if src=='escena.js':
+        js=js.replace("'materiales/'+name+'.jpg'",'('+str(textures)+')[name]')
         js=js.replace("'renders/'+file+'.jpg'",'('+str(photos)+')[file]')
         js='const thumbnails='+str(images)+';\n'+js.replace('vistas/\'+i+\'.webp',"'+thumbnails[i]+'")
     return '<script>\n'+js.replace('</script>',r'<\/script>')+'\n</script>'

@@ -166,6 +166,7 @@ $('deciduous').onchange=lighting;
 $('shade').onchange=e=>{[awning,...fins].forEach(m=>m.visible=e.target.checked);lighting()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('detail')}};
 if(!document.fullscreenEnabled)$('full').style.display='none';
+// AMBIENTE
 // PASEO
 choose(0);update();
 $('loading').remove();

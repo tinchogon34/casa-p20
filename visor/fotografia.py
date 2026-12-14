@@ -111,6 +111,7 @@ for x,y,z in [(5,9.1,4.24),(8.95,9.32,2),(10,13,2.7),(4,5.9,2.6),(3,18.6,2.7),(7
 for x,y in [(1.8,3.38),(5.33,3.24),(8.42,3.17),(13.4,3.24),(5.2,16),(10.14,18.5),(12.68,14.4)]:light(x,y,.45,32,.18)
 cam=b.data.objects.new('cam',b.data.cameras.new('cam'));s.collection.objects.link(cam);s.camera=cam
 shots={'jardin':((11.8,28.5,1.55),(6.9,13.3,1.55),30,17,2.25,-2.55),'frente':((13,-12.45,1.54),(7.4,4.4,1.54),29,-2,3.6,1.15),'living':((7.49,7.96,1.49),(4.65,10.56,1.49),20,18,1,-.82),'suite':((4.66,19.72,1.52),(2.66,17.5,1.22),20,17,1,-2.35),'galeria':((10.9,15.04,1.48),(6.9,12.9,1.42),20,9,1.5,-1.3)}
+shots.update(aerea=((27,-9,17),(7,12,1.4),40,29,1.6,-3.05),pileta=((15.3,26.91,1.73),(6.4,15.2,2.33),24,13,2.15,-2.45))
 for key in args[2:]:
  loc,target,lens,alt,az,ex=shots[key];cam.location=loc;cam.data.lens=lens;cam.data.shift_y=.09 if key in ['jardin','frente'] else .02
  cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler()

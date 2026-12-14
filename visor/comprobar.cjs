@@ -39,3 +39,19 @@ for(const [name,x,n,y] of [...stops,["Ducha suite",2,16.25,.18],["Ducha PA",2,4,
  assert(near,name+' inaccesible desde el frente');
 }
 console.log('OK ·',stops.length,'destinos,',doors.length,'aberturas, escalera, obstrucción y acceso a ambas duchas');
+// Probar sólo las puertas que usa cada visita y desplazamiento a 30 Hz.
+const visits=require('node:vm').runInNewContext(require('node:fs').readFileSync('ruta.js','utf8')+';tours');
+for(const [i,[name,...route]] of visits.entries()){
+ const labels=['Entrada',...[['Living'],['Pasillo privado','Vestidor'],['Dormitorio 4','Terraza']][i]];
+ for(const d of doors)arrange(d,labels.includes(d.label)?1:0);
+ Object.assign(person,{x:3.81,y:.05,z:-3.3});
+ for(const [x,n] of route){
+  for(let j=0;j<500;j++){
+   const vx=x-person.x,vz=-n-person.z,len=Math.hypot(vx,vz);
+   if(len<.006)break;
+   const scale=Math.min(1,1.38/30/len);stride(vx*scale,vz*scale);
+  }
+  assert(Math.hypot(x-person.x,n+person.z)<.006,name+' bloqueado en '+x+', '+n);
+ }
+}
+console.log('OK · tres recorridos completos a 30 Hz');
