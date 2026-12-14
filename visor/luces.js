@@ -37,12 +37,9 @@ THREE.ShaderChunk.lights_fragment_begin=chunk.slice(0,begin)+`
  }
 #endif
 `+chunk.slice(end);
-const beyond=new THREE.Mesh(new THREE.CircleGeometry(220,80),std('#869168'));
-beyond.rotation.x=-Math.PI/2;beyond.position.y=-.32;beyond.visible=false;S.add(beyond);
 let tvOn=false;
 function power(nt,sky){
- beyond.visible=walking;S.background=walking?sky:null;
- scenery.visible=walking;horizon.material.uniforms.skyColor.value.copy(sky);
+ S.background=null;window.paisajeLuz?.(nt,sky); // paisaje.js
  circuits.forEach(({lamp,face,override},i)=>{
   const on=override??!!nt;
   lamp.intensity=on?(i===1?9:i===17?1.6:4.4):0;
@@ -68,31 +65,3 @@ for(const [i,x,n,y,rot] of [
  plate.userData.circuit=rocker.userData.circuit=i;
  plate.add(rocker);S.add(plate);
 }
-// Fondo de cordillera ambiental. No proyecta sombras ni altera las sondas solares.
-const scenery=new THREE.Group();S.add(scenery);
-function ridge(distance,tint,phase){
- const vertices=[],indices=[];
- for(let i=0;i<=192;i++){
-  const a=i*Math.PI/96,x=Math.sin(a),z=Math.cos(a);
-  const west=Math.max(0,-x*.96+z*.22);
-  const noise=Math.sin(12*a+phase)*.022+Math.cos(27*a)*.013+Math.sin(73*a+phase)*.008;
-  const h=distance*(.036+noise*.4+west*(.085+noise));
-  vertices.push(x*distance,-1,z*distance,x*distance,h,z*distance);
-  const j=2*i;if(i>0)indices.push(j-2,j-1,j,j-1,j+1,j);
- }
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
- g.setIndex(indices);g.computeVertexNormals();
- const m=new THREE.Mesh(g,std(tint,{side:THREE.DoubleSide,flatShading:true}));scenery.add(m);
-}
-ridge(162,'#909ba8',.2);ridge(115,'#697680',2.4);
-const horizon=new THREE.Mesh(new THREE.SphereGeometry(216,32,20),new THREE.ShaderMaterial({
- side:THREE.BackSide,depthWrite:false,uniforms:{skyColor:{value:new THREE.Color()}},
- vertexShader:'varying float level; void main(){level=position.y/216.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`varying float level;uniform vec3 skyColor;
- void main(){
-  vec3 haze=mix(skyColor,vec3(1.,.94,.83),.42*min(1.,length(skyColor)*2.));
-  gl_FragColor=vec4(mix(haze,skyColor*vec3(.46,.68,.96),smoothstep(.0,.58,level)),1.);
-  #include <tonemapping_fragment>
-  #include <encodings_fragment>
- }`}));
-scenery.add(horizon);scenery.visible=false;

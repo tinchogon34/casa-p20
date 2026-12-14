@@ -105,6 +105,8 @@ nav{gap:16px}
 #modes svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #modes button,.walktop>*,#gallery button,#remote button,#lamp,#use{border-radius:24px;min-height:39px;padding:0 14px;font-size:13px;font-weight:600}
 #modes button.control{padding:0 10px}
+body.paisaje .heading .eyebrow,body.paisaje .heading h1,body.paisaje .help{text-shadow:0 0 12px #fffffff0,0 0 3px #ffffffd0}
+#landscape[aria-pressed=false]{color:#8b958d}#landscape[aria-pressed=false] svg{opacity:.6}
 #modes .primary,#use,#visit{background:#244d40;color:white}
 .detail #modes{top:92px}
 .walking main,.walking header,.walking #modes,.study #modes{display:none}

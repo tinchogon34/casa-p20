@@ -135,4 +135,5 @@ for key in ["fisica","luces","ambiente","rollers","paseo"]:
 cambio('// GUIA',(base/'ruta.js').read_text()+'\n'+(base/'guia.js').read_text())
 tramo("const night =","S.fog =", "")
 tramo("  night.forEach","  R.toneMappingExposure","  power(nt,sky);")
+s+='\n'+(base/'paisaje.js').read_text()
 (base/'escena.js').write_text('(()=>{\n'+s+'\n})();')

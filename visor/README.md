@@ -4,6 +4,12 @@ La base es `3d/index_v11.html` de la revisión `6c0981b`. Este visor es una vari
 
 Abrir `index.html` en un navegador con WebGL o servir esta carpeta con `python -m http.server 3000`. No requiere CDN. Para recomponer la escena desde la carpeta visor ejecutar `python preparar.py`. Para exportar el HTML autónomo ejecutar `python empaquetar.py` y buscar Casa-P20.html en la carpeta superior al repositorio. Las miniaturas son capturas de las cámaras y deben renovarse si se cambia la geometría. Las bibliotecas de Three.js r147 incluyen la licencia en lib/LICENSE.
 
+## Paisaje
+
+El botón **Paisaje** (prendido por defecto, se recuerda en el navegador) rodea el lote con un entorno ilustrativo de Maipú: la cordillera nevada al oeste según el norte real del estudio solar, precordillera delante, llanura con hileras de álamos y arboledas, algunas casas del barrio, la calle del frente con cordones y columnas de alumbrado, y un bulevar de palmeras al sur. Con el paisaje prendido la vista general baja a la altura de la vereda para mostrar la cordillera detrás de la casa; apagado vuelve la maqueta. En el recorrido el paisaje se ve siempre.
+
+Es una escenografía, no un relevamiento: la traza del barrio, la calle, el bulevar, los vecinos y las alturas de la cordillera (comprimidas a unos 3 km) son aproximados. No proyecta sombras ni interviene en las sondas solares, las colisiones, los clics ni la exportación a Cycles. El código está en `paisaje.js` y `preparar.py` lo agrega al final de `escena.js`.
+
 ## Recorrer la casa
 
 Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el control circular táctil. Shift acelera. El selector superior permite saltar a 20 destinos. Para volver a la maqueta usá Salir o Esc.

@@ -63,7 +63,7 @@ function fit(){
 function select(n){
  index=n;roofStudy.visible=n===14;$('roof').hidden=n!==14;
  const [title,label,p,t,f,cut]=views[n];
- cam.position.set(...p);if(n===0&&innerWidth<=800)cam.position.set(50,49,-61);orbit.target.set(...t);
+ cam.position.set(...p);if(n===0&&innerWidth<=800)cam.position.set(...(window.p20Paisaje?[30,5.4,-30]:[50,49,-61]));orbit.target.set(...t);
  orbit.minDistance=n>=5?.45:2;
  $('scene').value=n;
  caps[1].visible=cut===1;caps[2].visible=cut===2;
