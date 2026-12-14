@@ -31,7 +31,7 @@ room(1,'Living',{
  T:[[3.7,8.6,'TV y barra de audio'],[3.7,9.39,'Consola y multimedia'],[4.01,7.61,'Lámpara de lectura'],[6.55,8.32,'Carga junto al sofá, evaluar caja de piso fuera del paso'],[5.04,10.73,'Lámpara de pie']],
  D:[[3.75,9.98,'Dos RJ45 y canal separado para HDMI'],[5.46,10.7,'Motor cortina alta y baja, fin de carrera y mando local'],[4.62,8.19,'Sensor de temperatura sin sol directo']],
  L:[[4.92,9.29,'Colgante regulable y mando junto al paso'],[3.85,10.63,'Baño de luz en piedra independiente de TV']],
- A:[[3.79,8.05,'Zona social. Prever impulsión alta sin soplar hacia sofá']]
+ A:[[3.64,8.83,'Zona social. Prever impulsión alta sin soplar hacia sofá']]
 });
 room(1,'Comedor',{
  T:[[9.39,7.93,'Aparador'],[10.86,8.12,'Carga y servicio'],[10.83,10.72,'Apoyo junto a galería']],
@@ -48,7 +48,7 @@ room(1,'Vestidor',{T:[[3.8,16.45,'Carga de accesorios']],L:[[4.32,15.23,'General
 room(1,'Baño suite',{T:[[2.54,15.16,'Necesidad de toma seca. Resolver fuera de zonas restringidas']],L:[[1.88,14.91,'General y espejo, extractor temporizado']],D:[[2.03,16.05,'Humedad, sensor de muy baja tensión apto para local húmedo']]});
 room(1,'Suite',{
  T:[[1.67,17.07,'Mesa izquierda'],[3.86,17.07,'Mesa derecha'],[1.39,19.57,'Apoyo TV lateral'],[4.81,17.34,'Escritorio o cargadores'],[1.43,18.45,'Limpieza']],
- A:[[3.64,16.99,'Equipo de suite, desviar chorro de cama']],
+ A:[[3.64,16.85,'Equipo de suite, desviar chorro de cama']],
  D:[[1.38,19.04,'RJ45 para TV'],[4.58,19.82,'Cortina y sensor de apertura'],[3.93,17.65,'Mando de noche y escena de salida']],
  L:[[3.08,18.59,'General desde acceso y ambos lados de cama'],[2.69,17.23,'Lectura independiente a cada lado']]
 });
@@ -60,7 +60,7 @@ room(1,'Galería y parrilla',{
 room(1,'Cochera',{
  T:[[13.87,4.54,'Herramientas y aspiradora'],[9.29,6.95,'Apoyo lado cocina']],
  L:[[11.28,5.51,'Luz general y sensor con anulación manual']],
- E:[[13.75,7.97,'Reserva de carga vehicular con gestión de demanda']],
+ E:[[13.94,7.97,'VE 1. Reserva de recarga individual y gestión de demanda']],
  D:[[13.8,3.34,'Motor y control de portón si se autoriza']]
 });
 room(1,'Jardín y servicios',{
@@ -84,9 +84,9 @@ function bedroom(name,bed1,bed2,desk,tv,extra,air,light,blind){
  D:[[desk[0],desk[1]+.36,'Dos RJ45 para escritorio'],[tv[0],tv[1]-.37,'RJ45 para TV'],[...blind,'Cortina, contacto de ventana y mando manual']]
  });
 }
-bedroom('Dormitorio 2',[3.21,4.46],[4.23,4.69],[5.6,5.51],[5.58,6.36],[3.19,6.22],[4.26,6.42],[4.51,5.5],[4.55,3.76]);
-bedroom('Dormitorio 3',[8.62,4.03],[8.62,6.13],[6.88,3.83],[6.08,5.41],[7.35,6.42],[7.82,6.44],[7.51,5.24],[8.66,5.45]);
-bedroom('Dormitorio 4',[7.49,7.02],[8.71,6.99],[6.25,9.83],[6.24,10.69],[8.72,9.43],[7.99,6.91],[7.32,8.96],[8.5,10.72]);
+bedroom('Dormitorio 2',[3.21,4.46],[4.23,4.69],[5.6,5.51],[5.58,6.36],[3.19,6.22],[3.84,6.49],[4.51,5.5],[4.55,3.76]);
+bedroom('Dormitorio 3',[8.62,4.03],[8.62,6.13],[6.88,3.83],[6.08,5.41],[7.35,6.42],[7.79,6.48],[7.51,5.24],[8.66,5.45]);
+bedroom('Dormitorio 4',[7.49,7.02],[8.71,6.99],[6.25,9.83],[6.24,10.69],[8.72,9.43],[7.74,6.80],[7.32,8.96],[8.5,10.72]);
 room(2,'Terraza',{T:[[9.37,11.54,'Toma estanca de apoyo en soporte a definir'],[5.28,11.26,'Iluminación auxiliar']],L:[[7.64,12.81,'Balizas de terraza y mando en acceso']],D:[[8.66,11.24,'Sensor de puerta y previsión de red exterior']]});
 room(3,'Cubierta',{
  R:[[4.79,9.07,'Área fotovoltaica futura, sin paneles instalados'],[8.39,5.73,'Acceso a mantenimiento y recorrido libre'],[6.09,6.51,'Montantes separados de potencia, datos y refrigeración']],
@@ -94,6 +94,128 @@ room(3,'Cubierta',{
  E:[[6.76,5.02,'Reserva de seccionamiento de servicio y alimentación de climatización']],
  L:[[7.25,6.23,'Iluminación de mantenimiento']]
 });
+room(1,"Acceso",{R:[[8.86,3.02,"Pilastra compartida sobre LE. Comisión y prestador deben fijar posición"]]});
+room(1,"Hall",{E:[[5.49,4.84,"Alimentación de gabinete de comunicaciones y UPS"]]});
+room(1,"Servicios",{E:[[4.53,12.39,"Reserva ACS eléctrica. Coordinar con proyecto sanitario"]]});
+needs.push(...[
+ {
+  "id": "E20",
+  "level": 1,
+  "kind": "E",
+  "x": 9.14,
+  "y": 6.45,
+  "note": "VE 2. Reserva de recarga individual, libre del recorrido peatonal",
+  "name": "Cochera"
+ },
+ {
+  "id": "D37",
+  "level": 1,
+  "kind": "D",
+  "x": 13.48,
+  "y": 7.45,
+  "note": "Enlace cableado de gestión y medida del cargador VE 1",
+  "name": "Cochera"
+ },
+ {
+  "id": "D38",
+  "level": 1,
+  "kind": "D",
+  "x": 9.29,
+  "y": 6.04,
+  "note": "Enlace cableado de gestión y medida del cargador VE 2",
+  "name": "Cochera"
+ },
+ {
+  "id": "E16",
+  "level": 1,
+  "kind": "E",
+  "x": 13.84,
+  "y": 3.58,
+  "note": "Reserva motor de portón, sólo si se autoriza",
+  "name": "Cochera"
+ },
+ {
+  "id": "E17",
+  "level": 1,
+  "kind": "E",
+  "x": 2.45,
+  "y": 16.23,
+  "note": "Extracción de baño con temporización",
+  "name": "Baño suite"
+ },
+ {
+  "id": "E18",
+  "level": 2,
+  "kind": "E",
+  "x": 2.37,
+  "y": 4.95,
+  "note": "Extracción de baño a cubierta",
+  "name": "Baño PA"
+ },
+ {
+  "id": "E19",
+  "level": 1,
+  "kind": "E",
+  "x": 1.43,
+  "y": 4.26,
+  "note": "Ventilación mecánica de respaldo",
+  "name": "Toilette"
+ },
+ {
+  "id": "D32",
+  "level": 1,
+  "kind": "D",
+  "x": 4.89,
+  "y": 6.09,
+  "note": "Detección de humo autónoma con aviso local",
+  "name": "Hall"
+ },
+ {
+  "id": "D33",
+  "level": 2,
+  "kind": "D",
+  "x": 4.89,
+  "y": 7.91,
+  "note": "Detección de humo autónoma con aviso local",
+  "name": "Paso"
+ },
+ {
+  "id": "D34",
+  "level": 1,
+  "kind": "D",
+  "x": 3.1,
+  "y": 19.42,
+  "note": "Contacto magnético de ventana",
+  "name": "Suite"
+ },
+ {
+  "id": "D35",
+  "level": 1,
+  "kind": "D",
+  "x": 8.41,
+  "y": 0.5,
+  "note": "Entrada de fibra independiente",
+  "name": "Acceso"
+ },
+ {
+  "id": "D36",
+  "level": 1,
+  "kind": "D",
+  "x": 6.16,
+  "y": 5.72,
+  "note": "Medición de demanda y gestión de recarga",
+  "name": "Hall"
+ },
+ {
+  "id": "R7",
+  "level": 1,
+  "kind": "R",
+  "x": 7.98,
+  "y": 1.02,
+  "note": "Reserva de puesta a tierra y caja de inspección, validar suelo",
+  "name": "Acceso"
+ }
+]);
 const roofText=`<h2>Cubierta e instalaciones</h2>
 <p>Conservaría la terraza para uso diario. Sobre la planta alta reservaría una sola superficie de trabajo, con pendientes ocultas, paso de mantenimiento y dos sectores independientes. El volumen blanco del frente se resuelve como parapeto en el estudio. Evitaría dividir toda la cubierta en terrazas pequeñas.</p>
 <h3>Climatización</h3>
@@ -111,8 +233,8 @@ const electricText=`<h3>Criterio de anteproyecto</h3>
 <p>Cada T representa una caja doble deseada. Los demás símbolos expresan funciones, sin asignar todavía módulos, potencia ni circuitos definitivos. En baños, patios y cerca del agua la marca identifica demanda del sector. Ubicar las cajas únicamente tras comprobar zonas de seguridad, intemperie, distancia a duchas, piletas y fuentes de calor. Si no cabe, llevar el punto al exterior del ambiente.</p>
 <p>El IPV exige como mínimo luz con llave y un toma por ambiente, sumando ambientes unidos, dos tomas en cocina, uno en lavadero, timbre, luz de acceso y salida (pág. 63). Tableros fuera de dormitorios. La memoria prohíbe caños plásticos. R02 §3.8 pide fotocélula en frente y fondo. El texto no completa los valores de lux.</p>
 <h3>Plano de fuerza y señales</h3>
-<p>Separar iluminación por planta y exterior, tomas generales por zonas y cocina, consumos específicos, climatización, bombas, pileta, carga vehicular y reserva fotovoltaica. Calcular simultaneidad con inducción, horno, cinco zonas de aire y eventual auto eléctrico. Revisar suministro monofásico o trifásico con distribuidora. Definir protecciones diferenciales, sobrecorriente, sobretensiones, puesta a tierra, equipotencialidad y grado de protección con profesional matriculado según reglamentación local y AEA aplicable.</p>
-<p>El esquema funcional parte del medidor, tablero general en hall y eventual seccional de PA. Reservar módulos y canalizaciones de ampliación. No se definieron secciones, térmicas, recorridos ni unifilar de obra. El barrio pide planos de 220/380 V, baja tensión y esquema unifilar.</p>
+<p>Separar iluminación por planta y exterior, tomas generales por zonas y cocina, consumos específicos, climatización, bombas, pileta, carga vehicular y reserva fotovoltaica. Calcular simultaneidad con inducción, horno, cinco zonas de aire y dos puestos de carga gestionados en fases diferentes. Revisar suministro monofásico o trifásico con distribuidora. Definir protecciones diferenciales, sobrecorriente, sobretensiones, puesta a tierra, equipotencialidad y grado de protección con profesional matriculado según reglamentación local y AEA aplicable.</p>
+<p>El esquema funcional parte del medidor, tablero general en hall y eventual seccional de PA. Reservar módulos y canalizaciones de ampliación. El legajo R03 ensaya un unifilar y secciones por caída de tensión. Validar protecciones, trazas y acometida antes del proyecto ejecutivo. El barrio pide planos de 220/380 V, baja tensión y esquema unifilar.</p>
 <h3>Domótica con control manual</h3>
 <p>Fibra hasta gabinete ventilado, respaldo UPS, red en estrella Cat 6 o superior, puntos Wi-Fi de techo por planta y en galería, Ethernet para TV y escritorios. Mantener datos y potencia separados. Prever neutro en mandos, cajas profundas, sensores de apertura, agua, humo y CO según artefactos, y mandos físicos que sigan funcionando sin Internet. Revisar recorridos para persianas, videoportero, cámaras, riego y lectura energética. No automatizar protecciones de seguridad como si fueran luces.</p>`;
 function technicalPlan(level,filter='*'){
@@ -154,7 +276,7 @@ function technicalPlan(level,filter='*'){
 function installPlan(){
  const titles=['','Planta baja','Planta alta','Cubierta'];
  const selectKind=Object.entries(kinds).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');
- openDoc('<h2>Instalaciones</h2><div class="row controls"><select id="level"><option value="1">Planta baja</option><option value="2">Planta alta</option><option value="3">Cubierta</option></select><select id="kind"><option value="*">Todos los puntos</option>'+selectKind+'</select><button id="print">PDF ↗</button></div><div id="plan"></div><div id="explain">'+electricText+roofText+'</div>');
+ openDoc('<h2>Instalaciones</h2><section class="tech"><strong>Legajo R03 · Anteproyecto</strong><p>30 láminas, 42 circuitos y 2 puestos de carga gestionados. Hipótesis para revisión profesional.</p><div><a download="P20-Planos.pdf" href="descargas/Planos.pdf">Planos PDF</a><a download="P20-CAD.zip" href="descargas/CAD.zip">CAD · DXF</a><a download="P20-Calculos.xlsx" href="descargas/Calculos.xlsx">Cálculos</a></div></section><div class="row controls"><select id="level"><option value="1">Planta baja</option><option value="2">Planta alta</option><option value="3">Cubierta</option></select><select id="kind"><option value="*">Todos los puntos</option>'+selectKind+'</select><button id="print">PDF ↗</button></div><div id="plan"></div><div id="explain">'+electricText+roofText+'</div>');
  function render(){
  const l=+el('level').value,k=el('kind').value;
  const subset=needs.filter(p=>p.level===l&&(k==='*'||p.kind===k));

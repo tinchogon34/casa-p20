@@ -1,0 +1,38 @@
+IPV|01|Alternativa y superficie|Resolver galería, aleros, doble altura y perímetro por escrito|U01 A01 y nota IPV
+IPV|02|Área financiada coloreada|Sólo sobre plano aprobado con fibra de color|Pendiente del titular
+IPV|03|Norte, orientación y paños al sur|Ajustar los 13° con mensura y verificar ventilación|A01 a A03
+IPV|04|Distinguir HºAº de mampostería|Pendiente de cálculo definitivo de elementos|S01 a S04
+IPV|05|Proyección PA, baño y techos|Propuesta a completar con aleros y espesores finales|A01 A03
+IPV|06|Lote, LM, LE y vía pública|Faltan acequia, postes, árboles públicos, nivel y eje vial relevados|U01 A01 a A04
+IPV|07|Veredín y vínculo a viga|Falta perímetro compatible con retiros y armado|D01
+IPV|08|Ventilaciones|Fijar salidas, recorridos y secciones|A03 H02 H04 G01
+IPV|09|Pendiente, bajadas y destino|Conflicto de descarga a calle. Solicitar excepción escrita|A03 H03
+IPV|10|Tanque y soporte|Validar cisterna, capacidad y apoyo|H01 y consulta
+IPV|11|Escalera|Verificar gálibo, baranda y desembarco final|A01 A02
+IPV|12|Capas, barrera y aislación|Compatibilizar altura de paquete y cotas de desagüe|D01
+IPV|13|Niveles|Vincular al cordón y topografía natural|A04 U01
+IPV|14|Lavadero|Validar frente equipado al lado del patio|A01 H01
+IPV|15|Croquis de gas|Proyecto firmado o exención aceptada|G01
+IPV|16|Detalles 1:10|Faltan anclajes, dinteles y nudos definitivos|D01
+IPV|17|Contacto y firma|Completar con datos y habilitaciones reales|Notas editables
+IPV|Inscripción|Identidad, estado civil, dominio, garantías e ingresos|Adjuntar originales requeridos según situación personal|PDF oficiales incluidos
+IPV|Desembolso|Designación DT, habilitaciones, planos municipales y firmas|Pendientes, no presentar estas láminas sin visar|TÉCNICA
+IPV|Desembolso|CODEME, Veraz, empleo e ingresos de los intervinientes|Obtener según condición laboral y familiar|FINANCIERA
+IPV|Desembolso|Escritura, registros, libre deuda y garantía|Completar con escribanía en la oportunidad correspondiente|NOTARIAL
+Barrio|4.5|Solicitud de proyecto, título o boleto, expensas, reglamento firmado|Entregar en carpeta A4 a Comisión|Notas y originales
+Barrio|01-02|Estudio de suelo, cotas y movimiento de tierra|Encargar geotecnia y relevamiento, determinar volúmenes|S01 O01
+Barrio|03|Urbanismo, retiros, FOS, FOT, alturas, parquizado, redes|Validar mensura, jardín efectivo y ubicaciones con Comisión|U01
+Barrio|04|Arquitectura, cortes y cuatro vistas|Desarrollar cotas de obra y terminaciones|A01 a A06
+Barrio|05|Estructura, fundaciones, dos cortes resistentes y memoria|Faltan modelo sísmico, geotecnia, detalles y armado|S01 a S04 y libro
+Barrio|06|Energía, señales y unifilar|Verificar suministro, protecciones, conductores, trazas y firma|E01 a E10
+Barrio|07|Agua, cloaca y pluviales|Faltan diámetros, altimetría, tratamiento y disposición aprobada|H01 a H04
+Barrio|09|Logística y obrador|Coordinar puente, seguridad, acopio y retiro|O01
+Barrio|3.17|Pileta opcional|No iniciar sin autorización escrita de la contradicción|Consulta
+Barrio|3.18|Electromecánica|Encargar balance térmico, cálculo acústico, vibración y anclajes|A03 E06
+Barrio|3.19|Pilastras compartidas|Obtener punto de suministro y alineación|U01 E09 G01
+Barrio|4.6|Inicio, permiso, recibo de honorarios, seguro, cartel y conexiones|Aportar constancias y solicitar autorización de inicio|O01 y modelo
+Barrio|Final|Inspecciones, habitabilidad, fin de obra, instalaciones y jardín|Solicitar y conservar actas y autorizaciones|Plan de control
+Maipú|Consulta|Jurisdicción, matrícula, nomenclatura, titularidad y mensura|Activar acceso y validar requisitos de expediente vigentes|Nota de consulta
+Maipú|Obra mayor|Datos profesionales, planos visados, firmas, sellados y tasas|Confirmar formatos, ordenanzas, visados externos y liquidación|Portal Obras Privadas
+Maipú|Servicios|Agua, gas, tratamiento, electricidad y factibilidades|Solicitar a prestadores y autoridad sanitaria|Notas y esquemas
+Maipú|Inspecciones|Libro, avisos de inicio, inspecciones y conforme a obra|Confirmar plazos, documentos y certificados|Pendiente de municipio

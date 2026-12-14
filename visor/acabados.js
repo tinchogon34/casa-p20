@@ -76,3 +76,42 @@ for(const m of [M.glass,M.rail]){
  #include <output_fragment>`);
  };
 }
+// Dos reservas de recarga laterales, con manguera recogida y frente hacia el vehículo.
+for(const [x,n,sign] of [[9.14,6.45,1],[13.94,7.97,-1]]){
+ if(sign<0)soft(x,n,.71,.09,.13,1.38,M.anth,.018);
+ soft(x,n,1.32,.139,.31,.47,M.aber,.053);
+ soft(x+.069*sign,n,1.32,.025,.26,.413,ceramic,.011);
+ soft(x+.084*sign,n,1.395,.017,.158,.095,screen,.007);
+ soft(x+.094*sign,n,1.395,.004,.106,.009,std('#37b5ab',{emissive:'#14534d'}),.002);
+ for(let i=0;i<3;i++){
+  const cable=part(new THREE.TorusGeometry(.171,.012,8,40),x+sign*(.063+i*.022),n,.88,M.aber);
+  cable.scale.set(.97,1.42,1);cable.rotation.y=Math.PI/2;
+ }
+ soft(x+sign*.12,n-.115,1.14,.094,.058,.17,M.aber,.027).rotation.x=-.36;
+}
+// Equipamiento interior y terminaciones de uso diario.
+const graphite=std('#383f42',{roughness:.56}),pottery=std('#b46e4c'),leafGreen=std('#47634d');
+function herb(x,y,z){
+ disk(x,y,z+.078,.088,.156,pottery);
+ disk(x,y,z+.156,.078,.008,graphite);
+ for(let i=0;i<9;i++){
+  const a=i*2.4;
+  const leaf=oval(x+.048*Math.cos(a),y+.048*Math.sin(a),z+.226+.04*Math.cos(a),.046,.021,.176,leafGreen);
+  leaf.rotation.set(.53*Math.sin(a),0,-.53*Math.cos(a));
+ }
+}
+herb(7.96,4.36,1.069);herb(3.53,12.44,.945);
+for(const [x,z] of [[6.68,.21],[6.92,.177],[7.1,.124]]){
+ disk(x,4.4,1.074+z/2,.074,z,linen);disk(x,4.4,1.083+z,.077,.017,oak);
+}
+soft(8.28,4.49,1.087,.22,.298,.024,oak,.012);
+for(let j=0;j<4;j++)disk(8.26+.04*Math.cos(j*1.6),4.49+.058*Math.sin(j*1.6),1.136,.047,.074,std(j%2?'#be7626':'#ab4835'));
+for(const [x,n,z,rot] of [[3.638,8.83,2.61,1],[3.64,16.846,2.52,2],[3.84,6.49,5.54,0],[7.79,6.48,5.54,0],[7.74,6.80,5.54,2]]){
+ const unit=new THREE.Group();unit.position.set(x,z,-n);unit.rotation.y=rot*Math.PI/2;
+ const panel=(w,h,d,y,u,m)=>{
+  const p=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,.014),m);
+  p.position.set(0,y,u);unit.add(p);
+ };
+ panel(.79,.272,.176,0,0,ceramic);panel(.72,.046,.018,-.084,.087,graphite);
+ panel(.72,.019,.04,-.089,.096,satin);S.add(unit);
+}

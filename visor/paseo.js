@@ -1,6 +1,7 @@
 const remote=$('remote'),gallery=$('gallery'),held=new Set();
 const reach=new THREE.Raycaster(),stick={x:0,y:0};
 let yaw=0,pitch=0,action,closest,frameId,last=0,drag,padId,noticeUntil=0;
+// GUIA
 function refreshPanel(){
  $('simclock').textContent=clock(hour);$('simtime').value=Math.round(hour*60);
  $('tv').textContent=tvOn?'Apagar TV':'Prender TV';
@@ -53,7 +54,7 @@ document.querySelectorAll('.control').forEach(b=>b.onclick=()=>{
  stopInput();pause();refreshPanel();remote.showModal();
 });
 remote.onclose=()=>{if(walking)hint()};
-const photos=[['frente',1],['jardin',2],['living',5],['suite',8],['galeria',7]];
+const photos=[['frente',1],['jardin',2],['living',5],['suite',8],['galeria',7],['aerea',0],['pileta',10]];
 let photo=0;
 const photoURL=file=>'renders/'+file+'.jpg';
 function showPhoto(i){
@@ -71,9 +72,9 @@ function aimAt(x,y){
  reach.setFromCamera({x:x/innerWidth*2-1,y:1-y/innerHeight*2},cam);
  reach.far=walking?3.25:150;
  const intersections=reach.intersectObjects(S.children,true);
- for(const {object:o,point} of intersections){
+ for(const {object:o,point,instanceId} of intersections){
   if(R.clippingPlanes.some(p=>p.distanceToPoint(point)<0))continue;
-  let node=o,d;
+  let node=o,d=o.userData.owners?.[instanceId];
   while(node&&node.visible){if(node.userData.door)d=node.userData.door;node=node.parent}
   if(node)continue;
   if(d)return ()=>setDoor(d);
@@ -105,6 +106,7 @@ function hint(){
   if(q<dist){closest=i;dist=q}
  });
  const n=-person.z;
+ if(person.x<3.27&&n>=6.5&&n<11&&person.y<3.34)closest=9;
  if(person.y<1&&n>7.6&&n<11&&person.x>3.3&&person.x<11.1)closest=person.x<7.8?1:3;
  const c=circuits[closest];
  $('lamp').textContent=(c.lamp.intensity?'Apagar · ':'Prender · ')+c.name;
@@ -112,11 +114,14 @@ function hint(){
 }
 $('lamp').onclick=()=>toggleLight(closest);
 $('use').onclick=()=>{if(action)setDoor(action)};
-function pose(){
+function pose(smooth=0){
+ motionResolution();const previous=cam.position.y;
  cam.position.set(person.x,person.y+1.58,person.z);
- cam.rotation.set(pitch,yaw,0);hint();draw();
+ if(smooth)cam.position.y=THREE.MathUtils.damp(previous,cam.position.y,16,smooth);
+ cam.rotation.set(pitch,yaw,0);hint();drawPlan();draw();
 }
 function jump(id){
+ finishTour();
  const [,x,n,y,angle]=stops[id];
  const level=support(x,-n,y);
  if(level===null){
@@ -156,33 +161,36 @@ function step(now){
   }
  }
  if(changing){
+  motionBatches.forEach(sync=>sync());
   for(const {b,o,moving} of blockers)if(moving)b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
-  R.shadowMap.needsUpdate=true;draw();
+  if(!doors.some(d=>d.value!==d.target))R.shadowMap.needsUpdate=true;draw();
  }
  const key=k=>Number(held.has(k));
  const f=key('KeyW')+key('ArrowUp')-key('KeyS')-key('ArrowDown')-stick.y;
  const side=key('KeyD')-key('KeyA')+stick.x,turn=key('ArrowLeft')-key('ArrowRight');
  const moving=walking&&(f||side||turn);
+ if(moving)finishTour();
  if(moving){
   yaw+=turn*dt*1.9;
   const amount=dt*(held.has('ShiftLeft')?2.85:1.56)/Math.max(1,Math.hypot(f,side));
   stride((side*Math.cos(yaw)-f*Math.sin(yaw))*amount,(-f*Math.cos(yaw)-side*Math.sin(yaw))*amount);
-  const old=cam.position.y;
-  pose();cam.position.y=THREE.MathUtils.damp(old,cam.position.y,18,dt);
+  pose(dt);
+ }else if(tour){guideStep(dt);pose(dt)
+ }else if(walking&&Math.abs(cam.position.y-person.y-1.58)>.002){pose(dt)
  }else if(walking&&changing)hint();
  const active=doors.some(d=>d.target!==d.value);
  if(!active&&changing&&study)lighting();
- frameId=active||moving?requestAnimationFrame(step):0;
+ frameId=active||moving||tour||(walking&&Math.abs(cam.position.y-person.y-1.58)>.002)?requestAnimationFrame(step):0;
 }
 function stopInput(){
- held.clear();drag=null;padId=null;stick.x=stick.y=0;$('pad').firstChild.style.transform='';
+ finishTour();held.clear();drag=null;padId=null;stick.x=stick.y=0;$('pad').firstChild.style.transform='';
 }
 addEventListener('blur',stopInput);
 addEventListener('keydown',e=>{
  if(gallery.open&&e.key.startsWith('Arrow'))showPhoto(photo+(e.key==='ArrowLeft'?-1:1));
  if(!walking||remote.open||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Escape')return $('leave').click();
- if(e.target===$('dest')||e.target.type==='range')return;
+ if((e.target===$('dest')||e.target.type==='range')&&e.key.startsWith('Arrow'))return;
  if(!e.repeat&&e.code==='KeyE')$('use').click();
  if(!e.repeat&&e.code==='KeyL')$('lamp').click();
  if(/^(Arrow|Key[WASD]|Shift)/.test(e.code)){e.preventDefault();held.add(e.code);schedule()}
@@ -198,7 +206,7 @@ cv.addEventListener('pointermove',e=>{
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
  if(Math.hypot(dx,dy)>5)drag.moved=true;
  if(walking&&drag.moved){
-  yaw=drag.yaw-dx*.005;pitch=clamp(drag.pitch-dy*.005,-1.45,1.45);pose();
+  finishTour();yaw=drag.yaw-dx*.005;pitch=clamp(drag.pitch-dy*.005,-1.45,1.45);pose();
  }
 });
 cv.addEventListener('pointerup',e=>{

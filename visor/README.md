@@ -11,7 +11,7 @@ Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el c
 - Tocá una hoja o usá E con la indicación en pantalla. La hoja retrocede si se encuentra con el visitante. Desde Controles se pueden accionar las 21 aberturas, incluidas las mamparas telescópicas. Las ventanas opacas del retiro siguen fijas.
 - L alterna la luz cercana. También podés tocar luminarias, teclas y televisor. En Controles se manejan 18 zonas de iluminación, la TV y las cortinas. Los botones destacados señalan luces encendidas y aberturas con orden de apertura. Automática restablece el encendido al bajar la altura solar de 3°.
 - Desplegá la fecha bajo el selector de ambiente para cambiar día y hora mirando desde adentro. El horario corresponde a Mendoza. En la maqueta se mantiene el estudio solar completo.
-- Renders abre cinco perspectivas estáticas calculadas en Cycles. Ver en 3D vuelve a la cámara del mismo ambiente. Los encuadres, acabados y la luz artística de estas imágenes pueden diferir de la escena navegable. El fondo de cordillera es ilustrativo y no obstruye el sol.
+- Renders abre siete perspectivas estáticas calculadas en Cycles. Ver en 3D vuelve a la cámara del mismo ambiente. Los encuadres, acabados y la luz artística de estas imágenes pueden diferir de la escena navegable. El fondo de cordillera es ilustrativo y no obstruye el sol.
 
 ## Qué probar
 
@@ -26,7 +26,7 @@ Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el c
 
 Se usaron las secciones del reglamento provisorio R02, la planimetría de Las Palmas, el marco legal IPV (págs. 59, 62, 63 y 96 del PDF), la grilla y la memoria. Las discrepancias sobre superficie, reserva de agua, pluviales y pileta requieren resolución escrita. Las instalaciones indican necesidades y posiciones de estudio. No habilitan ejecución, compra de equipos ni solicitud de crédito.
 
-[Descargar las 12 láminas y planillas de instalaciones](P20-Instalaciones.pdf)
+[Descargar las 13 láminas y planillas de instalaciones](P20-Instalaciones.pdf)
 
 
 ## Pruebas y regeneración
@@ -39,8 +39,16 @@ Las perspectivas se pueden regenerar en Linux con Node, Blender 4.3, Pillow, Num
 
 ```sh
 node exportar.cjs
-blender -b -t 2 -P fotografia.py -- 1280 40 frente jardin
+blender -b -t 2 -P fotografia.py -- 1280 40 frente jardin aerea pileta
 blender -b -t 2 -P fotografia.py -- 1152 16 living suite galeria
-python revelar.py frente jardin living suite galeria
+python revelar.py frente jardin living suite galeria aerea pileta
 python empaquetar.py
 ```
+
+## R03 · Visitas y documentación
+
+En Recorrer, elegí una visita a jardín, suite o planta alta. Las tres comienzan en el acceso. Arrastrar la cámara o moverse cancela el trayecto. El mapa de situación muestra posición y ruta. Las pruebas recorren las tres secuencias con las aperturas previstas, sin teletransportar entre los extremos. Se ensayó en un navegador con renderizado por software y pantalla táctil emulada. La fluidez en equipos reales depende de su GPU.
+
+Los acabados proceden de Poly Haven, con créditos y licencia CC0 en materiales/LICENCIA.md. El render en vivo utiliza iluminación directa, sombras solares y mapas de contacto aproximados. Las vistas Cycles son fijas y no reflejan todos los cambios menores de equipamiento de cada revisión.
+
+En Instalaciones, Planos PDF, CAD y Cálculos son las copias publicables del [legajo R03](../legajo/README.md). El botón PDF imprime el inventario A4 de la web. Las reservas de recarga E9 y E20 y los puntos D36, D37 y D38 se coordinan con E09. No se presupone autorización de suministro ni se especifican componentes definitivos.

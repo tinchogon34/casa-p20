@@ -1,0 +1,30 @@
+U01    Lote P20   /   Implantación, retiros y redes
+A01    Planta baja y proyecciones
+A02    Planta alta y terraza
+A03    Cubiertas y descargas
+A04    Cortes longitudinal y transversal
+A05    Fachadas de frente y fondo
+A06    Fachadas laterales
+A07    Cotas por ejes   /   Planta baja
+A08    Cotas por ejes   /   Planta alta
+G01    Gas   /   Consulta de factibilidad y alternativa eléctrica
+O01    Obrador y movimiento de suelos   /   Etapas
+D01    Encuentros de envolvente   /   Detalles de coordinación 1:10
+S01    Fundaciones y suelo   /   Hipótesis de estudio
+S02    Estructura PB y apoyos de terraza   /   Hipótesis de estudio
+S03    Entrepiso y discontinuidades PA   /   Hipótesis de estudio
+S04    Techos y cargas localizadas   /   Hipótesis de estudio
+E01    PB   /   Tomas, medición y tablero
+E02    PB   /   Luz, usos específicos y climatización
+E03    PB   /   Datos, control y seguridad
+E04    PA   /   Tomas, tablero y climatización
+E05    PA   /   Luz, red y automatización
+E06    Cubierta   /   Equipos y reserva FV
+E07    Unifilar funcional   /   Tablero general en hall
+E08    Unifilar funcional   /   Tablero seccional de planta alta
+E09    Cochera   /   Dos reservas de recarga y control de potencia
+E10    Red en estrella y automatización   /   Topología de señales
+H01    Agua potable, ACS y riego   /   Esquema de trazas
+H02    Efluentes y ventilación sanitaria   /   Esquema de trazas
+H03    Desagües de cubierta e infiltración   /   Esquema de trazas
+H04    Coordinación sanitaria de planta alta   /   Esquema de trazas
