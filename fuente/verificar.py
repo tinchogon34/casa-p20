@@ -221,7 +221,7 @@ class Casa:
     # ==================================================================================================
     def todo(s):
         for f in (s.superficies, s.normas, s.locales, s.alturas, s.geometria, s.acceso, s.puertas_chk, s.barridos,
-                  s.circulaciones, s.cocina_comedor, s.banios, s.dormitorios, s.escalera, s.bordes, s.cabeza, s.ventanas, s.recorridos):
+                  s.circulaciones, s.cocina_comedor, s.banios, s.dormitorios, s.escalera, s.escalera_ext, s.bordes, s.cabeza, s.ventanas, s.recorridos):
             try: f()
             except Exception as e:
                 import traceback; traceback.print_exc()
@@ -797,6 +797,18 @@ class Casa:
                 prot = [c for c in s.box if c.x1 < z[2] + 0.03 and c.x2 > z[0] - 0.03 and c.y1 < z[3] + 0.03 and c.y2 > z[1] - 0.03 and c.z1 <= zt + 0.15 and c.z2 >= zt + 0.9 - 0.01
                         and (c.m in SOLIDO | {"rail", "glass", "wood"}) and c.tag not in ("escalon", "descanso")]
                 if not prot: s.E("escalera", "baranda", cx, cy, f"lado abierto con caída de {n2(zt - pis)}", "baranda ≥ 0,90", f"escalón a {n2(zt)}"); break
+    def escalera_ext(s):
+        tr = sorted([b for b in s.box if b.tag == "escalon_ext"], key=lambda b: b.z2)
+        if not tr: return
+        top = max((b.z2 for b in s.box if b.g == "gal" and b.m == "deck"), default=s.S1 + 0.05)
+        zs = [0.0] + [b.z2 for b in tr] + [top]
+        alz = [b - a for a, b in zip(zs, zs[1:])]
+        if max(alz) > 0.18 + 0.001: s.E("escalera", "escalera exterior", tr[0].x1, tr[0].y1, f"alzada máx. {max(alz) * 100:.1f} cm", "≤ 18 cm", "")
+        if max(alz) - min(alz) > 0.006: s.E("escalera", "escalera exterior", tr[0].x1, tr[0].y1, f"alzadas de {min(alz) * 100:.1f} a {max(alz) * 100:.1f} cm", "todas iguales", "")
+        ps = [abs(((a.y1 + a.y2) - (b.y1 + b.y2)) / 2) + abs(((a.x1 + a.x2) - (b.x1 + b.x2)) / 2) for a, b in zip(tr, tr[1:])]
+        if ps and (min(ps) < 0.26 - TOL or max(ps) > 0.30 + TOL): s.E("escalera", "escalera exterior", tr[0].x1, tr[0].y1, f"pedada {n2(min(ps))}–{n2(max(ps))}", "0,26–0,30", "")
+        an = min(min(b.x2 - b.x1, b.y2 - b.y1) if False else (b.x2 - b.x1 if abs(tr[0].y1 - tr[-1].y1) > abs(tr[0].x1 - tr[-1].x1) else b.y2 - b.y1) for b in tr)
+        if an < 0.90 - TOL: s.E("escalera", "escalera exterior", tr[0].x1, tr[0].y1, f"ancho {n2(an)}", "≥ 0,90", "")
     def zona_libre(s, lv, z, nm, exi):
         f = s.piso(lv)
         caj = [c for c in s.obst(lv, 0.05, 1.9) if c.tag not in ("escalon", "descanso", "zanca") or lv == 2]
@@ -817,7 +829,7 @@ class Casa:
             if b.g in ("pa", "gal", "pb", "roof") and b.z2 > f - 0.5 and b.z1 < f - 0.05: s.pinta(LOW, b.x1, b.y1, b.x2, b.y2)   # techos más bajos alrededor
             if b.g in ("pa", "gal", "pb") and b.z1 <= f + 0.2 and b.z2 >= f + 0.95 and (b.m in SOLIDO | {"rail", "glass", "wood"}): s.pinta(BAR, b.x1, b.y1, b.x2, b.y2)
             # los escalones no son borde de la PA ni vacío: sus barandas (0,90 desde la pedada) las controla escalera()
-            if b.tag in ("escalon", "descanso") and b.z2 > f - 1.2: s.pinta(STP, b.x1, b.y1, b.x2, b.y2)
+            if b.tag in ("escalon", "descanso", "escalon_ext") and b.z2 > f - 1.2: s.pinta(STP, b.x1, b.y1, b.x2, b.y2)
         Fv = FLR & ~BAR & ~STP
         vac = ~FLR & ~BAR & ~LOW & ~STP
         for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):

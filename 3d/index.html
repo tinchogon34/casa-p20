@@ -106,22 +106,22 @@ const shot = location.search.includes('shot');
 if (shot) document.body.classList.add('shot');
 THREE.ColorManagement.legacyMode = false;
 const D = Math.PI / 180;
-// opciones (si no vienen en la URL, lo último elegido): ?com=comp|full &coc=este|tandem|bahia &lav=ext|placard|frente &sui=actual|amplia
-// &pat=desc|medio|perg &bal=base|escritorio &esc=no|si &esc2=u|abierta|balcon|recta
+// opciones (si no vienen en la URL, lo último elegido): ?com=comp|full &coc=este|tandem|bahia &lav=ext|placard|frente &sui=actual|amplia|grande
+// &pat=desc|medio|perg &bal=base|escritorio &esc=no|si &esc2=u|abierta|balcon
 const QV = new URLSearchParams(location.search), PLANO = QV.get('plano'); let camO = null;
 const OPC = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem('casaP20opc') || '{}'); } catch (e) { }
   try { if (window.name.startsWith('casaP20opc:')) o = { ...o, ...JSON.parse(window.name.slice(11)) }; } catch (e) { } return o; })();
 const pickOpc = (k, ok, def) => [QV.get(k), shot ? null : OPC[k]].find(v => ok.includes(v)) || def;
 const COM = pickOpc('com', ['comp', 'full'], 'comp'), COCr = pickOpc('coc', ['este', 'tandem', 'bahia'], 'bahia');
 const LAV = pickOpc('lav', ['ext', 'placard', 'frente'], 'placard'), PAT = pickOpc('pat', ['desc', 'medio', 'perg'], 'medio');
-const SUI = pickOpc('sui', ['actual', 'amplia'], 'actual'), SY = SUI === 'amplia' ? 21.2 : 19.8;   // fondo del ala de la suite
+const SUI = pickOpc('sui', ['actual', 'amplia', 'grande'], 'actual'), SY = { actual: 20.1, amplia: 21.5, grande: 22.0 }[SUI];   // fondo del ala de la suite
 const BALr = pickOpc('bal', ['base', 'escritorio'], 'base'), ESCr = pickOpc('esc', ['no', 'si'], 'no');
 // escalera interior: u = U cerrada (la de siempre); abierta = U con zanca central y escalones volados de 1 m, despensa abajo;
-// balcon = recta junto al balcón, arranca entre cocina y comedor; recta = recta contra el muro de piedra (sacrifica el dorm. 2)
-const ESC2 = pickOpc('esc2', ['u', 'abierta', 'balcon', 'recta'], 'u');
-const BAL = ESC2 === 'balcon' || ESC2 === 'recta' ? 'base' : BALr;       // el balcón-escritorio choca con la escalera
-const SW = ESC2 === 'abierta' ? 0.15 : 0;                                 // corrimiento del muro de piedra hacia el living
-const RX = { u: 3.03, abierta: 3.42, balcon: 2.1, recta: 4.25 }[ESC2];      // arranque de la baranda del balcón
+// balcon = recta junto al balcón, arranca entre living y comedor. (La recta contra la piedra salió: no deja pasillo de 1,20 en PA.)
+const ESC2 = pickOpc('esc2', ['u', 'abierta'], 'abierta');
+const BAL = ESC2 === 'balcon' ? 'base' : BALr;       // el balcón-escritorio choca con la escalera recta
+const WX = 1.12;                                     // eje del muro oeste: cara exterior a 1,00 del lindero
+const XL = ESC2 === 'balcon' ? 3.0 : 3.27;           // borde oeste del living (muro de piedra)
 // incompatibles: la lavandería adelante necesita la cochera 1 o 2; la escalera exterior choca con la cochera en tándem
 const COC = LAV === 'frente' && COCr === 'bahia' ? 'este' : COCr, ESC = COC === 'tandem' ? 'no' : ESCr;
 const PATIO = LAV !== 'ext';                       // el ex-lavadero junto a la escalera vuelve a ser patio
@@ -289,38 +289,33 @@ function fill(dir, c, a, b, s, h, t, k, grp, openAng) {
 // ---------- alturas ----------
 const FL = 0.15, C1 = 3.15, S1 = 3.35, C2 = 6.0, S2 = 6.25, P2 = 6.6, PW = 3.6, te = 0.2, ti = 0.12;
 
-// ================= PLANTA BAJA · cuerpo social (x 1→9.0, y 4→11) =================
-slab(1, 4, 9.0, 11, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
-// frente sur (cocina, baño, lavadero); hall retirado = zaguán bajo el voladizo
-wall('x', 4.0, 1, 3.0, 0, S1, te, [[1.6, 2.5, 1.7, 2.3, 'v']], { out: -1, skin: M.piedra });
-wall('x', 4.0, 4.8, 9.0, 0, S1, te, [[6.8, 8.6, 1.05, 2.25, 'v']], { out: -1, skin: M.piedra });
-wall('y', 3.0, 4.0, 5.2, 0, C1, te, [], { out: 1, skin: M.piedra });
+// ================= PLANTA BAJA · cuerpo social (x WX→9.0, y 4→11) =================
+// v11: el muro oeste va con su eje en WX = 1,12 para que la cara exterior (con revoque) quede a 1,00 del lindero (retiro B)
+slab(WX, 4, 9.0, 11, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
+// frente sur: toilette (vidrio opaco), zaguán, cocina
+wall('x', 4.0, WX, 3.0, 0, S1, te, [[1.6, 2.5, 1.7, 2.3, 'v', 'op']], { out: -1, skin: M.piedra });
+wall('x', 4.0, 4.8, 9.0, 0, S1, te, [[6.8, 8.6, 1.15, 2.25, 'v']], { out: -1, skin: M.piedra });
+wall('y', 3.0, 4.0, 5.3, 0, C1, te, [], { out: 1, skin: M.piedra });
 wall('y', 4.8, 4.0, 5.2, 0, C1, te, [], { out: -1, skin: M.anth });
-wall('x', 5.2, 3.0, 4.8, 0, C1, te, [[3.2, 4.35, FL, 2.95, 'D'], [4.42, 4.75, FL, 2.95, 'v']], { out: -1, skin: M.slat });
+wall('x', 5.2, 3.1, 4.7, 0, C1, te, [[3.2, 4.35, FL, 2.95, 'D'], [4.42, 4.62, FL, 2.95, 'v']], { out: -1, skin: M.slat, open: 1.2 });
 // oeste (a 1 m del lindero: ciego) y este
-wall('y', 1.0, 4.0, 11.0, 0, S1, te, [], { out: -1 });
-wall('y', 9.0, 4.0, 7.6, 0, S1, te, LAV === 'frente' ? [[4.95, 5.65, 1.0, 2.3, 'v'], [6.7, 7.45, FL, 2.15, 'd']] : COC !== 'bahia' && LAV === 'placard' ? [[5.2, 7.2, 1.0, 2.3, 'v']] : [], { out: 1, skin: M.piedra });
-// columna de piedra con hogar entre living y comedor, de piso a techo
-// living y comedor en un solo ambiente: el hogar va en el muro de piedra de la escalera
-// cantos del zaguán y pilar oscuro junto a la puerta
+wall('y', WX, 4.0, 11.0, 0, S1, te, [], { out: -1 });
+wall('y', 9.0, 4.0, 7.6, 0, S1, te, LAV === 'frente' ? [[4.95, 5.65, 1.15, 2.3, 'v'], [6.5, 7.35, FL, 2.3, 'd']] : COC !== 'bahia' && LAV === 'placard' ? [[5.2, 7.2, 1.15, 2.3, 'v']] : [], { out: 1, skin: M.piedra });
 box(2.88, 3.97, 3.12, 4.0, 0, C1 - 0.15, M.piedra, G.pb);
 box(4.7, 3.7, 5.0, 4.02, 0, C1 - 0.15, M.anth, G.pb);
-// placard del recibidor
-box(4.85, 4.12, 6.35, 5.1, FL, 2.5, M.wood, G.pb);
-// norte: escalera al patio, puerta al pasillo, gran paño al jardín
-wall('x', 11.0, 1.0, 9.0, 0, S1, te, [...(PATIO ? [[1.3, 2.8, 2.0, 3.0, 'v']] : []), ESC2 === 'recta' ? [4.1, 4.9, FL, 2.3, 'd'] : LAV === 'placard' ? [3.9, 4.8, FL, 2.3, 'd'] : [3.6, 4.5, FL, 2.3, 'd'], [5.2, 8.8, FL, 3.0, 'p']], { out: 1, open: 1.25 });
-// interiores
-wall('y', 3.0, 5.2, 7.2, FL, C1, ti, [ESC2 === 'recta' ? [5.35, 6.1, FL, 2.15, 'd'] : [5.7, 6.45, FL, 2.15, 'd']]);
-wall('x', 7.2, 1.0, 3.0, FL, C1, ti);
+// placard corredizo del recibidor
+tag('placard_c', () => box(4.85, 4.12, 6.35, 4.75, FL, 2.4, M.wood, G.pb));
+// norte: puerta al pasillo de la suite (aislada: puerta maciza + pasillo + vestidor), gran paño al jardín
+wall('x', 11.0, WX, 9.0, 0, S1, te, [...(PATIO ? [[1.3, 2.8, 2.0, 3.0, 'v']] : []), [3.9, 4.8, FL, 2.3, 'd'], [5.2, 8.8, FL, 3.0, 'p']], { out: 1, open: 1.25 });
+// toilette chico (2 m² libres) con puerta corrediza; delante queda el hall abierto al pie de la escalera
+wall('x', 5.36, WX, 3.0, FL, C1, ti, [[1.95, 2.8, FL, 2.25, 'c']]);
 wall('y', 6.4, 4.0, 7.6, FL, C1, ti);
-wall('x', 5.2, 4.8, 6.4, FL, C1, ti);
-// cocina que se puede cerrar: puertas corredizas de vidrio hacia el comedor
-wall('x', 7.6, 6.4, 9.0, FL, C1, ti, [[6.5, 8.9, FL, 2.45, 'p']]);
+// cocina que se cierra con 2 hojas corredizas de vidrio hacia el comedor
+wall('x', 7.6, 6.4, 9.0, FL, C1, ti, [[6.5, 8.9, FL, 2.45, 'c']]);
 
-// escalera: 18 contrahuellas de 17,8 cm (IPV: ≤18 cm)
-const st = 3.2 / 18, run = 0.27;
-const tread = (x1, y1, x2, y2, z) => tag('escalon', () => box(x1, y1, x2, y2, z - 0.07, z, M.tread, G.pb));
-// zanca central de chapa negra (no choca: el que camina pisa los escalones)
+// escalera: 18 alzadas de 17,8 cm (IPV ≤18), pedada 26,5 (2a+p = 62), escalones de 8 cm (hueco 9,8 cm sin contrahuella)
+const st = 3.2 / 18, run = 0.265;
+const tread = (x1, y1, x2, y2, z, t = TAG || 'escalon') => tag(t, () => box(x1, y1, x2, y2, z - 0.08, z, ESC2 === 'u' ? M.wood : M.tread, G.pb));
 function zanca(xa, ya, za, xb, yb, zb, w = 0.14, h = 0.22) {
   const A = new THREE.Vector3(xa, za, -ya), B = new THREE.Vector3(xb, zb, -yb);
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, A.distanceTo(B)), M.zanca);
@@ -329,144 +324,106 @@ function zanca(xa, ya, za, xb, yb, zb, w = 0.14, h = 0.22) {
   for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = xa + (xb - xa) * t, y = ya + (yb - ya) * t, z = za + (zb - za) * t, hx = Math.abs(xb - xa) / n / 2 + (xa === xb ? w / 2 : 0), hy = Math.abs(yb - ya) / n / 2 + (ya === yb ? w / 2 : 0);
     GEO.box.push([+(x - hx).toFixed(3), +(y - hy).toFixed(3), +(x + hx).toFixed(3), +(y + hy).toFixed(3), +(z - h / 2).toFixed(3), +(z + h / 2).toFixed(3), 'zanca', 'pb', 'zanca']); }
 }
+// baranda de vidrio escalonada (o de madera llena en la U cerrada) sobre el borde de cada escalón
+const barE = (x1, y1, x2, y2, z) => box(x1, y1, x2, y2, z, z + 0.95, ESC2 === 'u' ? M.wood : M.rail, G.pb, false);
 const hogar = (x, y0, y1) => { box(x, y0 + 0.15, x + 0.08, y1 - 0.15, 0.45, 1.05, M.dark, G.pb); box(x, y0, x + 0.4, y1, FL, 0.42, M.anth, G.pb); };
-const LBS = [];   // etiquetas de la escalera
-if (ESC2 === 'u') {
-  // U cerrada con listones (la de siempre)
-  TAG = 'escalon'; for (let i = 0; i < 9; i++) box(1.08, 7.5 + run * i, 1.98, 7.5 + run * (i + 1), FL + st * (i + 1) - 0.06, FL + st * (i + 1), M.wood, G.pb);
-  box(1.08, 9.93, 2.95, 10.9, FL + st * 9 - 0.12, FL + st * 9, M.wood, G.pb);
-  for (let j = 0; j < 9; j++) box(2.02, 9.93 - run * (j + 1), 2.95, 9.93 - run * j, FL + st * (10 + j) - 0.06, FL + st * (10 + j), M.wood, G.pb); TAG = null;
-  box(1.98, 7.5, 2.02, 9.93, FL, FL + st * 9, M.int, G.pb);
-  box(2.97, 8.3, 3.25, 10.95, FL, C2, M.piedra, G.pb); hogar(3.25, 8.95, 10.15);
-  LBS.push(['Escalera', 2.0, 8.8, 1]);
-} else if (ESC2 === 'abierta') {
-  // U abierta: tramos de 1 m, escalones volados sobre zanca central; el muro de piedra se corre 15 cm y empieza en y8.9,
-  // así se llega a la escalera por un vano de 1,7 m. Despensa bajo el 2.º tramo y el descanso.
-  for (let k = 1; k <= 8; k++) { const y = 7.5 + run * (k - 1); tread(1.1, y, 2.1, y + run + 0.02, FL + st * k); }
-  tread(1.1, 9.66, 3.12, 10.9, FL + st * 9);
-  for (let k = 10; k <= 17; k++) { const y = 9.66 - run * (k - 9); tread(2.12, y, 3.12, y + run + 0.02, FL + st * k); }
-  zanca(1.6, 7.45, FL - 0.2, 1.6, 9.7, FL + st * 9 - 0.2); zanca(2.62, 9.7, FL + st * 9 - 0.2, 2.62, 7.45, S1 - 0.2);
-  // despensa: frente con puerta en y8.9, tabique bajo el 1.er tramo y bajo el borde del descanso
-  wall('x', 8.9, 2.12, 3.12, FL, 2.3, 0.08, [[2.25, 2.95, FL, 2.15, 'd']], { open: 1.3 });
-  box(2.08, 8.9, 2.14, 9.66, FL, FL + st * 9 - 0.08, M.int, G.pb); box(1.1, 9.62, 2.14, 9.68, FL, FL + st * 9 - 0.08, M.int, G.pb);
-  box(1.15, 10.45, 3.05, 10.88, FL, 1.5, M.wood, G.pb);
-  box(2.97 + SW, 8.9, 3.25 + SW, 10.95, FL, C2, M.piedra, G.pb); hogar(3.25 + SW, 9.2, 10.4);
-  LBS.push(['Escalera', 1.6, 8.2, 1], ['Despensa', 2.4, 10.1, 1]);
-} else if (ESC2 === 'balcon') {
-  // recta junto al balcón: arranca entre cocina y comedor (x6.69) y sube hacia el oeste hasta un descanso en x1→2.1
-  for (let k = 1; k <= 17; k++) { const x = 6.69 - run * k; tread(x - 0.02, 8.25, x + run, 9.25, FL + st * k); }
-  zanca(6.75, 8.75, FL - 0.2, 2.05, 8.75, S1 - 0.2);
-  // el muro de piedra con el hogar arranca después de la escalera; donde estaba la U queda un escritorio abierto
-  box(2.97, 9.4, 3.25, 10.95, FL, C2, M.piedra, G.pb); hogar(3.25, 9.55, 10.75);
-  box(1.12, 9.4, 1.7, 10.85, 0.72, 0.76, M.wood, G.pb); box(1.12, 9.4, 1.16, 10.85, FL, 0.72, M.wood, G.pb); box(1.12, 10.81, 1.7, 10.85, FL, 0.72, M.wood, G.pb);
-  box(1.8, 9.9, 2.25, 10.35, FL, 0.5, M.fab, G.pb); box(1.12, 7.35, 1.5, 9.2, FL, 2.2, M.wood, G.pb);
-  // cantero bajo los primeros escalones (para no pasar por donde la escalera es baja)
-  box(4.7, 8.3, 6.6, 9.2, FL, 0.4, M.anth, G.pb);
-  for (let x = 4.9; x < 6.5; x += 0.45) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 0), M.leafA); m.position.set(x, 0.65, -8.75); m.scale.y = 1.5; G.pb.add(m); }
-  LBS.push(['Escalera', 5.0, 8.75, 1], ['Escritorio', 1.9, 10.2, 1]);
+const LBS = [];
+if (ESC2 === 'u' || ESC2 === 'abierta') {
+  // U de 1 m por tramo: arranca en el hall abierto (pie libre 1 × 1,2), 10 escalones al norte, descanso de 1,01, 6 al sur;
+  // llega al pasillo de PA (y 8,3), que hace de rellano de 1,2. Muro de piedra con hogar en x 3,27→3,55.
+  const xa = WX + 0.1, xm = xa + 1.0, xb = XL, y0 = 7.24, yD = y0 + 10 * run;
+  for (let k = 1; k <= 10; k++) { const y = y0 + run * (k - 1); tread(xa, y, xm, y + run + 0.02, FL + st * k); barE(xm - 0.03, y, xm, y + run, FL + st * k); }
+  tread(xa, yD, xb, 10.9, FL + st * 11, 'descanso');
+  for (let k = 12; k <= 17; k++) { const y = yD - run * (k - 11); tread(xm + 0.05, y, xb, y + run + 0.02, FL + st * k); barE(xm + 0.05, y, xm + 0.08, y + run, FL + st * k); }
+  if (ESC2 === 'u') for (let k = 1; k <= 17; k++) { if (k === 11) continue; const y = k <= 10 ? y0 + run * (k - 1) : yD - run * (k - 11) + run; tag('contrahuella', () => box(k <= 10 ? xa : xm + 0.05, y - 0.01, k <= 10 ? xm : xb, y + 0.01, FL + st * (k - 1), FL + st * k - 0.08, M.wood, G.pb)); }
+  zanca((xa + xm) / 2, y0 - 0.05, FL - 0.18, (xa + xm) / 2, yD + 0.1, FL + st * 10 - 0.18); zanca((xm + xb) / 2 + 0.025, yD + 0.1, FL + st * 11 - 0.18, (xm + xb) / 2 + 0.025, 8.3, S1 - 0.18);
+  // despensa bajo el descanso y la parte alta del 2.º tramo (por debajo de 2,10 no se pasa); mueble bajo el 1.er tramo
+  // guardado bajo el descanso: puerta corrediza en y9,0 (ahí la zanca y los escalones pasan por arriba de 2,30)
+  wall('x', 9.0, xm + 0.02, xb, FL, 2.3, 0.08, [[xm + 0.12, xb - 0.08, FL, 2.3, 'c']]);
+  box(xa, 8.96, xm + 0.02, 9.04, FL, 1.25, M.int, G.pb);
+  tag('mueble', () => box(xa, 8.05, xm, 8.96, FL, 0.8, M.wood, G.pb));
+  box(XL, 8.3, XL + 0.28, 10.95, FL, C2, M.piedra, G.pb); hogar(XL + 0.28, 9.4, 10.6);
+  LBS.push(['Escalera', 1.7, 6.6, 1], ['Guardado', 2.2, 10.1, 1]);
 } else {
-  // recta contra el muro de piedra (extendido hasta y6.2): arranca junto al ventanal norte y sube hacia el sur.
-  // Llega a la PA en y6.18, donde estaba el dorm. 2. El hogar queda bajo el remate y el ex-hueco es despensa/escritorio.
-  const rr = 0.26;
-  for (let k = 1; k <= 17; k++) { const y = 10.6 - rr * k; tread(3.25, y, 4.25, y + rr + 0.02, FL + st * k); }
-  zanca(3.75, 10.65, FL - 0.2, 3.75, 6.13, S1 - 0.2);
-  box(2.97, 6.2, 3.25, 7.28, FL, C2, M.piedra, G.pb); box(2.97, 7.98, 3.25, 10.95, FL, C2, M.piedra, G.pb); box(2.97, 7.28, 3.25, 7.98, 2.15, C2, M.piedra, G.pb);
-  box(3.25, 6.45, 3.33, 7.05, 0.45, 1.0, M.dark, G.pb); box(3.25, 6.3, 3.6, 7.2, FL, 0.42, M.anth, G.pb);
-  box(3.3, 9.0, 4.2, 10.4, FL, 0.4, M.anth, G.pb);
-  slab(1.0, 7.2, 2.97, 11.0, C1 - 0.02, C1, M.int, M.int, M.int, G.pb);
-  box(1.12, 7.35, 1.5, 10.85, FL, 2.2, M.wood, G.pb);
-  LBS.push(['Escalera', 3.75, 9.4, 1], ['Despensa / escritorio', 2.1, 9.0, 1]);
+  // recta junto al balcón: arranca entre living y comedor (x 6,6) y sube al oeste por y 8,3→9,3 hasta el rellano de PA (x WX→2,1)
+  for (let k = 1; k <= 17; k++) { const x = 6.6 - run * k; tread(x - 0.02, 8.33, x + run, 9.3, FL + st * k); barE(x, 8.33, x + run, 8.36, FL + st * k); barE(x, 9.27, x + run, 9.3, FL + st * k); }
+  zanca(6.65, 8.815, FL - 0.18, 2.1, 8.815, S1 - 0.18);
+  tag('mueble', () => box(2.9, 8.36, 5.5, 9.27, FL, 0.8, M.wood, G.pb));        // aparador bajo la parte baja de la escalera
+  box(2.97, 9.4, 3.25, 10.95, FL, C2, M.piedra, G.pb); hogar(3.25, 9.55, 10.75);
+  tag('mueble', () => { box(WX + 0.1, 9.5, 1.82, 10.85, 0.72, 0.76, M.wood, G.pb); box(WX + 0.1, 9.5, WX + 0.14, 10.85, FL, 0.72, M.wood, G.pb); });
+  LBS.push(['Escalera', 5.0, 8.8, 1], ['Escritorio', 1.9, 10.2, 1]);
 }
 
-// ================= PLANTA BAJA · suite principal (x 1→5, y 11→20.8): pasillo → vestidor + baño → dormitorio =================
-slab(PATIO ? 3.1 : 1.0, 11, 5.0, 13.6, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
-slab(1.0, 13.6, 5.0, SY, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
-if (PATIO) { wall('y', 1.0, 13.6, SY, 0, C1, te, [[14.2, 15.6, 1.8, 2.35, 'v'], [17.4, SY - 0.6, 1.8, 2.35, 'v']], { out: -1 }); wall('y', 1.0, 11.0, 13.6, 0, 2.0, te, [], { out: -1 }); }
-else wall('y', 1.0, 11.0, SY, 0, C1, te, [[11.4, 13.2, 1.8, 2.35, 'v'], [14.2, 15.6, 1.8, 2.35, 'v'], [17.4, SY - 0.6, 1.8, 2.35, 'v']], { out: -1 });
-wall('y', 5.0, 11.0, SY, 0, C1, te, [[11.8, 12.1, 0.4, 2.75, 'v'], [12.8, 13.1, 0.4, 2.75, 'v'], [13.8, 14.1, 0.4, 2.75, 'v'], [15.0, 15.3, 0.4, 2.75, 'v'], [16.6, SY - 0.3, FL, 2.7, 'p']], { out: 1 });
-wall('x', SY, 1.0, 5.0, 0, C1, te, [[1.4, 4.6, 0.6, 2.7, 'v']], { out: 1 });
-// x1→3.1, y11→13.6: lavandería cerrada (opción ext) o patio interno descubierto (placard: patio-tendedero; frente: patio de luz)
-if (!PATIO) { wall('y', 3.1, 11.0, 13.6, FL, C1, ti, [[11.9, 12.7, FL, 2.15, 'd']], { open: 1.2 }); wall('x', 13.6, 1.0, 3.1, FL, C1, ti); }
-else {
-  wall('y', 3.1, 11.0, 13.6, 0, C1, te, LAV === 'placard' ? [[12.7, 13.45, FL, 2.3, 'p']] : [[11.3, 13.4, FL, 2.6, 'p']], { out: -1 });
-  wall('x', 13.6, 1.0, 3.1, 0, C1, te, [[1.3, 2.7, 1.8, 2.35, 'v']], { out: -1 });
-}
-wall('x', 13.6, 3.1, 5.0, FL, C1, ti, [[3.95, 4.8, FL, 2.2, 'd']], { open: 1.2 });
-wall('y', 2.9, 13.6, 16.4, FL, C1, ti, [[15.4, 16.15, FL, 2.15, 'd']]);
-wall('x', 16.4, 1.0, 5.0, FL, C1, ti, [[3.4, 4.6, FL, 2.3, 'o']]);
+// ================= PLANTA BAJA · suite (x WX→5, y 11→SY): pasillo → vestidor + baño → dormitorio =================
+const YV = 13.9, YD = SUI === 'grande' ? 17.0 : 16.7, XB = SUI === 'grande' ? 3.3 : 2.9;   // vestidor/baño hasta YD; baño hasta XB
+slab(PATIO ? 3.1 : WX, 11, 5.0, YV, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
+slab(WX, YV, 5.0, SY, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
+if (PATIO) { wall('y', WX, YV, SY, 0, C1, te, [[14.2, 15.6, 1.8, 2.35, 'v', 'op'], [17.4, SY - 0.6, 1.8, 2.35, 'v', 'op']], { out: -1 }); wall('y', WX, 11.0, YV, 0, 2.0, te, [], { out: -1 }); }
+else wall('y', WX, 11.0, SY, 0, C1, te, [[11.4, 13.2, 1.8, 2.35, 'v', 'op'], [14.2, 15.6, 1.8, 2.35, 'v', 'op'], [17.4, SY - 0.6, 1.8, 2.35, 'v', 'op']], { out: -1 });
+wall('y', 5.0, 11.0, SY, 0, C1, te, [[11.8, 12.1, 0.9, 2.75, 'v'], [12.8, 13.1, 0.9, 2.75, 'v'], [14.25, 14.55, 0.9, 2.75, 'v'], [15.0, 15.3, 0.9, 2.75, 'v'], [YD + 0.9, SY - 0.3, FL, 2.7, 'p']], { out: 1 });
+wall('x', SY, WX, 5.0, 0, C1, te, [[1.7, 4.6, 0.6, 2.7, 'v']], { out: 1 });
+// x WX→3.1, y 11→13.9: lavandería cerrada (ext) o patio descubierto (placard: patio-tendedero de 4,8 m² libres; frente: patio de luz)
+if (!PATIO) { wall('y', 3.1, 11.0, YV, FL, C1, ti, [[11.9, 12.75, FL, 2.3, 'd']], { open: 1.2 }); }
+else wall('y', 3.1, 11.0, YV, 0, C1, te, [[12.75, 13.65, FL, 2.3, 'D']], { out: -1, open: -1.2 });
+wall('x', YV, WX, 3.1, 0, C1, PATIO ? te : ti, [[1.4, 2.6, 1.8, 2.35, 'v', 'op']], PATIO ? { out: -1 } : {});
+wall('x', YV, 3.1, 5.0, FL, C1, ti, [[3.85, 4.75, FL, 2.3, 'd']], { open: 1.2 });
+wall('y', XB, YV, YD, FL, C1, ti, [[SUI === 'grande' ? 15.0 : 14.1, SUI === 'grande' ? 15.8 : 14.9, FL, 2.3, 'd']], { open: 1.3 });
+wall('x', YD, WX, 5.0, FL, C1, ti, [SUI === 'grande' ? [4.05, 4.85, FL, 2.3, 'o'] : [4.1, 4.85, FL, 2.3, 'o']]);
 // techo ala + parapetos
 if (PATIO) {
-  slab(3.0, 11.0, 5.1, 13.6, C1, S1, M.roofTop, M.int, M.rev, G.roof); slab(0.9, 13.5, 5.1, SY + 0.1, C1, S1, M.roofTop, M.int, M.rev, G.roof);
-  [[0.9, 13.5, 1.1, SY + 0.1], [4.9, 14.45, 5.1, SY + 0.1], [0.9, SY - 0.1, 5.1, SY + 0.1], [3.0, 10.9, 3.2, 13.6], [0.9, 13.5, 3.2, 13.7]].forEach(q => box(q[0], q[1], q[2], q[3], S1, PW, M.rev, G.roof));
+  slab(3.0, 11.0, 5.1, YV, C1, S1, M.roofTop, M.int, M.rev, G.roof); slab(1.0, YV - 0.1, 5.1, SY + 0.1, C1, S1, M.roofTop, M.int, M.rev, G.roof);
+  [[1.0, YV - 0.1, 1.2, SY + 0.1], [4.9, 14.45, 5.1, SY + 0.1], [1.0, SY - 0.1, 5.1, SY + 0.1], [3.0, 10.9, 3.2, YV], [1.0, YV - 0.1, 3.2, YV + 0.1]].forEach(q => box(q[0], q[1], q[2], q[3], S1, PW, M.rev, G.roof));
 } else {
-  slab(0.9, 11.0, 5.1, SY + 0.1, C1, S1, M.roofTop, M.int, M.rev, G.roof);
-  [[0.9, 10.9, 1.1, SY + 0.1], [4.9, 14.45, 5.1, SY + 0.1], [0.9, SY - 0.1, 5.1, SY + 0.1]].forEach(q => box(q[0], q[1], q[2], q[3], S1, PW, M.rev, G.roof));
+  slab(1.0, 11.0, 5.1, SY + 0.1, C1, S1, M.roofTop, M.int, M.rev, G.roof);
+  [[1.0, 10.9, 1.2, SY + 0.1], [4.9, 14.45, 5.1, SY + 0.1], [1.0, SY - 0.1, 5.1, SY + 0.1]].forEach(q => box(q[0], q[1], q[2], q[3], S1, PW, M.rev, G.roof));
 }
 
-// ================= PLANTA ALTA (x 1→9.0, y 3.5→8.2; vacío y 8.2→11) =================
-if (ESC2 === 'recta') { slab(1.0, 3.5, 9.0, 6.18, C1, S1, M.pisoInt, M.int, M.rev, G.pa); slab(1.0, 6.18, 3.25, 7.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa); slab(4.25, 6.18, 9.0, 7.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa); }
-else slab(1.0, 3.5, 9.0, 7.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-if (ESC2 === 'u' || ESC2 === 'abierta') {
-  slab(1.0, 7.2, 2.0, 8.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-  slab(2.0 + (SW ? 0.1 : 0), 7.2, 3.0 + SW - (SW ? 0.03 : 0), 7.5, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-  slab(3.0 + SW - (SW ? 0.03 : 0), 7.2, 9.0, 8.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-} else if (ESC2 === 'balcon') {
-  slab(1.0, 7.2, 9.0, 8.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-  slab(1.0, 8.2, 2.1, 9.25, C1, S1, M.pisoInt, M.int, M.rev, G.pa);      // descanso de llegada
-} else {
-  slab(1.0, 7.2, 3.25, 8.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-  slab(4.25, 7.2, 9.0, 8.2, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-}
-// sur: baño (x1→2.8), dorm. 2 (x2.8→5.6) y dorm. 3 (x5.6→9)
-wall('x', 3.5, 1.0, 9.0, S1, C2, te, [[1.6, 2.5, S1 + 1.5, S1 + 2.2, 'v'], [3.6, 5.6, S1 + 0.4, S1 + 2.4, 'p'], [6.4, 8.6, S1 + 0.55, S1 + 2.45, 'p']], { g: G.pa, out: -1 });
-wall('y', 1.0, 3.5, 11.0, S1, C2, te, [], { g: G.pa, out: -1 });
-wall('y', 9.0, 3.5, 11.0, S1, C2, te, [[4.3, 6.7, S1 + 0.9, S1 + 2.3, 'v'], [8.5, 10.6, S1 + 0.3, S1 + 2.45, 'v']], { g: G.pa, out: 1 });
-wall('x', 11.0, 1.0, 9.0, S1, C2, te, [[1.3, 2.8, S1 + 0.6, S1 + 2.45, 'v'], [3.15, 6.0, S1 + 0.3, S1 + 2.5, 'v'], [6.75, 8.8, S1 + 0.02, S1 + 2.45, 'p']], { g: G.pa, out: 1 });
-if (ESC2 === 'recta') {
-  // sin dorm. 2: la escalera llega a un estar-escritorio de PA; el baño se agranda hasta y8.2 y se entra desde el estar
-  wall('x', 7.2, 5.6, 9.0, S1, C2, ti, [[5.72, 6.47, S1, S1 + 2.1, 'd']], { g: G.pa, open: 1.3 });
-  wall('y', 2.8, 3.5, 6.2, S1, C2, ti, [[5.3, 6.05, S1, S1 + 2.1, 'd']], { g: G.pa, open: 1.3 });
-  wall('x', 8.2, 1.0, 2.97, S1, C2, ti, [], { g: G.pa });
-  box(4.22, 6.18, 4.28, 8.2, S1, S1 + 1.0, M.rail, G.pa, false); box(4.21, 6.17, 4.29, 8.21, S1 + 1.0, S1 + 1.04, M.metal, G.pa);
-} else {
-  wall('x', 7.2, 1.0, 9.0, S1, C2, ti, [[1.15, 1.9, S1, S1 + 2.1, 'd'], [3.3, 4.1, S1, S1 + 2.1, 'd'], [5.72, 6.47, S1, S1 + 2.1, 'd']], { g: G.pa, open: 1.3 });
-  wall('y', 2.8, 3.5, 7.2, S1, C2, ti, [], { g: G.pa });
-}
-wall('y', 5.6, 3.5, 7.2, S1, C2, ti, ESC2 === 'recta' ? [[3.6, 7.2, S1, C2, 'o']] : [], { g: G.pa });
-// dorm. 4 sobre el comedor (la doble altura queda solo sobre el living); sale a la terraza
-slab(6.55, 7.2, 9.0, 11.0, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-wall('y', 6.55, 7.2, 11.0, S1, C2, ti, [[7.32, 8.07, S1, S1 + 2.1, 'd']], { g: G.pa, open: -1.2 });
+// ================= PLANTA ALTA (x WX→9.0, y 3.5→8.3 + dorm. 4 hasta y 11; vacío sobre living y escalera) =================
+slab(WX, 3.5, 9.0, 8.3, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
+if (ESC2 === 'balcon') slab(WX, 8.3, 2.1, 9.3, C1, S1, M.pisoInt, M.int, M.rev, G.pa);      // rellano de llegada
+if (BAL === 'escritorio') slab(XL, 8.3, 6.3, 8.8, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
+// sur: baño (x WX→2.9), dorm. 2 (x 2.9→5.6) y dorm. 3 (x 5.6→9); pasillo de 1,20 libres (y 7.0→8.3); todas las puertas abren hacia los cuartos
+wall('x', 3.5, WX, 9.0, S1, C2, te, [[1.6, 2.5, S1 + 1.5, S1 + 2.2, 'v', 'op'], [3.2, 4.6, S1 + 0.4, S1 + 2.4, 'p'], [6.4, 8.6, S1 + 0.55, S1 + 2.45, 'p']], { g: G.pa, out: -1 });
+wall('y', WX, 3.5, 11.0, S1, C2, te, [], { g: G.pa, out: -1 });
+wall('y', 9.0, 3.5, 11.0, S1, C2, te, [[9.2, 10.7, S1 + 0.3, S1 + 2.45, 'v']], { g: G.pa, out: 1 });
+wall('x', 11.0, WX, 9.0, S1, C2, te, [[1.4, 2.8, S1 + 0.6, S1 + 2.45, 'v'], [3.65, 6.0, S1 + 0.3, S1 + 2.5, 'v'], [6.75, 8.8, S1 + 0.02, S1 + 2.45, 'p']], { g: G.pa, out: 1 });
+wall('x', 7.0, WX, 9.0, S1, C2, ti, [[1.85, 2.72, S1, S1 + 2.25, 'd'], [4.45, 5.35, S1, S1 + 2.25, 'd'], [5.78, 6.7, S1, S1 + 2.25, 'd']], { g: G.pa, open: -1.3 });
+wall('y', 2.9, 3.5, 7.0, S1, C2, ti, [], { g: G.pa });
+wall('y', 5.6, 3.5, 7.0, S1, C2, ti, [], { g: G.pa });
+// dorm. 4 sobre el comedor (2,54 libres), sale a la terraza
+slab(6.3, 8.3, 9.0, 11.0, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
+// el pasillo llega hasta x6,9 para que la puerta del dorm. 3 quede entera; el dorm. 4 queda en L y se entra por el muro x6,9
+wall('y', 6.9, 7.0, 8.42, S1, C2, ti, [[7.2, 8.1, S1, S1 + 2.25, 'd']], { g: G.pa, open: -1.2 });
+wall('x', 8.36, 6.24, 6.96, S1, C2, ti, [], { g: G.pa });            // 6 cm al norte del borde de losa: deja 1,24 libres al pasillo
+wall('y', 6.3, 8.3, 11.0, S1, C2, ti, [], { g: G.pa });
 const rail = (x1, y1, x2, y2) => { box(x1, y1, x2, y2, S1, S1 + 1.0, M.rail, G.pa, false); box(x1 - 0.01, y1 - 0.01, x2 + 0.01, y2 + 0.01, S1 + 1.0, S1 + 1.04, M.metal, G.pa); };
-if (ESC2 === 'u' || ESC2 === 'abierta') box(1.0, 8.17, 2.0, 8.23, S1, S1 + 1.0, M.rail, G.pa, false);
-if (ESC2 === 'balcon') rail(1.0, 9.22, 2.1, 9.28);
-if (BAL === 'escritorio') {
-  // balcón de 1,5 m con escritorio corrido mirando al living (+1,7 m²)
-  slab(RX + 0.02, 8.2, 6.5, 8.7, C1, S1, M.pisoInt, M.int, M.rev, G.pa); rail(RX + 0.02, 8.67, 6.49, 8.73);
-  box(3.2, 8.15, 6.4, 8.62, S1 + 0.72, S1 + 0.76, M.wood, G.pa);
-  [3.25, 4.8, 6.35].forEach(x => box(x - 0.03, 8.18, x + 0.03, 8.6, S1, S1 + 0.72, M.wood, G.pa));
-  [4.0, 5.6].forEach(x => { box(x - 0.24, 7.72, x + 0.24, 8.15, S1, S1 + 0.46, M.fab, G.pa); box(x - 0.24, 7.66, x + 0.24, 7.73, S1 + 0.46, S1 + 0.92, M.fab, G.pa); });
-  box(5.0, 8.3, 5.4, 8.55, S1 + 0.76, S1 + 1.0, M.white, G.pa);
-} else rail(RX, 8.17, 6.49, 8.23);
+if (ESC2 === 'balcon') { rail(2.1, 8.29, 6.3, 8.33); rail(WX + 0.1, 9.27, 2.1, 9.33); }
+else {
+  rail(WX + 0.1, 8.29, WX + 1.15, 8.33);                       // sobre el 1.er tramo
+  const yb = BAL === 'escritorio' ? 8.8 : 8.3;
+  rail(XL + 0.28, yb - 0.01, 6.3, yb + 0.03);
+  if (BAL === 'escritorio') tag('mueble', () => box(XL + 0.3, 8.3, 6.28, 8.75, S1 + 0.72, S1 + 0.76, M.wood, G.furn));
+}
 // listones de madera en la fachada de planta alta (voladizo sobre el zaguán)
 { const L = []; for (let x = 6.32; x < 9.0; x += 0.17) L.push([x, 3.41, (3.85 + C2) / 2, 0.06, 0.12, C2 - 3.85]); inst(L, M.slat, G.pa); }
 box(6.2, 3.35, 9.05, 3.5, C2, C2 + 0.04, M.metal, G.pa);
 slab(1.0, 3.5, 9.0, 11.0, C2, S2, M.roofTop, M.int, M.rev, G.roof);
-[[0.9, 3.4, 1.1, 11.1], [8.9, 3.4, 9.1, 11.1], [0.9, 3.4, 9.1, 3.6], [0.9, 10.9, 9.1, 11.1]].forEach(q => box(q[0], q[1], q[2], q[3], S2, P2, M.rev, G.roof));
-slab(0.8, 8.0, 9.3, 11.6, S2 - 0.05, S2 + 0.4, M.roofTop, M.anth, M.anth, G.roof);
+[[1.0, 3.4, 1.2, 11.1], [8.9, 3.4, 9.1, 11.1], [1.0, 3.4, 9.1, 3.6], [1.0, 10.9, 9.1, 11.1]].forEach(q => box(q[0], q[1], q[2], q[3], S2, P2, M.rev, G.roof));
+slab(1.0, 8.0, 9.3, 11.6, S2 - 0.05, S2 + 0.4, M.roofTop, M.anth, M.anth, G.roof);
 // cubo blanco en voladizo (baño PA + dorm. 2): 1 m sobre la piedra, sin pisar el retiro de 3 m
-wall('x', 3.25, 0.9, 6.2, C1 - 0.15, 6.95, 0.5, [[1.6, 2.5, S1 + 1.5, S1 + 2.2, 'o'], [3.6, 5.6, S1 + 0.4, S1 + 2.4, 'o']], { g: G.pa, m: M.rev });
-box(0.9, 3.0, 6.2, 4.0, C1 - 0.15, C1, M.rev, G.pa);
-box(0.95, 3.02, 6.15, 3.1, C1 - 0.17, C1 - 0.15, M.led, G.pa, false);
-box(0.9, 3.5, 6.2, 7.2, S2, 6.95, M.rev, G.roof);
-box(3.6, 3.04, 5.6, 3.08, S1 + 1.0, S1 + 1.04, M.metal, G.pa);
-[0.3, 0.55, 0.8].forEach(z => box(3.6, 3.05, 5.6, 3.07, S1 + 0.4 + z, S1 + 0.42 + z, M.metal, G.pa));
-[3.62, 5.58].forEach(x => box(x - 0.02, 3.04, x + 0.02, 3.08, S1 + 0.4, S1 + 1.04, M.metal, G.pa));
+wall('x', 3.2, 1.0, 6.2, C1 - 0.15, 6.95, 0.4, [[1.6, 2.5, S1 + 1.5, S1 + 2.2, 'o'], [3.2, 4.6, S1 + 0.4, S1 + 2.4, 'o']], { g: G.pa, m: M.rev });
+box(1.0, 3.0, 6.2, 4.0, C1 - 0.15, C1, M.rev, G.pa);
+box(1.05, 3.02, 6.15, 3.1, C1 - 0.17, C1 - 0.15, M.led, G.pa, false);
+box(1.0, 3.5, 6.2, 7.2, S2, 6.95, M.rev, G.roof);
+box(3.2, 3.04, 4.6, 3.08, S1 + 1.0, S1 + 1.04, M.metal, G.pa);
+[0.3, 0.55, 0.8].forEach(z => box(3.2, 3.05, 4.6, 3.07, S1 + 0.4 + z, S1 + 0.42 + z, M.metal, G.pa));
+[3.22, 4.58].forEach(x => box(x - 0.02, 3.04, x + 0.02, 3.08, S1 + 0.4, S1 + 1.04, M.metal, G.pa));
 // tanque escondido tras el parapeto
 box(7.6, 9.0, 8.6, 10.0, S2, 6.55, M.dark, G.roof);
 
 // ================= GALERÍA, PÉRGOLA, PARRILLA =================
 box(5.0, 11.0, GX - 0.05, 14.4, 0, FL, M.pisoExt, G.gal);
-box(5.0, 14.4, 10.0, 18.2, 0, FL, M.pisoExt, G.gal);
+box(6.2, 14.4, 10.0, 18.2, 0, FL, M.pisoExt, G.gal);
 slab(5.0, 11.0, GX, 14.45, C1 - 0.2, S1, M.roofTop, M.int, M.anth, G.gal);
 [[8.95, 14.35], [GX - 0.1, 14.35], [GX - 0.1, 11.15]].forEach(([x, y]) => box(x - 0.06, y - 0.06, x + 0.06, y + 0.06, 0.12, C1 - 0.2, M.metal, G.gal));
 // ================= TERRAZA MIRADOR (nivel planta alta, borde oeste a 3 m del lindero) =================
@@ -475,14 +432,17 @@ box(3.1, 11.0, GX, 14.45, S1, S1 + 0.05, M.deck, G.gal);
   RL.forEach(q => { box(q[0], q[1], q[2], q[3], S1 + 0.05, S1 + 1.05, M.rail, G.gal, false); box(q[0] - 0.01, q[1] - 0.01, q[2] + 0.01, q[3] + 0.01, S1 + 1.05, S1 + 1.09, M.metal, G.gal); }); }
 // opción: escalera exterior desde el jardín a la terraza, al este de la galería
 if (ESC === 'si') {
-  const R2 = (S1 + 0.05) / 18, x0 = GX + 0.12, rt = q => { box(q[0], q[1], q[2], q[3], S1 + 0.05, S1 + 1.05, M.rail, G.gal, false); box(q[0] - 0.01, q[1] - 0.01, q[2] + 0.01, q[3] + 0.01, S1 + 1.05, S1 + 1.09, M.metal, G.gal); };
+  const R2 = (S1 + 0.05) / 19, x0 = GX + 0.12, rt = q => { box(q[0], q[1], q[2], q[3], S1 + 0.05, S1 + 1.05, M.rail, G.gal, false); box(q[0] - 0.01, q[1] - 0.01, q[2] + 0.01, q[3] + 0.01, S1 + 1.05, S1 + 1.09, M.metal, G.gal); };
   box(GX, 11.0, GX + 1.1, 14.45, S1 - 0.15, S1 + 0.05, M.deck, G.gal);
-  for (let i = 1; i < 18; i++) { const y = 14.45 + (18 - i) * 0.27;
-    box(x0, y, x0 + 0.96, y + 0.28, R2 * i - 0.05, R2 * i, M.deck, G.ext);
+  for (let i = 1; i < 19; i++) { const y = 14.45 + (18 - i) * 0.27;   // 19 alzadas de 17,9 cm; el 18 pega al deck de la terraza
+    tag('escalon_ext', () => box(x0, y, x0 + 0.96, y + 0.28, R2 * i - 0.05, R2 * i, M.deck, G.ext));
     [x0 - 0.02, x0 + 0.96].forEach(x => box(x, y, x + 0.04, y + 0.28, R2 * i - 0.3, R2 * i - 0.05, M.metal, G.ext));
     box(x0 + 0.96, y, x0 + 0.99, y + 0.28, R2 * i, R2 * i + 0.9, M.rail, G.ext, false); }
   [[GX + 1.0, 11.05], [GX + 1.0, 14.3], [GX + 0.05, 11.05]].forEach(([x, y]) => box(x, y, x + 0.1, y + 0.1, 0, S1 - 0.15, M.metal, G.ext));
-  rt([GX + 1.04, 11.0, GX + 1.1, 14.45]); rt([GX, 11.0, GX + 1.1, 11.06]);
+  rt([GX + 1.04, 11.0, GX + 1.1, 14.45]); rt([GX, 11.0, GX + 1.1, 11.06]); rt([GX, 14.39, x0, 14.45]);
+  // cantero bajo la parte de la escalera que queda a menos de 2,10: nadie pasa por abajo
+  box(x0, 15.5, x0 + 0.96, 19.31, 0.06, 0.5, M.anth, G.ext);
+  for (let y = 15.7; y < 19.2; y += 0.45) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.25, 0.35), 0), M.leafA); m.position.set(x0 + 0.48, 0.7, -y); m.scale.y = 1.4; G.ext.add(m); }
 }
 // reposeras y maceteros mirando a la cordillera
 [[4.0, 12.2], [4.0, 13.3]].forEach(([x, y]) => { box(x, y, x + 1.8, y + 0.65, S1 + 0.05, S1 + 0.35, M.wood, G.gal); box(x, y + 0.05, x + 0.5, y + 0.6, S1 + 0.35, S1 + 0.75, M.sofa, G.gal); });
@@ -498,12 +458,13 @@ if (COC === 'tandem') {
   box(11.75, 11.05, 12.5, 11.75, 1.7, 2.4, M.piedra, G.gal);
   box(11.9, 11.15, 12.35, 11.6, 2.4, S1 + 1.3, M.piedra, G.gal);
 }
-// pérgola
-[[10.0, 18.15], [7.5, 18.15], [10.0, 14.5]].forEach(([x, y]) => box(x - 0.07, y - 0.07, x + 0.07, y + 0.07, 0.1, 2.95, M.perg, G.gal));
-box(5.0, 18.08, 10.05, 18.22, 2.75, 2.95, M.perg, G.gal);
+// pérgola (corrida al este: entre la pérgola y la suite queda un cantero verde que frena el ruido)
+plants(5.35, 14.8, 5.95, 18.0);
+[[10.0, 18.15], [6.27, 18.15], [10.0, 14.5]].forEach(([x, y]) => box(x - 0.07, y - 0.07, x + 0.07, y + 0.07, 0.1, 2.95, M.perg, G.gal));
+box(6.2, 18.08, 10.05, 18.22, 2.75, 2.95, M.perg, G.gal);
 box(9.93, 14.4, 10.07, 18.22, 2.75, 2.95, M.perg, G.gal);
-{ const L = []; for (let x = 5.15; x < 10.0; x += 0.38) L.push([x, 16.3, 3.02, 0.06, 3.9, 0.14]); inst(L, M.perg, G.gal); }
-for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.5, 0.85), 0), M.vine); m.position.set(r(5.4, 9.8), 3.15, -r(14.7, 18)); m.scale.y = 0.35; m.castShadow = true; G.gal.add(m); }
+{ const L = []; for (let x = 6.35; x < 10.0; x += 0.38) L.push([x, 16.3, 3.02, 0.06, 3.9, 0.14]); inst(L, M.perg, G.gal); }
+for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.5, 0.85), 0), M.vine); m.position.set(r(6.6, 9.8), 3.15, -r(14.7, 18)); m.scale.y = 0.35; m.castShadow = true; G.gal.add(m); }
 // mesa de galería
 TAG = 'mesa'; box(8.4, 12.2, 10.4, 13.2, 0.84, 0.88, M.wood, G.furn); TAG = 'mueble'; box(8.6, 12.5, 8.7, 12.9, 0.12, 0.84, M.wood, G.furn); box(10.1, 12.5, 10.2, 12.9, 0.12, 0.84, M.wood, G.furn);
 box(8.4, 11.7, 10.4, 12.0, 0.12, 0.46, M.wood, G.furn); box(8.4, 13.4, 10.4, 13.7, 0.12, 0.46, M.wood, G.furn); TAG = null;
@@ -520,7 +481,7 @@ function car(x0, y0, k) {
 const post = (x, y, h = 2.85, m = M.anth, s = 0.15) => box(x - s, y - s, x + s, y + s, 0, h, m, G.gal);
 // comedor ampliado hacia el este, alineado con la cocina en y7.6 (sin quiebre en L), con paño a la galería
 slab(9.0, 7.6, XC, 11.0, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
-wall('x', 7.6, 9.0, XC, 0, C1, te, COC === 'bahia' || LAV !== 'placard' ? [] : [[9.2, Math.min(XC, 11.85) - 0.2, FL, 2.75, 'p']], { out: -1, skin: M.piedra });
+wall('x', 7.6, 9.0, XC, 0, C1, te, COC === 'bahia' || LAV !== 'placard' ? [] : [[9.15, Math.min(XC, 11.85) - 0.1, FL, 2.75, 'p']], { out: -1, skin: M.piedra });
 wall('y', XC, 7.6, 11.0, 0, C1, te, [[8.6, 10.4, 1.5, 2.5, 'v']], { out: 1 });
 wall('x', 11.0, 9.0, XC, 0, C1, te, [[9.15, XC - 0.15, FL, 2.75, 'p']], { out: 1 });
 slab(9.0, 7.6, XC + 0.1, 11.0, C1, S1 + 0.1, M.roofTop, M.int, M.anth, G.roof);
@@ -540,16 +501,17 @@ function tendPatio(x1, y1, x2, y2, sides, half, zc) {
   if (PAT === 'medio') { const xm = (x1 + x2) / 2, ym = (y1 + y2) / 2, c = { n: [x1, ym, x2, y2], s: [x1, y1, x2, ym], e: [xm, y1, x2, y2], w: [x1, y1, xm, y2] }[half]; box(c[0], c[1], c[2], c[3], zc, zc + 0.15, M.anth, G.gal); }
   if (PAT === 'perg') { const L = []; if (along) for (let x = x1 + 0.15; x < x2; x += 0.3) L.push([x, (y1 + y2) / 2, zc + 0.07, 0.06, y2 - y1, 0.14]); else for (let y = y1 + 0.15; y < y2; y += 0.3) L.push([(x1 + x2) / 2, y, zc + 0.07, x2 - x1, 0.06, 0.14]); inst(L, M.perg, G.gal); }
 }
-const plants = (x1, y1, x2, y2) => { box(x1, y1, x2, y2, 0.06, 0.5, M.anth, G.ext); const lx = x2 - x1 > y2 - y1; for (let u = 0.3; u < (lx ? x2 - x1 : y2 - y1) - 0.1; u += 0.5) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.3, 0.42), 0), M.leafA); m.position.set(lx ? x1 + u : (x1 + x2) / 2, 0.85, -(lx ? (y1 + y2) / 2 : y1 + u)); m.scale.y = 1.8; m.castShadow = true; G.ext.add(m); } };
+function plants(x1, y1, x2, y2) { box(x1, y1, x2, y2, 0.06, 0.5, M.anth, G.ext); const lx = x2 - x1 > y2 - y1; for (let u = 0.3; u < (lx ? x2 - x1 : y2 - y1) - 0.1; u += 0.5) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.3, 0.42), 0), M.leafA); m.position.set(lx ? x1 + u : (x1 + x2) / 2, 0.85, -(lx ? (y1 + y2) / 2 : y1 + u)); m.scale.y = 1.8; m.castShadow = true; G.ext.add(m); } };
 const LBX = [];   // etiquetas que dependen de la opción
 // ex-lavadero junto a la escalera
-if (LAV === 'placard') { tendPatio(1.0, 11.0, 3.1, 13.6, '', 'e', C1 - 0.15); LBX.push(['Patio-tendedero', 1.8, 12.3, 1], ['Lavadero', 3.5, 11.9, 1]); }
-else if (LAV === 'frente') { box(1.0, 11.0, 3.1, 13.6, 0, 0.06, M.pisoExt, G.ext); plants(1.15, 11.15, 1.6, 13.45); LBX.push(['Patio interno', 2.1, 12.3, 1]); }
+if (LAV === 'placard') { tendPatio(WX + 0.1, 11.1, 3.0, YV - 0.1, '', 'e', C1 - 0.15); LBX.push(['Patio-tendedero', 1.9, 12.4, 1], ['Lavadero', 3.5, 11.9, 1]); }
+else if (LAV === 'frente') { box(WX + 0.1, 11.1, 3.0, YV - 0.1, 0, 0.06, M.pisoExt, G.ext); plants(1.25, 11.2, 1.7, 13.7); LBX.push(['Patio interno', 2.1, 12.3, 1]); }
 else LBX.push(['Lavandería', 2.05, 12.3, 1]);
 // lavandería adelante, junto a la cocina (opción frente): x9→11.85, y5.8→7.6, puerta desde la cocina y al patio-tendedero
 if (LAV === 'frente') {
   slab(9.0, 5.8, 11.85, 7.6, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
-  wall('x', 5.8, 9.0, 11.85, 0, C1, te, [[9.3, 10.15, FL, 2.3, 'D'], [10.5, 11.55, 1.2, 2.3, 'v']], { out: -1 });
+  wall('x', 5.8, 9.0, 11.85, 0, C1, te, [[9.3, 10.3, 1.2, 2.3, 'v'], [10.6, 11.45, FL, 2.3, 'D']], { out: -1 });
+  if (XC < 11.75) wall('x', 7.6, XC, 11.85, 0, C1, te, [], { out: -1 });
   wall('y', 11.85, 5.8, 7.6, 0, C1, te, [[6.3, 7.2, 1.6, 2.3, 'v']], { out: 1 });
   slab(9.0, 5.7, 11.95, 7.6, C1, S1 + 0.1, M.roofTop, M.int, M.anth, G.roof);
   LBX.push(['Lavandería', 10.5, 6.7, 1]);
@@ -600,7 +562,7 @@ if (COC === 'bahia') {
   }
 }
 // chimenea oscura del hogar
-if (ESC2 === 'recta') box(2.75, 6.4, 3.35, 7.1, S2, 7.4, M.anth, G.roof); else box(2.75 + SW, ESC2 === 'balcon' ? 9.8 : 9.2, 3.35 + SW, ESC2 === 'balcon' ? 10.6 : 10.0, S2, 7.4, M.anth, G.roof);
+box(XL - 0.25, ESC2 === 'balcon' ? 9.8 : 9.6, XL + 0.35, ESC2 === 'balcon' ? 10.6 : 10.4, S2, 7.4, M.anth, G.roof);
 // ================= PILETA, SENDEROS, TERRENO =================
 box(7.6, 25.0, 13.4, 25.8, 0, 0.08, M.pisoExt, G.ext); box(7.6, 20.2, 13.4, 21.0, 0, 0.08, M.pisoExt, G.ext);
 box(7.6, 21.0, 8.2, 25.0, 0, 0.08, M.pisoExt, G.ext); box(12.8, 21.0, 13.4, 25.0, 0, 0.08, M.pisoExt, G.ext);
@@ -647,45 +609,59 @@ for (let i = 0; i < 26; i++) tree(r(-70, 90), rand() < .5 ? r(-40, -18) : r(42, 
 
 // ---------- muebles ----------
 const F = G.furn;
-tag('isla', () => { box(6.9, 5.9, 8.5, 6.75, FL, 1.03, M.wood, F); box(6.8, 5.85, 8.6, 6.8, 1.03, 1.08, M.top, F); });
-tag('mesada', () => { box(6.5, 4.12, 8.25, 4.72, FL, 1.03, M.white, F); box(6.5, 4.1, 8.25, 4.75, 1.03, 1.07, M.top, F); });
-tag('heladera', () => box(8.3, 4.12, 8.9, 4.82, FL, 2.05, M.steel, F));
-TAG = 'sofa'; { const y0 = ESC2 === 'balcon' ? 9.35 : 8.7; box(5.2, y0, 6.0, 10.7, FL, 0.55, M.sofa, F); box(5.85, y0, 6.05, 10.7, FL, 1.0, M.sofa, F); }
-if (ESC2 === 'recta') { box(4.35, 8.8, 5.1, 10.6, FL, FL + 0.01, M.rug, F); box(4.45, 9.3, 4.95, 10.1, FL, 0.45, M.wood, F); } else if (ESC2 === 'balcon') { box(3.9, 9.4, 5.1, 10.8, FL, FL + 0.01, M.rug, F); box(4.2, 9.7, 4.8, 10.4, FL, 0.45, M.wood, F); } else { box(3.8, 8.8, 5.1, 10.6, FL, FL + 0.01, M.rug, F); box(4.1, 9.3, 4.8, 10.1, FL, 0.45, M.wood, F); }
-TAG = 'mesa'; box(8.1, 9.45, 10.5, 10.45, 0.88, 0.93, M.wood, F); TAG = 'mueble'; box(8.3, 9.65, 8.4, 10.25, FL, 0.88, M.wood, F); box(10.2, 9.65, 10.3, 10.25, FL, 0.88, M.wood, F);
-TAG = 'silla'; [8.6, 9.3, 10.0].forEach(x => { [[9.1, 8.9], [10.8, 11.0]].forEach(([y, yb]) => { box(x - 0.22, y - 0.22, x + 0.22, y + 0.22, FL, 0.6, M.fab, F); box(x - 0.22, yb - 0.04, x + 0.22, yb + 0.04, 0.6, 1.0, M.fab, F); }); });
-
-// suite: cama de 2 plazas mirando al jardín, vestidor de paso, baño con doble bacha
-TAG = 'cama'; box(1.5, 16.5, 3.3, 18.6, FL, 0.6, M.bed, F); TAG = 'cabecera'; box(1.4, 16.45, 3.4, 16.55, FL, 1.2, M.wood, F); TAG = 'mesa_luz';
-box(1.0, 16.5, 1.45, 16.95, FL, 0.6, M.wood, F); box(3.35, 16.5, 3.8, 16.95, FL, 0.6, M.wood, F);
-TAG = null; box(1.6, SY - 1.1, 3.2, SY - 0.3, FL, FL + 0.01, M.rug, F);
-TAG = 'placard'; box(2.98, 13.7, 3.55, 15.3, FL, 2.4, M.wood, F); box(4.4, 15.4, 4.92, 16.3, FL, 2.4, M.wood, F); TAG = 'mueble'; box(3.8, 14.5, 4.3, 15.1, FL, 0.45, M.fab, F);
-TAG = 'lavatorio'; box(1.05, 13.75, 1.55, 15.1, FL, 0.9, M.white, F); TAG = 'ducha'; box(1.05, 15.6, 1.95, 16.33, FL, 2.1, M.glass, F); TAG = 'lavarropas';
+// artefactos de baño: inodoro con mochila contra el muro oeste, ducha = receptáculo + mampara de vidrio, lavatorio con mueble
+const inodoro = (y0, z0) => tag('inodoro', () => { box(WX + 0.1, y0, WX + 0.8, y0 + 0.4, z0, z0 + 0.42, M.white, F); box(WX + 0.1, y0 - 0.05, WX + 0.3, y0 + 0.45, z0 + 0.42, z0 + 0.82, M.white, F); });
+const ducha = (x1, y1, x2, y2, z0, mx, my2) => { tag('ducha', () => box(x1, y1, x2, y2, z0, z0 + 0.06, M.white, F)); box(mx - 0.02, y1, mx, my2, z0 + 0.06, z0 + 2.0, M.glass, F, false); };
+const lavat = (x1, y1, x2, y2, z0) => tag('lavatorio', () => { box(x1, y1, x2, y2, z0, z0 + 0.78, M.wood, F); box(x1, y1, x2, y2, z0 + 0.78, z0 + 0.88, M.white, F); });
+// cocina: mesada al sur bajo la ventana, heladera en la esquina, península al norte (pasillo de trabajo de 1,10); se cierra al comedor con 2 hojas de vidrio
+tag('mesada', () => { box(6.46, 4.1, 8.3, 4.7, FL, 1.03, M.white, F); box(6.46, 4.1, 8.3, 4.7, 1.03, 1.07, M.top, F); });
+tag('heladera', () => box(8.3, 4.1, 8.9, 4.82, FL, 2.05, M.steel, F));
+tag('isla', () => { box(6.46, 5.82, 7.9, 6.6, FL, 1.03, M.wood, F); box(6.46, 5.82, 7.9, 6.6, 1.03, 1.07, M.top, F); });
+// living mirando al hogar
+TAG = 'sofa'; { const y0 = ESC2 === 'balcon' ? 9.35 : 8.7, y1 = ESC2 === 'balcon' ? 10.85 : 10.7; box(5.45, y0, 6.3, y1, FL, 0.55, M.sofa, F); box(6.1, y0, 6.3, y1, FL, 1.0, M.sofa, F); }
+TAG = null; box(3.95, 8.9, 5.3, 10.6, FL, FL + 0.01, M.rug, F);
+tag('mueble', () => box(4.05, 9.3, 4.65, 10.1, FL, 0.45, M.wood, F));
+// comedor: mesa norte-sur para 6, sillas a los costados
+TAG = 'mesa'; box(8.45, 8.4, 9.45, 10.2, 0.88, 0.93, M.wood, F);
+TAG = 'mueble'; box(8.6, 8.55, 9.3, 8.65, FL, 0.88, M.wood, F); box(8.6, 9.95, 9.3, 10.05, FL, 0.88, M.wood, F);
+TAG = 'silla'; [8.7, 9.3, 9.9].forEach(y => { [[7.95, 8.4, 7.95], [9.5, 9.95, 9.87]].forEach(([x1, x2, xb]) => { box(x1, y - 0.22, x2, y + 0.22, FL, 0.6, M.fab, F); box(xb, y - 0.22, xb + 0.08, y + 0.22, 0.6, 1.0, M.fab, F); }); });
+TAG = null;
+// toilette: inodoro y lavamanos
+inodoro(4.35, FL); lavat(2.46, 4.75, 2.9, 5.25, FL);
+// suite
+if (SUI === 'grande') {
+  // baño de 2 × 2,9 libres: ducha de 1,1 × 1,2, inodoro, doble bacha; dormitorio de 3,8 × 4,8 con la cama contra el muro oeste
+  ducha(WX + 0.1, 14.0, 2.32, 15.2, FL, 2.32, 14.7); inodoro(16.3, FL); lavat(2.79, 15.9, 3.24, 16.94, FL);
+  tag('placard_c', () => box(3.36, 15.9, 3.96, 16.94, FL, 2.4, M.wood, F));
+  tag('cama', () => box(WX + 0.1, 18.7, WX + 2.1, 20.3, FL, 0.6, M.bed, F)); tag('cabecera', () => box(WX + 0.1, 18.65, WX + 0.18, 20.35, FL, 1.2, M.wood, F));
+  tag('mesa_luz', () => { box(WX + 0.1, 18.2, WX + 0.55, 18.62, FL, 0.6, M.wood, F); box(WX + 0.1, 20.38, WX + 0.55, 20.8, FL, 0.6, M.wood, F); });
+  box(3.4, 18.8, 4.6, 20.2, FL, FL + 0.01, M.rug, F);
+} else {
+  ducha(WX + 0.1, 14.0, 2.12, 15.2, FL, 2.12, 14.7); inodoro(15.9, FL); lavat(2.39, 15.4, 2.84, 16.0, FL);
+  tag('placard_c', () => box(2.96, 15.0, 3.56, 16.6, FL, 2.4, M.wood, F));
+  tag('cama', () => box(1.95, 16.76, 3.55, 18.76, FL, 0.6, M.bed, F)); tag('cabecera', () => box(1.9, 16.76, 3.6, 16.84, FL, 1.2, M.wood, F));
+  tag('mesa_luz', () => { box(1.45, 16.76, 1.9, 17.21, FL, 0.6, M.wood, F); box(3.6, 16.76, 4.05, 17.21, FL, 0.6, M.wood, F); });
+  box(2.0, 18.9, 3.5, SY - 0.3, FL, FL + 0.01, M.rug, F);
+}
 // lavandería: lavarropas, secarropas, pileta y mesada (según la opción)
 if (LAV === 'ext') {
-  TAG = 'lavarropas'; box(1.1, 11.1, 1.7, 11.7, FL, 0.95, M.white, F); box(1.1, 11.75, 1.7, 12.35, FL, 0.95, M.white, F);
-  box(1.1, 12.4, 1.7, 13.5, FL, 0.92, M.wood, F); box(1.08, 12.38, 1.72, 13.52, 0.92, 0.96, M.top, F);
-  box(1.1, 11.1, 1.5, 13.5, 1.6, 2.3, M.wood, F); TAG = null;
+  tag('lavarropas', () => { box(WX + 0.1, 11.1, WX + 0.7, 11.7, FL, 0.95, M.white, F); box(WX + 0.1, 11.75, WX + 0.7, 12.35, FL, 0.95, M.white, F); });
+  tag('mueble', () => { box(WX + 0.1, 12.4, WX + 0.7, 13.5, FL, 0.92, M.wood, F); box(WX + 0.1, 12.4, WX + 0.7, 13.5, 0.92, 0.96, M.top, F); });
 } else if (LAV === 'placard') {
-  // lavadero en placard sobre el pasillo (0,7 m): lavarropas + secarropas apilados, pileta y alacena
-  TAG = 'lavarropas'; box(3.17, 11.12, 3.8, 11.75, FL, 1.85, M.white, F); TAG = 'mueble';
-  box(3.17, 11.8, 3.8, 12.6, FL, 0.9, M.wood, F); box(3.15, 11.78, 3.82, 12.62, 0.9, 0.94, M.top, F);
-  box(3.17, 11.8, 3.55, 12.6, 1.55, 2.4, M.wood, F); box(3.17, 11.1, 3.8, 12.62, 2.4, 2.5, M.wood, F); TAG = null;
+  // lavadero en placard de 0,6 m sobre el pasillo: lavarropas y secarropas apilados, pileta con mesada y alacena
+  tag('lavarropas', () => box(3.2, 11.15, 3.8, 11.8, FL, 1.85, M.white, F));
+  tag('mueble', () => { box(3.2, 11.85, 3.8, 12.65, FL, 0.9, M.wood, F); box(3.2, 11.85, 3.8, 12.65, 0.9, 0.94, M.top, F); box(3.2, 11.85, 3.5, 12.65, 1.55, 2.4, M.wood, F); });
 } else {
-  TAG = 'lavarropas'; box(10.2, 6.95, 10.8, 7.5, FL, 1.8, M.white, F); TAG = 'mueble';
-  box(10.85, 6.95, 11.75, 7.5, FL, 0.9, M.wood, F); box(10.83, 6.93, 11.77, 7.52, 0.9, 0.94, M.top, F);
-  box(10.85, 7.15, 11.75, 7.5, 1.55, 2.3, M.wood, F); TAG = null;
+  tag('lavarropas', () => box(10.2, 6.95, 10.8, 7.5, FL, 1.8, M.white, F));
+  tag('mueble', () => { box(10.85, 6.95, 11.75, 7.5, FL, 0.9, M.wood, F); box(10.85, 6.95, 11.75, 7.5, 0.9, 0.94, M.top, F); box(10.85, 7.15, 11.75, 7.5, 1.55, 2.3, M.wood, F); });
 }
-TAG = null;
-// PA: dorm. 2 (cama 1,40), dorm. 3 (cama 1,60), dorm. 4 (cama 1,40), placares
-if (ESC2 === 'recta') { box(3.0, 3.6, 5.5, 4.2, S1 + 0.72, S1 + 0.76, M.wood, F); box(4.6, 4.9, 5.5, 6.9, S1, S1 + 0.45, M.sofa, F); box(5.3, 4.9, 5.5, 6.9, S1, S1 + 0.85, M.sofa, F); }
-else { TAG = 'cama'; box(2.9, 4.6, 4.9, 6.0, S1, S1 + 0.55, M.bed, F); TAG = 'cabecera'; box(2.85, 4.55, 2.95, 6.05, S1, S1 + 1.1, M.wood, F); TAG = 'placard'; box(4.9, 6.55, 5.55, 7.1, S1, S1 + 2.4, M.wood, F); box(4.9, 3.6, 5.55, 4.2, S1, S1 + 2.4, M.wood, F); }
-TAG = 'cama'; box(6.9, 4.2, 8.9, 5.8, S1, S1 + 0.55, M.bed, F); TAG = 'cabecera'; box(8.85, 4.15, 8.95, 5.85, S1, S1 + 1.1, M.wood, F); TAG = 'placard'; box(5.7, 3.6, 6.3, 5.6, S1, S1 + 2.4, M.wood, F);
-TAG = 'cama'; box(7.5, 9.0, 8.9, 10.95, S1, S1 + 0.55, M.bed, F); TAG = 'cabecera'; box(7.45, 10.85, 8.95, 10.95, S1, S1 + 1.1, M.wood, F); TAG = 'placard'; box(8.35, 7.3, 8.95, 8.8, S1, S1 + 2.4, M.wood, F); TAG = null;
-TAG = 'lavatorio'; box(1.05, 3.6, 1.55, 4.9, S1, S1 + 0.9, M.white, F);
-// toilette de visitas: solo inodoro y lavamanos (sin ducha)
-TAG = 'inodoro'; box(1.1, 6.05, 1.6, 6.45, FL, 0.45, M.white, F); box(1.1, 6.0, 1.3, 6.5, 0.45, 0.85, M.white, F); TAG = 'lavatorio';
-box(1.1, 4.9, 1.55, 5.5, 0.78, 0.9, M.white, F); box(1.1, 4.95, 1.5, 5.45, FL, 0.78, M.wood, F); box(1.06, 4.9, 1.1, 5.5, 1.05, 1.85, M.steel, F); TAG = null;
+// PA: baño (ducha, lavatorio, inodoro), dorm. 2 (cama de 1 plaza), dorm. 3 (cama de 2 plazas contra el muro este), dorm. 4 (1 plaza), placares corredizos
+ducha(WX + 0.1, 3.6, 2.12, 4.8, S1, 2.12, 4.3); lavat(2.39, 5.0, 2.84, 5.6, S1); inodoro(5.7, S1);
+tag('cama', () => box(3.0, 5.0, 4.0, 6.9, S1, S1 + 0.55, M.bed, F)); tag('placard_c', () => box(4.9, 3.6, 5.54, 5.2, S1, S1 + 2.4, M.wood, F));
+tag('cama', () => box(6.9, 4.45, 8.9, 6.05, S1, S1 + 0.55, M.bed, F)); tag('cabecera', () => box(8.82, 4.4, 8.9, 6.1, S1, S1 + 1.1, M.wood, F));
+tag('mesa_luz', () => { box(8.45, 3.98, 8.9, 4.4, S1, S1 + 0.55, M.wood, F); box(8.45, 6.1, 8.9, 6.52, S1, S1 + 0.55, M.wood, F); });
+tag('placard_c', () => box(5.66, 3.6, 6.26, 4.4, S1, S1 + 2.4, M.wood, F));
+tag('cama', () => box(7.9, 7.06, 8.9, 9.06, S1, S1 + 0.55, M.bed, F)); tag('placard_c', () => box(6.36, 8.42, 6.96, 9.92, S1, S1 + 2.4, M.wood, F));
 
 // ---------- luces ----------
 const hemi = new THREE.HemisphereLight('#cfe3f5', '#d9d0bf', 0.55); S.add(hemi);
@@ -752,41 +728,41 @@ const pos = new THREE.Vector3();
 const nav = document.getElementById('views');
 nav.innerHTML = Object.entries(V).map(([k, v]) => `<button class="chip" id="v-${k}" data-v="${k}">${v[0]}</button>`).join('');
 const LB = [
-  ['Recibidor', 3.9, 6.0, 1], ['Toilette', 2.0, 5.0, 1], ['Cocina con isla', 7.7, 5.3, 1], ['Living', 4.5, 10.2, 1], ['Comedor', 9.3, 9.9, 1], ...LBS,
-  ['Pasillo', 4.0, 12.6, 1], ['Vestidor', 4.0, 15.0, 1], ['Baño suite', 1.95, 15.0, 1], ['Suite', 3.0, (16.4 + SY) / 2, 1],
-  ['Galería', 10.6, 13.6, 1], ['Pérgola', 7.5, 16.3, 1], ['Parrilla', COC === 'tandem' ? 11.4 : 12.1, COC === 'tandem' ? 12.8 : 11.5, 1], ...LBX, ...(ESC === 'si' ? [['Escalera a la terraza', GX + 0.6, 17.0, 1]] : []),  ['Pileta', 10.5, 23, 1],
-  ['Baño PA', 1.9, 5.3, 2], [ESC2 === 'recta' ? 'Estar PA' : 'Dorm. 2', 4.2, 5.3, 2], ['Dorm. 3', 7.3, 5.3, 2], [BAL === 'escritorio' ? 'Balcón-escritorio' : 'Balcón', 4.8, 7.7, 2], ['Dorm. 4', 7.8, 9.6, 2], ['Terraza mirador', 8.0, 12.9, 2],
+  ['Recibidor', 4.6, 6.3, 1], ['Toilette', 2.0, 4.9, 1], ['Cocina', 7.7, 5.3, 1], ['Living', 4.8, 8.2, 1], ['Comedor', 10.3, 9.3, 1], ...LBS,
+  ['Pasillo', 4.4, 13.0, 1], ['Vestidor', 4.3, 15.4, 1], ['Baño suite', 1.95, 15.4, 1], ['Suite', 3.0, (YD + SY) / 2, 1],
+  ['Galería', 10.6, 13.6, 1], ['Pérgola', 8.1, 16.3, 1], ['Parrilla', COC === 'tandem' ? 11.4 : 12.1, COC === 'tandem' ? 12.8 : 11.5, 1], ...LBX, ...(ESC === 'si' ? [['Escalera a la terraza', GX + 0.6, 17.0, 1]] : []),  ['Pileta', 10.5, 23, 1],
+  ['Baño PA', 1.9, 5.3, 2], ['Dorm. 2', 4.2, 5.3, 2], ['Dorm. 3', 7.3, 5.3, 2], ['Pasillo', 4.8, 7.65, 2], ...(BAL === 'escritorio' ? [['Balcón-escritorio', 4.8, 8.55, 2]] : []), ['Dorm. 4', 7.5, 9.9, 2], ['Terraza mirador', 8.0, 12.9, 2],
 ];
-// locales para los planos: [nombre, planta, rectángulos por ejes, tipo c=cubierto s=semicubierto d=descubierto v=vacío]
-const XL = 3 + SW, ROOMS = [
-  ['Toilette', 1, [[1, 4, 3, 7.2]], 'c'], ['Recibidor', 1, [[3, 5.2, 6.4, 7.2], [4.8, 4, 6.4, 5.2]], 'c'], ['Zaguán', 1, [[3, 4, 4.8, 5.2]], 's'],
+// locales para los planos (por ejes, sin superponerse): [nombre, planta, rectángulos, tipo c=cubierto s=semicubierto d=descubierto v=vacío]
+const UA = ESC2 !== 'balcon', PASA = [[WX, 7.0, 6.9, 8.3], ...(UA ? [] : [[WX, 8.3, 2.1, 9.3]])];
+const ROOMS = [
+  ['Toilette', 1, [[WX, 4, 3, 5.36]], 'c'], ['Recibidor', 1, [[3, 5.2, 6.4, 7.2], [4.8, 4, 6.4, 5.2]], 'c'], ['Zaguán', 1, [[3, 4, 4.8, 5.2]], 's'],
   ['Cocina', 1, [[6.4, 4, 9, 7.6]], 'c'], ['Living', 1, [[XL, 7.2, 6.4, 11]], 'c'], ['Comedor', 1, [[6.4, 7.6, XC, 11]], 'c'],
-  [{ u: 'Escalera', abierta: 'Escalera y despensa', balcon: 'Escritorio', recta: 'Despensa / escritorio' }[ESC2], 1, [[1, 7.2, XL, 11]], 'c'],
-  ['Pasillo', 1, [[3.1, 11, 5, 13.6]], 'c'], [LAV === 'ext' ? 'Lavandería' : LAV === 'placard' ? 'Patio-tendedero' : 'Patio interno', 1, [[1, 11, 3.1, 13.6]], PATIO ? (LAV === 'placard' && PAT === 'medio' ? 's' : 'd') : 'c'],
-  ['Baño suite', 1, [[1, 13.6, 2.9, 16.4]], 'c'], ['Vestidor', 1, [[2.9, 13.6, 5, 16.4]], 'c'], ['Suite', 1, [[1, 16.4, 5, SY]], 'c'],
+  ...(UA ? [['Escalera', 1, [[WX, 5.36, 3, 7.2], [WX, 7.2, XL, 9.0]], 'c'], ['Guardado bajo escalera', 1, [[WX, 9.0, XL, 11]], 'c']] : [['Hall y escritorio', 1, [[WX, 5.36, 3, 11]], 'c']]),
+  ['Pasillo', 1, [[3.1, 11, 5, YV]], 'c'], [LAV === 'ext' ? 'Lavandería' : LAV === 'placard' ? 'Patio-tendedero' : 'Patio interno', 1, [[WX, 11, 3.1, YV]], PATIO ? (LAV === 'placard' && PAT === 'medio' ? 's' : 'd') : 'c'],
+  ['Baño suite', 1, [[WX, YV, XB, YD]], 'c'], ['Vestidor', 1, [[XB, YV, 5, YD]], 'c'], ['Suite', 1, [[WX, YD, 5, SY]], 'c'],
   ...(LAV === 'frente' ? [['Lavandería', 1, [[9, 5.8, 11.85, 7.6]], 'c']] : []),
-  ['Galería', 1, [[5, 11, GX, 14.45]], 's'], ['Pérgola', 1, [[5, 14.45, 10, 18.2]], 'd'],
+  ['Galería', 1, [[5, 11, GX, 14.45]], 's'], ['Pérgola', 1, [[6.2, 14.45, 10, 18.2]], 'd'],
   ['Cochera', 1, { bahia: [[9, 3.5, 13.7, 7.6], [11.8, 7.6, 13.7, 8.6]], este: [[11.9, 5.4, 14.2, 11]], tandem: [[11.9, 3.5, 14.2, 12.6]] }[COC], 's'],
   ...(LAV === 'ext' ? [['Tendedero', 1, [COC === 'bahia' ? [11.9, 8.8, 14.1, 11] : [9, 3.5, 11.85, 7.6]], 'd']] : LAV === 'frente' ? [['Patio-tendedero', 1, [[9, 3.5, 11.85, 5.8]], 'd']] : []),
-  ['Baño PA', 2, [[1, 3.5, 2.8, ESC2 === 'recta' ? 8.2 : 7.2]], 'c'], [ESC2 === 'recta' ? 'Estar PA' : 'Dorm. 2', 2, [[2.8, 3.5, 5.6, 7.2]], 'c'],
-  ['Dorm. 3', 2, [[5.6, 3.5, 9, 7.2]], 'c'], ['Dorm. 4', 2, [[6.55, 7.2, 9, 11]], 'c'],
-  [BAL === 'escritorio' ? 'Pasillo y balcón-escritorio' : 'Pasillo y balcón', 2, { u: [[1, 7.2, 2, 8.2], [2, 7.2, 3, 7.5], [3, 7.2, 6.55, BAL === 'escritorio' ? 8.7 : 8.2]], abierta: [[1, 7.2, 2, 8.2], [2.1, 7.2, 3.12, 7.5], [3.12, 7.2, 6.55, BAL === 'escritorio' ? 8.7 : 8.2]],
-    balcon: [[1, 7.2, 6.55, 8.2], [1, 8.2, 2.1, 9.25]], recta: [[4.25, 7.2, 6.55, 8.2]] }[ESC2], 'c'],
-  ['Doble altura', 2, [[XL, BAL === 'escritorio' ? 8.7 : 8.2, 6.55, 11]], 'v'], ['Terraza', 2, [[3.1, 11, GX, 14.45]], 'd'],
+  ['Baño PA', 2, [[WX, 3.5, 2.9, 7]], 'c'], ['Dorm. 2', 2, [[2.9, 3.5, 5.6, 7]], 'c'], ['Dorm. 3', 2, [[5.6, 3.5, 9, 7]], 'c'],
+  ['Pasillo PA', 2, PASA, 'c'], ...(BAL === 'escritorio' ? [['Balcón-escritorio', 2, [[XL, 8.3, 6.3, 8.8]], 'c']] : []), ['Dorm. 4', 2, [[6.9, 7, 9, 8.3], [6.3, 8.3, 9, 11]], 'c'],
+  ...(UA ? [['Hueco de escalera', 2, [[WX, 8.3, XL, 11]], 'v'], ['Doble altura', 2, [[XL, BAL === 'escritorio' ? 8.8 : 8.3, 6.3, 11]], 'v']]
+    : [['Doble altura', 2, [[WX, 9.3, 2.1, 11], [2.1, 8.3, 6.3, 11]], 'v']]),
+  ['Terraza', 2, [[3.1, 11, GX, 14.45]], 'd'],
 ];
 // recorridos que tienen que poder hacerse caminando (los usa fuente/verificar.py); [nombre, [[x, y, pies?], ...]]
 const RUTAS = [
-  ['vereda → recibidor → living → galería', [[3.9, 1.0], [3.8, 4.6], [3.8, 6.4], [6.5, 8.0], [6.8, 10.6], [6.8, 12.6]]],
-  ['cocina → comedor', [[7.6, 5.3], [7.6, 5.4], [8.7, 5.4], [8.7, 7.3], [9.0, 8.3]]],
-  ['living → pasillo → suite → baño suite', [[6.5, 8.0], [4.95, 10.75], [4.3, 11.5], [4.4, 13.2], [4.4, 14.2], [4.0, 16.0], [3.0, 17.0], [3.4, 15.8], [2.4, 15.8]]],
-  ...({ u: [['PB → PA por la escalera', [[3.9, 6.6], [1.6, 7.3], [1.6, 9.5], [2.5, 10.4], [2.5, 7.4, S1], [4.0, 7.7, S1]]]],
-        abierta: [['PB → PA por la escalera', [[3.9, 6.6], [1.6, 7.3], [1.6, 9.4], [2.6, 10.3], [2.6, 7.4, S1], [4.0, 7.7, S1]]]],
-        balcon: [['PB → PA por la escalera', [[7.2, 8.0], [7.0, 8.75], [2.0, 8.75], [1.5, 8.7, S1], [1.5, 7.7, S1], [4.0, 7.7, S1]]]],
-        recta: [['PB → PA por la escalera', [[4.6, 8.0], [3.75, 10.9], [3.75, 6.1, S1], [3.75, 7.7, S1], [5.0, 7.7, S1]]]] }[ESC2]),
-  ['PA: dormitorio 3', [[5.0, 7.7, S1], [6.1, 7.7, S1], [6.1, 6.6, S1], [6.5, 6.2, S1]]],
-  ['PA: dormitorio 4 → terraza', [[5.0, 7.7, S1], [6.2, 7.7, S1], [7.0, 7.7, S1], [7.2, 9.0, S1], [7.2, 10.7, S1], [7.6, 11.6, S1], [7.6, 12.0, S1]]],
-  ...(ESC2 === 'recta' ? [['PA: baño', [[5.0, 7.7, S1], [6.0, 7.7, S1], [6.0, 7.0, S1], [4.0, 6.5, S1], [2.4, 5.7, S1], [1.9, 5.7, S1]]]] :
-    [['PA: baño', [[4.0, 7.7, S1], [1.5, 7.7, S1], [1.5, 6.8, S1], [1.9, 6.0, S1]]], ['PA: dormitorio 2', [[4.0, 7.7, S1], [3.7, 7.7, S1], [3.7, 6.6, S1], [4.2, 6.4, S1]]]]),
+  ['vereda → recibidor → living → galería', [[3.9, 1.0], [3.85, 4.6], [3.85, 6.3], [6.9, 8.0], [6.9, 10.6], [6.9, 12.4]]],
+  ['cocina → comedor', [[7.4, 5.2], [8.4, 5.3], [8.4, 7.2], [8.0, 8.0]]],
+  ['living → pasillo → suite', [[6.9, 8.0], [5.0, 8.6], [5.0, 10.6], [4.35, 11.6], [4.3, 14.4], [4.45, 16.2], [4.45, 17.4], [4.3, SY - 1.0]]],
+  ['pasillo → baño suite', SUI === 'grande' ? [[4.35, 11.6], [4.3, 14.4], [4.3, 15.4], [3.6, 15.4], [2.7, 15.4]] : [[4.35, 11.6], [4.3, 14.4], [3.4, 14.5], [2.5, 14.5]]],
+  ...(UA ? [['PB → PA por la escalera', [[3.9, 6.3], [1.72, 6.6], [1.72, 9.5], [2.0, 10.4], [2.77, 10.3], [2.77, 8.0, S1], [4.5, 7.6, S1]]]]
+    : [['PB → PA por la escalera', [[7.2, 8.8], [6.9, 8.8], [2.4, 8.8], [1.6, 8.8, S1], [1.6, 7.6, S1]]]]),
+  ['PA: baño', [[4.5, 7.6, S1], [2.35, 7.6, S1], [2.35, 6.6, S1], [2.5, 6.4, S1]]],
+  ['PA: dormitorio 2', [[4.5, 7.6, S1], [4.9, 7.6, S1], [4.9, 6.5, S1], [4.5, 6.0, S1]]],
+  ['PA: dormitorio 3', [[4.5, 7.6, S1], [6.25, 7.6, S1], [6.25, 6.5, S1], [7.0, 6.4, S1]]],
+  ['PA: dormitorio 4 → terraza', [[4.5, 7.6, S1], [6.5, 7.65, S1], [7.4, 7.65, S1], [7.4, 10.5, S1], [7.6, 11.6, S1], [7.6, 12.2, S1]]],
 ];
 const lab = document.getElementById('labels');
 lab.innerHTML = LB.map(l => `<span>${l[0]}</span>`).join('');
@@ -982,7 +958,8 @@ matsEl.addEventListener('click', e => { const b = e.target.closest('button'); if
 MATS.forEach((g, gi) => pick(gi, sel[gi] ?? 0));
 // ---------- opciones: se guardan y recargan la página ----------
 { const f = v => v.toFixed(1).replace('.', ',');
-  const pb = 56 + 35.2 - 2.16 + (XC - 9) * 3.4 - (PATIO ? 5.46 : 0) + (LAV === 'frente' ? 5.13 : 0) + (SY - 19.8) * 4, pa = 43.76 + (BAL === 'escritorio' ? 1.73 : 0) + ({ u: 0, abierta: 0, balcon: 1.86, recta: -1.32 }[ESC2]), tot = pb + pa;
+  const SUP = lv => ROOMS.filter(q => q[1] === lv && q[3] === 'c').reduce((t, q) => t + q[2].reduce((u, r) => u + (r[2] - r[0]) * (r[3] - r[1]), 0), 0);
+  const pb = SUP(1), pa = SUP(2), tot = pb + pa;   // por ejes de muros (si el IPV mide por fuera suma ≈6 m²)
   const ter = (GX - 3.1) * 3.45;
   GEO.sup = { pb, pa, tot, ter };
   document.getElementById('sup').innerHTML = `Planta baja ≈ ${f(pb)} m² · alta ≈ ${f(pa)} m² (3 dorm.) · total ≈ ${f(tot)} m²${tot > 140.05 ? ' <b style="color:#ffb46b">(excede 140)</b>' : ''} + galería, terraza ≈ ${Math.round(ter)} m² y cochera`;
@@ -990,25 +967,26 @@ MATS.forEach((g, gi) => pick(gi, sel[gi] ?? 0));
   const want = { com: COM, coc: COCr, lav: LAV, pat: PAT, sui: SUI, bal: BALr, esc: ESCr, esc2: ESC2 };
   const grp = (k, t, opts) => `<div class="grp"><b>${t}</b><div class="sw">${opts.map(([v, l]) => `<button data-k="${k}" data-o="${v}" class="${v === want[k] ? 'on' : ''}">${l}</button>`).join('')}</div></div>`;
   el.innerHTML = `<div class="grp"><b>Superficie con lo elegido</b><div style="font-size:20px">${f(tot)} m² ${tot > 140.05 ? '<span style="color:#ffb46b">· excede 140</span>' : '· dentro de 140'}</div></div>`
-    + grp('com', 'Comedor hasta la cocina', [['comp', 'Compensado (ancho 2,1 m)'], ['full', 'Completo (2,8 m, +2,4 m²)']])
+    + grp('com', 'Comedor hasta la cocina', [['comp', 'Compensado (ancho 2,1 m)'], ['full', 'Completo (+2,4 m²)']])
     + grp('coc', 'Cochera', [['este', '1 · Al este, al fondo'], ['tandem', '2 · En tándem'], ['bahia', '3 · Fondo este más largo']])
     + grp('lav', 'Lavandería y tendedero', [['ext', 'A · Lavandería cerrada + tendedero afuera'], ['placard', 'B · Patio-tendedero junto a la escalera + lavadero en placard'], ['frente', 'C · Lavandería junto a la cocina + patio-tendedero']])
     + grp('pat', 'Techo del patio-tendedero', [['desc', 'Descubierto'], ['medio', '50% techado'], ['perg', 'Pérgola']])
-    + grp('sui', 'Suite', [['actual', 'Dormitorio 4 × 3,4 m'], ['amplia', 'Dormitorio 4 × 4,8 m (+5,6 m²)']])
-    + grp('bal', 'Balcón al living', [['base', '1 m'], ['escritorio', '1,5 m con escritorio (+1,7 m²)']])
-    + grp('esc2', 'Escalera interior', [['u', 'U cerrada (actual)'], ['abierta', 'U abierta, escalones volados + despensa'], ['balcon', 'Recta junto al balcón, desde el comedor'], ['recta', 'Recta contra la piedra (sin dorm. 2)']])
+    + grp('sui', 'Suite', [['actual', 'Dormitorio 3,9 × 3,4 m'], ['amplia', 'Dormitorio 3,9 × 4,8 m (+5,4 m²)'], ['grande', 'Baño 2,2 × 3,1 + dormitorio 3,9 × 5 m (+7,4 m²)']])
+    + grp('bal', 'Balcón al living', [['base', '1 m'], ['escritorio', '1,5 m con escritorio (+1,5 m²)']])
+    + grp('esc2', 'Escalera interior', [['u', 'U con contrahuella'], ['abierta', 'U abierta de zanca central']])
     + grp('esc', 'Escalera exterior a la terraza', [['no', 'No (solo desde el dorm. 4)'], ['si', 'Sí, desde el jardín']]);
   const N = [
     { este: 'Cochera 1: 2 autos de 5,6 m al fondo. Uno bajo techo y el otro bajo pérgola metálica sin techo en el retiro este.', tandem: 'Cochera 2: un auto detrás del otro (2,3 × 9,6 m). La galería y la terraza se acortan ≈1 m y la parrilla se corre.', bahia: 'Cochera 3: el auto del este con 5,6 m de fondo y el del oeste con 4,5 m.' }[COC],
-    { ext: 'A: lavandería cerrada junto al pasillo (como antes) y tendedero al aire libre lejos de ella; el reglamento pide que esté vinculado a la zona de servicio.', placard: 'B: el ex-lavadero vuelve a ser patio interno (≈5 m² descubiertos) y es el tendedero; el lavadero va en un placard de 0,7 m sobre el pasillo, con puerta al patio. Libera ≈5,5 m² cubiertos. Preguntar al IPV si el placard vale como "lavadero cubierto".', frente: 'C: lavandería de ≈5 m² con puerta desde la cocina y salida al patio-tendedero del frente (≈6,5 m², tras listones). El ex-lavadero queda como patio interno de luz.' }[LAV],
+    { ext: 'A: lavandería cerrada junto al pasillo (como antes) y tendedero al aire libre lejos de ella; el reglamento pide que esté vinculado a la zona de servicio.', placard: 'B: el ex-lavadero es un patio-tendedero de 1,78 × 2,7 m libres (4,8 m²) con puerta desde el pasillo; el lavadero va en un placard de 0,6 m sobre el pasillo (queda 1,10 libre). Libera ≈5,7 m² cubiertos. Preguntar al IPV si el placard vale como "lavadero cubierto".', frente: 'C: lavandería de ≈5 m² con puerta desde la cocina y salida al patio-tendedero del frente (≈6,5 m², tras listones). El ex-lavadero queda como patio interno de luz.' }[LAV],
     { desc: 'Patio descubierto.', medio: 'Mitad techada (semicubierta): el máximo que permite el reglamento.', perg: 'Pérgola de listones: cuenta como descubierto.' }[PAT],
   ];
   if (LAV === 'frente' && COCr === 'bahia') N.push('La opción C no entra con la cochera 3: se muestra con la cochera 1.');
   if (ESCr === 'si' && COC === 'tandem') N.push('La escalera exterior no entra con la cochera en tándem: no se muestra.');
-  N.push({ u: 'Escalera U cerrada: se entra por un paso de 1,1 m entre la piedra y el toilette.',
-    abierta: 'U abierta: zanca central negra y escalones de madera de 1 m sin contrahuella. El muro de piedra se corre 15 cm y arranca en y8,9, así que el acceso queda abierto (1,7 m). Bajo el 2.º tramo y el descanso hay una despensa de ≈3 m².',
-    balcon: 'Recta junto al balcón: arranca entre la cocina y el comedor y sube hacia el oeste, al lado del balcón, hasta un descanso nuevo. Donde estaba la U queda un escritorio abierto. Suma ≈1,9 m² en PA.',
-    recta: 'Recta contra la piedra: 18 escalones necesitan 4,4 m más 1 m de llegada y el muro mide 2,65 m, así que llega a la PA donde estaba el dorm. 2. Arriba quedan baño, dorm. 3, dorm. 4 y un estar. El hogar pasa bajo el remate.' }[ESC2]);
+  N.push({ u: 'Escalera en U con contrahuellas de madera: arranca en el hall abierto junto al recibidor (1 m de ancho, 18 alzadas de 17,8 cm, pedada 26,5), descanso de 1 m al fondo y llegada al pasillo de PA. Abajo, una despensa de ≈3,4 m².',
+    abierta: 'U abierta: la misma U pero con zanca central negra y escalones de madera volados sin contrahuella (hueco 9,8 cm), barandas de vidrio. Arranca en el hall abierto junto al recibidor; abajo, una despensa de ≈3,4 m².',
+    balcon: 'Recta junto al balcón: arranca entre el living y el comedor y sube hacia el oeste hasta un rellano en PA. Donde estaba la U queda un hall con escritorio.' }[ESC2]);
+  N.push({ actual: 'Suite: baño de 1,6 × 2,7 m libres, vestidor de paso y dormitorio de 3,8 × 3,2 libres. Se llega por pasillo + 2 puertas (aislada del living).', amplia: 'Suite amplia: el dormitorio pasa a 3,8 × 4,6 m libres.',
+    grande: 'Suite grande: baño de 2,0 × 2,9 m libres (ducha 1,1 × 1,2 y doble bacha) y dormitorio de 3,8 × 4,8 libres. El ala mide 4 m de ancho, así que el baño de 3 × 3 y el dormitorio de 5 × 4 de referencia no entran: haría falta ensanchar el ala ≈1 m hacia el este (achica la galería).' }[SUI]);
   if (BALr === 'escritorio' && BAL !== BALr) N.push('El balcón-escritorio no entra con esta escalera: se muestra el de 1 m.');
   if (ESC === 'si') N.push('Escalera exterior: el IPV puede leerla como "crecimiento futuro".');
   document.getElementById('opcNote').innerHTML = N.map(t => `<p style="margin:0 0 6px">${t}</p>`).join('');
