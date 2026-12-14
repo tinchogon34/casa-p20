@@ -33,6 +33,7 @@ function draw(){
  if(dirty)return;dirty=true;
  requestAnimationFrame(()=>{
  dirty=false;
+ window.p20Horizonte?.();
  R.render(S,cam);
  if(trazado){
   const saved=R.clippingPlanes,auto=R.autoClear;

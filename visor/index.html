@@ -13,7 +13,7 @@
 </div>
 <div id="hud" hidden>
  <div class="walktop"><button id="leave">‹ Salir</button><select id="dest" aria-label="Ir a un ambiente"></select><button class="control">Controles</button></div>
- <div id="tourbar"><select id="guide" aria-label="Visita automática"><option value="">Visita guiada</option></select><button hidden id="cancelTour">Detener visita</button><details id="localMap"><summary>Plano</summary><canvas id="navigator" width="300" height="460"></canvas></details></div>
+ <div id="tourbar"><button id="viewAndes">Andes</button><select id="guide" aria-label="Visita automática"><option value="">Visita guiada</option></select><button hidden id="cancelTour">Detener visita</button><details id="localMap"><summary>Plano</summary><canvas id="navigator" width="300" height="460"></canvas></details></div>
  <details id="walkSun"><summary></summary>
  <label>Fecha<input type="range" id="walkDay" min="1" max="365"></label>
  <label>Hora<input type="range" id="walkHour" min="0" max="1439"></label>
@@ -45,14 +45,14 @@
 <div class="heading"><div class="eyebrow"><i></i>LAS PALMAS · MENDOZA</div>
 <h1 id="name">Vista general</h1>
 <button id="quick" data-icon="sun"><span id="dateText">21 de marzo</span><b>·</b><span id="hl">16:30 h</span><span>⌄</span></button></div>
-<div class="compass"><div id="needle"><strong>N</strong><svg viewBox="0 0 36 36"><path d="M18 3 28 32 18 25 8 32Z" fill="currentColor"/><path d="M18 7 25.8 29 18 24Z" fill="white"/></svg></div></div>
+<div class="compass"><button id="openAndes">Andes</button><div id="needle"><strong>N</strong><svg viewBox="0 0 36 36"><path d="M18 3 28 32 18 25 8 32Z" fill="currentColor"/><path d="M18 7 25.8 29 18 24Z" fill="white"/></svg></div></div>
 <div class="tools"><button id="plus" title="Acercar" data-icon="plus"></button><button id="minus" title="Alejar" data-icon="minus"></button><button id="reset" title="Restablecer vista" data-icon="reset"></button></div>
 <button hidden id="roof">Cubierta y equipos ↗</button><div class="bottom"><div id="rail"><button id="prev" aria-label="Vista anterior">‹</button><div id="views"></div><button id="next" aria-label="Vista siguiente">›</button></div><div class="help"><span data-icon="orbit">Arrastrá para girar</span><span data-icon="wheel">Desplazá para acercar</span></div></div>
 <div id="counter"><span id="num">01</span> / 15</div>
 </main>
 <aside id="panel" hidden>
 <div class="row"><h2>Estudio solar</h2><button id="close" title="Cerrar" data-icon="close"></button></div>
-<select id="scene" aria-label="Vista del estudio solar"></select>
+<button class="link" id="sunAndes">Horizonte y vistas a los Andes</button><select id="scene" aria-label="Vista del estudio solar"></select>
 <div class="row"><label for="date">Fecha</label><input id="date" type="date" min="2026-01-01" max="2026-12-31" value="2026-03-21"></div>
 <input type="range" id="year" min="1" max="365" value="80" aria-label="Día del año">
 <div id="seasons"><button data-day="80">Otoño</button><button data-day="172">Invierno</button><button data-day="266">Primavera</button><button data-day="355">Verano</button></div>
@@ -79,5 +79,5 @@
 <dialog id="doc"><button id="exit" title="Cerrar" data-icon="close"></button><article id="details"></article></dialog>
 <div id="loading">Preparando maqueta…</div>
 <script>window.addEventListener('error',()=>{const l=document.getElementById('loading');if(l)l.textContent='No se pudo iniciar el visor. Verificá WebGL y la aceleración gráfica del navegador.'})</script>
-<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/rounded.js"></script><script src="solar.js"></script><script src="docs.js"></script><div id="sheets"></div><script src="instalaciones.js"></script><script src="redes-datos.js"></script><script src="redes.js"></script><script src="escena.js"></script>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/rounded.js"></script><script src="solar.js"></script><script src="docs.js"></script><div id="sheets"></div><script src="instalaciones.js"></script><script src="redes-datos.js"></script><script src="redes.js"></script><script src="horizonte.js"></script><script src="escena.js"></script>
 </body></html>

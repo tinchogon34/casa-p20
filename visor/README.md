@@ -6,13 +6,13 @@ Abrir `index.html` en un navegador con WebGL o servir esta carpeta con `python -
 
 ## Paisaje
 
-El botón **Paisaje** (prendido por defecto, se recuerda en el navegador) rodea el lote con un entorno ilustrativo de Maipú: la cordillera nevada al oeste según el norte real del estudio solar, precordillera delante, llanura con hileras de álamos y arboledas, algunas casas del barrio, la calle del frente con cordones y columnas de alumbrado, y un bulevar de palmeras al sur. Con el paisaje prendido la vista general baja a la altura de la vereda para mostrar la cordillera detrás de la casa; apagado vuelve la maqueta. En el recorrido el paisaje se ve siempre.
+El botón **Andes**, debajo de la brújula o en Estudio solar, permite comparar diez puntos de observación, cambiar de rumbo y probar la obstrucción de un vecino hipotético. En Recorrer elegí Mirador Andes o tocá el rumbo actual. El enlace `#andes` abre directamente la comparación.
 
-Es una escenografía, no un relevamiento: la traza del barrio, la calle, el bulevar, los vecinos y las alturas de la cordillera (comprimidas a unos 3 km) son aproximados. No proyecta sombras ni interviene en las sondas solares, las colisiones, los clics ni la exportación a Cycles. El código está en `paisaje.js` y `preparar.py` lo agrega al final de `escena.js`.
+El botón **Paisaje** controla la ambientación. Las montañas usan seis bandas de relieve conforme al perfil calculado. La nieve, los colores, las calles y las casas próximas son ilustrativas. Al consultar un rumbo podés ocultar la vegetación y construcciones externas. No se usa esta escenografía para calcular asoleamiento, colisiones ni renders Cycles. Ver [fuentes, método y límites](relieve/README.md).
 
 ## Recorrer la casa
 
-Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el control circular táctil. Shift acelera. El selector superior permite saltar a 20 destinos. Para volver a la maqueta usá Salir o Esc.
+Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el control circular táctil. Shift acelera. El selector superior permite saltar a 21 destinos. Para volver a la maqueta usá Salir o Esc.
 
 - Tocá una hoja o usá E con la indicación en pantalla. La hoja retrocede si se encuentra con el visitante. Desde Controles se pueden accionar las 21 aberturas, incluidas las mamparas telescópicas. Las ventanas opacas del retiro siguen fijas.
 - L alterna la luz cercana. También podés tocar luminarias, teclas y televisor. En Controles se manejan 18 zonas de iluminación, la TV y las cortinas. Los botones destacados señalan luces encendidas y aberturas con orden de apertura. Automática restablece el encendido al bajar la altura solar de 3°.

@@ -136,5 +136,5 @@ for key in ["fisica","luces","ambiente","rollers","paseo"]:
 cambio('// GUIA',(base/'ruta.js').read_text()+'\n'+(base/'guia.js').read_text())
 tramo("const night =","S.fog =", "")
 tramo("  night.forEach","  R.toneMappingExposure","  power(nt,sky);")
-s+='\n'+(base/'paisaje.js').read_text()
+s+='\n'+(base/'paisaje.js').read_text().replace('// MIRADOR', (base/'mirador.js').read_text().replace('/*VISTAS*/', (base/'relieve/visibilidad.json').read_text().strip()))
 (base/'escena.js').write_text('(()=>{\n'+s+'\n})();')

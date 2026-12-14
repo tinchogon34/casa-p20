@@ -180,7 +180,7 @@ function stopInput(){
 addEventListener('blur',stopInput);
 addEventListener('keydown',e=>{
  if(gallery.open&&e.key.startsWith('Arrow'))showPhoto(photo+(e.key==='ArrowLeft'?-1:1));
- if(!walking||remote.open||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(!walking||remote.open||$('doc').open||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Escape')return $('leave').click();
  if((e.target===$('dest')||e.target.type==='range')&&e.key.startsWith('Arrow'))return;
  if(!e.repeat&&e.code==='KeyE')$('use').click();

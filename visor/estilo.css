@@ -210,3 +210,20 @@ body.paisaje .heading .eyebrow,body.paisaje .heading h1,body.paisaje .help{text-
  #netTools button{padding:7px 8px;font-size:12px}#netHint{font-size:10px;bottom:6px}
  #netLive{top:auto;bottom:100px}
 }
+#openAndes{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);border:1px solid #ffffff80;background:#1e443b;color:white;font-weight:bold;padding:7px 14px;border-radius:20px;z-index:3}
+#skyChart{width:100%;height:auto;background:#f0f4ef;stroke:none;fill:#355247;font-size:13px;margin:14px 0 2px;border-radius:10px;cursor:crosshair}
+#hzn select,#hzn input[type=range]{width:100%;display:block;margin:8px 0}
+#hzn select{padding:9px;border:1px solid #cbd8d1;background:#fff;border-radius:8px;color:inherit}
+#hzn .hzlegend{font-size:12px;line-height:1.4;color:#4d645d;margin-bottom:14px}
+#hzDirs{display:flex;justify-content:space-between;gap:3px}
+#hzDirs button{padding:9px 2px;background:#e8ede6;flex:1;border-radius:8px;font-size:13px}
+#lookHere{background:#244d40;padding:13px 20px;color:white;border-radius:30px;font-weight:bold}
+#hzn summary{cursor:pointer;color:#24564b;padding:9px 0}
+#hzn .check{margin-top:14px}
+#hzn details{margin:12px 0;border-top:1px solid #c9d4cd}
+#sunAndes{margin-bottom:10px}
+@media(max-height:680px){
+ body:not(.detail):not(.study) .compass{display:block;background:none;border:none;top:114px;width:64px;height:0}
+ body:not(.detail):not(.study) .compass:before,#needle{display:none}
+ #openAndes{top:0}
+}
