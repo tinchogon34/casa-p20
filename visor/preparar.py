@@ -115,7 +115,7 @@ cambio('5.66, 3.6, 6.26, 4.4','5.94, 3.6, 6.54, 4.24')
 cambio('6.36, 8.42, 6.96, 9.92','6.05, 8.06, 6.65, 9.66')
 cambio('3.5,5.95,3.9','3.5,5.60,3.9')
 cambio('7.9,5.25,3.9','7.9,5.10,3.9')
-cambio('3.61,11.14,6.05','3.61,11.14,5.84')
+
 cambio("'Vidrio alto',3.65,6,","'Vidrio alto',3.65,5.79,")
 cambio('box(1.0, 3.5, 6.2, 7.2, S2, 6.95, M.rev, G.roof);',"""box(1,3.5,1.2,7.2,S2,6.95,M.rev,G.roof);
 box(6,3.5,6.2,3.9,S2,6.95,M.rev,G.roof);""")
@@ -130,7 +130,7 @@ s+='\n'+(base/'junio.js').read_text()
 cambio("1.74, 1.752, M.dark", "2.12, 2.132, M.dark")
 
 tramo("function fill(","// ---------- alturas",(base/"puertas.js").read_text())
-for key in ["fisica","luces","ambiente","paseo"]:
+for key in ["fisica","luces","ambiente","rollers","paseo"]:
     cambio("// "+key.upper(),(base/(key+".js")).read_text())
 cambio('// GUIA',(base/'ruta.js').read_text()+'\n'+(base/'guia.js').read_text())
 tramo("const night =","S.fog =", "")

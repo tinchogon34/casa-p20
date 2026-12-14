@@ -10,7 +10,7 @@ function startTour(i){
  // Las puertas del trayecto se abren antes de cruzarlas.
  jump(0);
  const names=[['Living'],['Pasillo privado','Vestidor'],['Dormitorio 4','Terraza']][i];
- if(i===0&&(+$('blinds').value&2))$('shutters').click();
+ if(i!==1)commandShade(shades.filter(s=>s.room===(i===0?4:3)&&s.label.endsWith('paso')),0);
  for(const d of doors)if(d.label==='Entrada'||names.includes(d.label))setDoor(d,1);
  tour={route:i,points:tours[i].slice(1),idx:0,pause:0};
  routeSelector.hidden=true;$('cancelTour').hidden=false;schedule();

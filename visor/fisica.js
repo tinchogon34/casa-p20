@@ -57,7 +57,7 @@ function support(x,z,y){
   if(max.y<=y+.207)floor=Math.max(floor,max.y);
   else ceil=Math.min(ceil,min.y);
  }
- if(ceil<floor+height||floor<y-.35||doors.some(d=>obstructs(d,{x,y:floor,z})))return null;
+ if((typeof blocksShade==="function"&&blocksShade(x,floor,z))||ceil<floor+height||floor<y-.35||doors.some(d=>obstructs(d,{x,y:floor,z})))return null;
  return floor;
 }
 function stride(dx,dz){

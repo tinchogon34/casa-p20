@@ -25,7 +25,8 @@
 <dialog id="remote"><div class="bar"><h2>Controles</h2><button data-x aria-label="Cerrar">×</button></div>
  <div class="bar"><button id="daylight">Día</button><button id="dusk">Atardecer</button><button id="midnight">Noche</button></div>
  <div class="bar"><input type="range" id="simtime" min="0" max="1439" step="1" aria-label="Hora de Mendoza"><b id="simclock"></b></div>
- <div class="bar"><button id="tv"></button><button id="shutters"></button></div>
+ <div class="bar"><button id="tv"></button></div>
+ <section class="shadeControls"><strong>Cortinas · Doble roller</strong></section>
  <h3>Iluminación</h3>
  <div class="bar"><button id="allon">Prender</button><button id="alloff">Apagar</button><button id="auto">Automática</button></div>
  <div id="lights"></div>
@@ -62,10 +63,9 @@
 <div id="play"><button id="playDay">▷ Recorrer día</button><button id="playYear">▷ Recorrer año</button></div>
 <button id="june" class="link">Comprobar el 15 de junio ↗</button><div class="stats"><div>Altura solar<strong id="alt"></strong></div><div>Azimut<strong id="az"></strong></div></div>
 <label class="check"><input type="checkbox" id="deciduous" checked> Árbol frente a la suite sin hojas de junio a agosto</label>
-<div class="row"><label for="blinds">Cortinas del estar</label>
-<select id="blinds"><option value="0">Abiertas</option><option value="1">Bajar la alta</option><option value="2">Bajar las bajas</option><option value="3">Bajar todas</option></select></div>
-<section class="sunlight"><strong>Sol directo estimado</strong><div id="probes"></div>
-<p class="small">Porcentaje de 25 puntos al sol en cada superficie. Usa volúmenes simplificados, sin vecinos, cortinas ni reflejos. Los vidrios claros dejan pasar los rayos.</p></section>
+<section class="shadeControls"><strong>Cortinas · Doble roller</strong></section>
+<section class="sunlight"><strong>Aporte solar estimado</strong><div id="probes"></div>
+<p class="small">Ensayo sobre 25 puntos por paño. La tela filtro se modela con 32 % de transmisión relativa y el blackout con 0 %. No son datos de producto ni mediciones de lux. Sin vecinos ni reflejos.</p></section>
 <div class="row"><label for="depth">Galería · ensayo en corte</label><strong id="length"></strong></div>
 <svg id="section" viewBox="0 0 300 115"></svg>
 <input type="range" id="depth" min="2" max="4" step=".05" value="3.45">
