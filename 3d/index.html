@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Casa P20 en 3D</title>
+<meta name="theme-color" content="#1b1d1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Casa P20">
 <meta name="claude:search" content="Modelo 3D navegable de una casa en L de dos plantas con living y comedor integrados, living en doble altura con muro de piedra, suite en planta baja, tres dormitorios arriba, lavandería, patio-tendedero, galería, pérgola y pileta. Se recorre por fuera y por dentro, se camina en primera persona con físicas (WASD, mouse, joystick táctil y giroscopio), se mueve el sol por hora y estación y se prueban materiales de fachada, madera, piedra, aberturas y pisos, y desde un menú se comparan opciones de comedor, cochera, lavandería, patio, balcón y escalera. Parecido a un render arquitectónico interactivo o recorrido virtual.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
@@ -915,6 +920,11 @@ function frame() {
 }
 go(location.hash.slice(1) || 'inicio');
 document.getElementById('load').remove();
+// PWA instalable (solo fuera del visor de Claude, que no permite service workers)
+if (location.protocol === 'https:' && !/claude\.ai|claudeusercontent|claude\.site/.test(location.hostname)) {
+  [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'apple-touch-icon.png'], ['icon', 'icon-192.png']].forEach(([r, h]) => { const l = document.createElement('link'); l.rel = r; l.href = h; document.head.appendChild(l); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
+}
 if (QV.get('walk')) { const [x, y, a, t, f] = QV.get('walk').split(',').map(Number); walkToggle([x, y, a]); if (f) P.feet = groundAt(P.x, P.z, f); keys.w = 1; const tr = []; for (let i = 0; i < t * 60; i++) { stepWalk(1 / 60); if (i % 60 === 59) tr.push(`${P.x.toFixed(1)},${(-P.z).toFixed(1)},${P.feet.toFixed(2)}`); } keys.w = 0; document.title = 'P ' + tr.join(' '); }
 frame();
 }
