@@ -227,3 +227,8 @@ body.paisaje .heading .eyebrow,body.paisaje .heading h1,body.paisaje .help{text-
  body:not(.detail):not(.study) .compass:before,#needle{display:none}
  #openAndes{top:0}
 }
+
+.brand .variant{font:600 13px Arial,sans-serif;letter-spacing:0;border:1px solid #b4cabe;color:var(--pine);background:#e5efe7;border-radius:18px;padding:8px 11px;text-decoration:none;white-space:nowrap}
+.brand .variant:hover,.brand .variant:focus-visible{background:var(--pine);color:white}
+@media(max-width:1070px) and (min-width:801px){.brand svg,nav button svg{display:none}nav{gap:4px}.brand{font-size:18px;gap:5px}.actions{gap:3px}}
+@media(max-width:450px){.brand svg{display:none}.brand .variant{font-size:12px;padding:7px}.brand{font-size:16px}header{padding:0 9px}.actions{gap:2px}}

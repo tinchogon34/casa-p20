@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 root=Path(__file__).resolve().parent
 s=(root/'index.html').read_text()
+# La copia autónoma sólo contiene el modelo original.
+s=s.replace('<a class="variant" href="opcion-c/index.html">Opción C</a>', '')
 s=s.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'estilo.css').read_text()+'</style>')
 images=['data:image/webp;base64,'+base64.b64encode((root/f'vistas/{n}.webp').read_bytes()).decode() for n in range(15)]
 photos={p.stem:'data:image/jpeg;base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted((root/'renders').glob('*.jpg'))}
