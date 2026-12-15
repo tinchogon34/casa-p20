@@ -34,10 +34,11 @@ const climate=`<h2>Sol y sombra en C6b</h2>
 <p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`;
 el('climate').onclick=()=>openDoc(climate);
 const audit=`<h2>Plantas · C6b</h2>
-<a class="cgo" download="P20-C6b.pdf" href="c6b/Plantas.pdf">Descargar las dos plantas en PDF</a>
+<a class="cgo" download="P20-C6b.pdf" href="c6b/Plantas.pdf">Descargar plantas y corte en PDF</a>
 <div id="cnav"></div>
 <img class="drawing" src="c6b/planta.png" alt="Planta baja C6b con acceso al vestidor al lado del comedor">
-<h3>Churrasquera en el jardín</h3><p>La churrasquera está en el jardín, alineada con el extremo este de la galería. Ocupa de 15,49 a 16,99 m desde el frente. Queda íntegramente en la mitad posterior del lote (art. 3.15), con 30 cm de margen según las medidas nominales. El paso de 1,20 m conecta con la galería. Confirmar mensura, salida de humos y aprobación del barrio.</p>
+<h3>Churrasquera y salida de humos</h3><p>La churrasquera queda al extremo este de la galería, a 1,86 m de la mesa. La campana sube hacia un conducto metálico exterior independiente. El corte del PDF muestra la propuesta de tiraje. La sección, la altura, el aislamiento y los anclajes requieren cálculo y prueba de humo. La galería queda antes de la mitad del lote exigida para una parrilla sola. Consultar la ubicación integrada con la Comisión de Arquitectura (art. 3.15).</p>
+<img class="drawing" src="c6b/tiraje.png" alt="Corte esquemático de la campana y el conducto al exterior de la terraza">
 <h3>Medidas interiores</h3>
 <p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
 <p>El cerramiento este de la suite sigue una sola línea. La planta alta se mantiene como en C. El vacío queda sobre el comedor.</p>
