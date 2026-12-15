@@ -13,6 +13,13 @@ if(process.argv.includes('--opcion-c')){
  for(const x of [5.67,8.39])for(let n=530;n<=760;n+=5)
   assert.notEqual(support(x,-n/100,.15),null,'Paso junto a la isla');
 }
+if(process.argv.includes('--c6b')){
+ assert.equal(support(12.3,-12.7,.15),null,'Churrasquera sólida');
+ for(const n of [12.3,12.9,13.5])
+  assert(Math.abs(support(11.18,-n,.15)-.15)<.01,'Paso entre mesa y churrasquera');
+ for(const [x,n] of [[8.9,15.1],[8.87,16.48],[11.8,16.26]])
+  assert(Math.abs(support(x,-n,.15)-.03)<.01,'Jardín a nivel del césped');
+}
 verifyStops();
 start();
 Object.assign(person,{x:1.73,z:-6.48,y:.15});
@@ -30,6 +37,13 @@ assert.equal(entrada.target,1);advanceDoor(entrada,1);
 stride(0,-1.4);assert(Math.abs(person.z+6.6)<.01);
 assert.equal(support(10,-22,0),null,'Borde de pileta');
 for(const d of doors)arrange(d,1);
+if(process.argv.includes('--c6b')){
+ assert.equal(support(12.3,-12.7,.15),null,'Churrasquera sólida');
+ for(const n of [12.3,12.9,13.5])
+  assert(Math.abs(support(11.18,-n,.15)-.15)<.01,'Paso entre mesa y churrasquera');
+ for(const [x,n] of [[8.9,15.1],[8.87,16.48],[11.8,16.26]])
+  assert(Math.abs(support(x,-n,.15)-.03)<.01,'Jardín a nivel del césped');
+}
 verifyStops();
 // Alcanzabilidad por pasos de diez centímetros desde el frente, con las puertas abiertas.
 const queue=[[38,-33,.05]],seen=new Set();
@@ -43,16 +57,16 @@ for(let idx=0;idx<queue.length;idx++){
   if(!seen.has(key)){seen.add(key);queue.push([nx,nz,floor])}
  }
 }
-for(const [name,x,n,y] of [...stops,["Ducha suite",2,16.25,.18],["Ducha PA",2,4,3.38]]){
+for(const [name,x,n,y] of [...stops,["Ducha suite",2,process.argv.includes('--c6b')?14.18:16.25,.18],["Ducha PA",2,4,3.38]]){
  const near=queue.some(([a,b,h])=>Math.hypot(x-a/10,n+b/10,y-h)<.27);
  assert(near,name+' inaccesible desde el frente');
 }
 console.log('OK ·',stops.length,'destinos,',doors.length,'aberturas, escalera, obstrucción y acceso a ambas duchas');
 // Probar sólo las puertas que usa cada visita y desplazamiento a 30 Hz.
-const source=require('node:fs').readFileSync(process.argv.includes('--opcion-c')?'opcion-c/escena.js':'ruta.js','utf8');
+const source=require('node:fs').readFileSync(process.argv.includes('--c6b')?'c6b/escena.js':process.argv.includes('--opcion-c')?'opcion-c/escena.js':'ruta.js','utf8');
 const visits=require('node:vm').runInNewContext(source.slice(source.indexOf('const tours=' )).split('let tour=')[0]+';tours');
 for(const [i,[name,...route]] of visits.entries()){
- const labels=['Entrada',...[['Living'],['Pasillo privado','Vestidor'],['Estudio','Terraza']][i]];
+ const labels=['Entrada',...[[process.argv.includes('--c6b')?'Comedor':'Living'],['Pasillo privado','Vestidor'],['Estudio','Terraza']][i]];
  for(const d of doors)arrange(d,labels.includes(d.label)?1:0);
  Object.assign(person,{x:3.81,y:.05,z:-3.3});
  for(const [x,n] of route){

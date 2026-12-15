@@ -2,9 +2,14 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Casa P20 · Las Palmas, Mendoza</title>
+
+<title>P20 C6b · Recorrido, Mendoza</title>
 <link rel="stylesheet" href="estilo.css"><link rel="icon" href="data:,">
-</head>
+<style>#electric,#photos{display:none!important} #review{color:#126453;background:#e2efe6;border-radius:20px} .cgo{padding:9px 14px!important;background:#184b41!important;color:white!important;border-radius:18px;margin:3px}#details .drawing{display:block;width:100%;margin:12px 0;border-radius:8px}
+#details .cgo{display:inline-block;text-decoration:none;font-size:14px}
+#doc:has(.drawing){width:min(850px,94vw)}
+@media(max-width:800px){#review{display:inline-flex!important}}
+</style></head>
 <body>
 <div id="modes">
  <button id="walk" class="primary"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 5-1 2 4 4 1M13 8l-2 7 4 3 1 4M11 14l-2 5-4 2"/></svg>Recorrer</button>
@@ -37,18 +42,18 @@
 <dialog id="gallery"><img id="shot" alt=""><div class="bar"><button id="backpic" aria-label="Anterior">‹</button><span id="caption"></span><button id="nextpic" aria-label="Siguiente">›</button><button id="visit">Ver en 3D</button><button data-x aria-label="Cerrar">×</button></div></dialog>
 <canvas id="c" aria-label="Maqueta de Casa P20. Arrastrá para girar y usá la rueda para acercarte."></canvas>
 <header>
-<div class="brand"><svg viewBox="0 0 40 40"><path d="M3 32V12L20 4l17 8v20l-17 6zM3 12l17 8 17-8M20 20v18M11 35V16l17-8M28 35V16L11 8"/></svg>Casa P20<a class="variant" href="opcion-c/index.html">Opción C</a></div>
-<nav><button id="model" class="active" data-icon="box">Modelo 3D</button><button id="solar" data-icon="sun">Estudio solar</button><button id="electric" data-icon="bolt">Instalaciones</button><button id="review" data-icon="list">Revisión</button></nav>
-<div class="actions"><button id="info" data-icon="info">Ficha técnica</button><button id="full" title="Pantalla completa" data-icon="full"></button></div>
+<div class="brand"><svg viewBox="0 0 40 40"><path d="M3 32V12L20 4l17 8v20l-17 6zM3 12l17 8 17-8M20 20v18M11 35V16l17-8M28 35V16L11 8"/></svg>P20 · C6b</div>
+<nav><button id="model" class="active" data-icon="box">Modelo 3D</button><button id="solar" data-icon="sun">Estudio solar</button><button id="electric" data-icon="bolt">Instalaciones</button><button id="review" data-icon="list">Plano</button></nav>
+<div class="actions"><button id="info" data-icon="info">Medidas</button><button id="full" title="Pantalla completa" data-icon="full"></button></div>
 </header>
 <main>
-<div class="heading"><div class="eyebrow"><i></i>LAS PALMAS · MENDOZA</div>
+<div class="heading"><div class="eyebrow"><i></i>OPCIÓN C6b  /  LAS PALMAS</div>
 <h1 id="name">Vista general</h1>
 <button id="quick" data-icon="sun"><span id="dateText">21 de marzo</span><b>·</b><span id="hl">16:30 h</span><span>⌄</span></button></div>
 <div class="compass"><button id="openAndes">Andes</button><div id="needle"><strong>N</strong><svg viewBox="0 0 36 36"><path d="M18 3 28 32 18 25 8 32Z" fill="currentColor"/><path d="M18 7 25.8 29 18 24Z" fill="white"/></svg></div></div>
 <div class="tools"><button id="plus" title="Acercar" data-icon="plus"></button><button id="minus" title="Alejar" data-icon="minus"></button><button id="reset" title="Restablecer vista" data-icon="reset"></button></div>
 <button hidden id="roof">Cubierta y equipos ↗</button><div class="bottom"><div id="rail"><button id="prev" aria-label="Vista anterior">‹</button><div id="views"></div><button id="next" aria-label="Vista siguiente">›</button></div><div class="help"><span data-icon="orbit">Arrastrá para girar</span><span data-icon="wheel">Desplazá para acercar</span></div></div>
-<div id="counter"><span id="num">01</span> / 15</div>
+<div id="counter"><span id="num">01</span> / 19</div>
 </main>
 <aside id="panel" hidden>
 <div class="row"><h2>Estudio solar</h2><button id="close" title="Cerrar" data-icon="close"></button></div>
@@ -77,7 +82,7 @@
 <button class="link" id="climate">Ventanas y confort en Mendoza ↗</button>
 </aside>
 <dialog id="doc"><button id="exit" title="Cerrar" data-icon="close"></button><article id="details"></article></dialog>
-<div id="loading">Preparando maqueta…</div>
-<script>window.addEventListener('error',()=>{const l=document.getElementById('loading');if(l)l.textContent='No se pudo iniciar el visor. Verificá WebGL y la aceleración gráfica del navegador.'})</script>
-<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/rounded.js"></script><script src="solar.js"></script><script src="docs.js"></script><div id="sheets"></div><script src="instalaciones.js"></script><script src="redes-datos.js"></script><script src="redes.js"></script><script src="horizonte.js"></script><script src="escena.js"></script>
+<div id="loading">Cargando la casa completa…<noscript>Activá JavaScript para recorrerla.</noscript></div>
+<script>window.addEventListener('error',()=>{const l=document.getElementById('loading');if(l)l.textContent='No se pudo iniciar el 3D. Abrí la página en Chrome o Safari con WebGL habilitado.'})</script>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/rounded.js"></script><script src="solar.js"></script><script src="c6b/docs.js"></script><div id="sheets"></div><script src="horizonte.js"></script><script src="c6b/escena.js"></script>
 </body></html>
