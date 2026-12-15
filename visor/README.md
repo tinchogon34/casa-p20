@@ -1,13 +1,16 @@
-# Casa P20 · Estudio interactivo
+# Casa P20 · C6b
 
-## Opción C · Cocina integrada
+[Recorrido principal](index.html) · [Plantas y lavadero](../planos/planos.html) · [PDF A2](../planos/Planos_P20.pdf)
 
-Elegí **Opción C** en la cabecera o abrí [la casa completa](opcion-c/index.html). **Original** vuelve al diseño base. La alternativa tiene su propia escena y comparte las bibliotecas, estilos, materiales, relieve y cálculo solar. Al publicar, conservar la estructura de carpetas de `visor/`. El script de Cloudflare incluye la ruta `/opcion-c/`.
+**Plano** permite ver y descargar ambas plantas. **Recorrer** abre los controles de marcha, puertas, luces y cortinas. En **Estudio solar** la fecha y hora corresponden a Mendoza. Los encuadres de C6b son capturas del modelo interactivo.
 
-La vista general muestra toda la casa. **Recorrer** permite caminar desde la entrada, seleccionar 22 destinos o iniciar una visita guiada. **Propuesta** detalla las diferencias de distribución. La documentación de obra y las redes siguen vinculadas al modelo base. La opción C no modifica los planos.
+La suite tiene el muro este alineado, el lavadero está bajo la escalera y el vacío de la planta alta de C queda sobre el comedor. Se estiman 139,77 m² por ejes. Confirmar el cómputo de muros, semicubiertos y aleros, la salida de servicio exigida por el ítem 14 del IPV, la altura útil para la torre de lavado y la estructura antes de proyectar obra. El legajo previo y sus redes corresponden al [visor anterior](anterior.html).
 
-Para comprobar la variante desde `visor/`, ejecutar `node comprobar.cjs --opcion-c` y `node verificar-rollers.cjs --opcion-c`. Los mismos comandos sin esa opción verifican la base. La escena independiente de C se edita en `opcion-c/escena.js`. El generador `preparar.py` sólo recompone el visor original.
+Desde esta carpeta, ejecutar `python empaquetar.py` para generar Casa-P20.html junto al directorio del repositorio. La escena está en `c6b/escena.js`. Mantener `c6b/Plantas.pdf` idéntico a `../planos/Planos_P20.pdf` para el despliegue. Verificar con `node comprobar.cjs --c6b` y `node verificar-rollers.cjs --c6b`. Para generar el archivo autónomo anterior usar `python empaquetar-anterior.py`.
 
+## Versiones anteriores
+
+[Opción C](opcion-c/index.html) conserva la cocina integrada y su distribución previa. [Planos anteriores](../planos/planos-anterior.html) reúne las alternativas históricas. Los apartados siguientes describen el visor anterior.
 
 La base es `3d/index_v11.html` de la revisión `6c0981b`. Este visor es una variante de anteproyecto. El script de despliegue publica este visor en la raíz de https://casa-p20.pages.dev; el modelo 3D v11 original queda en `/v11/` y `/visor/` redirige a la raíz. La referencia de diseño aportada es [Dimasi LXXVIII](https://dimasials.com/construccion-llave-en-mano-modelo-lxxviii/).
 

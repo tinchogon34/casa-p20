@@ -1,32 +1,34 @@
-"""Exporta una copia autónoma de la web. Incluye Three.js y las miniaturas."""
+"""Genera el visor C6b que se puede abrir sin servidor."""
 import base64
-from pathlib import Path
+import mimetypes
 import re
+from pathlib import Path
 root=Path(__file__).resolve().parent
-s=(root/'index.html').read_text()
-# La copia autónoma sólo contiene el modelo original.
-s=s.replace('<a class="variant" href="opcion-c/index.html">Opción C</a>', '')
-s=s.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'estilo.css').read_text()+'</style>')
-images=['data:image/webp;base64,'+base64.b64encode((root/f'vistas/{n}.webp').read_bytes()).decode() for n in range(15)]
-photos={p.stem:'data:image/jpeg;base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted((root/'renders').glob('*.jpg'))}
-assert len(photos)==7
-textures={p.stem:'data:image/jpeg;base64,'+base64.b64encode(p.read_bytes()).decode() for p in sorted((root/'materiales').glob('*.jpg'))}
-def script(m):
-    src=m.group(1)
+
+def uri(path):
+    mime=mimetypes.guess_type(path)[0] or 'application/octet-stream'
+    return 'data:'+mime+';base64,'+base64.b64encode((root/path).read_bytes()).decode()
+
+def script(match):
+    src=match[1]
     js=(root/src).read_text()
-    if src=='instalaciones.js':
-        for name,mime in [('Casa-P20-R04.ifczip','application/zip'),('Redes.pdf','application/pdf'),('Redes.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),('Redes.zip','application/zip'),('Planos.pdf','application/pdf'),('CAD.zip','application/zip'),('Calculos.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')]:
-            path='descargas/'+name
-            js=js.replace(path,'data:'+mime+';base64,'+base64.b64encode((root/path).read_bytes()).decode())
-    if src=='escena.js':
-        for name,mime in [('P20-Andes.pdf','application/pdf'),('P20-Andes.kml','application/vnd.google-earth.kml+xml'),('horizonte.csv','text/csv')]:
-            path='descargas/'+name
-            js=js.replace(path,'data:'+mime+';base64,'+base64.b64encode((root/path).read_bytes()).decode())
+    if src=='c6b/docs.js':
+        js=re.sub('<p class="archives">.*?</p>','',js)
+        for name in ('planta.png','alta.png','lavadero.png','Plantas.pdf'):
+            js=js.replace('c6b/'+name,uri('c6b/'+name))
+    if src=='c6b/escena.js':
+        for file in ('P20-Andes.pdf','P20-Andes.kml','horizonte.csv'):
+            js=js.replace('descargas/'+file,uri('descargas/'+file))
+        textures={f.stem:uri(f.relative_to(root)) for f in (root/'materiales').glob('*.jpg')}
         js=js.replace("'materiales/'+name+'.jpg'",'('+str(textures)+')[name]')
-        js=js.replace("'renders/'+file+'.jpg'",'('+str(photos)+')[file]')
-        js='const thumbnails='+str(images)+';\n'+js.replace('vistas/\'+i+\'.webp',"'+thumbnails[i]+'")
+        thumbs=[uri(f'c6b/vistas/{n}.webp') for n in range(19)]
+        js='const thumbnails='+str(thumbs)+';\n'+js.replace("'c6b/vistas/'+i+'.webp" , "thumbnails[i]+'")
+        js=js.replace("'renders/'+file+'.jpg'", "thumbnails[photos.find(x=>x[0]===file)[1]]")
     return '<script>\n'+js.replace('</script>',r'<\/script>')+'\n</script>'
-s=re.sub('<script src="([^"]+)"></script>',script,s)
-s=s.replace('</head>', '<!--\n'+(root/'lib/LICENSE').read_text()+'\n-->\n</head>')
-assert 'vistas/' not in s and '<script src' not in s
-(root.parent.parent/'Casa-P20.html').write_text(s)
+
+page=(root/'index.html').read_text()
+page=page.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'estilo.css').read_text()+'</style>')
+page=re.sub('<script src="([^"]+)"></script>',script,page)
+page=page.replace('</head>', '<!--\n'+(root/'lib/LICENSE').read_text()+'\n-->\n</head>')
+assert 'vistas/' not in page and '<script src' not in page
+(root.parent.parent/'Casa-P20.html').write_text(page)

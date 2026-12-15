@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa P20 · Las Palmas, Mendoza</title>
+<link rel="stylesheet" href="estilo.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<div id="modes">
+ <button id="walk" class="primary"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 5-1 2 4 4 1M13 8l-2 7 4 3 1 4M11 14l-2 5-4 2"/></svg>Recorrer</button>
+ <button id="photos"><svg viewBox="0 0 24 24"><path d="M2 6h5l2-3h6l2 3h5v14H2z"/><circle cx="12" cy="13" r="4"/></svg>Renders</button>
+ <button class="control" aria-label="Luces y puertas" title="Luces y puertas"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg></button>
+</div>
+<div id="hud" hidden>
+ <div class="walktop"><button id="leave">‹ Salir</button><select id="dest" aria-label="Ir a un ambiente"></select><button class="control">Controles</button></div>
+ <div id="tourbar"><button id="viewAndes">Andes</button><select id="guide" aria-label="Visita automática"><option value="">Visita guiada</option></select><button hidden id="cancelTour">Detener visita</button><details id="localMap"><summary>Plano</summary><canvas id="navigator" width="300" height="460"></canvas></details></div>
+ <details id="walkSun"><summary></summary>
+ <label>Fecha<input type="range" id="walkDay" min="1" max="365"></label>
+ <label>Hora<input type="range" id="walkHour" min="0" max="1439"></label>
+ <div id="angles"></div></details>
+ <div id="aim"></div><button id="use" hidden></button>
+ <div id="helpwalk">WASD o flechas · Arrastrá para mirar · E interactúa · L luz · Esc salir</div>
+ <div id="pad"><i></i></div><button id="lamp"></button>
+</div>
+<dialog id="remote"><div class="bar"><h2>Controles</h2><button data-x aria-label="Cerrar">×</button></div>
+ <div class="bar"><button id="daylight">Día</button><button id="dusk">Atardecer</button><button id="midnight">Noche</button></div>
+ <div class="bar"><input type="range" id="simtime" min="0" max="1439" step="1" aria-label="Hora de Mendoza"><b id="simclock"></b></div>
+ <div class="bar"><button id="tv"></button></div>
+ <section class="shadeControls"><strong>Cortinas · Doble roller</strong></section>
+ <h3>Iluminación</h3>
+ <div class="bar"><button id="allon">Prender</button><button id="alloff">Apagar</button><button id="auto">Automática</button></div>
+ <div id="lights"></div>
+ <h3>Puertas y ventanas</h3>
+ <div class="bar"><button id="openall">Abrir todas</button><button id="shutall">Cerrar todas</button></div>
+ <div id="openings"></div>
+</dialog>
+<dialog id="gallery"><img id="shot" alt=""><div class="bar"><button id="backpic" aria-label="Anterior">‹</button><span id="caption"></span><button id="nextpic" aria-label="Siguiente">›</button><button id="visit">Ver en 3D</button><button data-x aria-label="Cerrar">×</button></div></dialog>
+<canvas id="c" aria-label="Maqueta de Casa P20. Arrastrá para girar y usá la rueda para acercarte."></canvas>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40"><path d="M3 32V12L20 4l17 8v20l-17 6zM3 12l17 8 17-8M20 20v18M11 35V16l17-8M28 35V16L11 8"/></svg>Casa P20<a class="variant" href="index.html">C6b</a></div>
+<nav><button id="model" class="active" data-icon="box">Modelo 3D</button><button id="solar" data-icon="sun">Estudio solar</button><button id="electric" data-icon="bolt">Instalaciones</button><button id="review" data-icon="list">Revisión</button></nav>
+<div class="actions"><button id="info" data-icon="info">Ficha técnica</button><button id="full" title="Pantalla completa" data-icon="full"></button></div>
+</header>
+<main>
+<div class="heading"><div class="eyebrow"><i></i>LAS PALMAS · MENDOZA</div>
+<h1 id="name">Vista general</h1>
+<button id="quick" data-icon="sun"><span id="dateText">21 de marzo</span><b>·</b><span id="hl">16:30 h</span><span>⌄</span></button></div>
+<div class="compass"><button id="openAndes">Andes</button><div id="needle"><strong>N</strong><svg viewBox="0 0 36 36"><path d="M18 3 28 32 18 25 8 32Z" fill="currentColor"/><path d="M18 7 25.8 29 18 24Z" fill="white"/></svg></div></div>
+<div class="tools"><button id="plus" title="Acercar" data-icon="plus"></button><button id="minus" title="Alejar" data-icon="minus"></button><button id="reset" title="Restablecer vista" data-icon="reset"></button></div>
+<button hidden id="roof">Cubierta y equipos ↗</button><div class="bottom"><div id="rail"><button id="prev" aria-label="Vista anterior">‹</button><div id="views"></div><button id="next" aria-label="Vista siguiente">›</button></div><div class="help"><span data-icon="orbit">Arrastrá para girar</span><span data-icon="wheel">Desplazá para acercar</span></div></div>
+<div id="counter"><span id="num">01</span> / 15</div>
+</main>
+<aside id="panel" hidden>
+<div class="row"><h2>Estudio solar</h2><button id="close" title="Cerrar" data-icon="close"></button></div>
+<button class="link" id="sunAndes">Horizonte y vistas a los Andes</button><select id="scene" aria-label="Vista del estudio solar"></select>
+<div class="row"><label for="date">Fecha</label><input id="date" type="date" min="2026-01-01" max="2026-12-31" value="2026-03-21"></div>
+<input type="range" id="year" min="1" max="365" value="80" aria-label="Día del año">
+<div id="seasons"><button data-day="80">Otoño</button><button data-day="172">Invierno</button><button data-day="266">Primavera</button><button data-day="355">Verano</button></div>
+<div class="row"><label for="hr">Hora de Mendoza</label><output id="time"></output></div>
+<svg id="curve" preserveAspectRatio="none" viewBox="0 0 300 74"></svg>
+<input id="hr" type="range" min="0" max="1439" step="1" value="990" aria-label="Minuto del día">
+<div class="row small"><span id="rise"></span><button id="noon"></button><span id="set"></span></div>
+<div id="play"><button id="playDay">▷ Recorrer día</button><button id="playYear">▷ Recorrer año</button></div>
+<button id="june" class="link">Comprobar el 15 de junio ↗</button><div class="stats"><div>Altura solar<strong id="alt"></strong></div><div>Azimut<strong id="az"></strong></div></div>
+<label class="check"><input type="checkbox" id="deciduous" checked> Árbol frente a la suite sin hojas de junio a agosto</label>
+<section class="shadeControls"><strong>Cortinas · Doble roller</strong></section>
+<section class="sunlight"><strong>Aporte solar estimado</strong><div id="probes"></div>
+<p class="small">Ensayo sobre 25 puntos por paño. La tela filtro se modela con 32 % de transmisión relativa y el blackout con 0 %. No son datos de producto ni mediciones de lux. Sin vecinos ni reflejos.</p></section>
+<div class="row"><label for="depth">Galería · ensayo en corte</label><strong id="length"></strong></div>
+<svg id="section" viewBox="0 0 300 115"></svg>
+<input type="range" id="depth" min="2" max="4" step=".05" value="3.45">
+<div class="small">El modelo 3D conserva los 3,45 m originales.</div>
+<div id="read"></div>
+<label class="check"><input type="checkbox" id="shade" checked> Alero de la suite y parasoles móviles del dormitorio 3 (recogidos de mayo a agosto)</label>
+<div class="row"><label for="north">Eje al fondo desde el norte real</label><span><input id="north" type="number" value="13" min="-180" max="180">°</span></div>
+<p class="small">13° estimados hacia el este. El plano indica norte magnético. Ajustá con la mensura. En planta, los techos siguen proyectando sombra aunque estén ocultos.</p>
+<button class="link" id="climate">Ventanas y confort en Mendoza ↗</button>
+</aside>
+<dialog id="doc"><button id="exit" title="Cerrar" data-icon="close"></button><article id="details"></article></dialog>
+<div id="loading">Preparando maqueta…</div>
+<script>window.addEventListener('error',()=>{const l=document.getElementById('loading');if(l)l.textContent='No se pudo iniciar el visor. Verificá WebGL y la aceleración gráfica del navegador.'})</script>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/rounded.js"></script><script src="solar.js"></script><script src="docs.js"></script><div id="sheets"></div><script src="instalaciones.js"></script><script src="redes-datos.js"></script><script src="redes.js"></script><script src="horizonte.js"></script><script src="escena.js"></script>
+</body></html>

@@ -1,6 +1,6 @@
 // Usa la geometría y la matriz de muestreo del visor ya generado.
 const assert=require('node:assert/strict'),vm=require('node:vm');
-const src=require('node:fs').readFileSync(process.argv.includes('--opcion-c')?'opcion-c/escena.js':'escena.js','utf8');
+const src=require('node:fs').readFileSync(process.argv.includes('--c6b')?'c6b/escena.js':process.argv.includes('--opcion-c')?'opcion-c/escena.js':'escena.js','utf8');
 const THREE=require('./lib/three.min.js');
 const world={THREE,S:new THREE.Scene(),ctex:()=>new THREE.Texture(),std:(color,o)=>new THREE.MeshStandardMaterial({color,...o}),
  radius:.19,height:1.72,walking:true,person:{},document:{querySelectorAll:()=>[]},
@@ -9,12 +9,12 @@ const take=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
 vm.runInNewContext(take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
-assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),[16,9,7,3,1,2,3,3,3,1]);
+assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?[15,9,6,3,1,2,3,2,3,1]:[16,9,7,3,1,2,3,3,3,1]);
 for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
  commandShade(shades,mode);
  for(const l of ambientShade.value)assert(Math.abs(l-(.025+.975*k))<1e-6);
  sampleGroups.forEach(({points,name},i)=>{
-  if(i===4)return;
+  if(i===4||i===6&&process.argv.includes('--c6b'))return;
   for(const p of points)assert.equal(shadeFactor(i,p),k,name);
  });
  for(const s of shades.filter(s=>s.pass)){
@@ -22,7 +22,7 @@ for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
   assert.equal(blocksShade(e?s.c-.11:m,s.bottom,e?-m:-s.c+.11),!!mode,s.label);
  }
 }
-const pass=shades.find(s=>s.room===4&&s.label.endsWith('paso'));
+const pass=shades.find(s=>s.room===(process.argv.includes('--c6b')?5:4)&&s.label.endsWith('paso'));
 Object.assign(world.person,{x:7.5,y:.15,z:-10.9});
 commandShade([pass],2);
 assert.equal(pass.mode,0);
@@ -34,4 +34,4 @@ ray.origin.set(7.5,1,-8);ray.direction.set(0,0,-1);
 assert.equal(shadeFactor(4),0);
 ray.origin.x=6;
 assert.equal(shadeFactor(4),1);
-console.log('16 paños, 7 ambientes, 12 aberturas, rayos de TV y pasos independientes verificados.');
+console.log(shades.length+' paños, 7 ambientes, rayos de TV y pasos independientes verificados.');

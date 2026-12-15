@@ -1,0 +1,59 @@
+const icons={bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',
+ box:'M3 7 12 2 21 7V17L12 22 3 17Z M3 7 12 12 21 7 M12 12V22',
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0',
+ info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5',
+ full:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5',
+ plus:'M12 4v16M4 12h16',minus:'M4 12h16',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+ list:'M8 4H5v17h14V4h-3M8 2h8v4H8zM8 11l1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3',
+ close:'M5 5l14 14M5 19 19 5',orbit:'M4 9c-7 6 7 11 15 6s-1-9-10-8M12 4 8 7l4 3M12 13v.1',wheel:'M6 8a6 6 0 1 1 12 0v8a6 6 0 1 1-12 0ZM12 6v4'
+};
+document.querySelectorAll('[data-icon]').forEach(b=>{
+ b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[b.dataset.icon]+'"/></svg>');
+ if(b.title)b.setAttribute('aria-label',b.title);
+});
+const el=id=>document.getElementById(id);
+el('exit').onclick=()=>el('doc').close();
+el('doc').onclick=e=>{if(e.target===el('doc')&&e.clientX<el('doc').getBoundingClientRect().left)el('doc').close()};
+function openDoc(content){
+ el('details').innerHTML='<div class="eyebrow">CASA P20 · ANTEPROYECTO</div>'+content;
+ el('doc').showModal();el('doc').scrollTop=0;
+}
+const base='https://github.com/tinchogon34/casa-p20/blob/6c0981b/documentos/';
+const ref='https://dimasials.com/construccion-llave-en-mano-modelo-lxxviii/';
+const source=(url,title)=>'<a href="'+url+'" target="_blank" rel="noopener">'+title+' ↗</a>';
+const links='<h3>Documentación de referencia</h3><p>'+[
+ ['barrio/Planimetria Las Palmas-1.pdf','Planimetría de Las Palmas'],
+ ['barrio/Reglamento Provisorio de construccion Las Palmas.pdf','Reglamento provisorio R02'],
+ ['ipv/marco-legal.pdf','IPV · Resolución 609/23, pág. 96 del PDF'],
+ ['ipv/Grilla-documentacion-tecnica.pdf','IPV · Grilla de documentación técnica'],
+ ['ipv/Memoria-descriptiva-de-vivienda.pdf','IPV · Memoria descriptiva']
+].map(([url,label])=>source(base+encodeURI(url),label)).join('<br>')+'</p>';
+const climate=`<h2>Sol y sombra en C6b</h2>
+<p>Elegí la fecha y la hora de Mendoza. La flecha norte usa una rotación estimada de 13°. La orientación debe confirmarse con la mensura.</p>
+<p>Las cortinas del living y comedor se controlan por separado. La doble altura queda sobre la mesa. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
+<p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`;
+el('climate').onclick=()=>openDoc(climate);
+const audit=`<h2>Plantas · C6b</h2>
+<a class="cgo" download="P20-C6b.pdf" href="c6b/Plantas.pdf">Descargar las dos plantas en PDF</a>
+<div id="cnav"></div>
+<img class="drawing" src="c6b/planta.png" alt="Planta baja C6b con acceso al vestidor al lado del comedor">
+<h3>Medidas interiores</h3>
+<p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
+<p>El cerramiento este de la suite sigue una sola línea. La planta alta se mantiene como en C. El vacío queda sobre el comedor.</p>
+<h3>Planta alta</h3><img class="drawing" src="c6b/alta.png" alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
+<h3>Lavadero bajo la escalera</h3>
+<img class="drawing" src="c6b/lavadero.png" alt="Detalle de la lavandería y su puerta hacia el hall">
+<p>La mesa de luz derecha se reduce a 27 cm para liberar el paso. El tendedero detrás del dormitorio se alcanza por la galería. Revisar la salida al exterior del ítem 14 del IPV, la altura útil de lavado, la ventilación y la estructura.</p>
+<p>Estimación por ejes de 93,82 m² en planta baja y 45,95 m² en planta alta. Confirmar perímetro y semicubiertos antes de considerar la alternativa de 140 m². Instalaciones y documentación técnica de la versión previa pendientes de revisión.</p>
+<p class="archives"><a href="anterior.html">Modelo anterior con instalaciones</a> · <a href="opcion-c/index.html">Opción C</a></p>
+${links}`;
+const info=audit;
+el('review').onclick=el('info').onclick=()=>{
+ openDoc(audit);
+ for(const [i,n] of [[3,'Planta 3D'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+  const b=document.createElement('button');
+  b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
+  el('cnav').append(b);
+ }
+};
+el('roof').onclick=()=>openDoc('<h2>Cubierta técnica</h2><p>La franja azul reserva 18 m² para paneles solares. Se muestran tres equipos de climatización y un paso de mantenimiento. La ubicación y las cargas requieren revisión profesional.</p>');
