@@ -3,7 +3,7 @@
 [Recorrido principal](index.html) · [Plantas y lavadero](../planos/planos.html) · [PDF A2](../planos/Planos_P20.pdf)
 [Vista de la galería](c6b/galeria.jpg) · [Visor autónomo y planos para descargar](../planos/Casa-P20-C6b.zip)
 
-La churrasquera en la galería está a 1,56 m de la mesa. El artículo 3.15 del barrio exige ubicar una parrilla sola en la mitad posterior del lote. La propuesta integrada queda antes de esa línea y requiere consulta con la Comisión de Arquitectura. La salida de humos junto a la terraza es esquemática.
+La churrasquera está en el jardín, alineada con el extremo este de la galería. Ocupa de 15,49 a 16,99 m desde el frente. Queda íntegramente en la mitad posterior del lote (art. 3.15), con 30 cm de margen según las medidas nominales. El paso de 1,20 m conecta con la galería. Confirmar mensura, salida de humos y aprobación del barrio.
 
 **Plano** permite ver y descargar ambas plantas. **Recorrer** abre los controles de marcha, puertas, luces y cortinas. En **Estudio solar** la fecha y hora corresponden a Mendoza. Los encuadres de C6b son capturas del modelo interactivo.
 

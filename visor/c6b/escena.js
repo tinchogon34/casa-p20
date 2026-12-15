@@ -882,10 +882,12 @@ soft(6.34,4.415,1.082,.615,.47,.018,screen);
 for(const x of [6.20,6.48])for(const y of [4.31,4.52])disk(x,y,1.096,.088,.007,M.anth);
 soft(8.37,4.87,1.494,.023,.049,.877,M.aber);
 soft(8.601,4.83,.829,.596,.037,.023,M.aber);
-// Churrasquera integrada en la galería. Ubicación a revisar según art. 3.15.
+// Churrasquera exenta, 30 cm pasada la mitad del lote (art. 3.15).
 {
- const x=11.96,y=12.15,end=y+1.50,back=x+.84;
+ const x=11.96,y=15.49,end=y+1.50,back=x+.84;
  const grill=(a,b,c,d,z,h,m)=>box(a,b,c,d,z,h,m,G.ext);
+ grill(x-1.20,14.4,x,y,.03,FL,M.pisoExt);
+ grill(x-1.20,y,back,end,.03,FL,M.pisoExt);
  grill(x,y,back,end,FL,.967,M.piedra);
  grill(x,y,back,end,.967,1.02,M.top);
  grill(back-.11,y,back,end,1,2.22,M.piedra);
@@ -898,9 +900,8 @@ soft(8.601,4.83,.829,.596,.037,.023,M.aber);
  grill(x-.012,y+.08,x+.04,end-.08,1.87,1.93,M.metal);
  grill(x+.05,y+.12,x+.085,end-.12,1.18,1.225,M.metal);
  for(let i=0;i<20;i++)grill(x+.075,y+.126+i*.062,back-.11,y+.144+i*.062,1.204,1.222,M.metal);
- // Salida esquemática por el lateral exterior de la terraza.
- grill(x+.29,y+.54,GX+.46,y+.97,2.35,2.76,M.metal);
- grill(GX+.06,y+.54,GX+.46,y+.97,2.76,4.82,M.metal);
+ // Conducto vertical esquemático, independiente de la terraza.
+ grill(x+.22,y+.54,x+.62,y+.96,2.35,4.82,M.metal);
 }
 // Solárium y agua con mosaico y reflejos ondulados
 const waterTex=ctex(512,512,(g,w,h)=>{
@@ -1090,7 +1091,7 @@ const views=[
  ['Planta alta','Planta alta',[9,24,1],[6,3.4,-9],37,1],
  ['Estar y comedor','Living',[6.93,1.69,-7.52],[10.36,1.27,-9.67],74],
  ['Terraza','Terraza',[12.1,5.05,-12.6],[4.4,4.55,-15.6],60],
- ['Galería y churrasquera','Galería',[6.28,1.76,-13.99],[10.99,1.30,-12.63],72],
+ ['Galería y churrasquera','Galería',[7.5,1.86,-16.8],[11.56,1.47,-14.64],69],
  ['Suite','Suite',[4.69,1.67,-18.10],[2.40,1.17,-15.66],68],
  ['Cocina','Cocina',[8.82,1.66,-7.93],[6.83,1.27,-5.57],77],
  ['Pileta','Pileta',[12.92,2.24,-25.77],[8.4,.65,-21],60],

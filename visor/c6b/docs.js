@@ -37,7 +37,7 @@ const audit=`<h2>Plantas · C6b</h2>
 <a class="cgo" download="P20-C6b.pdf" href="c6b/Plantas.pdf">Descargar las dos plantas en PDF</a>
 <div id="cnav"></div>
 <img class="drawing" src="c6b/planta.png" alt="Planta baja C6b con acceso al vestidor al lado del comedor">
-<h3>Churrasquera en la galería</h3><p>La boca mira hacia la mesa, con 1,56 m entre ambas. El jardín queda libre. El art. 3.15 de Las Palmas exige la mitad posterior para una parrilla sola, desde los 15,19 m. Esta ubicación integrada queda antes de esa línea. Consultar a la Comisión de Arquitectura y verificar la salida de humos junto a la terraza.</p>
+<h3>Churrasquera en el jardín</h3><p>La churrasquera está en el jardín, alineada con el extremo este de la galería. Ocupa de 15,49 a 16,99 m desde el frente. Queda íntegramente en la mitad posterior del lote (art. 3.15), con 30 cm de margen según las medidas nominales. El paso de 1,20 m conecta con la galería. Confirmar mensura, salida de humos y aprobación del barrio.</p>
 <h3>Medidas interiores</h3>
 <p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
 <p>El cerramiento este de la suite sigue una sola línea. La planta alta se mantiene como en C. El vacío queda sobre el comedor.</p>
