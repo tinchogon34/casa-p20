@@ -338,9 +338,9 @@ box(3.2, 3.04, 4.6, 3.08, S1 + 1.0, S1 + 1.04, M.metal, G.pa);
 // tanque escondido tras el parapeto
 // Reserva de agua pendiente de proyecto sanitario
 
-// ================= GALERÍA, PÉRGOLA, PARRILLA =================
+// ================= GALERÍA =================
 box(5.36, 11.0, GX - 0.05, 14.4, 0, FL, M.pisoExt, G.gal);
-box(6.2, 14.4, 10.0, 18.2, 0, FL, M.pisoExt, G.gal);
+
 slab(5.36, 11.0, GX, 14.45, C1 - 0.2, S1, M.roofTop, M.int, M.anth, G.gal);
 [[8.95, 14.35], [GX - 0.1, 14.35], [GX - 0.1, 11.15]].forEach(([x, y]) => box(x - 0.06, y - 0.06, x + 0.06, y + 0.06, 0.12, C1 - 0.2, M.metal, G.gal));
 // ================= TERRAZA MIRADOR (nivel planta alta, borde oeste a 3 m del lindero) =================
@@ -366,13 +366,8 @@ if (ESC === 'si') {
 box(7.5, 12.3, 9.3, 13.3, S1 + 0.05, S1 + 0.45, M.sofa, G.gal); box(9.6, 12.5, 10.4, 13.1, S1 + 0.05, S1 + 0.42, M.wood, G.gal);
 [[5.3, 14.0], [10.9, 14.0], [GX - 0.55, 13.0]].forEach(([x, y]) => { box(x - 0.25, y - 0.25, x + 0.25, y + 0.25, S1 + 0.05, S1 + 0.5, M.anth, G.gal); const m = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35, 0), M.olive); m.position.set(x, S1 + 0.85, -y); m.scale.y = 1.4; G.gal.add(m); });
 
-// pérgola (corrida al este: entre la pérgola y la suite queda un cantero verde que frena el ruido)
-// Paso exterior libre hasta el tendedero. Sin cantero en la franja de 84 cm.
-[[10.0, 18.15], [6.27, 18.15], [10.0, 14.5]].forEach(([x, y]) => box(x - 0.05, y - 0.05, x + 0.05, y + 0.05, 0.1, 2.49, M.perg, G.gal));
-box(6.2, 18.08, 10.05, 18.22, 2.32, 2.49, M.perg, G.gal);
-box(9.93, 14.4, 10.07, 18.22, 2.32, 2.49, M.perg, G.gal);
-{ const L = []; for (let x = 6.35; x < 10.0; x += 0.59) L.push([x, 16.3, 2.56, 0.06, 3.9, 0.14]); inst(L, M.perg, G.gal); }
-for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.5, 0.85), 0), M.vine); m.position.set(r(6.6, 9.8), 2.68, -r(14.7, 18)); m.scale.y = 0.35; m.castShadow = true; G.gal.add(m); }
+// Mantener la semilla del paisaje al retirar la vegetación de la pérgola.
+for(let i=0;i<48;i++)rand();
 // mesa de galería
 TAG = 'mesa'; box(8.4, 12.2, 10.4, 13.2, 0.84, 0.88, M.wood, G.furn); TAG = 'mueble'; box(8.6, 12.5, 8.7, 12.9, 0.12, 0.84, M.wood, G.furn); box(10.1, 12.5, 10.2, 12.9, 0.12, 0.84, M.wood, G.furn);
 TAG=null;
@@ -859,16 +854,6 @@ for(const x of [1.68]){
  oval(x,14.96,1.91,.31,.025,.31,clove);
  soft(x,14.96,1.65,.37,.02,.22,sage,.01);
 }
-// Estar de exterior bajo la pérgola mirando hacia la pileta
-soft(8.90,15.06,.335,2.03,.77,.24,oak);
-soft(8.90,14.76,.69,2.03,.14,.64,oak);
-for(const x of [8.25,8.90,9.55]){
- soft(x,15.12,.533,.632,.65,.158,linen,.063);
- soft(x,14.91,.785,.63,.165,.44,linen,.066).rotation.x=-.17;
-}
-for(const x of [8.16,9.63])soft(x,15.02,.78,.343,.15,.32,clove,.06);
-disk(8.87,16.48,.48,.41,.063,oak);disk(8.87,16.48,.30,.218,.30,M.anth);
-
 // Dormitorios, ropa de cama y apliques
 for(const [x,y,z,w,d,axis] of [[2.73,15.84,.6,1.6,2,0],[3.5,5.60,3.9,1,1.9,0],[7.9,5.10,3.9,1.6,2,1]]){
  const place=(a,b,h,W,D,H,mat)=>soft(x+(axis?-b:a),y+(axis?a:b),z+h,axis?D:W,axis?W:D,H,mat,.066);
@@ -897,15 +882,26 @@ soft(6.34,4.415,1.082,.615,.47,.018,screen);
 for(const x of [6.20,6.48])for(const y of [4.31,4.52])disk(x,y,1.096,.088,.007,M.anth);
 soft(8.37,4.87,1.494,.023,.049,.877,M.aber);
 soft(8.601,4.83,.829,.596,.037,.023,M.aber);
-// Parrilla en la mitad posterior, fuera de retiros. Boca orientada a la pérgola.
-box(10.14,15.46,12.25,17.05,.031,.144,M.pisoExt,G.ext);
-box(11.4,15.51,12.24,17.01,.144,.967,M.piedra,G.ext);
-box(11.4,15.51,12.24,17.01,.967,1.02,M.top,G.ext);
-box(12.13,15.51,12.24,17.01,1,2.22,M.piedra,G.ext);
-for(const y of [15.51,16.91])box(11.4,y,12.24,y+.1,1,2.22,M.piedra,G.ext);
-box(11.4,15.51,12.24,17.01,1.91,2.35,M.piedra,G.ext);
-box(11.69,16.04,12.1,16.47,2.35,3.92,M.metal,G.ext);
-for(let i=0;i<20;i++)box(11.475,15.636+i*.062,12.13,15.654+i*.062,1.204,1.222,M.metal,G.ext);
+// Churrasquera integrada en la galería. Ubicación a revisar según art. 3.15.
+{
+ const x=11.96,y=12.15,end=y+1.50,back=x+.84;
+ const grill=(a,b,c,d,z,h,m)=>box(a,b,c,d,z,h,m,G.ext);
+ grill(x,y,back,end,FL,.967,M.piedra);
+ grill(x,y,back,end,.967,1.02,M.top);
+ grill(back-.11,y,back,end,1,2.22,M.piedra);
+ for(const n of [y,end-.10])grill(x,n,back,n+.10,1,2.22,M.piedra);
+ grill(x,y,back,end,1.91,2.35,M.piedra);
+ // Revestimiento interior oscuro, marco y bandeja de la parrilla.
+ grill(back-.13,y+.10,back-.11,end-.10,1.02,1.91,M.anth);
+ grill(x+.06,y+.10,back-.13,end-.10,1.02,1.06,M.metal);
+ for(const n of [y+.08,end-.12])grill(x-.012,n,back-.13,n+.04,1.02,1.92,M.anth);
+ grill(x-.012,y+.08,x+.04,end-.08,1.87,1.93,M.metal);
+ grill(x+.05,y+.12,x+.085,end-.12,1.18,1.225,M.metal);
+ for(let i=0;i<20;i++)grill(x+.075,y+.126+i*.062,back-.11,y+.144+i*.062,1.204,1.222,M.metal);
+ // Salida esquemática por el lateral exterior de la terraza.
+ grill(x+.29,y+.54,GX+.46,y+.97,2.35,2.76,M.metal);
+ grill(GX+.06,y+.54,GX+.46,y+.97,2.76,4.82,M.metal);
+}
 // Solárium y agua con mosaico y reflejos ondulados
 const waterTex=ctex(512,512,(g,w,h)=>{
  const data=g.createImageData(w,h);
@@ -970,7 +966,7 @@ function herb(x,y,z){
   leaf.rotation.set(.53*Math.sin(a),0,-.53*Math.cos(a));
  }
 }
-herb(6.44,6.23,1.07);herb(8.87,16.48,.512);herb(7.96,4.36,1.069);
+herb(6.44,6.23,1.07);herb(7.96,4.36,1.069);
 for(const [x,z] of [[7.58,.14],[7.75,.19]]){
  disk(x,6.24,1.074+z/2,.074,z,linen);disk(x,6.24,1.083+z,.077,.017,oak);
 }
@@ -1094,7 +1090,7 @@ const views=[
  ['Planta alta','Planta alta',[9,24,1],[6,3.4,-9],37,1],
  ['Estar y comedor','Living',[6.93,1.69,-7.52],[10.36,1.27,-9.67],74],
  ['Terraza','Terraza',[12.1,5.05,-12.6],[4.4,4.55,-15.6],60],
- ['Galería','Galería',[11.92,1.74,-11.55],[8.06,1.04,-14.68],76],
+ ['Galería y churrasquera','Galería',[6.28,1.76,-13.99],[10.99,1.30,-12.63],72],
  ['Suite','Suite',[4.69,1.67,-18.10],[2.40,1.17,-15.66],68],
  ['Cocina','Cocina',[8.82,1.66,-7.93],[6.83,1.27,-5.57],77],
  ['Pileta','Pileta',[12.92,2.24,-25.77],[8.4,.65,-21],60],

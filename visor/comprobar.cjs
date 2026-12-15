@@ -13,6 +13,13 @@ if(process.argv.includes('--opcion-c')){
  for(const x of [5.67,8.39])for(let n=530;n<=760;n+=5)
   assert.notEqual(support(x,-n/100,.15),null,'Paso junto a la isla');
 }
+if(process.argv.includes('--c6b')){
+ assert.equal(support(12.3,-12.7,.15),null,'Churrasquera sólida');
+ for(const n of [12.3,12.9,13.5])
+  assert(Math.abs(support(11.18,-n,.15)-.15)<.01,'Paso entre mesa y churrasquera');
+ for(const [x,n] of [[8.9,15.1],[8.87,16.48],[11.8,16.26]])
+  assert(Math.abs(support(x,-n,.15)-.03)<.01,'Jardín a nivel del césped');
+}
 verifyStops();
 start();
 Object.assign(person,{x:1.73,z:-6.48,y:.15});
@@ -30,6 +37,13 @@ assert.equal(entrada.target,1);advanceDoor(entrada,1);
 stride(0,-1.4);assert(Math.abs(person.z+6.6)<.01);
 assert.equal(support(10,-22,0),null,'Borde de pileta');
 for(const d of doors)arrange(d,1);
+if(process.argv.includes('--c6b')){
+ assert.equal(support(12.3,-12.7,.15),null,'Churrasquera sólida');
+ for(const n of [12.3,12.9,13.5])
+  assert(Math.abs(support(11.18,-n,.15)-.15)<.01,'Paso entre mesa y churrasquera');
+ for(const [x,n] of [[8.9,15.1],[8.87,16.48],[11.8,16.26]])
+  assert(Math.abs(support(x,-n,.15)-.03)<.01,'Jardín a nivel del césped');
+}
 verifyStops();
 // Alcanzabilidad por pasos de diez centímetros desde el frente, con las puertas abiertas.
 const queue=[[38,-33,.05]],seen=new Set();
