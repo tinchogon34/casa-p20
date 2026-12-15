@@ -6,6 +6,13 @@ const entrada=doors.find(d=>d.label==='Entrada');
 function verifyStops(){
  for(const [name,x,n,y] of stops)assert.notEqual(support(x,-n,y),null,name);
 }
+if(process.argv.includes('--opcion-c')){
+ assert.equal(stops.length,22);
+ assert.equal(doors.length,20);
+ assert(!doors.some(d=>d.label==='Cocina'));
+ for(const x of [5.67,8.39])for(let n=530;n<=760;n+=5)
+  assert.notEqual(support(x,-n/100,.15),null,'Paso junto a la isla');
+}
 verifyStops();
 start();
 Object.assign(person,{x:1.73,z:-6.48,y:.15});
@@ -42,7 +49,8 @@ for(const [name,x,n,y] of [...stops,["Ducha suite",2,16.25,.18],["Ducha PA",2,4,
 }
 console.log('OK ·',stops.length,'destinos,',doors.length,'aberturas, escalera, obstrucción y acceso a ambas duchas');
 // Probar sólo las puertas que usa cada visita y desplazamiento a 30 Hz.
-const visits=require('node:vm').runInNewContext(require('node:fs').readFileSync('ruta.js','utf8')+';tours');
+const source=require('node:fs').readFileSync(process.argv.includes('--opcion-c')?'opcion-c/escena.js':'ruta.js','utf8');
+const visits=require('node:vm').runInNewContext(source.slice(source.indexOf('const tours=' )).split('let tour=')[0]+';tours');
 for(const [i,[name,...route]] of visits.entries()){
  const labels=['Entrada',...[['Living'],['Pasillo privado','Vestidor'],['Estudio','Terraza']][i]];
  for(const d of doors)arrange(d,labels.includes(d.label)?1:0);

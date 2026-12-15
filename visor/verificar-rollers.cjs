@@ -1,6 +1,6 @@
 // Usa la geometría y la matriz de muestreo del visor ya generado.
 const assert=require('node:assert/strict'),vm=require('node:vm');
-const src=require('node:fs').readFileSync('escena.js','utf8');
+const src=require('node:fs').readFileSync(process.argv.includes('--opcion-c')?'opcion-c/escena.js':'escena.js','utf8');
 const THREE=require('./lib/three.min.js');
 const world={THREE,S:new THREE.Scene(),ctex:()=>new THREE.Texture(),std:(color,o)=>new THREE.MeshStandardMaterial({color,...o}),
  radius:.19,height:1.72,walking:true,person:{},document:{querySelectorAll:()=>[]},
