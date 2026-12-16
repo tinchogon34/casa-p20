@@ -3,7 +3,13 @@
 [Recorrido principal](index.html) · [Plantas y lavadero](../planos/planos.html) · [PDF A2](../planos/Planos_P20.pdf)
 [Vista de la galería](c6b/galeria.jpg) · [Visor autónomo y planos para descargar](../planos/Casa-P20-C6b.zip)
 
-[Boceto del hall](../planos/Boceto-acceso.png) · [Desde la puerta](c6b/desde-puerta.jpg) · [Desde la cocina](c6b/giro.jpg). La vista **Acceso** muestra el muro de privacidad de 1,30 m. La consola deja 1,12 m hasta la pared lateral de la cocina. El interruptor del hall controla la luz cálida.
+[Boceto del hall](../planos/Boceto-acceso.png) · [Desde la puerta](c6b/desde-puerta.jpg) · [Giro hacia la escalera](c6b/giro.jpg)
+
+El selector junto a **Recorrer** alterna entre [Hall en L](index.html#hall=l&vista=19) y [Hall libre](index.html#hall=libre&vista=19). Al cambiar, el visor vuelve a la cámara predefinida elegida y reinicia las luces y las puertas. En **Plano** se muestran los dibujos y el PDF de esa alternativa.
+
+La L es una propuesta. El frente de 1,15 m se une al muro de cocina. La consola tiene 22 cm de profundidad. Los pasos nominales son de 1,51 m junto a la escalera y 1,30 m hacia el comedor. La puerta principal abre a la derecha y la de lavandería abre hacia adentro. Verificar con el profesional las terminaciones, el espacio de maniobra y la altura bajo escalera con los equipos elegidos.
+
+El [hall libre](c6b/libre/Plantas.pdf) conserva el paño independiente de 1,30 m y el paso de 1,12 m entre la consola y la pared de cocina.
 
 El [tendedero](c6b/tendedero.jpg) se visita desde **Plano → Tendedero → Recorrer**. En **Controles** se abre la corrediza desde la galería. Patio de 2,15 × 2,15 m, con un desnivel de 9 cm en el acceso. Revisar el vínculo con el lavadero, la privacidad y las cotas terminadas según el art. 3.14 de Las Palmas.
 

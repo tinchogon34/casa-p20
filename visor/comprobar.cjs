@@ -2,6 +2,7 @@ const assert=require('node:assert/strict');
 const {GEO,support,doors,arrange,person,stride,stops,advanceDoor,start}=require('./modelo.cjs');
 assert.equal(GEO.box.filter(b=>b[8]==="cama").length,3);
 assert(GEO.box.some(b=>b[8]==="escritorio" && b[4]>3.35));
+const hallL=process.argv.includes('--c6b')&&!process.argv.includes('--libre');
 const entrada=doors.find(d=>d.label==='Entrada');
 function verifyStops(){
  for(const [name,x,n,y] of stops)assert.notEqual(support(x,-n,y),null,name);
@@ -35,6 +36,18 @@ start();
 if(process.argv.includes('--c6b')){
  const walls=GEO.wall.filter(w=>w.g==='pb'&&w.dir==='y'&&w.c>=4.7&&w.c<=5.12&&w.a<5.2);
  assert.equal(walls.length,1,'Un solo muro en el acceso');
+ if(hallL){
+  assert.equal(walls[0].b,6.88);
+  assert.equal(support(4.8,-6.37,.15),null,'Cierre de la L');
+  assert.equal(support(4.2,-6.9,.15),null,'Frente del hall');
+  for(const [x,n] of [[3.81,6.12],[3,6.45],[3,7.63],[4.2,7.63],[5.4,7.63]])
+   assert.notEqual(support(x,-n,.15),null,'Giro por la izquierda');
+  const laundry=doors.find(d=>d.label==='Lavandería');
+  arrange(laundry,1);
+  assert(laundry.parts[0].pivot.rotation.y<Math.PI,'Lavadero hacia adentro');
+  assert.notEqual(support(2.7,-8.85,.15),null,'Espacio de lavado');
+  arrange(laundry,0);
+ }else{
  assert.equal(walls[0].b,5.82);
  const screen=GEO.wall.find(w=>w.dir==='x'&&w.c===7.24);
  assert(screen && screen.z2===3.15);
@@ -44,12 +57,13 @@ if(process.argv.includes('--c6b')){
  }
  assert.equal(support(4.2,-7.23,.15),null,'Pantalla sólida');
  for(const x of [3.88,4.4,4.9,5.4])assert.notEqual(support(x,-6.38,.15),null,'Giro a cocina');
+ }
  const edge=walls[0].c+walls[0].t/2;
  assert(GEO.box.some(b=>Math.abs(b[0]-edge)<1e-6&&b[8]==='mesada'),'Mesada al ras');
  assert(GEO.box.some(b=>b[8]==='isla'&&Math.abs(b[0]-edge-1.28)<.001),'Paso junto a la isla');
  for(let i=52;i<=72;i++)
   assert.notEqual(support(5.54,-i/10,.15),null,'Paso de cocina');
- assert(Math.hypot(3.72-3.235,6.94-5.2)>entrada.parts[0].width+.08,'Consola fuera del barrido');
+ assert((hallL?6.64-5.2:Math.hypot(3.72-3.235,6.94-5.2))>entrada.parts[0].width+.08,'Consola fuera del barrido');
  const door=doors.find(d=>d.label==='Tendedero');
  assert(door && door.parts.length===1);
  assert.equal(support(13.45,-10.975,.15),null,'Hoja cerrada');
@@ -76,7 +90,9 @@ entrada.target=1;assert(advanceDoor(entrada,1));
 stride(0,-5.2-person.z);assert(Math.abs(person.z+5.2)<.01);
 entrada.target=0;assert(!advanceDoor(entrada,1),'Detención ante una persona');
 assert.equal(entrada.target,1);advanceDoor(entrada,1);
-stride(0,-1.4);assert(Math.abs(person.z+6.6)<.01);
+stride(0,-1.4);
+if(hallL)assert(person.z< -6.35 && person.z> -6.47,'La consola detiene el avance recto');
+else assert(Math.abs(person.z+6.6)<.01);
 assert.equal(support(10,-22,0),null,'Borde de pileta');
 for(const d of doors)arrange(d,1);
 if(process.argv.includes('--c6b'))verifyGallery();
@@ -100,7 +116,7 @@ for(const [name,x,n,y] of [...stops,["Ducha suite",2,process.argv.includes('--c6
 console.log('OK ·',stops.length,'destinos,',doors.length,'aberturas, escalera, obstrucción y acceso a ambas duchas');
 // Probar sólo las puertas que usa cada visita y desplazamiento a 30 Hz.
 const source=require('node:fs').readFileSync(process.argv.includes('--c6b')?'c6b/escena.js':process.argv.includes('--opcion-c')?'opcion-c/escena.js':'ruta.js','utf8');
-const visits=require('node:vm').runInNewContext(source.slice(source.indexOf('const tours=' )).split('let tour=')[0]+';tours');
+const visits=require('node:vm').runInNewContext(source.slice(source.indexOf('const tours=' )).split('let tour=')[0]+';tours',{hallL});
 for(const [i,[name,...route]] of visits.entries()){
  const labels=['Entrada',...[[process.argv.includes('--c6b')?'Comedor':'Living'],['Pasillo privado','Vestidor'],['Estudio','Terraza']][i]];
  for(const d of doors)arrange(d,labels.includes(d.label)?1:0);

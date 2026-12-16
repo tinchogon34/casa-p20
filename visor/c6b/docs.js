@@ -33,27 +33,33 @@ const climate=`<h2>Sol y sombra en C6b</h2>
 <p>Las cortinas del living y comedor se controlan por separado. La doble altura queda sobre la mesa. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
 <p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`;
 el('climate').onclick=()=>openDoc(climate);
-const audit=`<h2>Plantas · C6b</h2>
-<a class="cgo" download="P20-C6b.pdf" href="c6b/Plantas.pdf">Descargar plantas y corte en PDF</a>
+let audit=`<h2>Plantas · C6b</h2>
+<a class="cgo" download="P20-C6b.pdf" href="${window.hallL?'c6b/Plantas.pdf':'c6b/libre/Plantas.pdf'}">Descargar plantas y corte en PDF</a>
 <div id="cnav"></div>
-<img class="drawing" src="c6b/planta.png" alt="Planta baja C6b con acceso al vestidor al lado del comedor">
+<img class="drawing" src="${window.hallL?'c6b/planta.png':'c6b/libre/planta.png'}" alt="Planta baja C6b con acceso al vestidor al lado del comedor">
 <h3>Balcón en L y churrasquera</h3><p>El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,80 × 2,40 m (6,72 m² brutos) termina en línea con el techo de la cochera. Revisar estructura, impermeabilización, desagües y barandas. La churrasquera queda afuera del poste este, con salida vertical independiente. El art. 3.15 de Las Palmas exige que una parrilla sola se ubique desde los 15,19 m. La posición dibujada queda antes de esa línea y no cumple esa condición. Requiere revisión con el barrio y cálculo del tiraje.</p>
 <img class="drawing" src="c6b/jardin.jpg" alt="Churrasquera vista desde el jardín, al exterior de la columna"><img class="drawing" src="c6b/balcon.jpg" alt="Balcón en L junto al estudio">
 <img class="drawing" src="c6b/alineacion.jpg" alt="Vista lateral del balcón alineado con la cubierta de la cochera">
 <img class="drawing" src="c6b/tiraje.png" alt="Corte esquemático de la campana y el conducto al exterior de la terraza">
 <h3>Privacidad del hall</h3><p>El paño de 1,30 m llega al cielorraso y tiene 14 cm de espesor con la piedra. La consola mide 96 × 22 cm. Quedan 1,12 m para girar hacia la cocina. El interruptor del hall controla la luz cálida del muro.</p>
-<img class="drawing" src="c6b/acceso.jpg" alt="Paño de piedra frente al acceso"><img class="drawing" src="c6b/giro.jpg" alt="Vista lateral desde la cocina">
+<img class="drawing" src="${window.hallL?'c6b/acceso.jpg':'c6b/libre/acceso.jpg'}" alt="Paño de piedra frente al acceso"><img class="drawing" src="${window.hallL?'c6b/giro.jpg':'c6b/libre/giro.jpg'}" alt="Vista lateral del recibidor">
 <h3>Medidas interiores</h3>
 <p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
 <p>El cerramiento este de la suite sigue una sola línea. La planta alta conserva la distribución interior de C y suma el balcón lateral. El vacío queda sobre el comedor.</p>
 <h3>Planta alta</h3><img class="drawing" src="c6b/alta.png" alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
 <h3>Lavadero bajo la escalera</h3>
-<img class="drawing" src="c6b/lavadero.png" alt="Detalle de la lavandería y su puerta hacia el hall">
+<img class="drawing" src="${window.hallL?'c6b/lavadero.png':'c6b/libre/lavadero.png'}" alt="Detalle de la lavandería y su acceso">
 <p>La mesa de luz derecha se reduce a 27 cm para liberar el paso. El tendedero descubierto se ubica detrás de la cochera. Desde la galería se accede por una corrediza de 90 cm. Los dos cierres opacos de 5 cm dejan 2,15 × 2,15 m estimados (4,62 m²). Verificar dimensiones terminadas, privacidad, humo y conexión con la zona de servicio según el art. 3.14. Revisar la salida al exterior del ítem 14 del IPV, la altura útil de lavado, la ventilación y la estructura.</p>
 <img class="drawing" src="c6b/tendedero.jpg" alt="Patio descubierto con cuatro sogas detrás de la cochera">
 <p>Estimación por ejes de 93,82 m² en planta baja y 45,95 m² en planta alta. Confirmar perímetro y semicubiertos antes de considerar la alternativa de 140 m². Instalaciones y documentación técnica de la versión previa pendientes de revisión.</p>
 <p class="archives"><a href="anterior.html">Modelo anterior con instalaciones</a> · <a href="opcion-c/index.html">Opción C</a></p>
 ${links}`;
+if(window.hallL){
+ audit=audit.replace('Plantas · C6b','C6b · Hall en L').replace(/<h3>Privacidad del hall.*?<\/p>/,
+ '<h3>Recibidor en L · alternativa</h3><p>La puerta abre a la derecha. Para llegar al comedor, girá hacia la escalera y rodeá la pared de piedra. El frente mide 1,15 m. Los pasos nominales son de 1,51 m junto a la escalera y 1,30 m hacia el comedor. El interruptor del hall controla la luz sobre la consola. El lavadero abre hacia adentro. Para comparar, elegí Hall libre en el selector junto a Recorrer. El cambio recarga la vista y reinicia puertas y luces.</p>');
+}else{
+ audit=audit.replace('Plantas · C6b','C6b · Hall libre');
+}
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
