@@ -18,6 +18,7 @@ const XL = ESC2 === 'balcon' ? 3.0 : 3.27;           // borde oeste del living (
 const COC = LAV === 'frente' && COCr === 'bahia' ? 'este' : COCr, ESC = COC === 'tandem' ? 'no' : ESCr;
 
 const XC = COM === 'full' ? 11.8 : 11.1;           // borde este del comedor
+const garageEdge = 8.6; // línea común de la cubierta, el deck y la baranda
 const GX = COC === 'tandem' ? 11.85 : 12.85;       // borde este de galería y terraza
 const cv = document.getElementById('c');
 const R = new THREE.WebGLRenderer({ canvas: cv, antialias: innerWidth > 900, alpha:true });
@@ -345,7 +346,7 @@ slab(5.36, 11.0, GX, 14.45, C1 - 0.2, S1, M.roofTop, M.int, M.anth, G.gal);
 [[8.95, 14.35], [GX - 0.1, 14.35], [GX - 0.1, 11.15]].forEach(([x, y]) => box(x - 0.06, y - 0.06, x + 0.06, y + 0.06, 0.12, C1 - 0.2, M.metal, G.gal));
 // ================= TERRAZA MIRADOR (nivel planta alta, borde oeste a 3 m del lindero) =================
 box(3.1, 11.0, GX, 14.45, S1, S1 + 0.05, M.deck, G.gal);
-{ const RL = [[3.02, 11.0, 3.06, 14.45], [3.02, 14.39, GX, 14.45], ...(ESC === 'si' ? [] : [[GX - 0.06, 11.0, GX, 14.45]]), [XC+.04,11,GX,11.06], [XC+.04,7.6,XC+.10,11], [9.1,7.6,XC+.10,7.66]];
+{ const RL = [[3.02, 11.0, 3.06, 14.45], [3.02, 14.39, GX, 14.45], ...(ESC === 'si' ? [] : [[GX - 0.06, 11.0, GX, 14.45]]), [XC+.04,11,GX,11.06], [XC+.04,garageEdge,XC+.10,11], [9.1,garageEdge,XC+.10,garageEdge+.06]];
   RL.forEach(q => { box(q[0], q[1], q[2], q[3], S1 + 0.05, S1 + 1.05, M.rail, G.gal, false); box(q[0] - 0.01, q[1] - 0.01, q[2] + 0.01, q[3] + 0.01, S1 + 1.05, S1 + 1.09, M.metal, G.gal); }); }
 // opción: escalera exterior desde el jardín a la terraza, al este de la galería
 if (ESC === 'si') {
@@ -514,7 +515,7 @@ wall('y',XC,7.6,11,0,C1,te,[],{out:1});
 wall('x', 11.0, 9.0, XC, 0, C1, te, [[9.15, XC - 0.15, FL, 2.75, 'p']], { out: 1 });
 // Retorno transitable sobre el living, enrasado con el deck principal.
 slab(9.0,7.6,XC+.1,11,C1,S1,M.roofTop,M.int,M.anth,G.gal);
-box(9.1,7.6,XC+.1,11,S1,S1+.05,M.deck,G.gal);
+box(9.1,garageEdge,XC+.1,11,S1,S1+.05,M.deck,G.gal);
 // tendedero al aire libre: piso + listones en los lados dados ('s' sur, 'e' este)
 function tend(x1, y1, x2, y2, sides) {
   box(x1, y1, x2, y2, 0, 0.06, M.walk, G.ext);
@@ -553,8 +554,10 @@ if (LAV === 'frente') {
 let luzCoch;
 if (COC === 'bahia') {
   // 3: la cochera de siempre (fondo y7.6) y el auto del este con 1 m más de fondo, hasta y8.6
-  box(9.0, 3.5, 13.7, 7.6, 2.85, 3.85, M.anth, G.gal); box(11.8, 7.6, 13.7, 8.6, 2.85, 3.85, M.anth, G.gal);
-  box(13.7, 3.0, 14.2, 8.6, 2.85, 3.85, M.anth, G.gal);
+  box(9.0, 3.5, 13.7, 7.6, 2.85, 3.85, M.anth, G.gal); box(XC+.1, 7.6, 13.7, garageEdge, 2.85, 3.85, M.anth, G.gal);
+  // Completar la franja superior sin bajar el cielorraso del living.
+  box(9.1,7.6,XC+.1,garageEdge,S1,3.85,M.anth,G.gal);
+  box(13.7, 3.0, 14.2, garageEdge, 2.85, 3.85, M.anth, G.gal);
   [3.25, 8.4].forEach(y => post(13.95, y));
   box(9.1, 0, 14.1, 3.0, 0, 0.05, M.walk, G.ext);
   box(9.0, 3.0, 13.7, 7.6, 0, 0.06, M.walk, G.ext); box(11.8, 7.6, 13.7, 8.6, 0, 0.06, M.walk, G.ext);
@@ -1230,7 +1233,7 @@ const stops=[
  ['Baño PA',2.36,6.4,S1,2.9],['Lavandería',2.72,8.71,0,.18,-.38],
  ['Vestidor',4.06,11.76,0,0],['Tendedero',2.44,21.64,0,.25],
  ['Mirador Andes',3.75,13.3,S1,103.5*Math.PI/180,.035],['Pileta · solárium',13.17,22.8,0,1.78,-.22],
- ['Balcón del estudio',10.55,8.23,3.40,0,-.16],['Churrasquera',11.68,13.42,.15,-1.57,-.17]
+ ['Balcón del estudio',10.55,9.13,3.40,0,-.16],['Churrasquera',11.68,13.42,.15,-1.57,-.17]
 ];
 
 const blockers=[];

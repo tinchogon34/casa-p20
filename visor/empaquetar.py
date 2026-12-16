@@ -14,7 +14,7 @@ def script(match):
     js=(root/src).read_text()
     if src=='c6b/docs.js':
         js=re.sub('<p class="archives">.*?</p>','',js)
-        for name in ('planta.png','alta.png','jardin.jpg','balcon.jpg','tiraje.png','lavadero.png','Plantas.pdf'):
+        for name in ('planta.png','alta.png','jardin.jpg','balcon.jpg','alineacion.jpg','tiraje.png','lavadero.png','Plantas.pdf'):
             js=js.replace('c6b/'+name,uri('c6b/'+name))
     if src=='c6b/escena.js':
         for file in ('P20-Andes.pdf','P20-Andes.kml','horizonte.csv'):

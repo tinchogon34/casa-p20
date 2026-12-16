@@ -37,8 +37,9 @@ const audit=`<h2>Plantas · C6b</h2>
 <a class="cgo" download="P20-C6b.pdf" href="c6b/Plantas.pdf">Descargar plantas y corte en PDF</a>
 <div id="cnav"></div>
 <img class="drawing" src="c6b/planta.png" alt="Planta baja C6b con acceso al vestidor al lado del comedor">
-<h3>Balcón en L y churrasquera</h3><p>El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,80 × 3,40 m suma 9,52 m² brutos. Revisar estructura, impermeabilización, desagües y barandas. La churrasquera queda afuera del poste este, con salida vertical independiente. El art. 3.15 de Las Palmas exige que una parrilla sola se ubique desde los 15,19 m. La posición dibujada queda antes de esa línea y no cumple esa condición. Requiere revisión con el barrio y cálculo del tiraje.</p>
+<h3>Balcón en L y churrasquera</h3><p>El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,80 × 2,40 m (6,72 m² brutos) termina en línea con el techo de la cochera. Revisar estructura, impermeabilización, desagües y barandas. La churrasquera queda afuera del poste este, con salida vertical independiente. El art. 3.15 de Las Palmas exige que una parrilla sola se ubique desde los 15,19 m. La posición dibujada queda antes de esa línea y no cumple esa condición. Requiere revisión con el barrio y cálculo del tiraje.</p>
 <img class="drawing" src="c6b/jardin.jpg" alt="Churrasquera vista desde el jardín, al exterior de la columna"><img class="drawing" src="c6b/balcon.jpg" alt="Balcón en L junto al estudio">
+<img class="drawing" src="c6b/alineacion.jpg" alt="Vista lateral del balcón alineado con la cubierta de la cochera">
 <img class="drawing" src="c6b/tiraje.png" alt="Corte esquemático de la campana y el conducto al exterior de la terraza">
 <h3>Medidas interiores</h3>
 <p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
