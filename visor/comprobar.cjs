@@ -14,9 +14,13 @@ if(process.argv.includes('--opcion-c')){
   assert.notEqual(support(x,-n/100,.15),null,'Paso junto a la isla');
 }
 function verifyGallery(){
- assert.equal(support(12.6,-12.9,.15),null,'Churrasquera en la galería');
- const flue=GEO.box.find(b=>b[6]==='metal'&&b[0]===13&&b[1]===12.7);
+ assert.equal(support(13.68,-13.53,.15),null,'Churrasquera exterior');
+ const flue=GEO.box.find(b=>b[6]==='metal'&&b[0]===13.5&&b[1]===13.33);
  assert(flue && flue[0]>12.85 && flue[4]<2.95 && flue[5]>6.6,'Conducto exterior sobre cubierta');
+ assert(Math.abs(support(12.95,-13.53,.15)-.15)<.01,'Solado de la churrasquera');
+ for(let i=81;i<=117;i++)
+  assert(Math.abs(support(10.55,-i/10,3.4)-3.4)<.01,'Balcón continuo junto al estudio');
+ assert.equal(support(11.81,-9,3.4),null,'Baranda del retorno');
  for(const n of [12.3,12.9,13.5])
   assert(Math.abs(support(11.18,-n,.15)-.15)<.01,'Paso entre mesa y churrasquera');
  for(const [x,n] of [[8.9,15.1],[8.87,16.48],[11.4,15.6],[12.3,16.24]])

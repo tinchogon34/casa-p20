@@ -3,7 +3,7 @@
 [Recorrido principal](index.html) · [Plantas y lavadero](../planos/planos.html) · [PDF A2](../planos/Planos_P20.pdf)
 [Vista de la galería](c6b/galeria.jpg) · [Visor autónomo y planos para descargar](../planos/Casa-P20-C6b.zip)
 
-La churrasquera queda al extremo este de la galería, a 1,86 m de la mesa. La campana sube hacia un conducto metálico exterior independiente. El corte del PDF muestra la propuesta de tiraje. La sección, la altura, el aislamiento y los anclajes requieren cálculo y prueba de humo. La galería queda antes de la mitad del lote exigida para una parrilla sola. Consultar la ubicación integrada con la Comisión de Arquitectura (art. 3.15).
+El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,80 × 3,40 m suma 9,52 m² brutos. Revisar estructura, impermeabilización, desagües y barandas. La churrasquera queda afuera del poste este, con salida vertical independiente. El art. 3.15 de Las Palmas exige que una parrilla sola se ubique desde los 15,19 m. La posición dibujada queda antes de esa línea y no cumple esa condición. Requiere revisión con el barrio y cálculo del tiraje.
 
 **Plano** permite ver y descargar ambas plantas. **Recorrer** abre los controles de marcha, puertas, luces y cortinas. En **Estudio solar** la fecha y hora corresponden a Mendoza. Los encuadres de C6b son capturas del modelo interactivo.
 

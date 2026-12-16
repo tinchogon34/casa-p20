@@ -37,11 +37,12 @@ const audit=`<h2>Plantas · C6b</h2>
 <a class="cgo" download="P20-C6b.pdf" href="c6b/Plantas.pdf">Descargar plantas y corte en PDF</a>
 <div id="cnav"></div>
 <img class="drawing" src="c6b/planta.png" alt="Planta baja C6b con acceso al vestidor al lado del comedor">
-<h3>Churrasquera y salida de humos</h3><p>La churrasquera queda al extremo este de la galería, a 1,86 m de la mesa. La campana sube hacia un conducto metálico exterior independiente. El corte del PDF muestra la propuesta de tiraje. La sección, la altura, el aislamiento y los anclajes requieren cálculo y prueba de humo. La galería queda antes de la mitad del lote exigida para una parrilla sola. Consultar la ubicación integrada con la Comisión de Arquitectura (art. 3.15).</p>
+<h3>Balcón en L y churrasquera</h3><p>El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,80 × 3,40 m suma 9,52 m² brutos. Revisar estructura, impermeabilización, desagües y barandas. La churrasquera queda afuera del poste este, con salida vertical independiente. El art. 3.15 de Las Palmas exige que una parrilla sola se ubique desde los 15,19 m. La posición dibujada queda antes de esa línea y no cumple esa condición. Requiere revisión con el barrio y cálculo del tiraje.</p>
+<img class="drawing" src="c6b/jardin.jpg" alt="Churrasquera vista desde el jardín, al exterior de la columna"><img class="drawing" src="c6b/balcon.jpg" alt="Balcón en L junto al estudio">
 <img class="drawing" src="c6b/tiraje.png" alt="Corte esquemático de la campana y el conducto al exterior de la terraza">
 <h3>Medidas interiores</h3>
 <p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
-<p>El cerramiento este de la suite sigue una sola línea. La planta alta se mantiene como en C. El vacío queda sobre el comedor.</p>
+<p>El cerramiento este de la suite sigue una sola línea. La planta alta conserva la distribución interior de C y suma el balcón lateral. El vacío queda sobre el comedor.</p>
 <h3>Planta alta</h3><img class="drawing" src="c6b/alta.png" alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
 <h3>Lavadero bajo la escalera</h3>
 <img class="drawing" src="c6b/lavadero.png" alt="Detalle de la lavandería y su puerta hacia el hall">
@@ -52,7 +53,7 @@ ${links}`;
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
- for(const [i,n] of [[3,'Planta 3D'],[7,'Churrasquera'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
