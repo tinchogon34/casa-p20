@@ -9,10 +9,13 @@
 #details .cgo{display:inline-block;text-decoration:none;font-size:14px}
 #doc:has(.drawing){width:min(850px,94vw)}
 @media(max-width:800px){#review{display:inline-flex!important}}
+#hallChoice{background:#e3eee7;color:#184b41;border:0;border-radius:20px;padding:8px;font:600 13px system-ui;cursor:pointer}
+@media(max-width:480px){#modes{gap:1px}#modes button{padding:0 7px;font-size:12px}#hallChoice{padding:6px 2px;font-size:12px}}
 </style></head>
 <body>
 <div id="modes">
  <button id="walk" class="primary"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 5-1 2 4 4 1M13 8l-2 7 4 3 1 4M11 14l-2 5-4 2"/></svg>Recorrer</button>
+ <select id="hallChoice" aria-label="Distribución del hall" title="Comparar recibidores"><option value="l">Hall en L</option><option value="libre">Hall libre</option></select>
  <button id="photos"><svg viewBox="0 0 24 24"><path d="M2 6h5l2-3h6l2 3h5v14H2z"/><circle cx="12" cy="13" r="4"/></svg>Renders</button>
  <button class="control" aria-label="Luces y puertas" title="Luces y puertas"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg></button>
 </div>
@@ -84,5 +87,10 @@
 <dialog id="doc"><button id="exit" title="Cerrar" data-icon="close"></button><article id="details"></article></dialog>
 <div id="loading">Cargando la casa completa…<noscript>Activá JavaScript para recorrerla.</noscript></div>
 <script>window.addEventListener('error',()=>{const l=document.getElementById('loading');if(l)l.textContent='No se pudo iniciar el 3D. Abrí la página en Chrome o Safari con WebGL habilitado.'})</script>
+<script>
+const hallParams=new URLSearchParams(location.hash.slice(1));
+window.hallL=hallParams.get('hall')!=='libre';
+document.getElementById('hallChoice').value=window.hallL?'l':'libre';
+</script>
 <script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/rounded.js"></script><script src="solar.js"></script><script src="c6b/docs.js"></script><div id="sheets"></div><script src="horizonte.js"></script><script src="c6b/escena.js"></script>
 </body></html>

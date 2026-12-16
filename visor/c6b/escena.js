@@ -1,4 +1,5 @@
 (()=>{
+const hallL=window.hallL!==false;
 THREE.ColorManagement.legacyMode = false;
 const D = Math.PI / 180;
 // opciones (si no vienen en la URL, lo último elegido): ?com=comp|full &coc=este|tandem|bahia &lav=ext|placard|frente &sui=actual|amplia|grande
@@ -176,7 +177,9 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
   o.position.set(x,y,z);o.castShadow=m!==M.glass;o.receiveShadow=true;
   parent.add(o);return o;
  }
- const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,M.aber);
+ const reverse=hinge&&(c===11||c===8.30||(hallL&&c===5.2));
+ const flush=hallL&&hinge&&c===8.3;
+ const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,flush?M.door:M.aber);
  frame(.019,H/2,.038,H);frame(w-.019,H/2,.038,H);frame(w/2,H-.019,w,.038);
  if(!hinge&&!pocket)frame(w/2,.014,w,.028);
  const label=patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===8.3?'Lavandería':c===11?'Vestidor':c===6.65?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
@@ -198,16 +201,16 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
   }
   if(hinge||pocket||slide&&i===(side<0?1:0)){
    for(const sign of [-1,1]){
-    const x=(c===11||c===8.30)?.074:hinge||side<0?width-.074:.074,y=Math.min(1.02,H*.48);
+    const x=hinge||side<0?width-.074:.074,y=Math.min(1.02,H*.48);
     if(hinge)piece(pivot,x,y,sign*.04,.035,.035,.06,M.aber);
-    piece(pivot,x-(k==='d'?((c===11||c===8.30)?-.05:.05):0),y,sign*(hinge?.067:depth/2+.004),k==='d'?.145:.028,k==='D'?.88:k==='d'?.027:.2,.016,M.aber);
+    piece(pivot,x-(k==='d'?.05:0),y,sign*(hinge?.067:depth/2+.004),k==='d'?.145:.028,k==='D'?.88:k==='d'?.027:.2,.016,M.aber);
    }
   }
   const move=v=>{
    // La hoja corre por la cara interior del cierre norte.
    if(patio){pivot.position.set(.018-.98*v,0,.058);return}
-   if(hinge&&(c===11||c===8.30)){
-    pivot.position.x=w-.035;pivot.rotation.y=Math.PI+(c===8.30?1:-1)*v*Math.PI/2;return;
+   if(reverse){
+    pivot.position.set(w-.035,0,flush?.022:0);pivot.rotation.y=Math.PI+(c===8.30&&!hallL?1:-1)*v*Math.PI/2;return;
    }
    pivot.position.set(.035+i*width+(shower?(n-1-i)*width:pocket?side*width*(side<0?i+1:2-i):slide&&i===(side<0?1:0)?side*width:0)*v,0,(i-(n-1)/2)*(depth+.005));
    if(hinge)pivot.rotation.y=(c===6.65||c===7.13?-1:1)*v*Math.PI/2;
@@ -226,12 +229,14 @@ slab(WX, 4, 9.0, 11, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
 wall('x', 4.0, WX, 3.0, 0, S1, te, [[1.6, 2.5, 1.7, 2.3, 'v', 'op']], { out: -1, skin: M.piedra });
 wall('x', 4.0, 4.8, 9.0, 0, S1, te, [[6.8, 8.6, 1.15, 2.25, 'v']], { out: -1, skin: M.piedra });
 wall('y', 3.0, 4.0, 5.3, 0, C1, te, [], { out: 1, skin: M.piedra });
-// Lateral liso y paso al estar por la derecha del recibidor.
-wall('y',4.8,4.0,5.82,0,C1,te);
+// Dos alternativas del hall. Las medidas se expresan en metros.
+const screenN=hallL?6.86:7.16;
+const screenX=hallL?3.75:3.55;
+const screenEnd=hallL?4.90:4.85;
+wall('y',4.8,4.0,hallL?screenN+.02:5.82,0,C1,te);
 box(4.68,3.97,4.70,5.1,0,C1,M.anth,G.pb);
-// Pantalla transversal. Espesor terminado de 14 cm con piedra hacia el acceso.
-wall('x',7.24,3.55,4.85,FL,C1,.12);
-box(3.55,7.16,4.85,7.18,FL,C1,M.piedra,G.pb);
+wall('x',screenN+.08,screenX,screenEnd,FL,C1,.12);
+box(screenX,screenN,hallL?4.70:screenEnd,screenN+.02,FL,C1,M.piedra,G.pb);
 wall('x', 5.2, 3.1, 4.7, 0, C1, te, [[3.2, 4.35, FL, 2.95, 'D'], [4.42, 4.62, FL, 2.95, 'v']], { out: -1, skin: M.slat, open: 1.2 });
 // oeste (a 1 m del lindero: ciego) y este
 wall('y', WX, 4.0, 11.0, 0, S1, te, [], { out: -1 });
@@ -269,7 +274,11 @@ if (ESC2 === 'u' || ESC2 === 'abierta') {
   for (let k = 12; k <= 17; k++) { const y = yD - run * (k - 11); tread(xm + 0.05, y, xb, y + run + 0.02, FL + st * k); barE(xm + 0.05, y, xm + 0.08, y + run, FL + st * k); }
   if (ESC2 === 'u') for (let k = 1; k <= 17; k++) { if (k === 11) continue; const y = k <= 10 ? y0 + run * (k - 1) : yD - run * (k - 11) + run; tag('contrahuella', () => box(k <= 10 ? xa : xm + 0.05, y - 0.01, k <= 10 ? xm : xb, y + 0.01, FL + st * (k - 1), FL + st * k - 0.08, M.wood, G.pb)); }
   zanca((xa + xm) / 2, y0 - 0.05, FL - 0.18, (xa + xm) / 2, yD + 0.1, FL + st * 10 - 0.18); zanca((xm + xb) / 2 + 0.025, yD + 0.1, FL + st * 11 - 0.18, (xm + xb) / 2 + 0.025, 8.3, S1 - 0.18);
-  // Lavadero: puerta abre al hall, bajo la llegada del segundo tramo.
+  // Con la L la hoja abre hacia la lavandería para no invadir el giro.
+  if(hallL){
+    for(const x of [2.24,3.195])box(x,8.247,x+.075,8.255,FL,2.25,M.door,G.pb);
+    box(2.24,8.247,3.27,8.255,2.25,2.38,M.door,G.pb);
+  }
   wall('x',8.30,2.24,xb,FL,2.38,.09,[[2.315,3.195,FL,2.25,'d']]);
   box(1.22,8.28,2.24,8.33,FL,.76,M.int,G.pb);
   for(let j=0;j<6;j++) box(2.205,7.24+j*run,2.24,7.24+(j+1)*run,FL,FL+st*(j+1)-.08,M.wood,G.pb);
@@ -999,11 +1008,12 @@ function herb(x,y,z){
   leaf.rotation.set(.53*Math.sin(a),0,-.53*Math.cos(a));
  }
 }
-// Consola flotante de 22 cm. Maceta y bandeja sobre la tapa.
-soft(4.20,7.05,1.00,.96,.22,.115,oak,.016);
-soft(4.20,6.939,1.005,.868,.006,.009,graphite,.002);
-herb(3.87,7.05,1.06);
-oval(4.37,7.04,1.073,.241,.139,.034,clove);
+// Consola con maceta y bandeja. En L queda entre el canto y la pared lateral.
+const consoleW=hallL?.80:.96,consoleN=screenN-.11;
+soft(4.20,consoleN,1.00,consoleW,.22,.115,oak,.016);
+soft(4.20,consoleN-.111,1.005,consoleW-.092,.006,.009,graphite,.002);
+herb(hallL?3.94:3.87,consoleN,1.06);
+oval(4.37,consoleN-.01,1.073,.241,.139,.034,clove);
 herb(6.44,6.23,1.07);herb(7.96,4.36,1.069);
 for(const [x,z] of [[7.58,.14],[7.75,.19]]){
  disk(x,6.24,1.074+z/2,.074,z,linen);disk(x,6.24,1.083+z,.077,.017,oak);
@@ -1052,7 +1062,7 @@ function setSun(){
 const $=id=>document.getElementById(id);
 // LED por circuito. El horario automático se puede reemplazar por ambiente.
 const circuits=[
- ['Hall',4.2,6.91,3.14,3.8],['Living',9.5,9.37,3.14,4.8],['Cocina',7.63,5.65,3.14,3.4],
+ ['Hall',4.2,screenN-.25,3.14,3.8],['Living',9.5,9.37,3.14,4.8],['Cocina',7.63,5.65,3.14,3.4],
  ['Comedor',5.77,9.24,4.14,4.2],['Toilette',2,4.69,3.14,2.3],['Lavandería',2.52,8.64,2.46,2.7],
  ['Vestidor',4.06,13.25,3.14,2.8],['Baño suite',2.04,12.9,3.14,2.7],['Suite',3.5,16.65,3.14,3.9],
  ['Escalera',2.45,8.66,5.99,4],['Baño PA',2,5.35,5.99,2.6],['Dormitorio 2',4.31,5.1,5.99,3.3],
@@ -1091,7 +1101,12 @@ THREE.ShaderChunk.lights_fragment_begin=chunk.slice(0,begin)+`
 `+chunk.slice(end);
 // Luz lineal cálida, ligada a la tecla del hall.
 const washFace=new THREE.MeshBasicMaterial({color:'#ffce94'});
-box(3.62,7.00,4.78,7.04,3.122,3.148,washFace,G.pb,false);
+box(screenX+.07,screenN-.16,hallL?4.64:4.78,screenN-.12,3.122,3.148,washFace,G.pb,false);
+// Luz indirecta bajo las huellas, comandada por el circuito de escalera.
+if(hallL)for(let i=0;i<10;i++){
+ const y=7.24+i*run,z=FL+(i+1)*st;
+ box(1.27,y+.02,2.16,y+.034,z-.091,z-.08,circuits[9].face,G.pb,false);
+}
 let tvOn=false;
 function power(nt,sky){
  S.background=null;window.paisajeLuz?.(nt,sky); // paisaje.js
@@ -1472,7 +1487,7 @@ function choose(i){
 }
 views.forEach(([title,label],i)=>{
  $('scene').add(new Option(title,i));let b=document.createElement('button');b.title=title;
- b.innerHTML='<img src="'+'c6b/vistas/'+i+'.webp" alt="">'+label;
+ b.innerHTML='<img src="'+(hallL?'c6b/vistas/':'c6b/libre/vistas/')+i+'.webp" alt="">'+label;
  b.onclick=()=>choose(i);$('views').append(b);
 });
 $('scene').onchange=e=>choose(+e.target.value);
@@ -1812,6 +1827,12 @@ const tours=[
  ['Planta alta',[3.81,3.3,0,1],[3.8,6.63,1.56,0],[1.73,6.63,0,1],[1.73,10.45,-1.57,.5],[2.78,10.45,-Math.PI,.5],[2.78,7.62,-1.57,1],[4.7,7.62,-2.96,1],[6.49,7.39,-1.57,.4],[7.39,7.38,0,1],[7.39,9.55,-2.36,2.5,-.36],[7.39,11.84,-1.52,1.9]]
 ];
 
+if(hallL){
+ const turn=[[3.81,6.05,1.45,.4],[2.98,6.40,0,.4],[2.98,7.62,-1.57,.5]];
+ tours[0].splice(2,3,...turn);
+ tours[1].splice(2,3,...turn);
+ tours[2].splice(2,2,[3.81,6.05,1.57,.35],[2.98,6.40,1.57,0],[1.73,6.91,0,1]);
+}
 let tour=null;
 const routeSelector=$('guide'),mapCanvas=$('navigator'),plan=mapCanvas.getContext('2d');
 tours.forEach(([name],i)=>routeSelector.add(new Option('Visita · '+name,i)));
@@ -2106,7 +2127,13 @@ window.overlayP20=(group,level)=>{
  }
  draw();
 };
-choose(5);update();
+// Mantener el encuadre elegido al reconstruir la geometría y sus colisiones.
+const requested=Number(hallParams.get('vista')??19);
+choose(views[requested]?requested:19);update();
+$('hallChoice').onchange=e=>{
+ location.hash='hall='+e.target.value+'&vista='+index;
+ location.reload();
+};
 
 // Diagnóstico por ventana, sin sustituir el cómputo de radiación al interior.
 function june(){
