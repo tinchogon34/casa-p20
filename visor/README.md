@@ -3,7 +3,7 @@
 [Recorrido principal](index.html) · [Plantas y lavadero](../planos/planos.html) · [PDF A2](../planos/Planos_P20.pdf)
 [Vista de la galería](c6b/galeria.jpg) · [Visor autónomo y planos para descargar](../planos/Casa-P20-C6b.zip)
 
-[Acceso y cocina](c6b/acceso.jpg) · [Desde la puerta](c6b/desde-puerta.jpg). La vista **Acceso** muestra el paño corto de piedra inspirado en el reel de Dimasi (5–6 s). La pared única libera 26 cm junto a la isla.
+[Boceto del hall](../planos/Boceto-acceso.png) · [Desde la puerta](c6b/desde-puerta.jpg) · [Desde la cocina](c6b/giro.jpg). La vista **Acceso** muestra el muro de privacidad de 1,30 m. La consola deja 1,12 m hasta la pared lateral de la cocina. El interruptor del hall controla la luz cálida.
 
 El [tendedero](c6b/tendedero.jpg) se visita desde **Plano → Tendedero → Recorrer**. En **Controles** se abre la corrediza desde la galería. Patio de 2,15 × 2,15 m, con un desnivel de 9 cm en el acceso. Revisar el vínculo con el lavadero, la privacidad y las cotas terminadas según el art. 3.14 de Las Palmas.
 

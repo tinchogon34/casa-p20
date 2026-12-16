@@ -41,8 +41,8 @@ const audit=`<h2>Plantas · C6b</h2>
 <img class="drawing" src="c6b/jardin.jpg" alt="Churrasquera vista desde el jardín, al exterior de la columna"><img class="drawing" src="c6b/balcon.jpg" alt="Balcón en L junto al estudio">
 <img class="drawing" src="c6b/alineacion.jpg" alt="Vista lateral del balcón alineado con la cubierta de la cochera">
 <img class="drawing" src="c6b/tiraje.png" alt="Corte esquemático de la campana y el conducto al exterior de la terraza">
-<h3>Hall y cocina</h3><p>Una pared continua de 20 cm separa el acceso de la cocina. El paño de piedra del hall mide 1,44 m de largo y llega al cielorraso. Entre la pared y la isla quedan 1,28 m nominales.</p>
-<img class="drawing" src="c6b/acceso.jpg" alt="Paño de piedra entre la cocina y la entrada"><img class="drawing" src="c6b/desde-puerta.jpg" alt="Vista hacia el comedor desde la puerta">
+<h3>Privacidad del hall</h3><p>El paño de 1,30 m llega al cielorraso y tiene 14 cm de espesor con la piedra. La consola mide 96 × 22 cm. Quedan 1,12 m para girar hacia la cocina. El interruptor del hall controla la luz cálida del muro.</p>
+<img class="drawing" src="c6b/acceso.jpg" alt="Paño de piedra frente al acceso"><img class="drawing" src="c6b/giro.jpg" alt="Vista lateral desde la cocina">
 <h3>Medidas interiores</h3>
 <p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
 <p>El cerramiento este de la suite sigue una sola línea. La planta alta conserva la distribución interior de C y suma el balcón lateral. El vacío queda sobre el comedor.</p>
