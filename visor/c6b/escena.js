@@ -345,7 +345,7 @@ slab(5.36, 11.0, GX, 14.45, C1 - 0.2, S1, M.roofTop, M.int, M.anth, G.gal);
 [[8.95, 14.35], [GX - 0.1, 14.35], [GX - 0.1, 11.15]].forEach(([x, y]) => box(x - 0.06, y - 0.06, x + 0.06, y + 0.06, 0.12, C1 - 0.2, M.metal, G.gal));
 // ================= TERRAZA MIRADOR (nivel planta alta, borde oeste a 3 m del lindero) =================
 box(3.1, 11.0, GX, 14.45, S1, S1 + 0.05, M.deck, G.gal);
-{ const RL = [[3.02, 11.0, 3.06, 14.45], [3.02, 14.39, GX, 14.45], ...(ESC === 'si' ? [] : [[GX - 0.06, 11.0, GX, 14.45]]), [XC - 0.2, 11.0, GX, 11.06]];
+{ const RL = [[3.02, 11.0, 3.06, 14.45], [3.02, 14.39, GX, 14.45], ...(ESC === 'si' ? [] : [[GX - 0.06, 11.0, GX, 14.45]]), [XC+.04,11,GX,11.06], [XC+.04,7.6,XC+.10,11], [9.1,7.6,XC+.10,7.66]];
   RL.forEach(q => { box(q[0], q[1], q[2], q[3], S1 + 0.05, S1 + 1.05, M.rail, G.gal, false); box(q[0] - 0.01, q[1] - 0.01, q[2] + 0.01, q[3] + 0.01, S1 + 1.05, S1 + 1.09, M.metal, G.gal); }); }
 // opción: escalera exterior desde el jardín a la terraza, al este de la galería
 if (ESC === 'si') {
@@ -512,7 +512,9 @@ slab(9.0, 7.6, XC, 11.0, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
 wall('x', 7.6, 9.0, XC, 0, C1, te, COC === 'bahia' || LAV !== 'placard' ? [] : [[9.15, Math.min(XC, 11.85) - 0.1, FL, 2.75, 'p']], { out: -1, skin: M.piedra });
 wall('y',XC,7.6,11,0,C1,te,[],{out:1});
 wall('x', 11.0, 9.0, XC, 0, C1, te, [[9.15, XC - 0.15, FL, 2.75, 'p']], { out: 1 });
-slab(9.0, 7.6, XC + 0.1, 11.0, C1, S1 + 0.1, M.roofTop, M.int, M.anth, G.roof);
+// Retorno transitable sobre el living, enrasado con el deck principal.
+slab(9.0,7.6,XC+.1,11,C1,S1,M.roofTop,M.int,M.anth,G.gal);
+box(9.1,7.6,XC+.1,11,S1,S1+.05,M.deck,G.gal);
 // tendedero al aire libre: piso + listones en los lados dados ('s' sur, 'e' este)
 function tend(x1, y1, x2, y2, sides) {
   box(x1, y1, x2, y2, 0, 0.06, M.walk, G.ext);
@@ -882,15 +884,16 @@ soft(6.34,4.415,1.082,.615,.47,.018,screen);
 for(const x of [6.20,6.48])for(const y of [4.31,4.52])disk(x,y,1.096,.088,.007,M.anth);
 soft(8.37,4.87,1.494,.023,.049,.877,M.aber);
 soft(8.601,4.83,.829,.596,.037,.023,M.aber);
-// Churrasquera integrada en la galería. Ubicación a revisar según art. 3.15.
+// Churrasquera exterior a la columna este. Ver restricción del art. 3.15.
 {
- const x=11.96,y=12.15,end=y+1.50,back=x+.84;
+ const x=13.28,y=12.78,end=y+1.50,back=x+.84;
  const grill=(a,b,c,d,z,h,m)=>box(a,b,c,d,z,h,m,G.ext);
+ grill(GX-.05,12.38,back,14.40,.03,FL,M.pisoExt);
  grill(x,y,back,end,FL,.967,M.piedra);
  grill(x,y,back,end,.967,1.02,M.top);
- grill(back-.11,y,back,end,1,2.22,M.piedra);
- for(const n of [y,end-.10])grill(x,n,back,n+.10,1,2.22,M.piedra);
- grill(x,y,back,end,1.91,2.35,M.piedra);
+ grill(back-.11,y,back,end,1,1.91,M.piedra);
+ for(const n of [y,end-.10])grill(x,n,back,n+.10,1,1.91,M.piedra);
+
  // Revestimiento interior oscuro, marco y bandeja de la parrilla.
  grill(back-.13,y+.10,back-.11,end-.10,1.02,1.91,M.anth);
  grill(x+.06,y+.10,back-.13,end-.10,1.02,1.06,M.metal);
@@ -898,9 +901,21 @@ soft(8.601,4.83,.829,.596,.037,.023,M.aber);
  grill(x-.012,y+.08,x+.04,end-.08,1.87,1.93,M.metal);
  grill(x+.05,y+.12,x+.085,end-.12,1.18,1.225,M.metal);
  for(let i=0;i<20;i++)grill(x+.075,y+.126+i*.062,back-.11,y+.144+i*.062,1.204,1.222,M.metal);
- // Salida esquemática por el lateral exterior de la terraza.
- grill(x+.29,y+.54,GX+.46,y+.97,2.35,2.76,M.metal);
- grill(GX+.06,y+.54,GX+.46,y+.97,2.76,4.82,M.metal);
+ // Campana de transición ascendente y envolvente de conducto exterior.
+ // Reserva geométrica. Sección útil, aislación y altura sujetas a cálculo.
+ const hood=grill(x-.08,y,back,end,1.91,2.83,M.anth);
+ const pos=hood.geometry.attributes.position;
+ for(let i=0;i<pos.count;i++)if(pos.getY(i)>0){
+   pos.setX(i,(pos.getX(i)<0?13.50:13.90)-hood.position.x);
+   pos.setZ(i,Math.sign(pos.getZ(i))*.20);
+ }
+ pos.needsUpdate=true;
+ hood.geometry.computeVertexNormals();
+ hood.geometry.computeBoundingBox();
+ hood.geometry.computeBoundingSphere();
+ grill(13.50,13.33,13.90,13.73,2.83,7.65,M.metal);
+ for(const h of [3.58,4.56,5.68,6.8,7.6])
+  grill(13.48,13.31,13.92,13.75,h,h+.035,M.anth);
 }
 // Solárium y agua con mosaico y reflejos ondulados
 const waterTex=ctex(512,512,(g,w,h)=>{
@@ -1089,8 +1104,8 @@ const views=[
  ['Planta baja','Planta baja',[8.5,27,1],[7,.4,-11.6],43,2],
  ['Planta alta','Planta alta',[9,24,1],[6,3.4,-9],37,1],
  ['Estar y comedor','Living',[6.93,1.69,-7.52],[10.36,1.27,-9.67],74],
- ['Terraza','Terraza',[12.1,5.05,-12.6],[4.4,4.55,-15.6],60],
- ['Galería y churrasquera','Galería',[6.28,1.76,-13.99],[10.99,1.30,-12.63],72],
+ ['Terraza en L','Balcón en L',[15.3,10.8,-16.9],[9.3,3.4,-11.46],52],
+ ['Galería y churrasquera','Galería',[7.3,1.74,-11.51],[12.75,1.38,-13.70],67],
  ['Suite','Suite',[4.69,1.67,-18.10],[2.40,1.17,-15.66],68],
  ['Cocina','Cocina',[8.82,1.66,-7.93],[6.83,1.27,-5.57],77],
  ['Pileta','Pileta',[12.92,2.24,-25.77],[8.4,.65,-21],60],
@@ -1214,7 +1229,8 @@ const stops=[
  ['Toilette',2.24,4.94,0,2.1],['Baño suite',2.39,11.65,0,.46],
  ['Baño PA',2.36,6.4,S1,2.9],['Lavandería',2.72,8.71,0,.18,-.38],
  ['Vestidor',4.06,11.76,0,0],['Tendedero',2.44,21.64,0,.25],
- ['Mirador Andes',3.75,13.3,S1,103.5*Math.PI/180,.035],['Pileta · solárium',13.17,22.8,0,1.78,-.22]
+ ['Mirador Andes',3.75,13.3,S1,103.5*Math.PI/180,.035],['Pileta · solárium',13.17,22.8,0,1.78,-.22],
+ ['Balcón del estudio',10.55,8.23,3.40,0,-.16],['Churrasquera',11.68,13.42,.15,-1.57,-.17]
 ];
 
 const blockers=[];
@@ -1964,7 +1980,7 @@ $('walk').onclick=()=>{
  document.body.classList.add('walking');$('hud').hidden=false;
  R.clippingPlanes=[];caps[1].visible=caps[2].visible=roofStudy.visible=false;
  cam.near=.035;fit();lighting();
- jump(({2:5,3:1,4:8,5:1,6:12,7:4,8:6,9:2,10:21,11:13,12:15,13:16,14:12})[index]??0);
+ jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12})[index]??0);
 };
 $('leave').onclick=()=>{
  stopInput();walking=false;orbit.enabled=true;cam.near=.1;

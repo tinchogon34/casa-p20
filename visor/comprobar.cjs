@@ -13,13 +13,20 @@ if(process.argv.includes('--opcion-c')){
  for(const x of [5.67,8.39])for(let n=530;n<=760;n+=5)
   assert.notEqual(support(x,-n/100,.15),null,'Paso junto a la isla');
 }
-if(process.argv.includes('--c6b')){
- assert.equal(support(12.3,-12.7,.15),null,'Churrasquera sólida');
+function verifyGallery(){
+ assert.equal(support(13.68,-13.53,.15),null,'Churrasquera exterior');
+ const flue=GEO.box.find(b=>b[6]==='metal'&&b[0]===13.5&&b[1]===13.33);
+ assert(flue && flue[0]>12.85 && flue[4]<2.95 && flue[5]>6.6,'Conducto exterior sobre cubierta');
+ assert(Math.abs(support(12.95,-13.53,.15)-.15)<.01,'Solado de la churrasquera');
+ for(let i=81;i<=117;i++)
+  assert(Math.abs(support(10.55,-i/10,3.4)-3.4)<.01,'Balcón continuo junto al estudio');
+ assert.equal(support(11.81,-9,3.4),null,'Baranda del retorno');
  for(const n of [12.3,12.9,13.5])
   assert(Math.abs(support(11.18,-n,.15)-.15)<.01,'Paso entre mesa y churrasquera');
- for(const [x,n] of [[8.9,15.1],[8.87,16.48],[11.8,16.26]])
+ for(const [x,n] of [[8.9,15.1],[8.87,16.48],[11.4,15.6],[12.3,16.24]])
   assert(Math.abs(support(x,-n,.15)-.03)<.01,'Jardín a nivel del césped');
 }
+if(process.argv.includes('--c6b'))verifyGallery();
 verifyStops();
 start();
 Object.assign(person,{x:1.73,z:-6.48,y:.15});
@@ -37,13 +44,7 @@ assert.equal(entrada.target,1);advanceDoor(entrada,1);
 stride(0,-1.4);assert(Math.abs(person.z+6.6)<.01);
 assert.equal(support(10,-22,0),null,'Borde de pileta');
 for(const d of doors)arrange(d,1);
-if(process.argv.includes('--c6b')){
- assert.equal(support(12.3,-12.7,.15),null,'Churrasquera sólida');
- for(const n of [12.3,12.9,13.5])
-  assert(Math.abs(support(11.18,-n,.15)-.15)<.01,'Paso entre mesa y churrasquera');
- for(const [x,n] of [[8.9,15.1],[8.87,16.48],[11.8,16.26]])
-  assert(Math.abs(support(x,-n,.15)-.03)<.01,'Jardín a nivel del césped');
-}
+if(process.argv.includes('--c6b'))verifyGallery();
 verifyStops();
 // Alcanzabilidad por pasos de diez centímetros desde el frente, con las puertas abiertas.
 const queue=[[38,-33,.05]],seen=new Set();
