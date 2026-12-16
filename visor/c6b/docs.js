@@ -47,7 +47,8 @@ const audit=`<h2>Plantas · C6b</h2>
 <h3>Planta alta</h3><img class="drawing" src="c6b/alta.png" alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
 <h3>Lavadero bajo la escalera</h3>
 <img class="drawing" src="c6b/lavadero.png" alt="Detalle de la lavandería y su puerta hacia el hall">
-<p>La mesa de luz derecha se reduce a 27 cm para liberar el paso. El tendedero detrás del dormitorio se alcanza por la galería. Revisar la salida al exterior del ítem 14 del IPV, la altura útil de lavado, la ventilación y la estructura.</p>
+<p>La mesa de luz derecha se reduce a 27 cm para liberar el paso. El tendedero descubierto se ubica detrás de la cochera. Desde la galería se accede por una corrediza de 90 cm. Los dos cierres opacos de 5 cm dejan 2,15 × 2,15 m estimados (4,62 m²). Verificar dimensiones terminadas, privacidad, humo y conexión con la zona de servicio según el art. 3.14. Revisar la salida al exterior del ítem 14 del IPV, la altura útil de lavado, la ventilación y la estructura.</p>
+<img class="drawing" src="c6b/tendedero.jpg" alt="Patio descubierto con cuatro sogas detrás de la cochera">
 <p>Estimación por ejes de 93,82 m² en planta baja y 45,95 m² en planta alta. Confirmar perímetro y semicubiertos antes de considerar la alternativa de 140 m². Instalaciones y documentación técnica de la versión previa pendientes de revisión.</p>
 <p class="archives"><a href="anterior.html">Modelo anterior con instalaciones</a> · <a href="opcion-c/index.html">Opción C</a></p>
 ${links}`;

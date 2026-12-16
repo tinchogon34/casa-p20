@@ -165,7 +165,7 @@ S.add(doorRoot);
 function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  if(k==='o')return;
  const w=b-a,H=h-s,hinge=/[dD]/.test(k),pocket=k==='c'&&c!==7.25;
- const shower=k==='mampara';
+ const shower=k==='mampara', patio=vidrio==='patio';
  const slide=shower||(k==='p'&&s<=3.38&&c!==3.5)||k==='c'||(k==='v'&&vidrio!=='op'&&w>=1.4&&s<2);
  const base=new THREE.Group();
  base.position.set(dir==='x'?a:c,s,dir==='x'?-c:-a);
@@ -179,18 +179,18 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,M.aber);
  frame(.019,H/2,.038,H);frame(w-.019,H/2,.038,H);frame(w/2,H-.019,w,.038);
  if(!hinge&&!pocket)frame(w/2,.014,w,.028);
- const label=shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===3.22?'Tendedero':c===8.3?'Lavandería':c===11?'Vestidor':c===6.65?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
+ const label=patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===8.3?'Lavandería':c===11?'Vestidor':c===6.65?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
  pocket?(c===9?'Despensa':c===7?'Baño PA':c===5.36?'Toilette':'Baño suite'):
  k==='v'?'Ventana · '+(s>3?'PA':'PB')+' '+(dir==='y'?'este':c<6?'sur':'norte'):
  c===7.25?'Cocina':dir==='y'?'Suite al jardín':s>3?'Terraza':a>9?'Living':'Comedor';
  const d={base,label,w,H,value:0,target:0,parts:[]};
  if(hinge||slide){doors.push(d);base.userData.door=d}
- const n=shower?4:hinge?1:slide?2:Math.ceil(w/1.3),width=(w-.07)/n;
+ const n=shower?4:hinge||patio?1:slide?2:Math.ceil(w/1.3),width=patio?.94:(w-.07)/n;
  const side=shower||(s>3&&k==='p')||pocket&&dir==='y'?1:-1;
  for(let i=0;i<n;i++){
   const pivot=new THREE.Group();base.add(pivot);
   const glass=!hinge&&!pocket, depth=shower?.016:glass?.044:pocket?.026:.046;
-  const mat=glass?(vidrio==='op'?M.opaco:M.glass):k==='D'?M.extDoor:M.door;
+  const mat=patio?M.anth:glass?(vidrio==='op'?M.opaco:M.glass):k==='D'?M.extDoor:M.door;
   piece(pivot,width/2,H/2,0,width,H-.062,glass?.012:depth,shower?M.rail:mat);
   if(glass&&!shower){
    for(const x of [.017,width-.017])piece(pivot,x,H/2,0,.034,H-.04,depth,M.aber);
@@ -204,6 +204,8 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
    }
   }
   const move=v=>{
+   // La hoja corre por la cara interior del cierre norte.
+   if(patio){pivot.position.set(.018-.98*v,0,.058);return}
    if(hinge&&(c===11||c===8.30)){
     pivot.position.x=w-.035;pivot.rotation.y=Math.PI+(c===8.30?1:-1)*v*Math.PI/2;return;
    }
@@ -534,14 +536,7 @@ function tendPatio(x1, y1, x2, y2, sides, half, zc) {
 }
 function plants(x1, y1, x2, y2) { box(x1, y1, x2, y2, 0.06, 0.5, M.anth, G.ext); const lx = x2 - x1 > y2 - y1; for (let u = 0.3; u < (lx ? x2 - x1 : y2 - y1) - 0.1; u += 0.5) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.3, 0.42), 0), M.leafA); m.position.set(lx ? x1 + u : (x1 + x2) / 2, 0.85, -(lx ? (y1 + y2) / 2 : y1 + u)); m.scale.y = 1.8; m.castShadow = true; G.ext.add(m); } };
 const LBX = [];   // etiquetas que dependen de la opción
-// Tendedero al fondo. El vínculo con servicio sigue sujeto a revisión.
-box(1.12,21,3.22,23.70,0,.06,M.pisoExt,G.ext);
-for(const n of [21,23.70]) wall('x',n,1.02,3.32,0,2,.20,[],{g:G.ext});
-wall('y',1.12,21,23.7,0,2,.20,[],{g:G.ext});
-wall('y',3.22,21,23.7,0,2,.20,[[21.22,22.12,.06,1.99,'D']],{g:G.ext});
-for(let j=0;j<5;j++)box(1.22,22.28+.26*j,3.12,22.292+.26*j,1.81,1.82,M.metal,G.ext);
-LBX.push(['Tendedero',2.12,22.5,1],['Lavandería',2.73,9.04,1]);
-
+LBX.push(['Lavandería',2.73,9.04,1]);
 // lavandería adelante, junto a la cocina (opción frente): x9→11.85, y5.8→7.6, puerta desde la cocina y al patio-tendedero
 if (LAV === 'frente') {
   slab(9.0, 5.8, 11.85, 7.6, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
@@ -565,9 +560,25 @@ if (COC === 'bahia') {
   if (XC < 11.7) { box(11.7, 7.6, 11.9, 8.6, 0, 2.85, M.piedra, G.gal); box(XC + 0.1, 7.6, 11.7, 11.0, 0, 0.05, M.walk, G.ext); }
   box(9.6, 4.0, 13.2, 7.3, 2.83, 2.85, M.led, G.gal, false);
   car(9.73,3.15,0); car(12.08,3.15,1);
-  // atrás (x11.9→14.1, y8.8→11): tendedero exterior (opción ext) o patio junto a la parrilla
-  if (LAV === 'ext') { tendPatio(11.9, 8.8, 14.1, 11.0, 'e', 'n', 2.4); LBX.push(['Tendedero', 13.0, 9.9, 1]); }
-  else { box(11.9, 8.8, 14.1, 11.0, 0, 0.06, M.pisoExt, G.ext); LBX.push(['Patio de la parrilla', 13.0, 9.9, 1]); }
+  // Patio descubierto tras cochera. Dos cierres de 5 cm y dos muros existentes.
+  box(11.90,8.80,14.10,11,0,.06,M.pisoExt,G.ext);
+  box(12.80,11,14.12,12.38,0,FL,M.pisoExt,G.ext);
+  const panel=(a,b,c,d)=>box(a,b,c,d,.06,2,M.anth,G.ext);
+  panel(14.05,8.8,14.10,11);
+  panel(11.90,10.95,12.962,11);
+  panel(13.938,10.95,14.05,11);
+  box(11.97,10.89,13.98,10.95,1.96,2,M.aber,G.ext);
+  fill('x',10.975,12.962,13.938,.06,2,.05,'c',G.ext,0,'patio');
+  // Cuatro sogas y soportes junto al muro de la cochera.
+  for(const x of [11.90,14.00])box(x,8.95,x+.05,9.56,1.75,1.82,M.aber,G.ext);
+  for(let i=0;i<4;i++){
+   const y=9.02+.15*i;
+   box(11.95,y,14,y+.009,1.78,1.789,M.white,G.ext);
+  }
+  // Rejilla de piso.
+  box(12.09,10.48,12.27,10.66,.06,.064,M.metal,G.ext);
+  for(let i=0;i<6;i++)box(12.10,10.49+i*.028,12.26,10.50+i*.028,.064,.066,M.aber,G.ext);
+  LBX.push(['Tendedero',12.98,9.90,1]);
   LBX.push(['Cochera', 11.6, 5.4, 1]); luzCoch = [11.4, 5.5, 2.5];
 } else {
   // 1 y 2: el frente bajo la franja (x9→11.85, y3.5→7.6), cerrado con listones:
@@ -619,7 +630,7 @@ for (let x of [.3,16.91]){
 }
 box(.3,29.93,16.91,30.21,0,2,M.hedge,G.ext);
 // Veredín en los laterales expuestos
-for(let q of [[.5,4,1,19.18],[1,18.68,5.88,19.18],[5.38,14.4,5.88,18.68],[11.924,8.8,12.424,11]])
+for(let q of [[.5,4,1,19.18],[1,18.68,5.88,19.18],[5.38,14.4,5.88,18.68]])
  box(...q,.03,.075,M.walk,G.ext);
 
 // canteros antracita al pie de la piedra, con plantas de hoja grande
@@ -1119,7 +1130,7 @@ const views=[
  ['Vestidor doble','Vestidor',[4.06,1.63,-11.32],[4.06,1.45,-15.52],74],
  ['Lavadero bajo escalera','Lavadero',[2.72,1.62,-8.46],[2.50,1.13,-9.74],87],
  ['Comedor y acceso privado','Comedor',[7.11,1.63,-7.68],[4.77,1.24,-10.04],78],
- ['Tendedero','Tendedero',[4.49,2.85,-19.04],[2.22,1.01,-22.44],48]
+ ['Tendedero','Tendedero',[14.18,4.33,-11.38],[12.98,1.08,-9.96],51]
 ];
 let index=0,study=false,dirty=false;
 const awning=box(1.36,18.68,5.19,19.52,2.91,3.04,M.anth,G.roof);
@@ -1231,7 +1242,7 @@ const stops=[
  ['Estudio',6.72,9.96,S1,-2.40,-.32],['Terraza',7.38,11.79,S1,-1.52],['Cochera',10.65,1.35,0,0],
  ['Toilette',2.24,4.94,0,2.1],['Baño suite',2.39,11.65,0,.46],
  ['Baño PA',2.36,6.4,S1,2.9],['Lavandería',2.72,8.71,0,.18,-.38],
- ['Vestidor',4.06,11.76,0,0],['Tendedero',2.44,21.64,0,.25],
+ ['Vestidor',4.06,11.76,0,0],['Tendedero',13.43,10.36,.06,2.75,-.26],
  ['Mirador Andes',3.75,13.3,S1,103.5*Math.PI/180,.035],['Pileta · solárium',13.17,22.8,0,1.78,-.22],
  ['Balcón del estudio',10.55,9.13,3.40,0,-.16],['Churrasquera',11.68,13.42,.15,-1.57,-.17]
 ];
@@ -1983,7 +1994,7 @@ $('walk').onclick=()=>{
  document.body.classList.add('walking');$('hud').hidden=false;
  R.clippingPlanes=[];caps[1].visible=caps[2].visible=roofStudy.visible=false;
  cam.near=.035;fit();lighting();
- jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12})[index]??0);
+ jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19})[index]??0);
 };
 $('leave').onclick=()=>{
  stopInput();walking=false;orbit.enabled=true;cam.near=.1;

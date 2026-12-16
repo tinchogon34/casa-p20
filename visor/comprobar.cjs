@@ -32,6 +32,21 @@ function verifyGallery(){
 if(process.argv.includes('--c6b'))verifyGallery();
 verifyStops();
 start();
+if(process.argv.includes('--c6b')){
+ const door=doors.find(d=>d.label==='Tendedero');
+ assert(door && door.parts.length===1);
+ assert.equal(support(13.45,-10.975,.15),null,'Hoja cerrada');
+ Object.assign(person,{x:13.45,z:-11.55,y:.15});
+ door.target=1;assert(advanceDoor(door,1));
+ stride(0,.61);
+ assert(Math.abs(person.z+10.94)<.01,'Paso desde galería');
+ door.target=0;assert(!advanceDoor(door,1),'La corrediza se detiene ante la persona');
+ arrange(door,1);
+ stride(0,.75);
+ assert(Math.abs(person.z+10.19)<.01,'Acceso al patio');
+ assert(Math.abs(support(2.12,-22.50,.03)-.03)<.01,'Jardín liberado');
+ door.target=0;assert(advanceDoor(door,1));
+}
 Object.assign(person,{x:1.73,z:-6.48,y:.15});
 for(const [x,n,h] of [[1.73,10.45,2.106],[2.78,10.45,2.106],[2.78,7.62,3.35],
  [2.78,10.45,2.106],[1.73,10.45,2.106],[1.73,6.5,.15]]){
