@@ -18,7 +18,10 @@ function verifyGallery(){
  const flue=GEO.box.find(b=>b[6]==='metal'&&b[0]===13.5&&b[1]===13.33);
  assert(flue && flue[0]>12.85 && flue[4]<2.95 && flue[5]>6.6,'Conducto exterior sobre cubierta');
  assert(Math.abs(support(12.95,-13.53,.15)-.15)<.01,'Solado de la churrasquera');
- for(let i=81;i<=117;i++)
+ const deck=GEO.box.find(b=>b[6]==='deck'&&b[0]===9.1&&b[3]===11);
+ assert(deck && deck[1]===8.6 && deck[2]===11.9,'Alineación con cochera');
+ assert.equal(support(10.55,-8.61,3.4),null,'Baranda frente a la cochera');
+ for(let i=90;i<=117;i++)
   assert(Math.abs(support(10.55,-i/10,3.4)-3.4)<.01,'Balcón continuo junto al estudio');
  assert.equal(support(11.81,-9,3.4),null,'Baranda del retorno');
  for(const n of [12.3,12.9,13.5])
