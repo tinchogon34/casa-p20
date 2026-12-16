@@ -33,6 +33,23 @@ if(process.argv.includes('--c6b'))verifyGallery();
 verifyStops();
 start();
 if(process.argv.includes('--c6b')){
+ const walls=GEO.wall.filter(w=>w.g==='pb'&&w.dir==='y'&&w.c>=4.7&&w.c<=5.12&&w.a<5.2);
+ assert.equal(walls.length,1,'Un solo muro en el acceso');
+ assert.equal(walls[0].b,5.82);
+ const screen=GEO.wall.find(w=>w.dir==='x'&&w.c===7.24);
+ assert(screen && screen.z2===3.15);
+ for(const [x,n] of [[4.12,11],[5.77,9.24]]){
+  const sight=3.81+(x-3.81)*(screen.c-5.2)/(n-5.2);
+  assert(sight>screen.a&&sight<screen.b,'Privacidad desde el eje de entrada');
+ }
+ assert.equal(support(4.2,-7.23,.15),null,'Pantalla sólida');
+ for(const x of [3.88,4.4,4.9,5.4])assert.notEqual(support(x,-6.38,.15),null,'Giro a cocina');
+ const edge=walls[0].c+walls[0].t/2;
+ assert(GEO.box.some(b=>Math.abs(b[0]-edge)<1e-6&&b[8]==='mesada'),'Mesada al ras');
+ assert(GEO.box.some(b=>b[8]==='isla'&&Math.abs(b[0]-edge-1.28)<.001),'Paso junto a la isla');
+ for(let i=52;i<=72;i++)
+  assert.notEqual(support(5.54,-i/10,.15),null,'Paso de cocina');
+ assert(Math.hypot(3.72-3.235,6.94-5.2)>entrada.parts[0].width+.08,'Consola fuera del barrido');
  const door=doors.find(d=>d.label==='Tendedero');
  assert(door && door.parts.length===1);
  assert.equal(support(13.45,-10.975,.15),null,'Hoja cerrada');
