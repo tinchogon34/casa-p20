@@ -3,6 +3,12 @@
 [Recorrido principal](index.html) · [Plantas y lavadero](../planos/planos.html) · [PDF A2](../planos/Planos_P20.pdf)
 [Vista de la galería](c6b/galeria.jpg) · [Visor autónomo y planos para descargar](../planos/Casa-P20-C6b.zip)
 
+[Cocina en 3D](index.html#hall=l&vista=9) · [Detalle en PDF](../planos/Cocina-C6b.pdf) · [Fachada](c6b/frente.jpg)
+
+La ventana sur mide 1,50 × 0,80 m con antepecho de 1,20 m. En Controles se abre la proyectante de 30 cm. Se conserva el roller y se modelan el mosquitero y los listones exteriores bajo el alero. El cálculo de sol directo usa el nuevo vano y aproximaciones por cajas para los listones.
+
+Frente de 400 cm desde el comedor. Heladera doble (reserva de 100 cm), botellero de 15, bacha de 75, lavavajillas de 60, módulo de anafe de 60, cajonera de 25 y torre de 65. Isla de 170 × 88 con seis cajones. Módulos y equipos estáticos. Confirmar bisagras, conexiones, distancias del anafe al vano y a la torre, ventilación, dintel y aprobación de la celosía en el retiro. Anteproyecto pendiente de coordinación con instalaciones.
+
 [Boceto del hall](../planos/Boceto-acceso.png) · [Desde la puerta](c6b/desde-puerta.jpg) · [Giro hacia la escalera](c6b/giro.jpg)
 
 El selector junto a **Recorrer** alterna entre [Hall en L](index.html#hall=l&vista=19) y [Hall libre](index.html#hall=libre&vista=19). Al cambiar, el visor vuelve a la cámara predefinida elegida y reinicia las luces y las puertas. En **Plano** se muestran los dibujos y el PDF de esa alternativa.
@@ -48,7 +54,7 @@ Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el c
 
 En **Controles** o **Estudio solar**, elegí la casa, una zona, un ambiente o un paño. En el recorrido también podés tocar la tela o el cajón para alternar Abierta, Filtro solar y Blackout. Las cuatro salidas tienen controles independientes para la hoja de paso y el fijo. La visita guiada recoge la tela del paso que necesita. Los parasoles verticales exteriores del este siguen siendo independientes.
 
-Se modelaron 16 paños en suite, dormitorios 2 y 3, estudio, living, comedor y cocina. El estudio es un espacio de trabajo independiente con escritorio de 1,80 × 0,80 m, computadora y archivo. El filtro reduce el aporte estimado al 32 % del que tendría el punto descubierto. El blackout lo anula. El render aproxima la luz ambiental por área cubierta y conserva la iluminación eléctrica. No predice lux, pérdidas por rendijas ni desempeño térmico. Las vistas fijas Cycles son anteriores a esta incorporación.
+Se modelaron 15 paños en suite, dormitorios 2 y 3, estudio, living, comedor y cocina. El estudio es un espacio de trabajo independiente con escritorio de 1,80 × 0,80 m, computadora y archivo. El filtro reduce el aporte estimado al 32 % del que tendría el punto descubierto. El blackout lo anula. El render aproxima la luz ambiental por área cubierta y conserva la iluminación eléctrica. No predice lux, pérdidas por rendijas ni desempeño térmico. Las vistas fijas Cycles son anteriores a esta incorporación.
 
 Para obra, coordinar guías y encuentros con carpinterías, manijas y mosquiteros. Prever mantenimiento del vidrio alto. Los 450 W previstos por planta en M01 y M02 son hipótesis del legajo R03. La simulación de dos telas independientes por paño no implica que estén dimensionados o cableados todos los motores. Revisar potencia, arranque, secuencias, cantidad de salidas y mandos locales con los equipos elegidos. La cocina no figura en esas reservas.
 

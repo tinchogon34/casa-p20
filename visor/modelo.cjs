@@ -9,5 +9,5 @@ const src=scene.split('const orbit=')[0].replace(/const R = new THREE.WebGLRende
 const view=varianteC?scene.split('const awning=')[1].split('// Superficie superior libre')[0]:fs.readFileSync('visor.js','utf8').split('const awning=')[1].split('// ESTUDIO')[0];
 const physics=varianteC?scene.slice(scene.indexOf('// Coordenadas Three'),scene.indexOf('const blockers=[]')):fs.readFileSync('fisica.js','utf8');
 const world={THREE,document,innerWidth:1280,window:{hallL:!process.argv.includes('--libre')}};
-vm.runInNewContext(fs.readFileSync('lib/rounded.js','utf8')+'\n'+src+'const awning='+view+fs.readFileSync('cubierta.js','utf8')+';roofStudy.visible=false;S.updateMatrixWorld(true);'+physics+';Object.assign(window,{GEO,S,M,oak,sage,linen,screen,satin,ceramic,drop,support,doors,arrange,person,stride,stops,solids,advanceDoor,start:()=>walking=true});})();',world);
+vm.runInNewContext(fs.readFileSync('lib/rounded.js','utf8')+'\n'+src+'const awning='+view+fs.readFileSync('cubierta.js','utf8')+';roofStudy.visible=false;S.updateMatrixWorld(true);'+physics+';Object.assign(window,{GEO,S,M,kitchenWindow:typeof kitchenWindow==="undefined"?null:kitchenWindow,oak,sage,linen,screen,satin,ceramic,drop,support,doors,arrange,person,stride,stops,solids,advanceDoor,start:()=>walking=true});})();',world);
 module.exports=world.window;

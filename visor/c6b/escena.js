@@ -188,6 +188,25 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  c===7.25?'Cocina':dir==='y'?'Suite al jardín':s>3?'Terraza':a>9?'Living':'Comedor';
  const d={base,label,w,H,value:0,target:0,parts:[]};
  if(hinge||slide){doors.push(d);base.userData.door=d}
+ if(vidrio==='proyectante'){
+  d.label='Cocina · proyectante';
+  const split=.50, width=w-.076, depth=.034, leaf=H-split-.055;
+  frame(w/2,split,w,.034);
+  // Mosquitero interior desmontable, separado del roller.
+  const mesh=new THREE.MeshBasicMaterial({color:0x32383a,transparent:true,opacity:.12,depthWrite:false});
+  piece(base,w/2,split+.14,-.056,width,.245,.002,mesh).castShadow=false;
+  piece(base,w/2,(split+.011)/2,0,width,split-.045,.012,M.glass);
+  const pivot=new THREE.Group();
+  base.add(pivot);
+  pivot.position.set(.038,H-.038,.022);
+  piece(pivot,width/2,-leaf/2,0,width,leaf,.012,M.glass);
+  for(const x of [.014,width-.014])piece(pivot,x,-leaf/2,0,.028,leaf,depth,M.aber);
+  for(const y of [-.014,.014-leaf])piece(pivot,width/2,y,0,width,.028,depth,M.aber);
+  piece(pivot,width/2,.026-leaf,-.024,.14,.017,.018,M.aber);
+  const move=v=>pivot.rotation.x=-v*Math.PI/5;
+  d.parts.push({pivot,width,depth,move,inv:new THREE.Matrix4()});
+  return;
+ }
  const n=shower?4:hinge||patio?1:slide?2:Math.ceil(w/1.3),width=patio?.94:(w-.07)/n;
  const side=shower||(s>3&&k==='p')||pocket&&dir==='y'?1:-1;
  for(let i=0;i<n;i++){
@@ -227,7 +246,9 @@ const FL = 0.15, C1 = 3.15, S1 = 3.35, C2 = 6.0, S2 = 6.25, P2 = 6.6, PW = 3.6, 
 slab(WX, 4, 9.0, 11, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
 // frente sur: toilette (vidrio opaco), zaguán, cocina
 wall('x', 4.0, WX, 3.0, 0, S1, te, [[1.6, 2.5, 1.7, 2.3, 'v', 'op']], { out: -1, skin: M.piedra });
-wall('x', 4.0, 4.8, 9.0, 0, S1, te, [[6.8, 8.6, 1.15, 2.25, 'v']], { out: -1, skin: M.piedra });
+// Antepecho a 1,20 m del piso. Una geometría para vano, roller y estudio solar.
+const kitchenWindow=[6.36,7.86,FL+1.20,FL+2.00];
+wall('x', 4.0, 4.8, 9.0, 0, S1, te, [[...kitchenWindow,'v','proyectante']], { out: -1, skin: M.piedra });
 wall('y', 3.0, 4.0, 5.3, 0, C1, te, [], { out: 1, skin: M.piedra });
 // Dos alternativas del hall. Las medidas se expresan en metros.
 const screenN=hallL?6.86:7.16;
@@ -648,7 +669,7 @@ for(let q of [[.5,4,1,19.18],[1,18.68,5.88,19.18],[5.38,14.4,5.88,18.68]])
 // canteros antracita al pie de la piedra, con plantas de hoja grande
 [[1.0, 2.9], [5.0, 8.9]].forEach(([a, b]) => {
   box(a, 3.25, b, 3.95, 0, 0.45, M.anth, G.ext); box(a + 0.05, 3.3, b - 0.05, 3.9, 0.45, 0.47, M.dry, G.ext);
-  for (let x = a + 0.3; x < b - 0.1; x += 0.45) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.28, 0.4), 0), rand() < .5 ? M.leafA : M.vine); m.position.set(x + r(-.1, .1), r(0.75, 1.0), -r(3.45, 3.75)); m.scale.set(1, r(1.6, 2.4), 0.8); m.rotation.y = r(0, 3); m.castShadow = true; G.ext.add(m); }
+  for (let x = a + 0.3; x < b - 0.1; x += 0.45) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.28, 0.4), 0), rand() < .5 ? M.leafA : M.vine); m.position.set(x + r(-.1, .1), r(0.75, 1.0), -r(3.45, 3.75)); m.scale.set(1, r(1.6, 2.4), 0.8); if(a===5){m.position.y=.61;m.scale.y=.85} m.rotation.y = r(0, 3); m.castShadow = true; G.ext.add(m); }
 });
 
 // ---------- árboles ----------
@@ -708,8 +729,23 @@ const inodoro = (y0, z0) => tag('inodoro', () => { box(WX + 0.1, y0, WX + 0.8, y
 const ducha = (x1, y1, x2, y2, z0, mx, my2) => { tag('ducha', () => box(x1, y1, x2, y2, z0, z0 + 0.06, M.white, F)); box(mx - 0.02, y1, mx, my2, z0 + 0.06, z0 + 2.0, M.glass, F, false); };
 const lavat = (x1, y1, x2, y2, z0) => tag('lavatorio', () => { box(x1, y1, x2, y2, z0, z0 + 0.78, M.wood, F); box(x1, y1, x2, y2, z0 + 0.78, z0 + 0.88, M.white, F); });
 // Cocina integrada con isla exenta y anafe contra la pared sur.
-tag('mesada', () => { box(4.90, 4.1, 8.3, 4.7, FL, 1.03, M.white, F); box(4.90, 4.1, 8.3, 4.7, 1.03, 1.07, M.top, F); });
-tag('heladera', () => box(8.3, 4.1, 8.9, 4.82, FL, 2.05, M.steel, F));
+tag('mesada',()=>{
+ box(5.55,4.1,7.90,4.67,FL,1.03,M.anth,F);
+ box(5.55,4.1,7.90,4.70,1.03,1.07,M.top,F);
+});
+// Heladera doble de 91 cm en reserva de 100 cm contra la cochera.
+tag('heladera',()=>box(7.925,4.12,8.835,4.79,FL,2.04,M.steel,F));
+for(const x of [8.151,8.609]){
+ soft(x,4.815,1.11,.45,.06,1.85,M.steel,.012);
+ soft(x+(x<8.38?.18:-.18),4.864,1.24,.024,.04,.87,M.aber,.006);
+}
+// Celosía fija bajo el alero existente. Separación entre ejes de 15 cm.
+tag('celosia',()=>{
+ for(let i=0;i<18;i++){
+  const x=6.25+i*.15;
+  box(x-.025,3.07,x+.025,3.17,0,2.75,M.slat,G.gal).rotation.y=.18;
+ }
+});
 tag('isla',()=>{
  box(6.23,5.90,7.83,6.46,FL,1.03,oak,F);
  box(6.18,5.86,7.88,6.74,1.03,1.07,M.top,F);
@@ -863,17 +899,37 @@ for(let j=-3;j<=3;j++){
  disk(5.77+.12*Math.sin(a),9.24,1.31,.004,.285,sage).rotation.z=-a;
  oval(5.77+.227*Math.sin(a),9.24,1.31+.145*Math.cos(a),.07,.046,.155,j%2?sage:M.olive).rotation.z=-a;
 }
-// Torre de hornos y alacenas del frente ampliado
-tag('mueble',()=>box(4.90,4.11,5.52,4.71,1.07,2.54,oak,G.furn));
-soft(5.21,4.73,1.55,.57,.045,.48,M.metal,.018);
-soft(5.21,4.757,1.54,.49,.018,.31,screen,.01);
-soft(5.21,4.78,1.743,.45,.04,.024,satin,.009);
-soft(5.657,4.29,2.23,.25,.36,.62,oak,.012);
-for(let i=0;i<2;i++)soft(6.043+i*.493,4.29,2.23,.48,.36,.62,oak,.016);
-
-// Campana sobre el anafe, contra el frente sur
-soft(6.32,4.363,1.912,.87,.49,.086,satin,.01);
-soft(6.32,4.596,1.872,.77,.022,.014,M.led,.004);
+// Frente de 4 m visto desde la isla. Coordenada x creciente hacia la izquierda.
+const ivory=std('#dad2bd');
+tag('mueble',()=>box(4.90,4.1,5.55,4.70,FL,2.22,oak,F));
+for(const [z,h] of [[.99,.59],[1.55,.42]]){
+ soft(5.225,4.714,z,.595,.04,h,M.metal,.009);
+ soft(5.225,4.739,z,.54,.018,h-.08,screen,.008);
+ soft(5.225,4.772,z+h/2-.085,.45,.055,.023,satin,.006);
+}
+for(const x of [7.912,8.888])box(x-.012,4.1,x+.012,4.70,FL,2.85,oak,F);
+box(7.9,4.1,8.9,4.70,2.15,2.22,oak,F);
+function cabinet(a,b,low,high,front,mat){
+ box(a,4.1,b,front-.022,low,high,M.anth,F);
+ soft((a+b)/2,(4.10+front)/2,(low+high)/2,b-a-.009,front-4.10,high-low-.009,mat,.004);
+}
+for(const [a,b] of [[4.90,5.55],[5.55,6.36],[6.36,7.11],[7.11,7.86],[7.86,8.38],[8.38,8.90]])
+ cabinet(a,b,2.22,2.85,a<5.55||a>=7.86?4.725:4.45,ivory);
+cabinet(5.55,5.80,1.75,2.22,4.45,ivory);
+cabinet(5.80,6.36,1.81,2.22,4.45,ivory);
+soft(6.08,4.36,1.785,.56,.50,.045,satin,.008);
+soft(6.08,4.56,1.755,.51,.025,.012,M.led,.004);
+// Frentes sobre zócalo, lavavajillas integrado, bacha y botellero.
+function fronts(a,b,n,y){
+ for(let i=0;i<n;i++){
+  const h=.78/n;
+  soft((a+b)/2,y,.25+(i+.5)*h,b-a-.005,.028,h-.006,oak,.004);
+ }
+}
+for(const [a,b,n] of [[5.55,5.8,3],[5.8,6.4,3],[6.4,7,1],[7,7.375,1],[7.375,7.75,1],[7.75,7.90,1]])
+ fronts(a,b,n,4.683);
+soft(6.70,4.702,1.0,.49,.014,.026,satin,.003);
+fronts(6.23,7.03,3,5.884);fronts(7.03,7.83,3,5.884);
 // Respaldo suite
 
 for(let i=0;i<5;i++)soft(2.07+i*.34,14.94,1.005,.332,.12,.78,linen,.033);
@@ -896,7 +952,7 @@ for(const x of [1.66,3.685]){
 }
 for(let i=0;i<24;i++)box(1.36+i*.092,14.84,1.415+i*.092,14.88,.58,1.56,oak,F);
 // Cocina y lavado
-basin(7.31,4.43,1.071,.7,.399);tap(6.99,4.38,1.092);
+basin(7.375,4.443,1.071,.615,.367);tap(7.26,4.224,1.083);
 basin(2,9.175,.988,.43,.44);tap(1.84,9.31,1.005);
 for(const h of [.565,1.425]){
  disk(2.75,9.512,h,.227,.04,satin).rotation.x=Math.PI/2;
@@ -906,11 +962,8 @@ for(const h of [.565,1.425]){
  disk(2.925,9.47,h+.33,.04,.026,satin).rotation.x=Math.PI/2;
 }
 
-for(let i=0;i<7;i++)soft(5.39+i*.445,4.712,.604,.445,.023,.803,oak,.008);
-soft(6.34,4.415,1.082,.615,.47,.018,screen);
-for(const x of [6.20,6.48])for(const y of [4.31,4.52])disk(x,y,1.096,.088,.007,M.anth);
-soft(8.37,4.87,1.494,.023,.049,.877,M.aber);
-soft(8.601,4.83,.829,.596,.037,.023,M.aber);
+soft(6.08,4.415,1.082,.52,.47,.018,screen);
+for(const x of [5.96,6.20])for(const y of [4.31,4.52])disk(x,y,1.096,.088,.007,M.anth);
 // Churrasquera exterior a la columna este. Ver restricción del art. 3.15.
 {
  const x=13.28,y=12.78,end=y+1.50,back=x+.84;
@@ -1014,12 +1067,12 @@ soft(4.20,consoleN,1.00,consoleW,.22,.115,oak,.016);
 soft(4.20,consoleN-.111,1.005,consoleW-.092,.006,.009,graphite,.002);
 herb(hallL?3.94:3.87,consoleN,1.06);
 oval(4.37,consoleN-.01,1.073,.241,.139,.034,clove);
-herb(6.44,6.23,1.07);herb(7.96,4.36,1.069);
+herb(6.44,6.23,1.07);
 for(const [x,z] of [[7.58,.14],[7.75,.19]]){
  disk(x,6.24,1.074+z/2,.074,z,linen);disk(x,6.24,1.083+z,.077,.017,oak);
 }
-soft(8.28,4.49,1.087,.22,.298,.024,oak,.012);
-for(let j=0;j<4;j++)disk(8.26+.04*Math.cos(j*1.6),4.49+.058*Math.sin(j*1.6),1.136,.047,.074,std(j%2?'#be7626':'#ab4835'));
+soft(6.65,4.49,1.087,.22,.298,.024,oak,.012);
+for(let j=0;j<4;j++)disk(6.65+.04*Math.cos(j*1.6),4.49+.058*Math.sin(j*1.6),1.136,.047,.074,std(j%2?'#be7626':'#ab4835'));
 for(const [x,n,z,rot] of [[3.638,8.83,2.61,1],[3.09,14.926,2.52,2],[3.84,6.49,5.54,0],[7.79,6.48,5.54,0],[7.74,6.80,5.54,2]]){
  const unit=new THREE.Group();unit.position.set(x,z,-n);unit.rotation.y=rot*Math.PI/2;
  const panel=(w,h,d,y,u,m)=>{
@@ -1149,7 +1202,7 @@ const views=[
  ['Terraza en L','Balcón en L',[15.3,10.8,-16.9],[9.3,3.4,-11.46],52],
  ['Galería y churrasquera','Galería',[7.3,1.74,-11.51],[12.75,1.38,-13.70],67],
  ['Suite','Suite',[4.69,1.67,-18.10],[2.40,1.17,-15.66],68],
- ['Cocina','Cocina',[8.82,1.66,-7.93],[6.83,1.27,-5.57],77],
+ ['Cocina','Cocina',[6.94,1.63,-8.18],[6.92,1.36,-4.50],63],
  ['Pileta','Pileta',[12.92,2.24,-25.77],[8.4,.65,-21],60],
  ['Cochera','Cochera',[12.85,1.5,.75],[11.1,1.05,-5.6],57],
  ['Baño de la suite','Baño suite',[2.04,7.6,-12.9],[2.04,.1,-12.91],37,2],
@@ -1302,7 +1355,7 @@ const sampleGroups=[
  ['Dormitorio 3 sur',6.4,8.6,3.9,5.8,3.48,false,true],
  ['Estudio norte',6.75,8.8,3.37,5.8,11.021],
  ['Estudio este',9.2,10.7,3.65,5.8,9.021,true],
- ['Cocina sur',6.8,8.6,1.15,2.25,3.98,false,true]
+ ['Cocina sur',...kitchenWindow,3.98,false,true]
 ].map(([name,lo,hi,z1,z2,offset,east,south])=>{
  const points=[];
  for(let i=0;i<5;i++)for(let j=0;j<5;j++){
@@ -1697,7 +1750,7 @@ roller(5,'Doble altura',1,'N',11,3.65,5.79,3.65,5.85);
 roller(4,'Galería · fijo',5,'N',11,9.15,10.4,.15,2.75,true);
 roller(4,'Galería · paso',5,'N',11,10.4,11.65,.15,2.75,true);
 
-roller(6,'Sur · mesada',12,'S',4,6.8,8.6,1.15,2.25);
+roller(6,'Sur · mesada',12,'S',4,...kitchenWindow);
 function shadeHit(s,x,y,z){
  if(!s.pass||y>=s.top||y+height<=s.bottom)return false;
  const u=s.face==='E'?-z:x,v=s.face==='E'?x:-z;
