@@ -33,6 +33,16 @@ if(process.argv.includes('--c6b'))verifyGallery();
 verifyStops();
 start();
 if(process.argv.includes('--c6b')){
+ const walls=GEO.wall.filter(w=>w.g==='pb'&&w.dir==='y'&&w.c>=4.7&&w.c<=5.12&&w.a<5.2);
+ assert.equal(walls.length,1,'Un solo muro en el acceso');
+ assert.equal(walls[0].b,6.74);
+ const edge=walls[0].c+walls[0].t/2;
+ assert(GEO.box.some(b=>Math.abs(b[0]-edge)<1e-6&&b[8]==='mesada'),'Mesada al ras');
+ assert(GEO.box.some(b=>b[8]==='isla'&&Math.abs(b[0]-edge-1.28)<.001),'Paso junto a la isla');
+ for(let i=52;i<=72;i++)
+  assert.notEqual(support(5.54,-i/10,.15),null,'Paso de cocina');
+ // El círculo barrido por la puerta no alcanza la maceta del hall.
+ assert(Math.hypot(4.45-3.235,6.31-5.2) > entrada.parts[0].width+.174+.08);
  const door=doors.find(d=>d.label==='Tendedero');
  assert(door && door.parts.length===1);
  assert.equal(support(13.45,-10.975,.15),null,'Hoja cerrada');
