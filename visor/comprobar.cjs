@@ -59,7 +59,16 @@ if(process.argv.includes('--c6b')){
  for(const x of [3.88,4.4,4.9,5.4])assert.notEqual(support(x,-6.38,.15),null,'Giro a cocina');
  }
  const edge=walls[0].c+walls[0].t/2;
- assert(GEO.box.some(b=>Math.abs(b[0]-edge)<1e-6&&b[8]==='mesada'),'Mesada al ras');
+ const tower=GEO.box.find(b=>b[8]==='mueble'&&Math.abs(b[0]-edge)<1e-6&&b[1]===4.1);
+ assert(tower && tower[2]===5.55,'Torre contra el hall');
+ assert(GEO.box.some(b=>b[0]===tower[2]&&b[2]===7.9&&b[8]==='mesada'),'Mesada de 235 cm');
+ assert.equal(GEO.box.filter(b=>b[8]==='celosia').length,18);
+ const opening=GEO.wall.flatMap(w=>w.ops).find(o=>o[5]==='proyectante');
+ assert.deepEqual(Array.from(opening.slice(0,4),v=>+v.toFixed(3)),[6.36,7.86,1.35,2.15]);
+ const sash=doors.find(d=>d.label==='Cocina · proyectante');
+ arrange(sash,1);
+ assert(sash.parts[0].pivot.rotation.x<0,'Apertura al exterior');
+ arrange(sash,0);
  assert(GEO.box.some(b=>b[8]==='isla'&&Math.abs(b[0]-edge-1.28)<.001),'Paso junto a la isla');
  for(let i=52;i<=72;i++)
   assert.notEqual(support(5.54,-i/10,.15),null,'Paso de cocina');

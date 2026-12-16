@@ -37,6 +37,12 @@ let audit=`<h2>Plantas · C6b</h2>
 <a class="cgo" download="P20-C6b.pdf" href="${window.hallL?'c6b/Plantas.pdf':'c6b/libre/Plantas.pdf'}">Descargar plantas y corte en PDF</a>
 <div id="cnav"></div>
 <img class="drawing" src="${window.hallL?'c6b/planta.png':'c6b/libre/planta.png'}" alt="Planta baja C6b con acceso al vestidor al lado del comedor">
+<h3>Cocina · ventana de 1,50 × 0,80 m</h3>
+<p>En Controles, elegí «Cocina · proyectante» para abrir el paño superior de 30 cm hacia afuera. El fijo mide 50 cm y el antepecho está a 1,20 m del piso. El roller se maneja desde el grupo Cocina. El estudio solar incluye la celosía fija.</p>
+<img class="drawing" src="c6b/cocina.jpg" alt="Vista desde el comedor hacia la isla y la heladera doble">
+<img class="drawing" src="c6b/cocina.png" alt="Frente de 4 m con módulos y cotas en centímetros">
+<p>H indica torre de horno y microondas. LV indica lavavajillas. Verificar la apertura de la heladera, el espacio entre el anafe y el vano, y el dintel. La celosía bajo el alero existente requiere consulta al barrio por el retiro frontal.</p>
+<img class="drawing" src="c6b/frente.jpg" alt="Celosía exterior bajo el alero de la cocina">
 <h3>Balcón en L y churrasquera</h3><p>El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,80 × 2,40 m (6,72 m² brutos) termina en línea con el techo de la cochera. Revisar estructura, impermeabilización, desagües y barandas. La churrasquera queda afuera del poste este, con salida vertical independiente. El art. 3.15 de Las Palmas exige que una parrilla sola se ubique desde los 15,19 m. La posición dibujada queda antes de esa línea y no cumple esa condición. Requiere revisión con el barrio y cálculo del tiraje.</p>
 <img class="drawing" src="c6b/jardin.jpg" alt="Churrasquera vista desde el jardín, al exterior de la columna"><img class="drawing" src="c6b/balcon.jpg" alt="Balcón en L junto al estudio">
 <img class="drawing" src="c6b/alineacion.jpg" alt="Vista lateral del balcón alineado con la cubierta de la cochera">
@@ -63,7 +69,7 @@ if(window.hallL){
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
- for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[1,'Frente'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
