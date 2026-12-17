@@ -27,7 +27,7 @@ El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,8
 
 **Plano** permite ver y descargar ambas plantas. **Recorrer** abre los controles de marcha, puertas, luces y cortinas. En **Estudio solar** la fecha y hora corresponden a Mendoza. Los encuadres de C6b son capturas del modelo interactivo.
 
-El baño y los dos dormitorios se alinean sobre el eje de 7,00 m hacia el distribuidor. El dormitorio 2 mide 2,86 × 3,34 m y el 3 mide 2,96 × 3,34 m. El estudio en L queda en 9,63 m² útiles aproximados.
+El baño y los dos dormitorios se alinean sobre el eje de 7,00 m hacia el distribuidor. Cada dormitorio de arriba conserva solo su ventana al frente. [Ver el dormitorio 3](index.html#vista=30). El dormitorio 2 mide 2,86 × 3,34 m y el 3 mide 2,96 × 3,34 m. El estudio en L queda en 9,63 m² útiles aproximados.
 
 Los dormitorios 2 y 3 comparten un frente plano con ventanas de 2,00 × 1,40 m y antepecho de 1 m. El toilette y el baño de planta alta tienen ventanas translúcidas de 40 × 100 cm sobre el eje a 4,95 m de la línea municipal, a 1,25 m del piso. Los 5 cm de inclinación en el visor son ilustrativos. Confirmar el criterio del 25 % y la extracción con el barrio según R02, arts. 2.7 y 3.9. [Ver medidas](c6b/ventanas-pa.png) · [Lateral oeste](index.html#vista=20).
 
@@ -62,7 +62,7 @@ Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el c
 
 En **Controles** o **Estudio solar**, elegí la casa, una zona, un ambiente o un paño. En el recorrido también podés tocar la tela o el cajón para alternar Abierta, Filtro solar y Blackout. Las cuatro salidas tienen controles independientes para la hoja de paso y el fijo. La visita guiada recoge la tela del paso que necesita. Los parasoles verticales exteriores del este siguen siendo independientes.
 
-Se modelaron 13 paños en suite, dormitorios 2 y 3, estudio, living, comedor y cocina. El estudio es un espacio de trabajo independiente con escritorio de 1,80 × 0,80 m, computadora y biblioteca de pared a pared de 2,69 × 0,34 m. La única abertura exterior del estudio es una corrediza norte de 1,80 × 2,10 m centrada entre dos paños de 52,5 cm. [Detalle del estudio](c6b/estudio.png) · [Recorrido](index.html#vista=23). El filtro reduce el aporte estimado al 32 % del que tendría el punto descubierto. El blackout lo anula. El render aproxima la luz ambiental por área cubierta y conserva la iluminación eléctrica. No predice lux, pérdidas por rendijas ni desempeño térmico. Las vistas fijas Cycles son anteriores a esta incorporación.
+Se modelaron 12 paños en suite, dormitorios 2 y 3, estudio, living, comedor y cocina. El estudio es un espacio de trabajo independiente con escritorio de 1,80 × 0,80 m, computadora y biblioteca de pared a pared de 2,69 × 0,34 m. La única abertura exterior del estudio es una corrediza norte de 1,80 × 2,10 m centrada entre dos paños de 52,5 cm. [Detalle del estudio](c6b/estudio.png) · [Recorrido](index.html#vista=23). El filtro reduce el aporte estimado al 32 % del que tendría el punto descubierto. El blackout lo anula. El render aproxima la luz ambiental por área cubierta y conserva la iluminación eléctrica. No predice lux, pérdidas por rendijas ni desempeño térmico. Las vistas fijas Cycles son anteriores a esta incorporación.
 
 Para obra, coordinar guías y encuentros con carpinterías, manijas y mosquiteros. Los 450 W previstos por planta en M01 y M02 son hipótesis del legajo R03. La simulación de dos telas independientes por paño no implica que estén dimensionados o cableados todos los motores. Revisar potencia, arranque, secuencias, cantidad de salidas y mandos locales con los equipos elegidos. La cocina no figura en esas reservas.
 
@@ -71,7 +71,7 @@ Ejecutá `node verificar-rollers.cjs` después de regenerar la escena para compr
 ## Qué probar
 
 - En Estudio solar mover el día y el minuto o reproducir un ciclo. Al seleccionar planta baja o alta se recortan visualmente techos y paredes conservando sus sombras. La sección de la galería es un ensayo independiente y no modifica la estructura del 3D.
-- Probar el 21 de marzo a las 12:30 con cortina alta y a las 8:00 con las bajas. Probar el 21 de junio al mediodía solar con y sin copa caduca. El botón del 15 de junio evalúa ventanas cada 10 minutos de 9 a 16. Los parasoles del este se recogen en invierno.
+- Probar el 21 de marzo a las 12:30 con cortina alta y a las 8:00 con las bajas. Probar el 21 de junio al mediodía solar con y sin copa caduca. El botón del 15 de junio evalúa ventanas cada 10 minutos de 9 a 16.
 - En Instalaciones filtrar los puntos por planta y tipo, ampliar la lámina y tocar cada código. PDF imprime las tres plantas y las planillas completas. La última cámara señala en azul la reserva fotovoltaica.
 - En Revisión y Ficha técnica están los cambios, criterios y referencias. El cálculo solar usa latitud −33°, longitud −68,8°, UTC−3. La rotación de 13° es aproximada. Usar mensura referida al norte geográfico para ajustar. Las cajas envolventes de los obstáculos simplifican ramas, parasoles y mobiliario.
 

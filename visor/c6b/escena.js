@@ -369,7 +369,7 @@ wall('x',3.5,WX,9,S1,C2,te,southPA.map((dims,i)=>[
  ...dims,'v','Dormitorio '+(i+2)+' · sur'
 ]),{g:G.pa,out:-1});
 wall('y', WX, 3.5, 11.0, S1, C2, te, westBath(S1), { g: G.pa, out: -1 });
-wall('y', 9.0, 3.5, 11.0, S1, C2, te, [[4.2, 6.4, S1+1.35, S1+2.38, 'v']], { g: G.pa, out: 1 });
+wall('y', 9.0, 3.5, 11.0, S1, C2, te, [], { g: G.pa, out: 1 });
 wall('x', 11.0, WX, 9.0, S1, C2, te, [[...officeDoor, 'p']], { g: G.pa, out: 1 });
 
 wall('x',7,WX,2.9,S1,C2,ti,[[1.85,2.72,S1,S1+2.25,'c']],{g:G.pa});
@@ -1270,12 +1270,13 @@ const views=[
  ['Descanso sin ventana','Primer tramo',[1.73,2.92,-8.84],[2.1,3.98,-10.95],85],
  ['Segundo tramo','Descanso',[2.29,3.66,-10.59],[2.39,3.25,-7.8],92],
  ['Distribuidor de planta alta','Pasillo PA',[1.47,4.91,-7.57],[5.46,4.52,-7.9],81],
- ['Vacío del comedor','Doble altura',[4.98,4.95,-7.23],[4.61,4.1,-10.9],81]
+ ['Vacío del comedor','Doble altura',[4.98,4.95,-7.23],[4.61,4.1,-10.9],81],
+ ['Dormitorio 3 hacia el frente','Dormitorio 3',[6.43,4.91,-6.56],[7.74,4.41,-4.65],79],
+ ['Dormitorio 2 hacia el frente','Dormitorio 2',[4.59,4.86,-6.66],[4.31,4.28,-4.41],77],
+ ['Ambos dormitorios','Dormitorios PA',[5.93,14.8,-5.24],[5.93,3.35,-5.26],23,1]
 ];
 let index=0,study=false,dirty=false;
 const awning=box(1.36,18.68,5.19,19.52,2.91,3.04,M.anth,G.roof);
-const fins=[];
-for(let y=4.12;y<6.6;y+=.47)fins.push(box(9.13,y,9.25,y+.04,4.63,5.85,M.slat,G.pa));
 for(let i=0;i<3;i++){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.44+i*.07,.019,6,48),circuits[3].face);
  ring.position.set(4.97,4.15+i*.48,-9.65);ring.rotation.x=1.2+i*.38;G.pa.add(ring)
@@ -1406,14 +1407,13 @@ const sampleGroups=[
  ['Comedor norte',5.48,8.8,.15,2.95,11.021],
  ['Cocina sur',...kitchenWindow,3.98,false,true],
  ['Suite norte',2.48,4.64,.6,2.7,18.581],
- ['Dormitorio 3 · este',4.2,6.4,4.7,5.73,9.021,true],
+ ['Estudio norte',...officeDoor,11.021],
  ['Ventanal del living',9.15,11.65,.15,2.75,11.021],
  ['Living norte',9.15,11.65,.15,2.75,11.021],
  ['Paso al jardín',5.48,8.8,.15,2.95,11.021],
  ['Suite este',16.22,18.05,.15,2.75,5.381,true],
  ['Dormitorio 2 sur',...southPA[0],3.48,false,true],
  ['Dormitorio 3 sur',...southPA[1],3.48,false,true],
- ['Estudio norte',...officeDoor,11.021],
 ].map(([name,lo,hi,z1,z2,offset,east,south])=>{
  const points=[];
  for(let i=0;i<5;i++)for(let j=0;j<5;j++){
@@ -1462,7 +1462,7 @@ function batch(){
  S.updateMatrixWorld(true);
  for(const g of Object.values(G)){
  for(const o of g.children){
-  if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material.transparent||o===awning||fins.includes(o))continue;
+  if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material.transparent||o===awning)continue;
   const k=o.material.id+"-"+o.castShadow+"-"+Math.floor(o.position.z/9)+"-"+Math.floor(o.position.y/3.35);
   if(!groups.has(k))groups.set(k,[]);
   groups.get(k).push(o);
@@ -1520,7 +1520,6 @@ function draw(){
  });
 }
 function lighting(){
- fins.forEach(o=>o.visible=$('shade').checked&&(dayOfYear<121||dayOfYear>243));
  canopy.visible=!($('deciduous').checked&&dayOfYear>=152&&dayOfYear<=243);
  setSun();if(study)probes(solar(dayOfYear,hour,rotation));R.shadowMap.needsUpdate=true;draw();
 }
@@ -1642,7 +1641,7 @@ $('north').onchange=e=>{rotation=Math.min(180,Math.max(-180,+e.target.value));e.
 $('seasons').onclick=e=>{if(e.target.dataset.day){dayOfYear=+e.target.dataset.day;update()}};
 $('date').onchange=e=>{if(e.target.value&&e.target.validity.valid)dayOfYear=(e.target.valueAsNumber-Date.UTC(2026,0,1))/86400000+1;update()};
 $('deciduous').onchange=lighting;
-$('shade').onchange=e=>{[awning,...fins].forEach(m=>m.visible=e.target.checked);lighting()};
+$('shade').onchange=e=>{awning.visible=e.target.checked;lighting()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('detail')}};
 if(!document.fullscreenEnabled)$('full').style.display='none';
 // Acabados en escala métrica. Se conserva la textura procedural hasta que termine la carga.
@@ -1800,9 +1799,8 @@ roller(0,'Este · fijo',7,'E',5.26,16.22,17.135,.15,2.75,true);
 roller(0,'Este · paso',7,'E',5.26,17.135,18.05,.15,2.75,true);
 roller(1,'Sur',8,'S',3.5,...southPA[0]);
 roller(2,'Sur',9,'S',3.5,...southPA[1]);
-roller(2,'Este',3,'E',9,4.2,6.4,4.7,5.73);
-roller(3,'Terraza · paso',10,'N',11,officeDoor[0],7.475,officeDoor[2],officeDoor[3],true);
-roller(3,'Terraza · fijo',10,'N',11,7.475,officeDoor[1],officeDoor[2],officeDoor[3],true);
+roller(3,'Terraza · paso',3,'N',11,officeDoor[0],7.475,officeDoor[2],officeDoor[3],true);
+roller(3,'Terraza · fijo',3,'N',11,7.475,officeDoor[1],officeDoor[2],officeDoor[3],true);
 roller(5,'Galería · fijo',0,'N',11,5.48,7.14,.15,3,true);
 roller(5,'Galería · paso',0,'N',11,7.14,8.8,.15,3,true);
 roller(4,'Galería · fijo',5,'N',11,9.15,10.4,.15,2.75,true);
@@ -2140,7 +2138,7 @@ $('walk').onclick=()=>{
  document.body.classList.add('walking');$('hud').hidden=false;
  R.clippingPlanes=[];caps[1].visible=caps[2].visible=roofStudy.visible=false;
  cam.near=.035;fit();lighting();
- jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19,19:24,23:11,24:11,25:7,26:25,27:26,28:8,29:27})[index]??0);
+ jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19,19:24,23:11,24:11,25:7,26:25,27:26,28:8,29:27,30:10,31:9,32:8})[index]??0);
 };
 $('leave').onclick=()=>{
  stopInput();walking=false;orbit.enabled=true;cam.near=.1;
@@ -2248,10 +2246,10 @@ $('hallChoice').onchange=e=>{
 
 // Diagnóstico por ventana, sin sustituir el cómputo de radiación al interior.
 function june(){
- const saved=canopy.visible,finState=fins[0].visible;fins.forEach(o=>o.visible=false);
+ const saved=canopy.visible;
  canopy.visible=!$('deciduous').checked;
  const rooms=[
- ['Estar',[5]],['Comedor',[0]],['Suite',[2,7]],['Dormitorio 2',[8]],['Dormitorio 3',[3,9]],['Estudio',[10]]
+ ['Estar',[5]],['Comedor',[0]],['Suite',[2,7]],['Dormitorio 2',[8]],['Dormitorio 3',[9]],['Estudio',[3]]
  ];
  const totals=rooms.map(()=>0);
  const active=blockers.filter(({o,b})=>o.visible&&b.max.y>.6);
@@ -2271,8 +2269,8 @@ function june(){
  }))totals[i]+=10;
  });
  }
- canopy.visible=saved;fins.forEach(o=>o.visible=finState);
- openDoc('<h2>Sol del 15 de junio</h2><p>Entre las 9 y las 16 h, con la orientación, los parasoles del este recogidos para invierno, la vegetación y las cortinas seleccionados.</p><table><tr><th>Ambiente</th><th>Tiempo estimado</th></tr>'+rooms.map(([name],i)=>'<tr><td>'+name+'</td><td>'+Math.floor(totals[i]/60)+' h '+totals[i]%60+' min</td></tr>').join('')+'</table><p><b>'+totals.filter(t=>t>=120).length+' de 6</b> alcanzan dos horas en esta prueba de ventanas. El objetivo de referencia es al menos 5 de 6 si se cuentan estar y comedor por separado.</p><p>La recomendación 1.3.3 del IPV se refiere al asoleamiento de locales. Este ensayo aproxima la exposición de las aberturas. Suma intervalos de diez minutos cuando el aporte solar ponderado equivale al menos a 3 de 25 puntos de un paño. Ese umbral es de estudio. No acredita asoleamiento interior ni aprobación. Verificar sombras vecinas y superficies interiores con el profesional.</p>');
+ canopy.visible=saved;
+ openDoc('<h2>Sol del 15 de junio</h2><p>Entre las 9 y las 16 h, con la orientación, la vegetación y las cortinas seleccionados.</p><table><tr><th>Ambiente</th><th>Tiempo estimado</th></tr>'+rooms.map(([name],i)=>'<tr><td>'+name+'</td><td>'+Math.floor(totals[i]/60)+' h '+totals[i]%60+' min</td></tr>').join('')+'</table><p><b>'+totals.filter(t=>t>=120).length+' de 6</b> alcanzan dos horas en esta prueba de ventanas. El objetivo de referencia es al menos 5 de 6 si se cuentan estar y comedor por separado.</p><p>La recomendación 1.3.3 del IPV se refiere al asoleamiento de locales. Este ensayo aproxima la exposición de las aberturas. Suma intervalos de diez minutos cuando el aporte solar ponderado equivale al menos a 3 de 25 puntos de un paño. Ese umbral es de estudio. No acredita asoleamiento interior ni aprobación. Verificar sombras vecinas y superficies interiores con el profesional.</p>');
 }
 $('june').onclick=june;
 
