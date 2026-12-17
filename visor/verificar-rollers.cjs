@@ -6,7 +6,7 @@ const world={THREE,S:new THREE.Scene(),ctex:()=>new THREE.Texture(),std:(color,o
  radius:.19,height:1.72,walking:true,person:{},document:{querySelectorAll:()=>[]},
  R:{shadowMap:{}},draw(){},study:false,window:{matchMedia:()=>({matches:true})},performance,cancelAnimationFrame(){}};
 const take=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
-if(process.argv.includes('--c6b'))({kitchenWindow:world.kitchenWindow,southPA:world.southPA,officeDoor:world.officeDoor}=require('./modelo.cjs'));
+if(process.argv.includes('--c6b'))({kitchenWindow:world.kitchenWindow,southPA:world.southPA,officeDoor:world.officeDoor,landingWindow:world.landingWindow}=require('./modelo.cjs'));
 vm.runInNewContext(take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
@@ -15,6 +15,11 @@ for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
  commandShade(shades,mode);
  for(const l of ambientShade.value)assert(Math.abs(l-(.025+.975*k))<1e-6);
  sampleGroups.forEach(({points,name},i)=>{
+  if(name==='Descanso norte'){
+   assert.equal(points.length,25);
+   for(const p of points)assert.equal(shadeFactor(i,p),1,'Descanso sin roller');
+   return;
+  }
   if(i===4||i===6&&process.argv.includes('--c6b'))return;
   for(const p of points)assert.equal(shadeFactor(i,p),k,name);
  });

@@ -56,6 +56,9 @@ let audit=`<h2>Plantas · C6b</h2>
 <p>El toilette y el baño de arriba tienen ventanas de 40 × 100 cm en el lateral oeste, a 1,25 m del piso de cada baño. En Controles buscá «ventana oeste». Los 5 cm de inclinación son ilustrativos. Falta validar el límite del 25 % con el barrio y dimensionar la extracción.</p>
 <img class="drawing" src="c6b/ventanas-pa.png" alt="Ventanas alineadas a 4,95 m de la línea municipal y detalle de aberturas">
 <h3>Planta alta</h3><p>El baño y los dos dormitorios se alinean sobre el eje de 7,00 m hacia el distribuidor. El dormitorio 2 mide 2,86 × 3,34 m y el 3 mide 2,96 × 3,34 m. El estudio en L queda en 9,63 m² útiles aproximados.</p><img class="drawing" src="c6b/alta.png" alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
+<h3>Descanso de la escalera</h3>
+<p>Ventana norte de 1,20 × 0,80 m. Seleccioná el modo con la ventana cerrada y usá «Descanso · ventana» en Controles. El giro de limpieza invade el paso. Verificá el alcance y la seguridad antes de encargarla.</p>
+<img class="drawing" src="c6b/descanso.png" alt="Ventana de dos hojas con medidas y giro sobre el descanso">
 <h3>Estudio y guardado</h3>
 <p>Biblioteca de pared a pared de 2,69 × 0,34 m y escritorio de 1,80 × 0,80 m. Hay 1,70 m entre muebles, incluida la silla. La única abertura exterior es la corrediza centrada de 1,80 × 2,10 m hacia el balcón. En Controles, la luz del estudio enciende también los LED de los estantes.</p>
 <img class="drawing" src="c6b/estudio.png" alt="Planta ampliada y dos vistas del estudio con biblioteca de pared a pared">
@@ -75,7 +78,7 @@ if(window.hallL){
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
- for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[23,'Estudio'],[24,'Biblioteca'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[23,'Estudio'],[24,'Biblioteca'],[25,'Descanso'],[26,'Pasillo PA'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);

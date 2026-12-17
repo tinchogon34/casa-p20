@@ -44,6 +44,23 @@ if(process.argv.includes('--c6b')){
   arrange(door,0);
  }
  const office=GEO.wall.find(w=>w.g==='pa'&&w.dir==='x'&&w.c===11);
+ const stairs=doors.find(d=>d.label==='Descanso · ventana');
+ assert.deepEqual(Array.from(office.ops[0].slice(0,4),x=>Math.round(100*x)),[150,270,366,446]);
+ assert.equal(stairs.parts.length,2);
+ assert.equal(stairs.mode,'tilt');
+ arrange(stairs,1);
+ for(const part of stairs.parts)assert(Math.abs(Math.sin(part.pivot.rotation.x)*.734-.09)<1e-6);
+ arrange(stairs,0);
+ for(const [i,mode] of ['left','right'].entries()){
+  stairs.mode=mode;
+  arrange(stairs,1);
+  assert.equal(stairs.parts[1-i].pivot.rotation.y,0);
+  assert.equal(stairs.parts[i].pivot.rotation.y,(i?1:-1)*Math.PI/2);
+  assert.equal(support(i?2.662:1.538,-10.55,2.106),null,'Barrido de limpieza');
+  assert.notEqual(support(2.10,-10.14,2.106),null,'Centro del descanso');
+  arrange(stairs,0);
+ }
+ stairs.mode='tilt';
  const openingNorth=office.ops.find(o=>o[4]==='p');
  assert.deepEqual(Array.from(openingNorth.slice(0,4)),[6.575,8.375,3.37,5.47]);
  assert(!GEO.wall.some(w=>w.g==='pa'&&w.dir==='y'&&w.c===9&&w.ops.some(o=>o[1]>7)),'Estudio sin ventana lateral');

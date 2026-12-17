@@ -168,7 +168,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  const w=b-a,H=h-s,hinge=/[dD]/.test(k),pocket=k==='c'&&c!==7.25;
  const shower=k==='mampara', patio=vidrio==='patio';
  const bedroom=vidrio?.startsWith('Dormitorio ');
- const wet=vidrio==='baño oeste';
+ const wet=vidrio==='baño oeste',landing=vidrio==='descanso';
  const slide=shower||(k==='p'&&s<=3.38&&c!==3.5)||k==='c'||(k==='v'&&vidrio!=='op'&&w>=1.4&&s<2);
  const base=new THREE.Group();
  base.position.set(dir==='x'?a:c,s,dir==='x'?-c:-a);
@@ -181,7 +181,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  }
  const reverse=hinge&&(c===11||c===8.30||(hallL&&c===5.2));
  const flush=hallL&&hinge&&c===8.3;
- const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,flush?M.door:M.aber);
+ const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:landing?.19:.086,flush?M.door:M.aber);
  frame(.019,H/2,.038,H);frame(w-.019,H/2,.038,H);frame(w/2,H-.019,w,.038);
  if(!hinge&&!pocket)frame(w/2,.014,w,.028);
  const label=bedroom?vidrio:patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===8.3?'Lavandería':c===11?'Vestidor':c===7?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
@@ -189,7 +189,30 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  k==='v'?'Ventana · '+(s>3?'PA':'PB')+' '+(dir==='y'?'este':c<6?'sur':'norte'):
  c===7.25?'Cocina':dir==='y'?'Suite al jardín':s>3?'Terraza':a>9?'Living':'Comedor';
  const d={base,label,w,H,value:0,target:0,parts:[]};
- if(hinge||slide||wet||bedroom){doors.push(d);base.userData.door=d}
+ if(hinge||slide||wet||bedroom||landing){doors.push(d);base.userData.door=d}
+ if(landing){
+  d.label='Descanso · ventana';
+  d.mode='tilt';
+  const width=w/2-.052,height=H-.066,depth=.04;
+  frame(w/2,H/2,.028,H);
+  for(const side of [1,-1]){
+   // El herraje está en la cara interior. La hoja derecha refleja la izquierda.
+   const pivot=new THREE.Group();
+   base.add(pivot);
+   pivot.position.set(side===1?.038:w-.038,.028,.096);
+   pivot.scale.x=side;
+   piece(pivot,width/2,height/2,0,width,height,.012,M.glass);
+   for(const x of [.016,width-.016])piece(pivot,x,height/2,0,.032,height,depth,M.aber);
+   for(const y of [.016,height-.016])piece(pivot,width/2,y,0,width,.032,depth,M.aber);
+   piece(pivot,width-.018,.125,.038,.023,.12,.034,M.metal);
+   const move=v=>{
+    const cleaning=d.mode===(side===1?'left':'right');
+    pivot.rotation.set(d.mode==='tilt'?v*Math.asin(.09/height):0,cleaning?-side*v*Math.PI/2:0,0);
+   };
+   d.parts.push({pivot,width,depth,move,inv:new THREE.Matrix4()});
+  }
+  return;
+ }
  if(wet||bedroom){
   // Eje inferior. Sólo se representa el modo inclinado, hacia el ambiente.
   // El desplazamiento de 5 cm es ilustrativo, no certifica el 25 % del R02.
@@ -363,6 +386,7 @@ if (BAL === 'escritorio') slab(XL, 8.3, 6.3, 8.8, C1, S1, M.pisoInt, M.int, M.re
 // Baño y dormitorios alineados a 7 m por eje hacia el distribuidor.
 // Muro único a 3,50 m por eje. Alturas absolutas compartidas con rollers y sol.
 // Estudio de 2,85 m entre caras terminadas. Dejar 52,5 cm en cada extremo.
+const landingWindow=[1.50,2.70,S1+.31,S1+1.11];
 const officeDoor=[6.575,8.375,3.37,5.47];
 const southPA=[[3.09,5.09,4.35,5.75],[6.45,8.45,4.35,5.75]];
 wall('x',3.5,WX,9,S1,C2,te,southPA.map((dims,i)=>[
@@ -370,7 +394,7 @@ wall('x',3.5,WX,9,S1,C2,te,southPA.map((dims,i)=>[
 ]),{g:G.pa,out:-1});
 wall('y', WX, 3.5, 11.0, S1, C2, te, westBath(S1), { g: G.pa, out: -1 });
 wall('y', 9.0, 3.5, 11.0, S1, C2, te, [[4.2, 6.4, S1+1.35, S1+2.38, 'v']], { g: G.pa, out: 1 });
-wall('x', 11.0, WX, 9.0, S1, C2, te, [[1.4, 2.8, S1 + 0.6, S1 + 2.45, 'v'], [3.65, 5.79, S1 + 0.3, S1 + 2.5, 'v'], [...officeDoor, 'p']], { g: G.pa, out: 1 });
+wall('x', 11.0, WX, 9.0, S1, C2, te, [[...landingWindow, 'v', 'descanso'], [3.65, 5.79, S1 + 0.3, S1 + 2.5, 'v'], [...officeDoor, 'p']], { g: G.pa, out: 1 });
 
 wall('x',7,WX,2.9,S1,C2,ti,[[1.85,2.72,S1,S1+2.25,'c']],{g:G.pa});
 wall('y',2.9,3.5,7.06,S1,C2,ti,[],{g:G.pa});
@@ -1265,7 +1289,9 @@ const views=[
  ['Toilette · ventana oeste','Toilette',[2.69,1.57,-4.81],[1.14,1.48,-4.73],78],
  ['Baño PA · ventana oeste','Baño PA oeste',[2.71,4.94,-5.83],[1.16,4.66,-5.24],83],
  ['Trabajo y balcón','Estudio',[6.62,4.94,-8.41],[8.10,4.51,-9.97],89],
- ['Guardado del estudio','Biblioteca',[8.56,4.84,-9.59],[6.26,4.66,-9.555],73]
+ ['Guardado del estudio','Biblioteca',[8.56,4.84,-9.59],[6.26,4.66,-9.555],73],
+ ['Ventana de la escalera','Descanso',[1.73,3.44,-9.26],[2.10,3.95,-10.95],72],
+ ['Distribuidor de planta alta','Pasillo PA',[1.47,4.91,-7.57],[5.46,4.52,-7.9],81]
 ];
 let index=0,study=false,dirty=false;
 const awning=box(1.36,18.68,5.19,19.52,2.91,3.04,M.anth,G.roof);
@@ -1329,7 +1355,8 @@ doors.forEach(d=>arrange(d,0));
 function obstructs(d,{x,y,z}){
  if(y>=d.base.position.y+d.H||y+height<=d.base.position.y)return false;
  return d.parts.some(p=>{
-  probe.set(x,y,z).applyMatrix4(p.inv);
+  // En la ventana alta sólo el extremo inferior alcanza la cabeza.
+  probe.set(x,d.mode==='tilt'?Math.min(y+height,d.base.position.y+d.H):y,z).applyMatrix4(p.inv);
   return (probe.x-clamp(probe.x,0,p.width))**2+Math.max(0,Math.abs(probe.z)-p.depth/2)**2<radius**2;
  });
 }
@@ -1379,7 +1406,7 @@ const stops=[
  ['Baño PA',2.36,6.4,S1,2.22],['Lavandería',2.72,8.71,0,.18,-.38],
  ['Vestidor',4.06,11.76,0,0],['Tendedero',13.43,10.36,.06,2.75,-.26],
  ['Mirador Andes',3.75,13.3,S1,103.5*Math.PI/180,.035],['Pileta · solárium',13.17,22.8,0,1.78,-.22],
- ['Balcón del estudio',10.55,9.13,3.40,0,-.16],['Churrasquera',11.68,13.42,.15,-1.57,-.17],['Hall',3.82,5.59,.15,-.24,-.12]
+ ['Balcón del estudio',10.55,9.13,3.40,0,-.16],['Churrasquera',11.68,13.42,.15,-1.57,-.17],['Hall',3.82,5.59,.15,-.24,-.12],['Descanso',2.10,10.14,2.106,0,.35]
 ];
 
 const blockers=[];
@@ -1407,7 +1434,8 @@ const sampleGroups=[
  ['Dormitorio 2 sur',...southPA[0],3.48,false,true],
  ['Dormitorio 3 sur',...southPA[1],3.48,false,true],
  ['Estudio norte',...officeDoor,11.021],
- ['Cocina sur',...kitchenWindow,3.98,false,true]
+ ['Cocina sur',...kitchenWindow,3.98,false,true],
+ ['Descanso norte',...landingWindow,11.105]
 ].map(([name,lo,hi,z1,z2,offset,east,south])=>{
  const points=[];
  for(let i=0;i<5;i++)for(let j=0;j<5;j++){
@@ -2009,6 +2037,7 @@ function refreshPanel(){
  $('simclock').textContent=clock(hour);$('simtime').value=Math.round(hour*60);
  $('tv').textContent=tvOn?'Apagar TV':'Prender TV';
  circuits.forEach(({lamp},i)=>$('lights').children[i].setAttribute('aria-pressed',lamp.intensity>0));
+ $('stairMode').disabled=!!(stairWindow.value||stairWindow.target);
  doors.forEach((d,i)=>$('openings').children[i].setAttribute('aria-pressed',!!d.target));
 }
 function toggleLight(i){
@@ -2025,10 +2054,15 @@ function controls(list,id,fn){
 }
 controls(circuits,'lights',toggleLight);
 controls(doors,'openings',i=>setDoor(doors[i]));
+const stairWindow=doors.find(d=>d.label==='Descanso · ventana');
+$('stairMode').onchange=e=>{
+ if(stairWindow.value||stairWindow.target){e.target.value=stairWindow.mode;return}
+ stairWindow.mode=e.target.value;
+};
 for(const [key,state] of [['allon',true],['alloff',false],['auto',null]]){
  $(key).onclick=()=>{circuits.forEach(l=>l.override=state);lighting();refreshPanel()};
 }
-$('openall').onclick=()=>doors.forEach(d=>setDoor(d,1));
+$('openall').onclick=()=>doors.forEach(d=>{if(!d.mode||d.mode==='tilt')setDoor(d,1)});
 $('shutall').onclick=()=>doors.forEach(d=>setDoor(d,0));
 $('tv').onclick=()=>{
  if(!tvMaterial.emissiveMap){
@@ -2135,7 +2169,7 @@ $('walk').onclick=()=>{
  document.body.classList.add('walking');$('hud').hidden=false;
  R.clippingPlanes=[];caps[1].visible=caps[2].visible=roofStudy.visible=false;
  cam.near=.035;fit();lighting();
- jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19,19:24,23:11,24:11})[index]??0);
+ jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19,19:24,23:11,24:11,25:25,26:8})[index]??0);
 };
 $('leave').onclick=()=>{
  stopInput();walking=false;orbit.enabled=true;cam.near=.1;
@@ -2158,6 +2192,7 @@ function step(now){
  if(changing){
   motionBatches.forEach(sync=>sync());
   for(const {b,o,moving} of blockers)if(moving)b.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+  $('stairMode').disabled=!!(stairWindow.value||stairWindow.target);
   if(!doors.some(d=>d.value!==d.target))R.shadowMap.needsUpdate=true;draw();
  }
  const key=k=>Number(held.has(k));
