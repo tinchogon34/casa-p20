@@ -30,7 +30,7 @@ const links='<h3>Documentación de referencia</h3><p>'+[
 ].map(([url,label])=>source(base+encodeURI(url),label)).join('<br>')+'</p>';
 const climate=`<h2>Sol y sombra en C6b</h2>
 <p>Elegí la fecha y la hora de Mendoza. La flecha norte usa una rotación estimada de 13°. La orientación debe confirmarse con la mensura.</p>
-<p>Las cortinas del living y comedor se controlan por separado. La doble altura queda sobre la mesa. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
+<p>Las cortinas del living y comedor se controlan por separado. Se mantiene la doble altura sobre la mesa. La escalera y el vacío del comedor quedan sin ventanas en la planta alta. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
 <p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`;
 el('climate').onclick=()=>openDoc(climate);
 let audit=`<h2>Plantas · C6b</h2>
