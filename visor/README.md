@@ -23,6 +23,8 @@ El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,8
 
 **Plano** permite ver y descargar ambas plantas. **Recorrer** abre los controles de marcha, puertas, luces y cortinas. En **Estudio solar** la fecha y hora corresponden a Mendoza. Los encuadres de C6b son capturas del modelo interactivo.
 
+Los dormitorios 2 y 3 comparten un frente plano con ventanas de 2,00 × 1,40 m y antepecho de 1 m. El toilette y el baño de planta alta tienen ventanas translúcidas de 40 × 100 cm sobre el eje a 4,95 m de la línea municipal, a 1,25 m del piso. Los 5 cm de inclinación en el visor son ilustrativos. Confirmar el criterio del 25 % y la extracción con el barrio según R02, arts. 2.7 y 3.9. [Ver medidas](c6b/ventanas-pa.png) · [Lateral oeste](index.html#vista=20).
+
 La suite tiene el muro este alineado, el lavadero está bajo la escalera y el vacío de la planta alta de C queda sobre el comedor. Se estiman 139,77 m² por ejes. Confirmar el cómputo de muros, semicubiertos y aleros, la salida de servicio exigida por el ítem 14 del IPV, la altura útil para la torre de lavado y la estructura antes de proyectar obra. El legajo previo y sus redes corresponden al [visor anterior](anterior.html).
 
 Desde esta carpeta, ejecutar `python empaquetar.py` para generar Casa-P20.html junto al directorio del repositorio. La escena está en `c6b/escena.js`. Mantener `c6b/Plantas.pdf` idéntico a `../planos/Planos_P20.pdf` para el despliegue. Verificar con `node comprobar.cjs --c6b` y `node verificar-rollers.cjs --c6b`. Para generar el archivo autónomo anterior usar `python empaquetar-anterior.py`.
@@ -45,7 +47,7 @@ El botón **Paisaje** controla la ambientación. Las montañas usan seis bandas 
 
 Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el control circular táctil. Shift acelera. El selector superior permite saltar a 21 destinos. Para volver a la maqueta usá Salir o Esc.
 
-- Tocá una hoja o usá E con la indicación en pantalla. La hoja retrocede si se encuentra con el visitante. Desde Controles se pueden accionar las 21 aberturas, incluidas las mamparas telescópicas. Las ventanas opacas del retiro siguen fijas.
+- Tocá una hoja o usá E con la indicación en pantalla. La hoja retrocede si se encuentra con el visitante. Desde Controles se pueden accionar las 22 aberturas, incluidas las mamparas telescópicas. El toilette y el baño de planta alta tienen hojas inclinables de apertura restringida. La ventana del baño de la suite sigue fija.
 - L alterna la luz cercana. También podés tocar luminarias, teclas y televisor. En Controles se manejan 18 zonas de iluminación, la TV y las cortinas. Los botones destacados señalan luces encendidas y aberturas con orden de apertura. Automática restablece el encendido al bajar la altura solar de 3°.
 - Desplegá la fecha bajo el selector de ambiente para cambiar día y hora mirando desde adentro. El horario corresponde a Mendoza. En la maqueta se mantiene el estudio solar completo.
 - Renders abre siete perspectivas estáticas calculadas en Cycles. Ver en 3D vuelve a la cámara del mismo ambiente. Los encuadres, acabados y la luz artística de estas imágenes pueden diferir de la escena navegable. El fondo de cordillera es ilustrativo y no obstruye el sol.

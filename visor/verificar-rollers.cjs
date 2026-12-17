@@ -6,7 +6,7 @@ const world={THREE,S:new THREE.Scene(),ctex:()=>new THREE.Texture(),std:(color,o
  radius:.19,height:1.72,walking:true,person:{},document:{querySelectorAll:()=>[]},
  R:{shadowMap:{}},draw(){},study:false,window:{matchMedia:()=>({matches:true})},performance,cancelAnimationFrame(){}};
 const take=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
-if(process.argv.includes('--c6b'))world.kitchenWindow=require('./modelo.cjs').kitchenWindow;
+if(process.argv.includes('--c6b'))({kitchenWindow:world.kitchenWindow,southPA:world.southPA}=require('./modelo.cjs'));
 vm.runInNewContext(take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;

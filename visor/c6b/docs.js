@@ -52,6 +52,9 @@ let audit=`<h2>Plantas · C6b</h2>
 <h3>Medidas interiores</h3>
 <p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
 <p>El cerramiento este de la suite sigue una sola línea. La planta alta conserva la distribución interior de C y suma el balcón lateral. El vacío queda sobre el comedor.</p>
+<h3>Ventanas de baños y dormitorios</h3>
+<p>El toilette y el baño de arriba tienen ventanas de 40 × 100 cm en el lateral oeste, a 1,25 m del piso de cada baño. En Controles buscá «ventana oeste». Los 5 cm de inclinación son ilustrativos. Falta validar el límite del 25 % con el barrio y dimensionar la extracción.</p>
+<img class="drawing" src="c6b/ventanas-pa.png" alt="Ventanas alineadas a 4,95 m de la línea municipal y detalle de aberturas">
 <h3>Planta alta</h3><img class="drawing" src="c6b/alta.png" alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
 <h3>Lavadero bajo la escalera</h3>
 <img class="drawing" src="${window.hallL?'c6b/lavadero.png':'c6b/libre/lavadero.png'}" alt="Detalle de la lavandería y su acceso">
@@ -69,7 +72,7 @@ if(window.hallL){
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
- for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[1,'Frente'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
