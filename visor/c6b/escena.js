@@ -370,7 +370,7 @@ wall('x',3.5,WX,9,S1,C2,te,southPA.map((dims,i)=>[
 ]),{g:G.pa,out:-1});
 wall('y', WX, 3.5, 11.0, S1, C2, te, westBath(S1), { g: G.pa, out: -1 });
 wall('y', 9.0, 3.5, 11.0, S1, C2, te, [[4.2, 6.4, S1+1.35, S1+2.38, 'v']], { g: G.pa, out: 1 });
-wall('x', 11.0, WX, 9.0, S1, C2, te, [[1.4, 2.8, S1 + 0.6, S1 + 2.45, 'v'], [3.65, 5.79, S1 + 0.3, S1 + 2.5, 'v'], [...officeDoor, 'p']], { g: G.pa, out: 1 });
+wall('x', 11.0, WX, 9.0, S1, C2, te, [[3.65, 5.79, S1 + 0.3, S1 + 2.5, 'v'], [...officeDoor, 'p']], { g: G.pa, out: 1 });
 
 wall('x',7,WX,2.9,S1,C2,ti,[[1.85,2.72,S1,S1+2.25,'c']],{g:G.pa});
 wall('y',2.9,3.5,7.06,S1,C2,ti,[],{g:G.pa});
@@ -1267,7 +1267,7 @@ const views=[
  ['Trabajo y balcón','Estudio',[6.62,4.94,-8.41],[8.10,4.51,-9.97],89],
  ['Guardado del estudio','Biblioteca',[8.56,4.84,-9.59],[6.26,4.66,-9.555],73],
  ['Escalera desde el hall','Escalera',[2.35,1.72,-5.58],[2.18,2.51,-9.1],82],
- ['Ventana del descanso','Ventana escalera',[1.73,2.92,-8.84],[2.1,3.98,-10.95],85],
+ ['Descanso sin ventana','Primer tramo',[1.73,2.92,-8.84],[2.1,3.98,-10.95],85],
  ['Segundo tramo','Descanso',[2.29,3.66,-10.59],[2.39,3.25,-7.8],92],
  ['Distribuidor de planta alta','Pasillo PA',[1.47,4.91,-7.57],[5.46,4.52,-7.9],81],
  ['Vacío del comedor','Doble altura',[4.98,4.95,-7.23],[4.61,4.1,-10.9],81]
