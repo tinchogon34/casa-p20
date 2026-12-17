@@ -1,5 +1,9 @@
 # Casa P20 · C6b
 
+[Escalera](index.html#vista=25) · [Pasillo de planta alta](index.html#vista=28) · [Cinco vistas del recorrido en PDF](../planos/P20-pasillo.pdf)
+
+La ventana del descanso mide 1,40 × 1,85 m. El ventanal de la doble altura del comedor mide 2,14 × 2,20 m.
+
 [Recorrido principal](index.html) · [Plantas y lavadero](../planos/planos.html) · [PDF A2](../planos/Planos_P20.pdf)
 [Vista de la galería](c6b/galeria.jpg) · [Visor autónomo y planos para descargar](../planos/Casa-P20-C6b.zip)
 

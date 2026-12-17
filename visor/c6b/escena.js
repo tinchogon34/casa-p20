@@ -1265,7 +1265,12 @@ const views=[
  ['Toilette · ventana oeste','Toilette',[2.69,1.57,-4.81],[1.14,1.48,-4.73],78],
  ['Baño PA · ventana oeste','Baño PA oeste',[2.71,4.94,-5.83],[1.16,4.66,-5.24],83],
  ['Trabajo y balcón','Estudio',[6.62,4.94,-8.41],[8.10,4.51,-9.97],89],
- ['Guardado del estudio','Biblioteca',[8.56,4.84,-9.59],[6.26,4.66,-9.555],73]
+ ['Guardado del estudio','Biblioteca',[8.56,4.84,-9.59],[6.26,4.66,-9.555],73],
+ ['Escalera desde el hall','Escalera',[2.35,1.72,-5.58],[2.18,2.51,-9.1],82],
+ ['Ventana del descanso','Ventana escalera',[1.73,2.92,-8.84],[2.1,3.98,-10.95],85],
+ ['Segundo tramo','Descanso',[2.29,3.66,-10.59],[2.39,3.25,-7.8],92],
+ ['Distribuidor de planta alta','Pasillo PA',[1.47,4.91,-7.57],[5.46,4.52,-7.9],81],
+ ['Vacío del comedor','Doble altura',[4.98,4.95,-7.23],[4.61,4.1,-10.9],81]
 ];
 let index=0,study=false,dirty=false;
 const awning=box(1.36,18.68,5.19,19.52,2.91,3.04,M.anth,G.roof);
@@ -1379,7 +1384,9 @@ const stops=[
  ['Baño PA',2.36,6.4,S1,2.22],['Lavandería',2.72,8.71,0,.18,-.38],
  ['Vestidor',4.06,11.76,0,0],['Tendedero',13.43,10.36,.06,2.75,-.26],
  ['Mirador Andes',3.75,13.3,S1,103.5*Math.PI/180,.035],['Pileta · solárium',13.17,22.8,0,1.78,-.22],
- ['Balcón del estudio',10.55,9.13,3.40,0,-.16],['Churrasquera',11.68,13.42,.15,-1.57,-.17],['Hall',3.82,5.59,.15,-.24,-.12]
+ ['Balcón del estudio',10.55,9.13,3.40,0,-.16],['Churrasquera',11.68,13.42,.15,-1.57,-.17],['Hall',3.82,5.59,.15,-.24,-.12],
+ ['Primer tramo',1.73,8.84,1.394,0,.48],['Descanso',2.75,10.45,2.106,Math.PI,-.1],
+ ['Doble altura',4.98,7.42,S1,.1,-.25]
 ];
 
 const blockers=[];
@@ -2135,7 +2142,7 @@ $('walk').onclick=()=>{
  document.body.classList.add('walking');$('hud').hidden=false;
  R.clippingPlanes=[];caps[1].visible=caps[2].visible=roofStudy.visible=false;
  cam.near=.035;fit();lighting();
- jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19,19:24,23:11,24:11})[index]??0);
+ jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19,19:24,23:11,24:11,25:7,26:25,27:26,28:8,29:27})[index]??0);
 };
 $('leave').onclick=()=>{
  stopInput();walking=false;orbit.enabled=true;cam.near=.1;
