@@ -3,6 +3,12 @@
 [Recorrido principal](index.html) · [Plantas y lavadero](../planos/planos.html) · [PDF A2](../planos/Planos_P20.pdf)
 [Vista de la galería](c6b/galeria.jpg) · [Visor autónomo y planos para descargar](../planos/Casa-P20-C6b.zip)
 
+[Comparación de fachada](c6b/ventanas-pa.png) · [A · Balcón francés](index.html#vista=20&pa=frances) · [B · Antepecho alto](index.html#vista=20&pa=alta)
+
+En **Plano → Ventanas PA** se pueden alternar las dos propuestas desde la misma cámara. El cambio reinicia luces y puertas. La pared de planta alta está alineada sobre el eje de 3,50 m. A conserva los vanos bajos con protecciones en el vano, sin plataforma transitable. B plantea dos corredizas de 1,80 × 1,30 m a 1,10 m del piso. En ambas se mantiene la ventana este del dormitorio 3 y el balcón en L del jardín.
+
+El baño sobre la ducha requiere vidrio de seguridad con privacidad y extracción al exterior por definir. Verificar el art. 2.7 del reglamento provisorio R02 por cercanía al lindero, ventilación de ambientes, protecciones, anclajes y estructura del frente. Ver páginas 2, 5 y 6 del PDF. Las dos versiones se prueban con `node comprobar.cjs --c6b` y `node comprobar.cjs --c6b --alta`. Agregar `--libre` para el hall alternativo.
+
 [Cocina en 3D](index.html#hall=l&vista=9) · [Detalle en PDF](../planos/Cocina-C6b.pdf) · [Fachada](c6b/frente.jpg)
 
 La ventana sur mide 1,50 × 0,80 m con antepecho de 1,20 m. En Controles se abre la proyectante de 30 cm. Se conserva el roller y se modelan el mosquitero y los listones exteriores bajo el alero. El cálculo de sol directo usa el nuevo vano y aproximaciones por cajas para los listones.
@@ -45,7 +51,7 @@ El botón **Paisaje** controla la ambientación. Las montañas usan seis bandas 
 
 Elegí **Recorrer**. Arrastrá para mirar y caminá con WASD, las flechas o el control circular táctil. Shift acelera. El selector superior permite saltar a 21 destinos. Para volver a la maqueta usá Salir o Esc.
 
-- Tocá una hoja o usá E con la indicación en pantalla. La hoja retrocede si se encuentra con el visitante. Desde Controles se pueden accionar las 21 aberturas, incluidas las mamparas telescópicas. Las ventanas opacas del retiro siguen fijas.
+- Tocá una hoja o usá E con la indicación en pantalla. La hoja retrocede si se encuentra con el visitante. Desde Controles se pueden accionar las 20 aberturas, incluidas las mamparas telescópicas. Las ventanas opacas del retiro siguen fijas.
 - L alterna la luz cercana. También podés tocar luminarias, teclas y televisor. En Controles se manejan 18 zonas de iluminación, la TV y las cortinas. Los botones destacados señalan luces encendidas y aberturas con orden de apertura. Automática restablece el encendido al bajar la altura solar de 3°.
 - Desplegá la fecha bajo el selector de ambiente para cambiar día y hora mirando desde adentro. El horario corresponde a Mendoza. En la maqueta se mantiene el estudio solar completo.
 - Renders abre siete perspectivas estáticas calculadas en Cycles. Ver en 3D vuelve a la cámara del mismo ambiente. Los encuadres, acabados y la luz artística de estas imágenes pueden diferir de la escena navegable. El fondo de cordillera es ilustrativo y no obstruye el sol.

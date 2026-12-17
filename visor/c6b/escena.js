@@ -167,7 +167,8 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  if(k==='o')return;
  const w=b-a,H=h-s,hinge=/[dD]/.test(k),pocket=k==='c'&&c!==7.25;
  const shower=k==='mampara', patio=vidrio==='patio';
- const slide=shower||(k==='p'&&s<=3.38&&c!==3.5)||k==='c'||(k==='v'&&vidrio!=='op'&&w>=1.4&&s<2);
+ const bedroom=vidrio?.startsWith('Dormitorio ');
+ const slide=bedroom||shower||(k==='p'&&s<=3.38&&c!==3.5)||k==='c'||(k==='v'&&vidrio!=='op'&&w>=1.4&&s<2);
  const base=new THREE.Group();
  base.position.set(dir==='x'?a:c,s,dir==='x'?-c:-a);
  base.rotation.y=dir==='x'?0:Math.PI/2;
@@ -182,7 +183,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,flush?M.door:M.aber);
  frame(.019,H/2,.038,H);frame(w-.019,H/2,.038,H);frame(w/2,H-.019,w,.038);
  if(!hinge&&!pocket)frame(w/2,.014,w,.028);
- const label=patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===8.3?'Lavandería':c===11?'Vestidor':c===6.65?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
+ const label=bedroom?vidrio:patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===8.3?'Lavandería':c===11?'Vestidor':c===6.65?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
  pocket?(c===9?'Despensa':c===7?'Baño PA':c===5.36?'Toilette':'Baño suite'):
  k==='v'?'Ventana · '+(s>3?'PA':'PB')+' '+(dir==='y'?'este':c<6?'sur':'norte'):
  c===7.25?'Cocina':dir==='y'?'Suite al jardín':s>3?'Terraza':a>9?'Living':'Comedor';
@@ -334,7 +335,14 @@ slab(WX, 3.5, 9.0, 8.3, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
 if (ESC2 === 'balcon') slab(WX, 8.3, 2.1, 9.3, C1, S1, M.pisoInt, M.int, M.rev, G.pa);      // rellano de llegada
 if (BAL === 'escritorio') slab(XL, 8.3, 6.3, 8.8, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
 // sur: baño (x WX→2.9), dorm. 2 (x 2.9→5.6) y dorm. 3 (x 5.6→9); pasillo de 1,20 libres (y 7.0→8.3); todas las puertas abren hacia los cuartos
-wall('x', 3.5, WX, 9.0, S1, C2, te, [[1.6, 2.5, S1 + 1.5, S1 + 2.2, 'v', 'op'], [3.2, 4.6, S1 + 0.4, S1 + 2.4, 'p'], [6.4, 8.6, S1 + 0.55, S1 + 2.45, 'p']], { g: G.pa, out: -1 });
+// Muro único a 3,50 m por eje. Alturas absolutas compartidas con rollers y sol.
+const highSill=window.highSill===true;
+const southPA=highSill
+ ? [[1.48,2.58,5.25,5.75],[3.19,4.99,4.45,5.75],[6.58,8.38,4.45,5.75]]
+ : [[1.60,2.50,4.85,5.55],[3.20,4.60,3.75,5.75],[6.40,8.60,3.90,5.80]];
+wall('x',3.5,WX,9,S1,C2,te,southPA.map((dims,i)=>[
+ ...dims,'v',i===0?'op':'Dormitorio '+(i+1)+' · sur'
+]),{g:G.pa,out:-1});
 wall('y', WX, 3.5, 11.0, S1, C2, te, [], { g: G.pa, out: -1 });
 wall('y', 9.0, 3.5, 11.0, S1, C2, te, [[4.2, 6.4, S1+1.35, S1+2.38, 'v'], [9.2, 10.7, S1 + 0.3, S1 + 2.45, 'v']], { g: G.pa, out: 1 });
 wall('x', 11.0, WX, 9.0, S1, C2, te, [[1.4, 2.8, S1 + 0.6, S1 + 2.45, 'v'], [3.65, 5.79, S1 + 0.3, S1 + 2.5, 'v'], [6.75, 8.8, S1 + 0.02, S1 + 2.45, 'p']], { g: G.pa, out: 1 });
@@ -356,21 +364,28 @@ else {
   rail(XL + 0.28, yb - 0.01, 5.99, yb + 0.03);
   if (BAL === 'escritorio') tag('mueble', () => box(XL + 0.3, 8.3, 6.28, 8.75, S1 + 0.72, S1 + 0.76, M.wood, G.furn));
 }
-// listones de madera en la fachada de planta alta (voladizo sobre el zaguán)
-{ const L = []; for (let x = 6.32; x < 9.0; x += 0.17) L.push([x, 3.41, (3.85 + C2) / 2, 0.06, 0.12, C2 - 3.85]); inst(L, M.slat, G.pa); }
-box(6.2, 3.35, 9.05, 3.5, C2, C2 + 0.04, M.metal, G.pa);
+// Protección francesa dentro del vano, sin plataforma exterior ni travesaños escalables.
+if(!highSill)tag('proteccionPA',()=>{
+ for(const [a,b,sill] of southPA.slice(1)){
+  const top=S1+1.15;
+  box(a,3.39,b,3.424,top-.035,top,M.metal,G.pa);
+  const n=Math.ceil((b-a)/.11);
+  for(let i=1;i<n;i++){
+   const x=a+(b-a)*i/n;
+   box(x-.011,3.395,x+.011,3.419,sill,top-.03,M.metal,G.pa);
+  }
+ }
+});
+// Cerrar jambas de esquina y canto de cubierta hasta la cara exterior.
+for(const [a,b] of [[1,WX-.03],[9.03,9.12]])box(a,3.38,b,3.5,S1,C2,M.rev,G.pa);
+box(1,3.38,9.12,3.50,C2,S2,M.rev,G.roof);
 slab(1.0, 3.5, 9.0, 11.0, C2, S2, M.roofTop, M.int, M.rev, G.roof);
-[[1.0, 3.4, 1.2, 11.1], [8.9, 3.4, 9.1, 11.1], [1.0, 3.4, 9.1, 3.6], [1.0, 10.9, 9.1, 11.1]].forEach(q => box(q[0], q[1], q[2], q[3], S2, P2, M.rev, G.roof));
+[[1.0, 3.4, 1.2, 11.1], [8.9, 3.4, 9.1, 11.1], [1.0, 3.38, 9.12, 3.6], [1.0, 10.9, 9.1, 11.1]].forEach(q => box(q[0], q[1], q[2], q[3], S2, P2, M.rev, G.roof));
 slab(1.0, 10.87, 9.3, 12.0, S2 - 0.05, S2 + 0.4, M.roofTop, M.anth, M.anth, G.roof);
-// cubo blanco en voladizo (baño PA + dorm. 2): 1 m sobre la piedra, sin pisar el retiro de 3 m
-wall('x', 3.2, 1.0, 6.2, C1 - 0.15, 6.95, 0.4, [[1.6, 2.5, S1 + 1.5, S1 + 2.2, 'o'], [3.2, 4.6, S1 + 0.4, S1 + 2.4, 'o']], { g: G.pa, m: M.rev });
-box(1.0, 3.0, 6.2, 4.0, C1 - 0.15, C1, M.rev, G.pa);
-box(1.05, 3.02, 6.15, 3.1, C1 - 0.17, C1 - 0.15, M.led, G.pa, false);
-box(1,3.5,1.2,7.2,S2,6.95,M.rev,G.roof);
-box(6,3.5,6.2,3.9,S2,6.95,M.rev,G.roof);
-box(3.2, 3.04, 4.6, 3.08, S1 + 1.0, S1 + 1.04, M.metal, G.pa);
-[0.3, 0.55, 0.8].forEach(z => box(3.2, 3.05, 4.6, 3.07, S1 + 0.4 + z, S1 + 0.42 + z, M.metal, G.pa));
-[3.22, 4.58].forEach(x => box(x - 0.02, 3.04, x + 0.02, 3.08, S1 + 0.4, S1 + 1.04, M.metal, G.pa));
+// Canto de losa y cielorraso del acceso hasta la misma cara de fachada.
+box(1.0,3.38,9.12,3.5,C1,S1,M.rev,G.pa);
+box(1.0,3.38,6.2,4.0,C1-.15,C1,M.rev,G.pa);
+box(1.05,3.48,6.15,3.56,C1-.17,C1-.15,M.led,G.pa,false);
 // tanque escondido tras el parapeto
 // Reserva de agua pendiente de proyecto sanitario
 
@@ -1212,7 +1227,8 @@ const views=[
  ['Lavadero bajo escalera','Lavadero',[2.72,1.62,-8.46],[2.50,1.13,-9.74],87],
  ['Comedor y acceso privado','Comedor',[7.11,1.63,-7.68],[4.77,1.24,-10.04],78],
  ['Tendedero','Tendedero',[14.18,4.33,-11.38],[12.98,1.08,-9.96],51],
- ['Privacidad del hall','Acceso',[3.71,1.68,-5.43],[4.2,1.47,-7.16],83]
+ ['Privacidad del hall','Acceso',[3.71,1.68,-5.43],[4.2,1.47,-7.16],83],
+ ['Fachada alta · '+(highSill?'antepecho alto':'balcón francés'),'Ventanas PA',[5.1,4.82,7.5],[5.1,4.82,-3.5],34]
 ];
 let index=0,study=false,dirty=false;
 const awning=box(1.36,18.68,5.19,19.52,2.91,3.04,M.anth,G.roof);
@@ -1351,8 +1367,8 @@ const sampleGroups=[
  ['Living norte',9.15,11.65,.15,2.75,11.021],
  ['Paso al jardín',5.48,8.8,.15,2.95,11.021],
  ['Suite este',16.22,18.05,.15,2.75,5.381,true],
- ['Dormitorio 2 sur',3.2,4.6,3.75,5.75,3.48,false,true],
- ['Dormitorio 3 sur',6.4,8.6,3.9,5.8,3.48,false,true],
+ ['Dormitorio 2 sur',...southPA[1],3.48,false,true],
+ ['Dormitorio 3 sur',...southPA[2],3.48,false,true],
  ['Estudio norte',6.75,8.8,3.37,5.8,11.021],
  ['Estudio este',9.2,10.7,3.65,5.8,9.021,true],
  ['Cocina sur',...kitchenWindow,3.98,false,true]
@@ -1472,6 +1488,7 @@ function fit(){
  if(walking){cam.clearViewOffset();cam.fov=w<h?85:68;cam.updateProjectionMatrix();R.setSize(w,h,false);draw();return}
  const base=views[index][4],portrait=w<h,free=w-(study&&w>800?350:0);
  cam.fov=Math.min(106,2*Math.atan(Math.tan(base*D/2)*Math.max(1,(index===0?1.45:1.22)*h/free))/D);
+ if(index===20)cam.fov=Math.max(cam.fov,2*Math.atan(.42*h/free)/D);
  if(w<=800&&index>=12&&index<=13)cam.fov=study?61:44;if(w<=800&&index===0)cam.fov=2*Math.atan(.28*h/w)/D;const offset=study&&w<=800?h*.155:w<=800?0:36;
  if(index===0&&w>800)cam.fov=Math.max(cam.fov,2*Math.atan(.169*h/Math.max(200,h-260))/D);
  if(study&&w<=800&&index>0&&index<12)cam.fov=Math.max(cam.fov,75);
@@ -1480,6 +1497,7 @@ function fit(){
  cam.updateProjectionMatrix();R.setSize(w,h,false);draw();
 }
 function select(n){
+ $('paCompare').hidden=n!==20;
  index=n;roofStudy.visible=n===14;$('roof').hidden=n!==14;
  const [title,label,p,t,f,cut]=views[n];
  cam.position.set(...p);if(n===0&&innerWidth<=800)cam.position.set(...(window.p20Paisaje?[30,5.4,-30]:[50,49,-61]));orbit.target.set(...t);
@@ -1540,7 +1558,8 @@ function choose(i){
 }
 views.forEach(([title,label],i)=>{
  $('scene').add(new Option(title,i));let b=document.createElement('button');b.title=title;
- b.innerHTML='<img src="'+(hallL?'c6b/vistas/':'c6b/libre/vistas/')+i+'.webp" alt="">'+label;
+ const preview=highSill&&[0,1,4,13,14,20].includes(i)?'c6b/alta/'+i+'.webp':(hallL?'c6b/vistas/':'c6b/libre/vistas/')+i+'.webp';
+ b.innerHTML='<img src="'+preview+'" alt="">'+label;
  b.onclick=()=>choose(i);$('views').append(b);
 });
 $('scene').onchange=e=>choose(+e.target.value);
@@ -1738,8 +1757,8 @@ function layoutShade(s,f,b){
 roller(0,'Norte',2,'N',18.56,2.48,4.64,.60,2.70);
 roller(0,'Este · fijo',7,'E',5.26,16.22,17.135,.15,2.75,true);
 roller(0,'Este · paso',7,'E',5.26,17.135,18.05,.15,2.75,true);
-roller(1,'Sur',8,'S',3.5,3.2,4.6,3.75,5.75);
-roller(2,'Sur',9,'S',3.5,6.4,8.6,3.9,5.8);
+roller(1,'Sur',8,'S',3.5,...southPA[1]);
+roller(2,'Sur',9,'S',3.5,...southPA[2]);
 roller(2,'Este',3,'E',9,4.2,6.4,4.7,5.73);
 roller(3,'Terraza · paso',10,'N',11,6.75,7.775,3.37,5.8,true);
 roller(3,'Terraza · fijo',10,'N',11,7.775,8.8,3.37,5.8,true);
@@ -2184,9 +2203,18 @@ window.overlayP20=(group,level)=>{
 const requested=Number(hallParams.get('vista')??19);
 choose(views[requested]?requested:19);update();
 $('hallChoice').onchange=e=>{
- location.hash='hall='+e.target.value+'&vista='+index;
+ location.hash=new URLSearchParams({hall:e.target.value,vista:index,pa:highSill?'alta':'frances'});
  location.reload();
 };
+
+$('paChoice').value=highSill?'alta':'frances';
+window.changePA=(value,vista)=>{
+ location.hash=new URLSearchParams({hall:hallL?'l':'libre',pa:value,vista});
+ location.reload();
+};
+$('paChoice').onchange=e=>window.changePA(e.target.value,[1,4,13,20].includes(index)?index:20);
+$('paCompare').textContent=highSill?'Ver A · Balcón francés':'Ver B · Antepecho alto';
+$('paCompare').onclick=()=>window.changePA(highSill?'frances':'alta',20);
 
 // Diagnóstico por ventana, sin sustituir el cómputo de radiación al interior.
 function june(){

@@ -11,8 +11,11 @@
 @media(max-width:800px){#review{display:inline-flex!important}}
 #hallChoice{background:#e3eee7;color:#184b41;border:0;border-radius:20px;padding:8px;font:600 13px system-ui;cursor:pointer}
 @media(max-width:480px){#modes{gap:1px}#modes button{padding:0 7px;font-size:12px}#hallChoice{padding:6px 2px;font-size:12px}}
+#paCompare{position:absolute;z-index:5;top:162px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#174c40;color:#fff;border-radius:24px;padding:9px 14px}
+#paCompare[hidden],.walking #paCompare,.study #paCompare{display:none}
 </style></head>
 <body>
+<button id="paCompare" hidden></button>
 <div id="modes">
  <button id="walk" class="primary"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 5-1 2 4 4 1M13 8l-2 7 4 3 1 4M11 14l-2 5-4 2"/></svg>Recorrer</button>
  <select id="hallChoice" aria-label="Distribución del hall" title="Comparar recibidores"><option value="l">Hall en L</option><option value="libre">Hall libre</option></select>
@@ -38,6 +41,9 @@
  <h3>Iluminación</h3>
  <div class="bar"><button id="allon">Prender</button><button id="alloff">Apagar</button><button id="auto">Automática</button></div>
  <div id="lights"></div>
+ <h3>Fachada de planta alta</h3>
+ <label>Ventanas <select id="paChoice"><option value="frances">A · Balcón francés</option><option value="alta">B · Antepecho alto</option></select></label>
+ <p>El cambio recarga el modelo y reinicia luces y aberturas.</p>
  <h3>Puertas y ventanas</h3>
  <div class="bar"><button id="openall">Abrir todas</button><button id="shutall">Cerrar todas</button></div>
  <div id="openings"></div>
@@ -56,7 +62,7 @@
 <div class="compass"><button id="openAndes">Andes</button><div id="needle"><strong>N</strong><svg viewBox="0 0 36 36"><path d="M18 3 28 32 18 25 8 32Z" fill="currentColor"/><path d="M18 7 25.8 29 18 24Z" fill="white"/></svg></div></div>
 <div class="tools"><button id="plus" title="Acercar" data-icon="plus"></button><button id="minus" title="Alejar" data-icon="minus"></button><button id="reset" title="Restablecer vista" data-icon="reset"></button></div>
 <button hidden id="roof">Cubierta y equipos ↗</button><div class="bottom"><div id="rail"><button id="prev" aria-label="Vista anterior">‹</button><div id="views"></div><button id="next" aria-label="Vista siguiente">›</button></div><div class="help"><span data-icon="orbit">Arrastrá para girar</span><span data-icon="wheel">Desplazá para acercar</span></div></div>
-<div id="counter"><span id="num">01</span> / 20</div>
+<div id="counter"><span id="num">01</span> / 21</div>
 </main>
 <aside id="panel" hidden>
 <div class="row"><h2>Estudio solar</h2><button id="close" title="Cerrar" data-icon="close"></button></div>
@@ -89,6 +95,7 @@
 <script>window.addEventListener('error',()=>{const l=document.getElementById('loading');if(l)l.textContent='No se pudo iniciar el 3D. Abrí la página en Chrome o Safari con WebGL habilitado.'})</script>
 <script>
 const hallParams=new URLSearchParams(location.hash.slice(1));
+window.highSill=hallParams.get('pa')==='alta';
 window.hallL=hallParams.get('hall')!=='libre';
 document.getElementById('hallChoice').value=window.hallL?'l':'libre';
 </script>
