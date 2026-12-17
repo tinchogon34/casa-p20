@@ -34,6 +34,15 @@ if(process.argv.includes('--c6b'))verifyGallery();
 verifyStops();
 start();
 if(process.argv.includes('--c6b')){
+ const partitions=GEO.wall.filter(w=>w.g==='pa'&&w.dir==='x'&&w.c===7);
+ assert.deepEqual(Array.from(partitions,w=>[w.a,w.b,w.t]),[[1.12,2.9,.12],[2.9,9,.12]],'Baño y dormitorios a ras del distribuidor');
+ for(const label of ['Baño PA','Dormitorio 2','Dormitorio 3']){
+  const door=doors.find(d=>d.label===label);
+  assert.equal(door.base.position.z,-7,label);
+  arrange(door,1);
+  assert.notEqual(support(door.base.position.x+.45,-7,3.35),null,label);
+  arrange(door,0);
+ }
  const front=GEO.wall.filter(w=>w.g==='pa'&&w.dir==='x'&&w.c<=3.5);
  assert.equal(front.length,1,'Un solo plano de fachada sur en PA');
  assert.equal(front[0].c,3.5);

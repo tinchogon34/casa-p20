@@ -23,6 +23,8 @@ El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,8
 
 **Plano** permite ver y descargar ambas plantas. **Recorrer** abre los controles de marcha, puertas, luces y cortinas. En **Estudio solar** la fecha y hora corresponden a Mendoza. Los encuadres de C6b son capturas del modelo interactivo.
 
+El baño y los dos dormitorios se alinean sobre el eje de 7,00 m hacia el distribuidor. El dormitorio 2 mide 2,86 × 3,34 m y el 3 mide 2,96 × 3,34 m. El estudio en L queda en 9,63 m² útiles aproximados.
+
 Los dormitorios 2 y 3 comparten un frente plano con ventanas de 2,00 × 1,40 m y antepecho de 1 m. El toilette y el baño de planta alta tienen ventanas translúcidas de 40 × 100 cm sobre el eje a 4,95 m de la línea municipal, a 1,25 m del piso. Los 5 cm de inclinación en el visor son ilustrativos. Confirmar el criterio del 25 % y la extracción con el barrio según R02, arts. 2.7 y 3.9. [Ver medidas](c6b/ventanas-pa.png) · [Lateral oeste](index.html#vista=20).
 
 La suite tiene el muro este alineado, el lavadero está bajo la escalera y el vacío de la planta alta de C queda sobre el comedor. Se estiman 139,77 m² por ejes. Confirmar el cómputo de muros, semicubiertos y aleros, la salida de servicio exigida por el ítem 14 del IPV, la altura útil para la torre de lavado y la estructura antes de proyectar obra. El legajo previo y sus redes corresponden al [visor anterior](anterior.html).

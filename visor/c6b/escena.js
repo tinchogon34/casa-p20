@@ -184,7 +184,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,flush?M.door:M.aber);
  frame(.019,H/2,.038,H);frame(w-.019,H/2,.038,H);frame(w/2,H-.019,w,.038);
  if(!hinge&&!pocket)frame(w/2,.014,w,.028);
- const label=bedroom?vidrio:patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===8.3?'Lavandería':c===11?'Vestidor':c===6.65?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
+ const label=bedroom?vidrio:patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(c===5.2?'Entrada':c===8.3?'Lavandería':c===11?'Vestidor':c===7?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
  pocket?(c===9?'Despensa':c===7?'Baño PA':c===5.36?'Toilette':'Baño suite'):
  k==='v'?'Ventana · '+(s>3?'PA':'PB')+' '+(dir==='y'?'este':c<6?'sur':'norte'):
  c===7.25?'Cocina':dir==='y'?'Suite al jardín':s>3?'Terraza':a>9?'Living':'Comedor';
@@ -258,7 +258,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
     pivot.position.set(w-.035,0,flush?.022:0);pivot.rotation.y=Math.PI+(c===8.30&&!hallL?1:-1)*v*Math.PI/2;return;
    }
    pivot.position.set(.035+i*width+(shower?(n-1-i)*width:pocket?side*width*(side<0?i+1:2-i):slide&&i===(side<0?1:0)?side*width:0)*v,0,(i-(n-1)/2)*(depth+.005));
-   if(hinge)pivot.rotation.y=(c===6.65||c===7.13?-1:1)*v*Math.PI/2;
+   if(hinge)pivot.rotation.y=(c===7||c===7.13?-1:1)*v*Math.PI/2;
   };
   move(0);d.parts.push({pivot,width,depth,move,inv:new THREE.Matrix4()});
  }
@@ -360,7 +360,7 @@ for(const q of [[1,10.9,1.2,SY+.1],[5.16,14.45,5.36,SY+.1],[1,SY-.1,5.36,SY+.1]]
 slab(WX, 3.5, 9.0, 8.3, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
 if (ESC2 === 'balcon') slab(WX, 8.3, 2.1, 9.3, C1, S1, M.pisoInt, M.int, M.rev, G.pa);      // rellano de llegada
 if (BAL === 'escritorio') slab(XL, 8.3, 6.3, 8.8, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
-// sur: baño (x WX→2.9), dorm. 2 (x 2.9→5.6) y dorm. 3 (x 5.6→9); pasillo de 1,20 libres (y 7.0→8.3); todas las puertas abren hacia los cuartos
+// Baño y dormitorios alineados a 7 m por eje hacia el distribuidor.
 // Muro único a 3,50 m por eje. Alturas absolutas compartidas con rollers y sol.
 const southPA=[[3.09,5.09,4.35,5.75],[6.45,8.45,4.35,5.75]];
 wall('x',3.5,WX,9,S1,C2,te,southPA.map((dims,i)=>[
@@ -372,12 +372,12 @@ wall('x', 11.0, WX, 9.0, S1, C2, te, [[1.4, 2.8, S1 + 0.6, S1 + 2.45, 'v'], [3.6
 
 wall('x',7,WX,2.9,S1,C2,ti,[[1.85,2.72,S1,S1+2.25,'c']],{g:G.pa});
 wall('y',2.9,3.5,7.06,S1,C2,ti,[],{g:G.pa});
-wall('x',6.65,2.9,9,S1,C2,ti,[[4.45,5.35,S1,S1+2.25,'d'],[6.04,6.94,S1,S1+2.25,'d']],{g:G.pa,open:-1.3});
-wall('y',5.88,3.5,6.65,S1,C2,ti,[],{g:G.pa});
+wall('x',7,2.9,9,S1,C2,ti,[[4.45,5.35,S1,S1+2.25,'d'],[6.04,6.94,S1,S1+2.25,'d']],{g:G.pa,open:-1.3});
+wall('y',5.88,3.5,7,S1,C2,ti,[],{g:G.pa});
 slab(5.99,8.3,9,11,C1,S1,M.pisoInt,M.int,M.rev,G.pa);
-wall('y',7.13,6.65,8.06,S1,C2,ti,[[6.85,7.75,S1,S1+2.25,'d']],{g:G.pa,open:-1.52});
-wall('x',8.0,5.93,7.19,S1,C2,ti,[],{g:G.pa});
-wall('y',5.99,8,11,S1,C2,ti,[],{g:G.pa});
+wall('y',7.13,7,8.21,S1,C2,ti,[[7.13,8.03,S1,S1+2.25,'d']],{g:G.pa,open:-1.52});
+wall('x',8.15,5.93,7.19,S1,C2,ti,[],{g:G.pa});
+wall('y',5.99,8.15,11,S1,C2,ti,[],{g:G.pa});
 
 const rail = (x1, y1, x2, y2) => { box(x1, y1, x2, y2, S1, S1 + 1.0, M.rail, G.pa, false); box(x1 - 0.01, y1 - 0.01, x2 + 0.01, y2 + 0.01, S1 + 1.0, S1 + 1.04, M.metal, G.pa); };
 if (ESC2 === 'balcon') { rail(2.1, 8.29, 6.3, 8.33); rail(WX + 0.1, 9.27, 2.1, 9.33); }
@@ -836,19 +836,19 @@ tag('mesa_luz', () => { box(8.45, 3.82, 8.9, 4.24, S1, S1 + 0.55, M.wood, F); bo
 tag('placard_c', () => box(5.94, 3.6, 6.54, 4.24, S1, S1 + 2.4, M.wood, F));
 // Planta alta. Puesto orientado al este, junto al vidrio y fuera del barrido de la puerta.
 {
- const n=8.22;
- tag('escritorio',()=>box(8.09,7.32,8.89,9.12,S1+.705,S1+.745,oak,F));
- for(const y of [7.38,9.06]){
+ const n=8.57;
+ tag('escritorio',()=>box(8.09,7.67,8.89,9.47,S1+.705,S1+.745,oak,F));
+ for(const y of [7.73,9.41]){
   for(const x of [8.17,8.8])soft(x,y,3.705,.041,.05,.71,screen,.006);
   soft(8.485,y,3.37,.67,.05,.035,screen,.006);
  }
  // Bandeja bajo tapa, torre ventilada y organizador.
  soft(8.76,n,3.98,.18,1.15,.09,screen,.01);
- soft(8.48,7.56,3.62,.45,.23,.51,screen,.018);
- for(let j=0;j<10;j++)soft(8.252,7.475+j*.019,3.59,.008,.006,.37,satin,.002);
- disk(8.33,7.57,3.881,.009,.012,sage);
- soft(8.55,8.87,3.71,.52,.34,.65,linen,.016);
- for(let j=0;j<3;j++)soft(8.28,8.87,3.51+j*.206,.023,.336,.192,oak,.006);
+ soft(8.48,7.91,3.62,.45,.23,.51,screen,.018);
+ for(let j=0;j<10;j++)soft(8.252,7.825+j*.019,3.59,.008,.006,.37,satin,.002);
+ disk(8.33,7.92,3.881,.009,.012,sage);
+ soft(8.55,9.22,3.71,.52,.34,.65,linen,.016);
+ for(let j=0;j<3;j++)soft(8.28,9.22,3.51+j*.206,.023,.336,.192,oak,.006);
  // Panel panorámico con dos ventanas de trabajo.
  soft(8.68,n,4.108,.22,.28,.025,satin);
  soft(8.73,n,4.29,.045,.062,.36,satin);
@@ -873,11 +873,11 @@ tag('placard_c', () => box(5.94, 3.6, 6.54, 4.24, S1, S1 + 2.4, M.wood, F));
  soft(8.33,n,4.116,.146,.408,.019,screen,.007);
  for(let j=0;j<5;j++)for(let i=0;i<14;i++)
   box(8.265+.027*j,n-.19+.027*i,8.286+.027*j,n-.168+.027*i,4.125,4.132,satin,F,false);
- oval(8.31,7.91,4.127,.11,.065,.044,ceramic);
- disk(8.63,8.89,4.109,.105,.027,screen);
- disk(8.63,8.89,4.325,.012,.44,screen);
- soft(8.49,8.89,4.55,.32,.064,.032,screen,.012);
- soft(8.47,8.89,4.533,.265,.048,.007,ceramic);
+ oval(8.31,8.26,4.127,.11,.065,.044,ceramic);
+ disk(8.63,9.24,4.109,.105,.027,screen);
+ disk(8.63,9.24,4.325,.012,.44,screen);
+ soft(8.49,9.24,4.55,.32,.064,.032,screen,.012);
+ soft(8.47,9.24,4.533,.265,.048,.007,ceramic);
  // Silla con apoyo lumbar y base de cinco radios.
  disk(7.96,n,3.61,.048,.38,satin);
  for(let i=0;i<5;i++){
@@ -889,7 +889,7 @@ tag('placard_c', () => box(5.94, 3.6, 6.54, 4.24, S1, S1 + 2.4, M.wood, F));
  soft(7.95,n,3.827,.49,.49,.096,sage,.046);
  soft(7.69,n,4.087,.095,.464,.618,sage,.045).rotation.z=.1;
  soft(7.625,n,4.025,.05,.075,.48,screen,.022);
- for(const y of [7.955,8.485]){
+ for(const y of [8.305,8.835]){
   soft(7.91,y,3.89,.046,.036,.24,screen,.012);
   soft(7.94,y,4.01,.27,.053,.038,screen,.014);
  }
@@ -1833,8 +1833,8 @@ S.traverse(o=>{
       if(north>4.&&north<7.25&&loc.x>5.1&&loc.x<9.) indirect=roomDay[6];
       if(north>7.6&&north<11.&&loc.x>3.27&&loc.x<11.8) indirect=mix(roomDay[5],roomDay[4],smoothstep(6.9,7.3,loc.x));
     }else if(loc.y>=3.35&&loc.y<6.01&&loc.x>1.12&&loc.x<9.&&north>3.5&&north<11.){
-      if(north<6.65&&loc.x>2.9) indirect=loc.x<5.88?roomDay[1]:roomDay[2];
-      if(north>=6.65&&loc.x>5.99&&(north>8.||loc.x>7.13)) indirect=roomDay[3];
+      if(north<7.0&&loc.x>2.9) indirect=loc.x<5.88?roomDay[1]:roomDay[2];
+      if(north>=7.0&&loc.x>5.99&&(north>8.15||loc.x>7.13)) indirect=roomDay[3];
       if(north>8.3&&loc.x>3.55&&loc.x<5.99) indirect=roomDay[4];
     }
     reflectedLight.indirectDiffuse*=indirect;
@@ -1893,7 +1893,7 @@ for(const panel of shadePanels){
 }
 function focusShades(){
  const n=-person.z,x=person.x;
- let room=person.y>=3.3?(n<6.65&&x>2.9?(x<5.88?1:2):x>5.99&&n<11?3:-3):
+ let room=person.y>=3.3?(n<7&&x>2.9?(x<5.88?1:2):x>5.99&&n<11?3:-3):
   n>14.78&&x<5.26?0:n>=7.6&&n<11&&x>3.3?(x<7.05?5:4):n>=4&&n<7.25&&x>5.1&&x<9?6:-3;
  $('remote').querySelector('.shadeControls select').value=walking?room+3:({5:7,7:7,8:3,9:9})[index]??0;
  refreshShades();
@@ -1908,7 +1908,7 @@ const tours=[
  ['Jardín',[3.81,3.3,0,1],[3.81,6.32,-.38,1],[5.41,6.39,0,.3],[5.41,7.57,-1.57,.4],[7.18,7.57,0,1],[7.18,10.27,-1.57,1],[7.40,12,-1.33,1],[7.36,14.95,0,1],[7.36,18.9,-.72,1.8],[7.35,26.8,-Math.PI,2.2]],
  ['Suite',[3.81,3.3,0,1],[3.81,6.32,-1.57,.4],[5.41,6.39,0,0],[5.41,7.81,1.57,.4],[4.12,7.81,0,0],[4.12,10.32,0,1],[4.06,11.85,0,1],[4.22,14.36,0,0],[4.23,15.78,0,0],[4.34,17.87,2.45,2]],
 
- ['Planta alta',[3.81,3.3,0,1],[3.8,6.63,1.56,0],[1.73,6.63,0,1],[1.73,10.45,-1.57,.5],[2.78,10.45,-Math.PI,.5],[2.78,7.62,-1.57,1],[4.7,7.62,-2.96,1],[6.49,7.39,-1.57,.4],[7.39,7.38,0,1],[7.39,9.55,-2.36,2.5,-.36],[7.39,11.84,-1.52,1.9]]
+ ['Planta alta',[3.81,3.3,0,1],[3.8,6.63,1.56,0],[1.73,6.63,0,1],[1.73,10.45,-1.57,.5],[2.78,10.45,-Math.PI,.5],[2.78,7.62,-1.57,1],[4.7,7.62,-2.96,1],[6.49,7.60,-1.57,.4],[7.39,7.60,0,1],[7.39,9.55,-2.36,2.5,-.36],[7.39,11.84,-1.52,1.9]]
 ];
 
 if(hallL){
