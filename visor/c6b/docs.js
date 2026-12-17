@@ -30,7 +30,7 @@ const links='<h3>Documentación de referencia</h3><p>'+[
 ].map(([url,label])=>source(base+encodeURI(url),label)).join('<br>')+'</p>';
 const climate=`<h2>Sol y sombra en C6b</h2>
 <p>Elegí la fecha y la hora de Mendoza. La flecha norte usa una rotación estimada de 13°. La orientación debe confirmarse con la mensura.</p>
-<p>Las cortinas del living y comedor se controlan por separado. La doble altura queda sobre la mesa. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
+<p>Las cortinas del living y comedor se controlan por separado. Se mantiene la doble altura sobre la mesa. La escalera y el vacío del comedor quedan sin ventanas en la planta alta. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
 <p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`;
 el('climate').onclick=()=>openDoc(climate);
 let audit=`<h2>Plantas · C6b</h2>
@@ -75,7 +75,7 @@ if(window.hallL){
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
- for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Ventana escalera'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);

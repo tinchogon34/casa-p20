@@ -44,6 +44,7 @@ if(process.argv.includes('--c6b')){
   arrange(door,0);
  }
  const office=GEO.wall.find(w=>w.g==='pa'&&w.dir==='x'&&w.c===11);
+ assert.deepEqual(Array.from(office.ops,o=>Array.from(o.slice(0,2))),[[6.575,8.375]],"La única abertura norte en PA es la salida del estudio");
  const openingNorth=office.ops.find(o=>o[4]==='p');
  assert.deepEqual(Array.from(openingNorth.slice(0,4)),[6.575,8.375,3.37,5.47]);
  assert(!GEO.wall.some(w=>w.g==='pa'&&w.dir==='y'&&w.c===9&&w.ops.some(o=>o[1]>7)),'Estudio sin ventana lateral');
