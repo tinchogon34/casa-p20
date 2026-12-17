@@ -6,11 +6,11 @@ const world={THREE,S:new THREE.Scene(),ctex:()=>new THREE.Texture(),std:(color,o
  radius:.19,height:1.72,walking:true,person:{},document:{querySelectorAll:()=>[]},
  R:{shadowMap:{}},draw(){},study:false,window:{matchMedia:()=>({matches:true})},performance,cancelAnimationFrame(){}};
 const take=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
-if(process.argv.includes('--c6b'))({kitchenWindow:world.kitchenWindow,southPA:world.southPA}=require('./modelo.cjs'));
+if(process.argv.includes('--c6b'))({kitchenWindow:world.kitchenWindow,southPA:world.southPA,officeDoor:world.officeDoor}=require('./modelo.cjs'));
 vm.runInNewContext(take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
-assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?[15,9,6,3,1,2,3,2,3,1]:[16,9,7,3,1,2,3,3,3,1]);
+assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?[14,8,6,3,1,2,2,2,3,1]:[16,9,7,3,1,2,3,3,3,1]);
 for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
  commandShade(shades,mode);
  for(const l of ambientShade.value)assert(Math.abs(l-(.025+.975*k))<1e-6);

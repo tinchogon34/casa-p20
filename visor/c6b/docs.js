@@ -56,6 +56,9 @@ let audit=`<h2>Plantas · C6b</h2>
 <p>El toilette y el baño de arriba tienen ventanas de 40 × 100 cm en el lateral oeste, a 1,25 m del piso de cada baño. En Controles buscá «ventana oeste». Los 5 cm de inclinación son ilustrativos. Falta validar el límite del 25 % con el barrio y dimensionar la extracción.</p>
 <img class="drawing" src="c6b/ventanas-pa.png" alt="Ventanas alineadas a 4,95 m de la línea municipal y detalle de aberturas">
 <h3>Planta alta</h3><p>El baño y los dos dormitorios se alinean sobre el eje de 7,00 m hacia el distribuidor. El dormitorio 2 mide 2,86 × 3,34 m y el 3 mide 2,96 × 3,34 m. El estudio en L queda en 9,63 m² útiles aproximados.</p><img class="drawing" src="c6b/alta.png" alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
+<h3>Estudio y guardado</h3>
+<p>Biblioteca de pared a pared de 2,69 × 0,34 m y escritorio de 1,80 × 0,80 m. Hay 1,70 m entre muebles, incluida la silla. La única abertura exterior es la corrediza centrada de 1,80 × 2,10 m hacia el balcón. En Controles, la luz del estudio enciende también los LED de los estantes.</p>
+<img class="drawing" src="c6b/estudio.png" alt="Planta ampliada y dos vistas del estudio con biblioteca de pared a pared">
 <h3>Lavadero bajo la escalera</h3>
 <img class="drawing" src="${window.hallL?'c6b/lavadero.png':'c6b/libre/lavadero.png'}" alt="Detalle de la lavandería y su acceso">
 <p>La mesa de luz derecha se reduce a 27 cm para liberar el paso. El tendedero descubierto se ubica detrás de la cochera. Desde la galería se accede por una corrediza de 90 cm. Los dos cierres opacos de 5 cm dejan 2,15 × 2,15 m estimados (4,62 m²). Verificar dimensiones terminadas, privacidad, humo y conexión con la zona de servicio según el art. 3.14. Revisar la salida al exterior del ítem 14 del IPV, la altura útil de lavado, la ventilación y la estructura.</p>
@@ -72,7 +75,7 @@ if(window.hallL){
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
- for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[23,'Estudio'],[24,'Biblioteca'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
