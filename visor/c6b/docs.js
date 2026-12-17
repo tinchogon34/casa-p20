@@ -42,7 +42,7 @@ let audit=`<h2>Plantas · C6b</h2>
 <img class="drawing" src="c6b/cocina.jpg" alt="Vista desde el comedor hacia la isla y la heladera doble">
 <img class="drawing" src="c6b/cocina.png" alt="Frente de 4 m con módulos y cotas en centímetros">
 <p>H indica torre de horno y microondas. LV indica lavavajillas. Verificar la apertura de la heladera, el espacio entre el anafe y el vano, y el dintel. La celosía bajo el alero existente requiere consulta al barrio por el retiro frontal.</p>
-<img class="drawing" src="${window.highSill?'c6b/frenteB.jpg':'c6b/frente.jpg'}"  alt="Celosía exterior bajo el alero de la cocina">
+<img class="drawing" src="c6b/frente.jpg" alt="Celosía exterior bajo el alero de la cocina">
 <h3>Balcón en L y churrasquera</h3><p>El balcón gira junto al estudio sobre la cubierta del living. El retorno de 2,80 × 2,40 m (6,72 m² brutos) termina en línea con el techo de la cochera. Revisar estructura, impermeabilización, desagües y barandas. La churrasquera queda afuera del poste este, con salida vertical independiente. El art. 3.15 de Las Palmas exige que una parrilla sola se ubique desde los 15,19 m. La posición dibujada queda antes de esa línea y no cumple esa condición. Requiere revisión con el barrio y cálculo del tiraje.</p>
 <img class="drawing" src="c6b/jardin.jpg" alt="Churrasquera vista desde el jardín, al exterior de la columna"><img class="drawing" src="c6b/balcon.jpg" alt="Balcón en L junto al estudio">
 <img class="drawing" src="c6b/alineacion.jpg" alt="Vista lateral del balcón alineado con la cubierta de la cochera">
@@ -52,12 +52,10 @@ let audit=`<h2>Plantas · C6b</h2>
 <h3>Medidas interiores</h3>
 <p>Dormitorio de 3,94 × 3,62 m. Vestidor de 2,20 × 3,62 m con 1 m entre muebles. Baño de 1,62 × 3,62 m. Living de 4,65 × 3,20 m y comedor de 3,50 × 3,20 m con límites orientativos.</p>
 <p>El cerramiento este de la suite sigue una sola línea. La planta alta conserva la distribución interior de C y suma el balcón lateral. El vacío queda sobre el comedor.</p>
-<h3>Planta alta · ${window.highSill?'B · Antepecho alto':'A · Balcón francés'}</h3>
-<p>Los dos dormitorios y el baño comparten un muro recto. En A los ventanales llevan protección vertical sin piso exterior. En B se alinean los tres dinteles y sube el antepecho. El baño tiene vidrio fijo de privacidad en ambas variantes. Falta definir la extracción.</p>
-<img class="drawing" src="c6b/ventanas-pa.png" alt="Comparación de aberturas al sur">
-<button class="cgo" id="switchPA">Probar ${window.highSill?'A · Balcón francés':'B · Antepecho alto'}</button>
-<p>El PDF incluye A en la página 2, B en la 5 y la comparación en la 6. El cambio de opción reinicia luces y puertas.</p>
-<img class="drawing" src="${window.highSill?'c6b/altaB.png':'c6b/alta.png'}"  alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
+<h3>Ventanas de baños y dormitorios</h3>
+<p>El toilette y el baño de arriba tienen ventanas de 40 × 100 cm en el lateral oeste, a 1,25 m del piso de cada baño. En Controles buscá «ventana oeste». Los 5 cm de inclinación son ilustrativos. Falta validar el límite del 25 % con el barrio y dimensionar la extracción.</p>
+<img class="drawing" src="c6b/ventanas-pa.png" alt="Ventanas alineadas a 4,95 m de la línea municipal y detalle de aberturas">
+<h3>Planta alta</h3><img class="drawing" src="c6b/alta.png" alt="Estudio con terraza, dos dormitorios, baño y vacío sobre el comedor">
 <h3>Lavadero bajo la escalera</h3>
 <img class="drawing" src="${window.hallL?'c6b/lavadero.png':'c6b/libre/lavadero.png'}" alt="Detalle de la lavandería y su acceso">
 <p>La mesa de luz derecha se reduce a 27 cm para liberar el paso. El tendedero descubierto se ubica detrás de la cochera. Desde la galería se accede por una corrediza de 90 cm. Los dos cierres opacos de 5 cm dejan 2,15 × 2,15 m estimados (4,62 m²). Verificar dimensiones terminadas, privacidad, humo y conexión con la zona de servicio según el art. 3.14. Revisar la salida al exterior del ítem 14 del IPV, la altura útil de lavado, la ventilación y la estructura.</p>
@@ -74,8 +72,7 @@ if(window.hallL){
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
- el('switchPA').onclick=()=>window.changePA(window.highSill?'frances':'alta',20);
- for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[1,'Frente'],[20,'Ventanas PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);

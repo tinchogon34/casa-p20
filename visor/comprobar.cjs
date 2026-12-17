@@ -34,22 +34,31 @@ if(process.argv.includes('--c6b'))verifyGallery();
 verifyStops();
 start();
 if(process.argv.includes('--c6b')){
- const high=process.argv.includes('--alta');
  const front=GEO.wall.filter(w=>w.g==='pa'&&w.dir==='x'&&w.c<=3.5);
  assert.equal(front.length,1,'Un solo plano de fachada sur en PA');
  assert.equal(front[0].c,3.5);
  assert.equal(front[0].t,.2);
  const sizes=front[0].ops.map(([l,r,lo,hi])=>[r-l,hi-lo,lo-3.35].map(v=>Math.round(v*100)));
- assert.deepEqual(Array.from(sizes),high?[[110,50,190],[180,130,110],[180,130,110]]:[[90,70,150],[140,200,40],[220,190,55]]);
- assert.equal(front[0].ops[0][5],'op');
- const guard=GEO.box.filter(b=>b[8]==='proteccionPA');
- assert.equal(guard.length>0,!high);
- for(const b of guard)assert(b[1]>=3.38&&b[3]<3.43,'Protección en el vano');
+ assert.deepEqual(Array.from(sizes),[[200,140,100],[200,140,100]]);
+ assert(!GEO.wall.some(w=>w.dir==='x'&&w.c===4&&w.a<2&&w.ops.length),'Toilette sin vano al frente');
+ assert(!GEO.box.some(b=>b[8]==='proteccionPA'));
+ const west=GEO.wall.filter(w=>w.dir==='y'&&w.c===1.12).flatMap(w=>Array.from(w.ops)).filter(o=>o[5]==='baño oeste');
+ assert.equal(west.length,2);
+ for(const [i,op] of west.entries()){
+  const floor=i?3.35:.15;
+  assert.deepEqual(Array.from(op.slice(0,4),v=>Math.round(v*100)),[475,515,Math.round((floor+1.25)*100),Math.round((floor+2.25)*100)]);
+  const sash=doors.find(d=>d.label===(i?'Baño PA':'Toilette')+' · ventana oeste');
+  assert(sash&&sash.parts.length===1);
+  arrange(sash,1);
+  const angle=sash.parts[0].pivot.rotation.x;
+  assert(Math.abs(Math.sin(angle)*.934-.05)<1e-6,'Inclinación hacia el interior');
+  arrange(sash,0);
+ }
  for(const n of [2,3]){
   const pane=doors.find(d=>d.label==='Dormitorio '+n+' · sur');
-  assert(pane&&pane.parts.length===2);
+  assert(pane&&pane.parts.length===1);
   arrange(pane,1);
-  assert(Math.abs(pane.parts[0].pivot.position.x-pane.parts[1].pivot.position.x)<.001);
+  assert(pane.parts[0].pivot.rotation.x<0,'Apertura hacia el dormitorio');
   arrange(pane,0);
  }
  const walls=GEO.wall.filter(w=>w.g==='pb'&&w.dir==='y'&&w.c>=4.7&&w.c<=5.12&&w.a<5.2);
