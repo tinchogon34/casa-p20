@@ -43,6 +43,16 @@ if(process.argv.includes('--c6b')){
   assert.notEqual(support(door.base.position.x+.45,-7,3.35),null,label);
   arrange(door,0);
  }
+ const office=GEO.wall.find(w=>w.g==='pa'&&w.dir==='x'&&w.c===11);
+ const openingNorth=office.ops.find(o=>o[4]==='p');
+ assert.deepEqual(Array.from(openingNorth.slice(0,4)),[6.575,8.375,3.37,5.47]);
+ assert(!GEO.wall.some(w=>w.g==='pa'&&w.dir==='y'&&w.c===9&&w.ops.some(o=>o[1]>7)),'Estudio sin ventana lateral');
+ const storage=GEO.box.find(b=>b[8]==='archivo');
+ assert.deepEqual(Array.from(storage.slice(0,4)),[6.05,8.21,6.37,10.90],'Guardado de pared a pared');
+ const terrace=doors.find(d=>d.label==='Terraza');
+ arrange(terrace,1);
+ assert.notEqual(support(7.025,-11,3.35),null,'Paso al balcón');
+ arrange(terrace,0);
  const front=GEO.wall.filter(w=>w.g==='pa'&&w.dir==='x'&&w.c<=3.5);
  assert.equal(front.length,1,'Un solo plano de fachada sur en PA');
  assert.equal(front[0].c,3.5);
