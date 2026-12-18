@@ -12,6 +12,11 @@ def uri(path):
 def script(match):
     src=match[1]
     js=(root/src).read_text()
+    if src in ('c6b/docs.js','c6b/escena.js'):
+        for image in (root/'c6b/living').glob('*.webp'):
+            name=image.relative_to(root).as_posix()
+            if name in js:
+                js=js.replace(name,uri(name))
     if src=='c6b/docs.js':
         js=re.sub('<p class="archives">.*?</p>','',js)
         for name in ('dormitorios.png','estudio.png','ventanas-pa.png','cocina.png','cocina.jpg','frente.jpg','libre/planta.png','libre/Plantas.pdf','libre/lavadero.png','libre/acceso.jpg','libre/giro.jpg','planta.png','acceso.jpg','giro.jpg','alta.png','jardin.jpg','balcon.jpg','alineacion.jpg','tendedero.jpg','tiraje.png','lavadero.png','Plantas.pdf'):
@@ -32,4 +37,11 @@ page=page.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'e
 page=re.sub('<script src="([^"]+)"></script>',script,page)
 page=page.replace('</head>', '<!--\n'+(root/'lib/LICENSE').read_text()+'\n-->\n</head>')
 assert 'vistas/' not in page and '<script src' not in page
-(root.parent.parent/'Casa-P20.html').write_text(page)
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument('--living', action='store_true', help='Abrir Living 2 m por defecto')
+args=parser.parse_args()
+if args.living:
+    page=page.replace("hallParams.get('casa')==='living'", "hallParams.get('casa')!=='c6b'")
+name='P20-Living.html' if args.living else 'Casa-P20.html'
+(root.parent.parent/name).write_text(page)

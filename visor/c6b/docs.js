@@ -28,7 +28,9 @@ const links='<h3>Documentación de referencia</h3><p>'+[
  ['ipv/Grilla-documentacion-tecnica.pdf','IPV · Grilla de documentación técnica'],
  ['ipv/Memoria-descriptiva-de-vivienda.pdf','IPV · Memoria descriptiva']
 ].map(([url,label])=>source(base+encodeURI(url),label)).join('<br>')+'</p>';
-const climate=`<h2>Sol y sombra en C6b</h2>
+const climate=window.livingPlan?`<h2>Sol sobre el living</h2>
+<p>La galería mide 3 m. El paño alto fijo de 1,20 × 0,65 m mira al jardín. Probá el 21 de junio y el 21 de diciembre y compará el sol que recibe cada abertura.</p>
+<p>Los medidores estiman la fracción de vidrio soleada con una orientación supuesta de 13°. El corte inferior estudia únicamente el ventanal bajo. La luz difusa y el consumo energético requieren otro cálculo.</p>`:`<h2>Sol y sombra en C6b</h2>
 <p>Elegí la fecha y la hora de Mendoza. La flecha norte usa una rotación estimada de 13°. La orientación debe confirmarse con la mensura.</p>
 <p>Las cortinas del living y comedor se controlan por separado. Se mantiene la doble altura sobre la mesa. La escalera y el vacío del comedor quedan sin ventanas en la planta alta. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
 <p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`;
@@ -72,9 +74,46 @@ if(window.hallL){
 }else{
  audit=audit.replace('Plantas · C6b','C6b · Hall libre');
 }
+if(window.livingPlan){
+ audit=`<h2>Living 2 m · Anteproyecto</h2>
+ <p>Elegí una vista para recorrerla. Para volver a la otra casa, seleccioná «C6b original» en el encabezado.</p>
+ <div id="cnav"></div>
+ <h3>Planta alta · salida independiente</h3>
+ <img class="drawing" src="c6b/living/alta.webp" alt="Estudio junto a la escalera y pasarela entre la biblioteca y el vacío">
+ <p>Estudio de 2,96 × 2,60 m, biblioteca de pared a pared, escritorio de 1,80 m. Pasarela de 1 m y puerta vidriada al balcón. Escalera de 90 cm libres por tramo. El retorno de terraza mide 1,60 × 2,40 m nominales.</p>
+ <h3>Planta baja · galería de 3 m</h3>
+ <img class="drawing" src="c6b/living/baja.webp" alt="Living y comedor hacia la galería">
+ <p>Living de 4,10 × 3,20 m con un vacío de 2 × 3,20 m y hasta 5,85 m de alto. Suite con dormitorio de 3,94 × 3,27 m. Lavadero con un solo lavarropas. Las imágenes ilustran el hall en L.</p>
+ <h3>Diferencia de costo frente a C6b original</h3>
+ <p>Usá una sola moneda y precios instalados de la misma fecha. La superficie de galería disminuye 3,37 m² y el acabado de terraza 7,27 m². Cotizá la estructura una sola vez, dentro del rubro que corresponda.</p>
+ <form id="estimate">
+ <label>Presupuesto original completo<input name="base" type="number" min="1" step="any" required></label>
+ <label>Adicionales totales de la variante<input name="extras" type="number" min="0" step="any" required></label>
+ <label>Ahorro total de obra<input name="saving" type="number" min="0" step="any" required></label>
+ <output aria-live="polite">Completá los tres importes para comparar.</output></form>
+ <p>Incluí en los adicionales la nueva estructura, ventana alta, protecciones, puerta y cambios de cubierta. Pedí por separado los ahorros de galería, terminaciones y recortes en planta baja. Si ya se construyó, sumá demoliciones y refuerzos.</p>
+ <p>Falta validación del IPV, mensura, cálculo sísmico y proyecto de instalaciones. Las láminas técnicas de C6b original corresponden a la otra opción.</p>${links}`;
+}
+function setupEstimate(){
+ const form=el('estimate');
+ if(!form)return;
+ const out=form.querySelector('output');
+ const format=n=>n.toLocaleString('es-AR',{maximumFractionDigits:2});
+ form.onsubmit=e=>e.preventDefault();
+ form.oninput=()=>{
+  const [base,extras,saving]=[...form.querySelectorAll('input')].map(i=>i.valueAsNumber);
+  if(!form.checkValidity()||base+extras<saving){
+   out.textContent='Ingresá tres importes válidos. Usá 0 si no hay adicionales o ahorros.';
+   return;
+  }
+  const diff=extras-saving;
+  out.textContent='Total '+format(base+diff)+' · '+(diff===0?'Sin cambio':(diff>0?'Aumento ':'Ahorro ')+format(Math.abs(diff))+' ('+format(100*Math.abs(diff)/base)+' %)');
+ };
+}
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
+ setupEstimate();
  for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
