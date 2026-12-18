@@ -10,7 +10,7 @@ if(process.argv.includes('--c6b'))({kitchenWindow:world.kitchenWindow,southPA:wo
 vm.runInNewContext(take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
-assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?[13,8,5,3,1,2,2,2,2,1]:[16,9,7,3,1,2,3,3,3,1]);
+assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?[12,7,5,3,1,1,2,2,2,1]:[16,9,7,3,1,2,3,3,3,1]);
 for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
  commandShade(shades,mode);
  for(const l of ambientShade.value)assert(Math.abs(l-(.025+.975*k))<1e-6);

@@ -179,7 +179,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
   o.position.set(x,y,z);o.castShadow=m!==M.glass;o.receiveShadow=true;
   parent.add(o);return o;
  }
- const reverse=hinge&&(c===11||c===8.30||(hallL&&c===5.2));
+ const reverse=hinge&&((c===7&&a<5)||c===11||c===8.30||(hallL&&c===5.2));
  const flush=hallL&&hinge&&c===8.3;
  const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,flush?M.door:M.aber);
  frame(.019,H/2,.038,H);frame(w-.019,H/2,.038,H);frame(w/2,H-.019,w,.038);
@@ -255,7 +255,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
    // La hoja corre por la cara interior del cierre norte.
    if(patio){pivot.position.set(.018-.98*v,0,.058);return}
    if(reverse){
-    pivot.position.set(w-.035,0,flush?.022:0);pivot.rotation.y=Math.PI+(c===8.30&&!hallL?1:-1)*v*Math.PI/2;return;
+    pivot.position.set(w-.035,0,flush?.022:0);pivot.rotation.y=Math.PI+(c===7||c===8.30&&!hallL?1:-1)*v*Math.PI/2;return;
    }
    pivot.position.set(.035+i*width+(shower?(n-1-i)*width:pocket?side*width*(side<0?i+1:2-i):slide&&i===(side<0?1:0)?side*width:0)*v,0,(i-(n-1)/2)*(depth+.005));
    if(hinge)pivot.rotation.y=(c===7||c===7.13?-1:1)*v*Math.PI/2;
@@ -369,13 +369,13 @@ wall('x',3.5,WX,9,S1,C2,te,southPA.map((dims,i)=>[
  ...dims,'v','Dormitorio '+(i+2)+' · sur'
 ]),{g:G.pa,out:-1});
 wall('y', WX, 3.5, 11.0, S1, C2, te, westBath(S1), { g: G.pa, out: -1 });
-wall('y', 9.0, 3.5, 11.0, S1, C2, te, [[4.2, 6.4, S1+1.35, S1+2.38, 'v']], { g: G.pa, out: 1 });
+wall('y', 9.0, 3.5, 11.0, S1, C2, te, [], { g: G.pa, out: 1 });
 wall('x', 11.0, WX, 9.0, S1, C2, te, [[...officeDoor, 'p']], { g: G.pa, out: 1 });
 
-wall('x',7,WX,2.9,S1,C2,ti,[[1.85,2.72,S1,S1+2.25,'c']],{g:G.pa});
-wall('y',2.9,3.5,7.06,S1,C2,ti,[],{g:G.pa});
-wall('x',7,2.9,9,S1,C2,ti,[[4.45,5.35,S1,S1+2.25,'d'],[6.04,6.94,S1,S1+2.25,'d']],{g:G.pa,open:-1.3});
-wall('y',5.88,3.5,7,S1,C2,ti,[],{g:G.pa});
+wall('x',7,WX,2.78,S1,C2,ti,[[1.78,2.65,S1,S1+2.25,'c']],{g:G.pa});
+wall('y',2.78,3.5,7.06,S1,C2,ti,[],{g:G.pa});
+wall('x',7,2.78,9,S1,C2,ti,[[4.83,5.73,S1,S1+2.25,'d'],[6.00,6.90,S1,S1+2.25,'d']],{g:G.pa,open:-1.3});
+wall('y',5.87,3.5,7,S1,C2,ti,[],{g:G.pa});
 slab(5.99,8.3,9,11,C1,S1,M.pisoInt,M.int,M.rev,G.pa);
 wall('y',7.13,7,8.21,S1,C2,ti,[[7.13,8.03,S1,S1+2.25,'d']],{g:G.pa,open:-1.52});
 wall('x',8.15,5.93,7.19,S1,C2,ti,[],{g:G.pa});
@@ -483,9 +483,10 @@ function bathroom(level,centers,showerY,sinkX,sinkY){
  soft(sinkX-sign*.18,sinkY,level+1.44,.02,.6,.87,std('#a5b8b8',{metalness:.22}),.009);
  if(!showerY)return;
  const dir=level===FL?1:-1;
- box(1.22,showerY,2.84,showerY+dir*.92,level,level+.034,M.pisoExt,G.furn);
- fill('x',showerY,1.22,2.84,level+.034,level+2.04,.06,'mampara',G.furn);
- box(1.22,showerY,2.84,showerY+.02,level+2.04,level+2.07,M.metal,G.furn);
+ const end=level===S1?2.72:2.84;
+ box(1.22,showerY,end,showerY+dir*.92,level,level+.034,M.pisoExt,G.furn);
+ fill('x',showerY,1.22,end,level+.034,level+2.04,.06,'mampara',G.furn);
+ box(1.22,showerY,end,showerY+.02,level+2.04,level+2.07,M.metal,G.furn);
  box(1.23,showerY,1.25,showerY+.02,level,level+2.05,M.metal,G.furn);
  const y=showerY+dir*.5;
  disk(1.28,y,level+1.48,.015,1.27,M.metal);
@@ -830,12 +831,20 @@ for(const sign of [1,-1]){
 tag('lavarropas',()=>box(2.45,9.53,3.05,10.18,FL,FL+1.72,M.white,F));
 box(1.76,8.93,2.24,9.42,FL,.984,oak,F);
 
-// PA: baño (ducha, lavatorio, inodoro), dorm. 2 (cama de 1 plaza), dorm. 3 (cama de 2 plazas contra el muro este), estudio, placares corredizos
-
-tag('cama', () => box(3.0, 4.65, 4.0, 6.55, S1, S1 + 0.55, M.bed, F)); tag('placard_c', () => box(5.18, 3.6, 5.82, 5.2, S1, S1 + 2.4, M.wood, F));
-tag('cama', () => box(6.9, 4.30, 8.9, 5.90, S1, S1 + 0.55, M.bed, F)); tag('cabecera', () => box(8.82, 4.29, 8.9, 5.91, S1, S1 + 1.1, M.wood, F));
-tag('mesa_luz', () => { box(8.45, 3.82, 8.9, 4.24, S1, S1 + 0.55, M.wood, F); box(8.45, 5.96, 8.9, 6.38, S1, S1 + 0.55, M.wood, F); });
-tag('placard_c', () => box(5.94, 3.6, 6.54, 4.24, S1, S1 + 2.4, M.wood, F));
+// PA: dos nichos libres de 1,80 × 0,60 contra el distribuidor.
+// Cada retorno de 10 cm separa el placard de la hoja de acceso.
+for(const [left,right,jamb] of [[2.84,4.64,4.69],[7.10,8.90,7.05]]){
+ wall('y',jamb,6.34,6.94,S1,C2,.10,[],{g:G.pa});
+ tag('placard_c',()=>box(left,6.34,right,6.94,S1,C2,M.wood,F));
+ for(const x of [left+.45,right-.45]){
+  soft(x,6.329,S1+1.08,.89,.02,2.10,oak,.005,F);
+  soft(x,6.329,S1+2.39,.89,.02,.49,oak,.005,F);
+  soft(x+(x<left+.9?.38:-.38),6.316,S1+1.08,.022,.009,.42,M.aber,.004,F);
+ }
+}
+for(const [x,y,length,width] of [[2.87,4.37,1.90,1],[6.87,3.94,2,1.60]]){
+ tag('cama',()=>box(x,y,x+length,y+width,S1,S1+.55,M.bed,F));
+}
 // Planta alta. Puesto orientado al este, junto al vidrio y fuera del barrido de la puerta.
 {
  const n=8.57;
@@ -984,8 +993,8 @@ for(const x of [1.68]){
  soft(x,14.96,1.65,.37,.02,.22,sage,.01);
 }
 // Dormitorios, ropa de cama y apliques
-for(const [x,y,z,w,d,axis] of [[2.73,15.84,.6,1.6,2,0],[3.5,5.60,3.9,1,1.9,0],[7.9,5.10,3.9,1.6,2,1]]){
- const place=(a,b,h,W,D,H,mat)=>soft(x+(axis?-b:a),y+(axis?a:b),z+h,axis?D:W,axis?W:D,H,mat,.066);
+for(const [x,y,z,w,d,axis] of [[2.73,15.84,.6,1.6,2,0],[3.82,4.87,3.9,1,1.9,-1],[7.87,4.74,3.9,1.6,2,1]]){
+ const place=(a,b,h,W,D,H,mat)=>soft(x+(axis?-axis*b:a),y+(axis?a:b),z+h,axis?D:W,axis?W:D,H,mat,.066);
  place(0,0,.067,w,d,.158,ceramic);
  place(0,.238,.171,w+.036,d-.49,.129,linen);
  place(0,.589,.245,w+.047,.44,.062,sage);
@@ -1227,7 +1236,7 @@ for(const [i,x,n,y,rot] of [
  [0,4.687,5.55,1.27,1],[1,3.57,10.36,1.27,1],[2,4.913,5.66,1.27,1],
  [4,2.96,5.28,1.27,0],[5,3.241,8.61,1.27,1],[6,5.145,11.44,1.27,1],
  [8,5.145,15.46,1.27,1],
- [11,5.56,6.58,4.45,0],[12,7.15,6.58,4.45,0],[13,6.92,8.225,4.45,2],
+ [11,4.753,6.55,4.45,1],[12,6.987,6.55,4.45,1],[13,6.92,8.225,4.45,2],
  [14,5.39,11.54,1.27,1],[16,4.667,4.86,1.27,1]
 ]){
  const plate=new THREE.Mesh(new THREE.BoxGeometry(.098,.135,.026),M.aber);
@@ -1263,19 +1272,20 @@ const views=[
  ['Privacidad del hall','Acceso',[3.71,1.68,-5.43],[4.2,1.47,-7.16],83],
  ['Baños alineados · oeste','Lateral oeste',[-9.8,4.1,1.3],[1.2,3.45,-5.5],39],
  ['Toilette · ventana oeste','Toilette',[2.69,1.57,-4.81],[1.14,1.48,-4.73],78],
- ['Baño PA · ventana oeste','Baño PA oeste',[2.71,4.94,-5.83],[1.16,4.66,-5.24],83],
+ ['Baño PA · ventana oeste','Baño PA oeste',[2.59,4.94,-5.83],[1.16,4.66,-5.24],83],
  ['Trabajo y balcón','Estudio',[6.62,4.94,-8.41],[8.10,4.51,-9.97],89],
  ['Guardado del estudio','Biblioteca',[8.56,4.84,-9.59],[6.26,4.66,-9.555],73],
  ['Escalera desde el hall','Escalera',[2.35,1.72,-5.58],[2.18,2.51,-9.1],82],
  ['Descanso sin ventana','Primer tramo',[1.73,2.92,-8.84],[2.1,3.98,-10.95],85],
  ['Segundo tramo','Descanso',[2.29,3.66,-10.59],[2.39,3.25,-7.8],92],
  ['Distribuidor de planta alta','Pasillo PA',[1.47,4.91,-7.57],[5.46,4.52,-7.9],81],
- ['Vacío del comedor','Doble altura',[4.98,4.95,-7.23],[4.61,4.1,-10.9],81]
+ ['Vacío del comedor','Doble altura',[4.98,4.95,-7.23],[4.61,4.1,-10.9],81],
+ ['Dormitorio 3 hacia el frente','Dormitorio 3',[6.43,4.91,-6.56],[7.74,4.41,-4.65],79],
+ ['Dormitorio 2 hacia el frente','Dormitorio 2',[5.23,4.86,-6.66],[4.31,4.28,-4.41],77],
+ ['Ambos dormitorios','Dormitorios PA',[5.93,14.8,-5.24],[5.93,3.35,-5.26],23,1]
 ];
 let index=0,study=false,dirty=false;
 const awning=box(1.36,18.68,5.19,19.52,2.91,3.04,M.anth,G.roof);
-const fins=[];
-for(let y=4.12;y<6.6;y+=.47)fins.push(box(9.13,y,9.25,y+.04,4.63,5.85,M.slat,G.pa));
 for(let i=0;i<3;i++){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.44+i*.07,.019,6,48),circuits[3].face);
  ring.position.set(4.97,4.15+i*.48,-9.65);ring.rotation.x=1.2+i*.38;G.pa.add(ring)
@@ -1378,7 +1388,7 @@ const stops=[
  ['Entrada',3.81,3.3,0,0],['Living',7.15,7.65,0,-1.07],['Cocina',8.39,7.43,0,2.56],
  ['Comedor',7.12,10.37,0,2.16],['Galería',7.36,12,0,0],['Jardín',7.34,26.8,0,3.14],
  ['Suite',4.56,17.98,0,2.35],['Escalera',1.73,6.56,0,0],['Distribuidor PA',3.18,7.64,S1,-1.57],
- ['Dormitorio 2',4.96,6.14,S1,2.42],['Dormitorio 3',6.51,6.13,S1,-2.42],
+ ['Dormitorio 2',5.22,6.14,S1,2.42],['Dormitorio 3',6.51,6.13,S1,-2.42],
  ['Estudio',6.72,9.96,S1,-2.40,-.32],['Terraza',7.38,11.79,S1,-1.52],['Cochera',10.65,1.35,0,0],
  ['Toilette',2.24,4.94,0,1.57],['Baño suite',2.39,11.65,0,.46],
  ['Baño PA',2.36,6.4,S1,2.22],['Lavandería',2.72,8.71,0,.18,-.38],
@@ -1406,14 +1416,13 @@ const sampleGroups=[
  ['Comedor norte',5.48,8.8,.15,2.95,11.021],
  ['Cocina sur',...kitchenWindow,3.98,false,true],
  ['Suite norte',2.48,4.64,.6,2.7,18.581],
- ['Dormitorio 3 · este',4.2,6.4,4.7,5.73,9.021,true],
+ ['Estudio norte',...officeDoor,11.021],
  ['Ventanal del living',9.15,11.65,.15,2.75,11.021],
  ['Living norte',9.15,11.65,.15,2.75,11.021],
  ['Paso al jardín',5.48,8.8,.15,2.95,11.021],
  ['Suite este',16.22,18.05,.15,2.75,5.381,true],
  ['Dormitorio 2 sur',...southPA[0],3.48,false,true],
  ['Dormitorio 3 sur',...southPA[1],3.48,false,true],
- ['Estudio norte',...officeDoor,11.021],
 ].map(([name,lo,hi,z1,z2,offset,east,south])=>{
  const points=[];
  for(let i=0;i<5;i++)for(let j=0;j<5;j++){
@@ -1462,7 +1471,7 @@ function batch(){
  S.updateMatrixWorld(true);
  for(const g of Object.values(G)){
  for(const o of g.children){
-  if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material.transparent||o===awning||fins.includes(o))continue;
+  if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material.transparent||o===awning)continue;
   const k=o.material.id+"-"+o.castShadow+"-"+Math.floor(o.position.z/9)+"-"+Math.floor(o.position.y/3.35);
   if(!groups.has(k))groups.set(k,[]);
   groups.get(k).push(o);
@@ -1520,7 +1529,6 @@ function draw(){
  });
 }
 function lighting(){
- fins.forEach(o=>o.visible=$('shade').checked&&(dayOfYear<121||dayOfYear>243));
  canopy.visible=!($('deciduous').checked&&dayOfYear>=152&&dayOfYear<=243);
  setSun();if(study)probes(solar(dayOfYear,hour,rotation));R.shadowMap.needsUpdate=true;draw();
 }
@@ -1642,7 +1650,7 @@ $('north').onchange=e=>{rotation=Math.min(180,Math.max(-180,+e.target.value));e.
 $('seasons').onclick=e=>{if(e.target.dataset.day){dayOfYear=+e.target.dataset.day;update()}};
 $('date').onchange=e=>{if(e.target.value&&e.target.validity.valid)dayOfYear=(e.target.valueAsNumber-Date.UTC(2026,0,1))/86400000+1;update()};
 $('deciduous').onchange=lighting;
-$('shade').onchange=e=>{[awning,...fins].forEach(m=>m.visible=e.target.checked);lighting()};
+$('shade').onchange=e=>{awning.visible=e.target.checked;lighting()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('detail')}};
 if(!document.fullscreenEnabled)$('full').style.display='none';
 // Acabados en escala métrica. Se conserva la textura procedural hasta que termine la carga.
@@ -1800,9 +1808,8 @@ roller(0,'Este · fijo',7,'E',5.26,16.22,17.135,.15,2.75,true);
 roller(0,'Este · paso',7,'E',5.26,17.135,18.05,.15,2.75,true);
 roller(1,'Sur',8,'S',3.5,...southPA[0]);
 roller(2,'Sur',9,'S',3.5,...southPA[1]);
-roller(2,'Este',3,'E',9,4.2,6.4,4.7,5.73);
-roller(3,'Terraza · paso',10,'N',11,officeDoor[0],7.475,officeDoor[2],officeDoor[3],true);
-roller(3,'Terraza · fijo',10,'N',11,7.475,officeDoor[1],officeDoor[2],officeDoor[3],true);
+roller(3,'Terraza · paso',3,'N',11,officeDoor[0],7.475,officeDoor[2],officeDoor[3],true);
+roller(3,'Terraza · fijo',3,'N',11,7.475,officeDoor[1],officeDoor[2],officeDoor[3],true);
 roller(5,'Galería · fijo',0,'N',11,5.48,7.14,.15,3,true);
 roller(5,'Galería · paso',0,'N',11,7.14,8.8,.15,3,true);
 roller(4,'Galería · fijo',5,'N',11,9.15,10.4,.15,2.75,true);
@@ -1860,7 +1867,7 @@ S.traverse(o=>{
       if(north>4.&&north<7.25&&loc.x>5.1&&loc.x<9.) indirect=roomDay[6];
       if(north>7.6&&north<11.&&loc.x>3.27&&loc.x<11.8) indirect=mix(roomDay[5],roomDay[4],smoothstep(6.9,7.3,loc.x));
     }else if(loc.y>=3.35&&loc.y<6.01&&loc.x>1.12&&loc.x<9.&&north>3.5&&north<11.){
-      if(north<7.0&&loc.x>2.9) indirect=loc.x<5.88?roomDay[1]:roomDay[2];
+      if(north<7.0&&loc.x>2.78) indirect=loc.x<5.87?roomDay[1]:roomDay[2];
       if(north>=7.0&&loc.x>5.99&&(north>8.15||loc.x>7.13)) indirect=roomDay[3];
       if(north>8.3&&loc.x>3.55&&loc.x<5.99) indirect=roomDay[4];
     }
@@ -1920,7 +1927,7 @@ for(const panel of shadePanels){
 }
 function focusShades(){
  const n=-person.z,x=person.x;
- let room=person.y>=3.3?(n<7&&x>2.9?(x<5.88?1:2):x>5.99&&n<11?3:-3):
+ let room=person.y>=3.3?(n<7&&x>2.78?(x<5.87?1:2):x>5.99&&n<11?3:-3):
   n>14.78&&x<5.26?0:n>=7.6&&n<11&&x>3.3?(x<7.05?5:4):n>=4&&n<7.25&&x>5.1&&x<9?6:-3;
  $('remote').querySelector('.shadeControls select').value=walking?room+3:({5:7,7:7,8:3,9:9})[index]??0;
  refreshShades();
@@ -1935,7 +1942,7 @@ const tours=[
  ['Jardín',[3.81,3.3,0,1],[3.81,6.32,-.38,1],[5.41,6.39,0,.3],[5.41,7.57,-1.57,.4],[7.18,7.57,0,1],[7.18,10.27,-1.57,1],[7.40,12,-1.33,1],[7.36,14.95,0,1],[7.36,18.9,-.72,1.8],[7.35,26.8,-Math.PI,2.2]],
  ['Suite',[3.81,3.3,0,1],[3.81,6.32,-1.57,.4],[5.41,6.39,0,0],[5.41,7.81,1.57,.4],[4.12,7.81,0,0],[4.12,10.32,0,1],[4.06,11.85,0,1],[4.22,14.36,0,0],[4.23,15.78,0,0],[4.34,17.87,2.45,2]],
 
- ['Planta alta',[3.81,3.3,0,1],[3.8,6.63,1.56,0],[1.73,6.63,0,1],[1.73,10.45,-1.57,.5],[2.78,10.45,-Math.PI,.5],[2.78,7.62,-1.57,1],[4.7,7.62,-2.96,1],[6.49,7.60,-1.57,.4],[7.39,7.60,0,1],[7.39,9.55,-2.36,2.5,-.36],[7.025,10.32,0,0],[7.025,11.84,-1.52,1.9]]
+ ['Planta alta',[3.81,3.3,0,1],[3.8,6.63,1.56,0],[1.73,6.63,0,1],[1.73,10.45,-1.57,.5],[2.78,10.45,-Math.PI,.5],[2.78,7.62,-1.57,1],[5.25,7.62,-2.96,1],[6.49,7.60,-1.57,.4],[7.39,7.60,0,1],[7.39,9.55,-2.36,2.5,-.36],[7.025,10.32,0,0],[7.025,11.84,-1.52,1.9]]
 ];
 
 if(hallL){
@@ -2140,7 +2147,7 @@ $('walk').onclick=()=>{
  document.body.classList.add('walking');$('hud').hidden=false;
  R.clippingPlanes=[];caps[1].visible=caps[2].visible=roofStudy.visible=false;
  cam.near=.035;fit();lighting();
- jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19,19:24,23:11,24:11,25:7,26:25,27:26,28:8,29:27})[index]??0);
+ jump(({2:5,3:1,4:8,5:1,6:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:3,18:19,19:24,23:11,24:11,25:7,26:25,27:26,28:8,29:27,30:10,31:9,32:8})[index]??0);
 };
 $('leave').onclick=()=>{
  stopInput();walking=false;orbit.enabled=true;cam.near=.1;
@@ -2248,10 +2255,10 @@ $('hallChoice').onchange=e=>{
 
 // Diagnóstico por ventana, sin sustituir el cómputo de radiación al interior.
 function june(){
- const saved=canopy.visible,finState=fins[0].visible;fins.forEach(o=>o.visible=false);
+ const saved=canopy.visible;
  canopy.visible=!$('deciduous').checked;
  const rooms=[
- ['Estar',[5]],['Comedor',[0]],['Suite',[2,7]],['Dormitorio 2',[8]],['Dormitorio 3',[3,9]],['Estudio',[10]]
+ ['Estar',[5]],['Comedor',[0]],['Suite',[2,7]],['Dormitorio 2',[8]],['Dormitorio 3',[9]],['Estudio',[3]]
  ];
  const totals=rooms.map(()=>0);
  const active=blockers.filter(({o,b})=>o.visible&&b.max.y>.6);
@@ -2271,8 +2278,8 @@ function june(){
  }))totals[i]+=10;
  });
  }
- canopy.visible=saved;fins.forEach(o=>o.visible=finState);
- openDoc('<h2>Sol del 15 de junio</h2><p>Entre las 9 y las 16 h, con la orientación, los parasoles del este recogidos para invierno, la vegetación y las cortinas seleccionados.</p><table><tr><th>Ambiente</th><th>Tiempo estimado</th></tr>'+rooms.map(([name],i)=>'<tr><td>'+name+'</td><td>'+Math.floor(totals[i]/60)+' h '+totals[i]%60+' min</td></tr>').join('')+'</table><p><b>'+totals.filter(t=>t>=120).length+' de 6</b> alcanzan dos horas en esta prueba de ventanas. El objetivo de referencia es al menos 5 de 6 si se cuentan estar y comedor por separado.</p><p>La recomendación 1.3.3 del IPV se refiere al asoleamiento de locales. Este ensayo aproxima la exposición de las aberturas. Suma intervalos de diez minutos cuando el aporte solar ponderado equivale al menos a 3 de 25 puntos de un paño. Ese umbral es de estudio. No acredita asoleamiento interior ni aprobación. Verificar sombras vecinas y superficies interiores con el profesional.</p>');
+ canopy.visible=saved;
+ openDoc('<h2>Sol del 15 de junio</h2><p>Entre las 9 y las 16 h, con la orientación, la vegetación y las cortinas seleccionados.</p><table><tr><th>Ambiente</th><th>Tiempo estimado</th></tr>'+rooms.map(([name],i)=>'<tr><td>'+name+'</td><td>'+Math.floor(totals[i]/60)+' h '+totals[i]%60+' min</td></tr>').join('')+'</table><p><b>'+totals.filter(t=>t>=120).length+' de 6</b> alcanzan dos horas en esta prueba de ventanas. El objetivo de referencia es al menos 5 de 6 si se cuentan estar y comedor por separado.</p><p>La recomendación 1.3.3 del IPV se refiere al asoleamiento de locales. Este ensayo aproxima la exposición de las aberturas. Suma intervalos de diez minutos cuando el aporte solar ponderado equivale al menos a 3 de 25 puntos de un paño. Ese umbral es de estudio. No acredita asoleamiento interior ni aprobación. Verificar sombras vecinas y superficies interiores con el profesional.</p>');
 }
 $('june').onclick=june;
 
