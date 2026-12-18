@@ -184,7 +184,7 @@ for(const [name,x,n,y] of [...stops,["Ducha suite",2,process.argv.includes('--c6
 console.log('OK ·',stops.length,'destinos,',doors.length,'aberturas, escalera, obstrucción y acceso a ambas duchas');
 // Probar sólo las puertas que usa cada visita y desplazamiento a 30 Hz.
 const source=require('node:fs').readFileSync(process.argv.includes('--c6b')?'c6b/escena.js':process.argv.includes('--opcion-c')?'opcion-c/escena.js':'ruta.js','utf8');
-const visits=require('node:vm').runInNewContext(source.slice(source.indexOf('const tours=' )).split('let tour=')[0]+';tours',{hallL});
+const visits=require('node:vm').runInNewContext(source.slice(source.indexOf('const tours=' )).split('let tour=')[0]+';tours',{hallL,alt:process.argv.includes('--living')});
 for(const [i,[name,...route]] of visits.entries()){
  const labels=['Entrada',...[[process.argv.includes('--c6b')?'Comedor':'Living'],['Pasillo privado','Vestidor'],['Estudio','Terraza']][i]];
  for(const d of doors)arrange(d,labels.includes(d.label)?1:0);

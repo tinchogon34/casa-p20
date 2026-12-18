@@ -7,7 +7,9 @@ const world={THREE,S:new THREE.Scene(),ctex:()=>new THREE.Texture(),std:(color,o
  R:{shadowMap:{}},draw(){},study:false,window:{matchMedia:()=>({matches:true})},performance,cancelAnimationFrame(){}};
 const take=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
 if(process.argv.includes('--c6b'))({kitchenWindow:world.kitchenWindow,southPA:world.southPA,officeDoor:world.officeDoor}=require('./modelo.cjs'));
-vm.runInNewContext(take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
+// Constantes de cabecera (planta alternativa, fondo y bordes) que usan los fragmentos.
+world.window.livingPlan=process.argv.includes('--living');
+vm.runInNewContext((src.includes('const alt=')?take('const alt=','const cv = document'):'')+take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
 assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?[12,7,5,3,1,1,2,2,2,1]:[16,9,7,3,1,2,3,3,3,1]);
