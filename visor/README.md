@@ -1,5 +1,27 @@
 # Casa P20 · C6b
 
+## Comparación de distribuciones
+
+El selector superior conserva el encuadre y la elección del hall al cambiar de diseño. Los enlaces anteriores siguen abriendo C6b. Para comparar, abrí el visor desde el navegador y elegí una de estas vistas.
+
+[Living 2 m](index.html#casa=living&vista=5) · [Pasarela](index.html#casa=living&vista=29) · [Planta alta](index.html#casa=living&vista=4) · [C6b original](index.html#casa=c6b&vista=5)
+
+La variante sitúa el vacío de 2 × 3,20 m sobre el sofá. Suma un paño alto de 1,20 × 0,65 m y permite llegar al balcón sin pasar por el estudio. La galería tiene 3 m de profundidad. La calculadora en Medidas compara dos presupuestos antes de obra.
+
+| Concepto nominal | C6b original | Living 2 m |
+|---|---:|---:|
+| Living | 4,65 × 3,20 m | 4,10 × 3,20 m |
+| Dormitorio principal | 3,94 × 3,62 m | 3,94 × 3,27 m |
+| Galería bajo balcón | 7,49 × 3,45 m | 7,49 × 3 m |
+| Deck principal | 9,75 × 3,45 m | 9,75 × 3 m |
+| Retorno de deck | 2,80 × 2,40 m | 1,60 × 2,40 m |
+
+Para cotizar, separar la terminación de deck de la estructura que comparte con la galería. La reducción de PB por ejes es 0,55 × 3,40 + 0,35 × 4,14 = 3,319 m². La superficie de losa de PA del visor cambia en (4,14 − 3,01) × 2,70 − 1,45 × 0,66 = +2,094 m². Estas diferencias geométricas sirven para discutir rubros de obra. El perímetro computable debe validarlo el IPV. El apoyo del muro sobre el ventanal necesita cálculo sismorresistente. Los documentos técnicos existentes corresponden al original.
+
+Desde visor, ejecutar `python empaquetar.py --living` para generar P20-Living.html junto a la carpeta del repositorio. Para verificar las dos opciones y el archivo autónomo con Playwright y Chromium, ejecutar `node c6b/probar-living.cjs`.
+
+## C6b original
+
 [Escalera](index.html#vista=25) · [Pasillo de planta alta](index.html#vista=28) · [Cinco vistas del recorrido en PDF](../planos/P20-pasillo.pdf)
 
 El muro norte de planta alta está cerrado en la escalera y sobre el comedor. Solo queda la salida del estudio al balcón. Se mantiene la doble altura. Verificar la iluminación del distribuidor y la escalera antes de obra.
