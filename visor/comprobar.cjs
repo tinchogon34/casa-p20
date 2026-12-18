@@ -35,7 +35,18 @@ verifyStops();
 start();
 if(process.argv.includes('--c6b')){
  const partitions=GEO.wall.filter(w=>w.g==='pa'&&w.dir==='x'&&w.c===7);
- assert.deepEqual(Array.from(partitions,w=>[w.a,w.b,w.t]),[[1.12,2.9,.12],[2.9,9,.12]],'Baño y dormitorios a ras del distribuidor');
+ assert.deepEqual(Array.from(partitions,w=>[w.a,w.b,w.t]),[[1.12,2.78,.12],[2.78,9,.12]],'Baño y dormitorios a ras del distribuidor');
+ const niches=GEO.box.filter(b=>b[8]==='placard_c' && b[4]===3.35);
+ assert.deepEqual(Array.from(niches,b=>Array.from(b.slice(0,4))),[[2.84,6.34,4.64,6.94],[7.1,6.34,8.9,6.94]]);
+ for(const x of [4.69,7.05])
+  assert(GEO.wall.some(w=>w.g==='pa'&&w.dir==='y'&&w.c===x&&w.t===.10&&w.a===6.34&&w.b===6.94),'Retorno de placard');
+ for(const b of niches){
+  for(let x=b[0]+.3;x<b[2]-.25;x+=.15){
+   assert.notEqual(support(x,-5.93,3.35),null,'Paso frente al placard');
+   assert.equal(support(x,-6.6,3.35),null,'Interior del placard');
+  }
+ }
+ for(const x of [2.78,5.87])assert(GEO.wall.some(w=>w.g==='pa'&&w.dir==='y'&&w.c===x&&w.t===.12&&w.a===3.5));
  for(const label of ['Baño PA','Dormitorio 2','Dormitorio 3']){
   const door=doors.find(d=>d.label===label);
   assert.equal(door.base.position.z,-7,label);
