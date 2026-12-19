@@ -110,13 +110,24 @@ function setupEstimate(){
   out.textContent='Total '+format(base+diff)+' · '+(diff===0?'Sin cambio':(diff>0?'Aumento ':'Ahorro ')+format(Math.abs(diff))+' ('+format(100*Math.abs(diff)/base)+' %)');
  };
 }
+if(window.alignedPlan){
+ const flush=window.flushPlan;
+ audit=`<h2>${document.title}</h2><p>Pasillo de 1 m, dos dormitorios de 2,97 × 3,34 m y estudio de 7,83 m² con biblioteca. Doble altura sobre el comedor. Galería de 3 m sin balcón.</p>
+ <div id="cnav"></div>
+ <p>${flush?'Cocina y toilette adelantados 38 cm. La puerta conserva 1,58 m de retiro respecto al frente.':'El piso superior sobresale 38 cm sobre cocina y toilette. La puerta queda 1,20 m detrás del frente de planta baja.'}</p>
+ <p>Estimación por ejes · ${flush?'140,95':'138,64'} m². Por caras exteriores · ${flush?'149,45':'146,99'} m². Se descuentan escalera y vacío en PA, sin cochera, aleros ni galería. Consultar el criterio de cómputo del IPV. Ninguna variante está aprobada.</p>
+ <p>Living de 4,90 × 3,20 m. Corrediza del comedor de 2,50 m. Revisar apoyos, dinteles y comportamiento sísmico con el calculista.</p>
+ <h3>Planta baja · hall en L</h3><img class="drawing" src="${flush?'c6b/alineado/frente.png':'c6b/alineado/base.png'}" alt="Proyección de la planta alta">
+ <h3>Planta alta</h3><img class="drawing" src="c6b/alineado/alta.png" alt="Distribución sin balcón">
+ <a download="P20-alineaciones.pdf" href="c6b/alineado/planos.pdf">Descargar las dos variantes en PDF</a>${links}`;
+}
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
  for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
-  b.textContent=n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
+  b.textContent=window.alignedPlan&&i===6?'Alineación':n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
  }
 };

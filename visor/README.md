@@ -1,5 +1,24 @@
 # Casa P20 · C6b
 
+## Estudio de 7,83 m² y galería sin balcón
+
+[Estudio alineado](index.html#casa=estudio&vista=3) · [Frente alineado](index.html#casa=frente&vista=1) · [Planta alta](index.html#casa=estudio&vista=4) · [Escritorio](index.html#casa=estudio&vista=23) · [Planos de ambas opciones](c6b/alineado/planos.pdf)
+
+Para comparar el frente, elegí la vista Frente y alterná entre Estudio alineado y Frente alineado en el selector superior. C6b y Living 2 m siguen disponibles. Los planos ilustran el hall en L. Los cálculos y planos ejecutivos de otras versiones no se trasladan a estas variantes.
+
+La biblioteca ocupa el lateral del estudio junto al vacío de 2,66 × 2,60 m. El cuarto mide 2,71 × 2,60 m más un nicho de 1,31 × 0,60 m. Quedan 1,57 m entre biblioteca y escritorio antes de restar la silla. El distribuidor tiene 1 m en su tramo central. Las dos habitaciones conservan 2,97 × 3,34 m con placard incluido. El living conserva 4,90 × 3,20 m de zona asignada y la galería tiene 3 m de profundidad nominal.
+
+La corrediza del comedor pasa de 3,32 a 2,50 m. En el eje A (x = 6,13 m) quedan 17 cm hasta la jamba. El eje B (x = 9 m) cae en el paño de 35 cm entre corredizas. Reservar estos paños permite estudiar apoyos. Un profesional debe verificar apoyos, vigas, fundación y respuesta sísmica. Revisar también iluminación, ventilación y anchos de circulación.
+
+| Alternativa | PB por ejes | PA por ejes | Total por ejes | Total exterior estimado |
+|---|---:|---:|---:|---:|
+| Estudio alineado | 92,37 | 46,27 | 138,64 | 146,99 |
+| Frente alineado | 94,68 | 46,27 | 140,95 | 149,45 |
+
+Cotas nominales en metros y superficies en m². En la segunda opción avanzan 38 cm la cocina y el toilette. La puerta sigue en el eje 5,20. El incremento por ejes es (7,88 − 1,80) × 0,38 = 2,31 m². La PA se estima con 7,88 × 7,38 menos la escalera de 1,91 × 2,60 y el vacío. El cálculo exterior usa muros de 20 cm sin revestimientos. Ambos cálculos excluyen cochera, galería y aleros. Confirmar deducciones y rango de 139 a 140 m² de la alternativa I con el IPV según la resolución 609/23, art. 6 y el ítem 1 de la grilla. Ninguna cifra constituye una aprobación.
+
+Para generar el archivo autónomo desde esta carpeta, ejecutá `python empaquetar.py --estudio`. Para probar las variantes con Playwright y Chromium, ejecutá `node c6b/probar-alineado.cjs`.
+
 ## Comparación de distribuciones
 
 El selector superior conserva el encuadre y la elección del hall al cambiar de diseño. Los enlaces anteriores siguen abriendo C6b. Para comparar, abrí el visor desde el navegador y elegí una de estas vistas.

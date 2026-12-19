@@ -1,0 +1,63 @@
+// Desde visor: python empaquetar.py --estudio && node c6b/probar-alineado.cjs
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/chromium',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+ try{
+  const root=path.resolve(__dirname,'..');
+  const p=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];
+  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+  p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,130))});
+  await p.route('http://localhost/**',route=>{
+   const url=new URL(route.request().url());
+   if(url.pathname==='/offline.html')return route.fulfill({path:path.resolve(root,'../../P20-Estudio.html')});
+   const f=path.resolve(root,'.'+url.pathname);
+   if(!f.startsWith(root+path.sep)||!fs.existsSync(f))return route.abort();
+   if(!f.endsWith('/escena.js'))return route.fulfill({path:f});
+   return route.fulfill({contentType:'application/javascript',body:fs.readFileSync(f,'utf8').replace('let tour=null;', 'window.testPath={support,doors,arrange,tours};let tour=null;')});
+  });
+  for(const key of ['estudio','frente','offline']){
+   await p.goto('http://localhost/'+(key==='offline'?'offline.html':'index.html?test='+key+'#casa='+key),{timeout:120000});
+   await p.waitForFunction(()=>window.projectGeo&&!document.querySelector('#loading'),null,{timeout:100000});
+   const report=await p.evaluate(()=>{
+    const {wall,box}=window.projectGeo;
+    const hit=(dir,c,a,b)=>wall.some(w=>w.dir===dir&&w.c===c&&w.a===a&&w.b===b);
+    const checks=[hit('y',9,3.62,11),hit('x',7.12,2.78,9),hit('y',6.13,8.18,11),
+     hit('x',window.flushPlan?3.62:4,4.8,9),wall.some(w=>w.c===11&&w.ops.some(o=>o[0]===6.3&&o[1]===8.8)),
+     box.some(([x,y,u,v,h])=>x===6.07&&y===8.3&&u===9&&v===11&&h===3.15),
+     !box.some(([x,y,u,v,h])=>x===3.1&&y===11&&h===3.35)];
+    const paths=[];
+    if(window.testPath){
+     const {doors,arrange,support,tours}=window.testPath;
+     for(const [name,...pts] of tours){
+      doors.forEach(d=>arrange(d,['Entrada','Vestidor','Comedor','Estudio'].includes(d.label)?1:0));
+      let y=0,blocked=null;
+      for(let i=1;i<pts.length&&!blocked;i++){
+       const [x,z]=pts[i-1],[u,v]=pts[i],steps=Math.ceil(Math.hypot(x-u,z-v)/.035);
+       for(let n=1;n<=steps;n++){
+        let a=x+(u-x)*n/steps,b=z+(v-z)*n/steps;
+        const next=support(a,-b,y);
+        if(next===null){blocked=[a,b,y];break}
+        y=next;
+       }
+      }
+      paths.push({name,blocked,y});
+     }
+    }
+    document.querySelector('#review').click();
+    return {checks,paths,plan:document.querySelector('#houseChoice').value};
+   });
+   console.log(key,JSON.stringify(report));
+   assert(report.checks.every(Boolean));
+   for(const path of report.paths){
+    assert.equal(path.blocked,null,path.name);
+    if(path.name==='Planta alta')assert(Math.abs(path.y-3.35)<.01);
+   }
+   assert.equal(report.plan,key==='frente'?key:'estudio');
+   await p.waitForFunction(()=>[...document.querySelectorAll('#details img,#views img')].every(i=>i.naturalWidth>0));
+   assert.deepEqual(errors,[]);
+  }
+ } finally {await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

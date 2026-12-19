@@ -13,6 +13,10 @@ def script(match):
     src=match[1]
     js=(root/src).read_text()
     if src in ('c6b/docs.js','c6b/escena.js'):
+        for file in (root/'c6b/alineado').glob('*'):
+            name=file.relative_to(root).as_posix()
+            if file.is_file() and name in js:
+                js=js.replace(name,uri(name))
         for image in (root/'c6b/living').glob('*.webp'):
             name=image.relative_to(root).as_posix()
             if name in js:
@@ -39,9 +43,11 @@ page=page.replace('</head>', '<!--\n'+(root/'lib/LICENSE').read_text()+'\n-->\n<
 assert 'vistas/' not in page and '<script src' not in page
 import argparse
 parser=argparse.ArgumentParser()
-parser.add_argument('--living', action='store_true', help='Abrir Living 2 m por defecto')
+choice=parser.add_mutually_exclusive_group()
+choice.add_argument('--living', action='store_true', help='Abrir Living 2 m por defecto')
+choice.add_argument('--estudio', action='store_true', help='Abrir el estudio alineado')
 args=parser.parse_args()
-if args.living:
-    page=page.replace("hallParams.get('casa')==='living'", "hallParams.get('casa')!=='c6b'")
-name='P20-Living.html' if args.living else 'Casa-P20.html'
+default='estudio' if args.estudio else 'living' if args.living else 'c6b'
+page=page.replace("hallParams.get('casa')||'c6b'", f"hallParams.get('casa')||'{default}'")
+name='P20-Estudio.html' if args.estudio else 'P20-Living.html' if args.living else 'Casa-P20.html'
 (root.parent.parent/name).write_text(page)
