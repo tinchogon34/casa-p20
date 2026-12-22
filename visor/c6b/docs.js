@@ -121,13 +121,23 @@ if(window.alignedPlan){
  <h3>Planta alta</h3><img class="drawing" src="c6b/alineado/alta.png" alt="Distribución sin balcón">
  <a download="P20-alineaciones.pdf" href="c6b/alineado/planos.pdf">Descargar las dos variantes en PDF</a>${links}`;
 }
+if(window.arcoPlan){
+ audit=`<h2>P20 · Hall con arco</h2><p>Planta baja con el ingreso y el muro del hall corridos 40 cm hacia la cochera. Cocina de 3,60 m con desayunador de 1,90 × 0,80 m. Escalera en L de 1 m: 12 alzadas al norte, descanso de 1 × 1 m y 6 alzadas al este, sobre el lavadero.</p>
+ <div id="cnav"></div>
+ <p>Toilette de 1,68 × 1,50 m con corrediza de 82 cm. Lavadero de 1,30 × 2,68 m con pileta, lavarropas y mesada, con puerta de 85 cm desde el distribuidor. Distribuidor de 1,05 × 2,54 m detrás de la TV, con arco de 2,40 m al living, puerta de 90 cm al vestidor y vidrio alto de 1,50 × 0,35 m.</p>
+ <p>Supuesto del 3D, pendiente en las láminas: el segundo tramo desembarca en un rellano de planta alta sobre el lavadero y el distribuidor, con baranda hacia el living. La doble altura queda en la franja entre la TV y el estudio. Revisar en corte el hueco de losa, las vigas, los apoyos y la altura libre.</p>
+ <p>Planta alta, estudio y galería como en Estudio alineado. Superficie sin recalcular para esta variante. Ninguna variante está aprobada.</p>
+ <h3>Planta baja con arco</h3><img class="drawing" src="c6b/arco/planta-baja.png" alt="Planta baja con arco, escalera en L, toilette y lavadero ampliados">
+ <h3>Detalle del hall</h3><img class="drawing" src="c6b/arco/detalle.png" alt="Detalle de tabiques y espacio bajo la escalera">
+ <a download="P20-Hall-L.pdf" href="c6b/arco/P20-Hall-L.pdf">Descargar las dos láminas en PDF</a>${links}`;
+}
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
  for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
-  b.textContent=window.alignedPlan&&i===6?'Alineación':n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
+  b.textContent=window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?'Arco':n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
  }
 };

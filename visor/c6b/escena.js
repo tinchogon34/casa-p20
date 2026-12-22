@@ -2,12 +2,14 @@
 // La planta alternativa se genera antes de crear las colisiones y el estudio solar.
 const alt=window.livingPlan;
 const aligned=window.alignedPlan;
+// Planta baja con arco: ingreso corrido 40 cm, escalera en L, toilette y lavadero ampliados.
+const arco=!!window.arcoPlan;
 const compact=alt||aligned;
 const frontPA=aligned?3.62:3.5, distribution=aligned?7.12:7;
 const frontPB=window.flushPlan?frontPA:4, shift=frontPB-4;
 // Reservar un paño hasta x=6,30 bajo el eje de biblioteca x=6,13.
 const diningStart=aligned?6.30:5.48, diningMid=(diningStart+8.8)/2;
-const diningX=aligned?5.50:5.77,diningN=aligned?9.38:9.24;
+const diningX=window.arcoPlan?10.08:aligned?5.50:5.77,diningN=window.arcoPlan?9.32:aligned?9.38:9.24;
 
 const gardenEdge=compact?14:14.45;
 const voidEdge=alt?9.65:9;
@@ -196,8 +198,8 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  const frame=(x,y,W,Y)=>piece(base,x,y,0,W,Y,hinge?t+.01:.086,flush?M.door:M.aber);
  frame(.019,H/2,.038,H);frame(w-.019,H/2,.038,H);frame(w/2,H-.019,w,.038);
  if(!hinge&&!pocket)frame(w/2,.014,w,.028);
- const label=bedroom?vidrio:patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(compact&&c===8.24?'Estudio':alt&&c===11&&s>3?'Terraza':c===5.2?'Entrada':c===8.3?'Lavandería':c===11?'Vestidor':c===distribution?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
- pocket?(c===9?'Despensa':c===distribution?'Baño PA':c===5.36?'Toilette':'Baño suite'):
+ const label=bedroom?vidrio:patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(compact&&c===8.24?'Estudio':alt&&c===11&&s>3?'Terraza':c===5.2?'Entrada':c===8.3||arco&&c===3.7?'Lavandería':c===11?'Vestidor':c===distribution?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
+ pocket?(c===9?'Despensa':c===distribution?'Baño PA':c===5.36||c===5.66?'Toilette':'Baño suite'):
  k==='v'?'Ventana · '+(s>3?'PA':'PB')+' '+(dir==='y'?'este':c<6?'sur':'norte'):
  c===7.25?'Cocina':dir==='y'?'Suite al jardín':s>3?'Terraza':a>9?'Living':'Comedor';
  const d={base,label,w,H,value:0,target:0,parts:[]};
@@ -286,28 +288,31 @@ slab(WX, frontPB, 9.0, 11, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
 wall('x', frontPB, WX, 3.0, 0, S1, te, [], { out: -1, skin: M.piedra });
 // Antepecho a 1,20 m del piso. Una geometría para vano, roller y estudio solar.
 const kitchenWindow=[6.36,7.86,FL+1.20,FL+2.00];
-wall('x', frontPB, 4.8, 9.0, 0, S1, te, [[...kitchenWindow,'v','proyectante']], { out: -1, skin: M.piedra });
-wall('y', 3.0, frontPB, 5.3, 0, C1, te, [], { out: 1, skin: M.piedra });
+wall('x', frontPB, arco?5.2:4.8, 9.0, 0, S1, te, [[...kitchenWindow,'v','proyectante']], { out: -1, skin: M.piedra });
+wall('y', 3.0, frontPB, arco?5.72:5.3, 0, C1, te, [], { out: 1, skin: M.piedra });
 // Dos alternativas del hall. Las medidas se expresan en metros.
 const screenN=hallL?6.86:7.16;
-const screenX=hallL?3.75:3.55;
-const screenEnd=hallL?4.90:4.85;
-wall('y',4.8,frontPB,hallL?screenN+.02:5.82,0,C1,te);
-box(4.68,3.97+shift,4.70,5.1,0,C1,M.anth,G.pb);
+const screenX=arco?3.76:hallL?3.75:3.55;
+const screenEnd=arco?5.20:hallL?4.90:4.85;
+// Con el arco el ingreso y el muro del hall se corren 40 cm hacia la cochera.
+const entry=arco?.4:0;
+wall('y',4.8+entry,frontPB,hallL?screenN+.02:5.82,0,C1,te);
+box(4.68+entry,3.97+shift,4.70+entry,5.1,0,C1,M.anth,G.pb);
 wall('x',screenN+.08,screenX,screenEnd,FL,C1,.12);
-box(screenX,screenN,hallL?4.70:screenEnd,screenN+.02,FL,C1,M.piedra,G.pb);
-wall('x', 5.2, 3.1, 4.7, 0, C1, te, [[3.2, 4.35, FL, 2.95, 'D'], [4.42, 4.62, FL, 2.95, 'v']], { out: -1, skin: M.slat, open: 1.2 });
+box(screenX,screenN,arco?5.10:hallL?4.70:screenEnd,screenN+.02,FL,C1,M.piedra,G.pb);
+wall('x', 5.2, 3.1, 4.7+entry, 0, C1, te, [[3.2+entry, 4.35+entry, FL, 2.95, 'D'], [4.42+entry, 4.62+entry, FL, 2.95, 'v']], { out: -1, skin: M.slat, open: 1.2 });
 // Ambos baños comparten eje longitudinal a 4,95 m de la línea municipal.
 const westBath=level=>[[4.75,5.15,level+1.25,level+2.25,'v','baño oeste']];
 wall('y', WX, frontPB, 11.0, 0, S1, te, westBath(FL), { out: -1 });
 wall('y', 9.0, frontPB, 7.6, 0, S1, te, LAV === 'frente' ? [[4.95, 5.65, 1.15, 2.3, 'v'], [6.5, 7.35, FL, 2.3, 'd']] : COC !== 'bahia' && LAV === 'placard' ? [[5.2, 7.2, 1.15, 2.3, 'v']] : [], { out: 1, skin: M.piedra });
 box(2.88, 3.97+shift, 3.12, frontPB, 0, C1 - 0.15, M.piedra, G.pb);
-box(4.7, 3.7+shift, 5.0, 4.02+shift, 0, C1 - 0.15, M.anth, G.pb);
+box(4.7+entry, 3.7+shift, 5.0+entry, 4.02+shift, 0, C1 - 0.15, M.anth, G.pb);
 // Sector social y acceso directo al vestidor.
-wall('x',11,WX,9,0,S1,te,[[3.67,4.57,FL,2.3,'d'],[diningStart,8.8,FL,3,'p']],{out:1});
+wall('x',11,WX,9,0,S1,te,[arco?[3.86,4.76,FL,2.3,'d']:[3.67,4.57,FL,2.3,'d'],[diningStart,8.8,FL,3,'p']],{out:1});
 
 // toilette chico (2 m² libres) con puerta corrediza; delante queda el hall abierto al pie de la escalera
-wall('x', 5.36, WX, 3.0, FL, C1, ti, [[1.95, 2.8, FL, 2.25, 'c']]);
+if(arco)wall('x',5.66,WX,3.0,FL,C1,ti,[[2.12,2.94,FL,2.25,'c']]);
+else wall('x', 5.36, WX, 3.0, FL, C1, ti, [[1.95, 2.8, FL, 2.25, 'c']]);
 
 // Paso abierto entre isla y comedor
 // escalera: 18 alzadas de 17,8 cm (IPV ≤18), pedada 26,5 (2a+p = 62), escalones de 8 cm (hueco 9,8 cm sin contrahuella)
@@ -325,7 +330,30 @@ function zanca(xa, ya, za, xb, yb, zb, w = 0.14, h = 0.22) {
 const barE = (x1, y1, x2, y2, z) => box(x1, y1, x2, y2, z, z + 0.95, ESC2 === 'u' ? M.wood : M.rail, G.pb, false);
 const hogar=()=>{};
 const LBS = [];
-if (ESC2 === 'u' || ESC2 === 'abierta') {
+if (arco) {
+  // L de 1 m: 12 alzadas al norte contra el muro oeste, descanso de 1 × 1 y 6 alzadas al este sobre el lavadero.
+  const xa = WX + 0.1, xm = xa + 1, y0 = 6.985, yD = y0 + 11 * run, yT = yD + 1, xT = xm + 5 * run;
+  for (let k = 1; k <= 11; k++) { const y = y0 + run * (k - 1); tread(xa, y, xm, y + run + 0.02, FL + st * k); if (y < 8.1) barE(xm - 0.03, y, xm, y + run, FL + st * k); }
+  tread(xa, yD, xm, yT, FL + st * 12, 'descanso');
+  for (let k = 13; k <= 17; k++) { const x = xm + run * (k - 13); tread(x, yD, x + run + 0.02, yT, FL + st * k); box(x, yD, x + run + 0.02, yT, FL + st * (k - 1) - 0.3, FL + st * k - 0.08, M.int, G.pb); }
+  zanca((xa + xm) / 2, y0 - 0.05, FL - 0.18, (xa + xm) / 2, yD + 0.1, FL + st * 11 - 0.18);
+  // Lavadero de 1,30 × 2,68 bajo el segundo tramo. El tabique norte del hall gira con la escalera.
+  wall('x', 8.16, 2.22, 3.76, FL, C1, ti);
+  wall('y', 2.28, 8.22, yD, FL, C1, ti);
+  wall('y', 2.28, yD, 10.9, FL, FL + 1.95, ti);
+  wall('x', yD, 2.34, 3.64, FL + 1.95, C1, ti);
+  // Puerta lateral de 85 cm desde el distribuidor hacia el lavadero.
+  wall('y', 3.7, 8.22, 10.9, FL, C1, ti, [[8.38, 9.23, FL, 2.25, 'd']]);
+  // Distribuidor de 1,05 m: arco de 2,40 al sur y tabique de la TV con vidrio alto.
+  wall('y', 4.87, 8.10, 10.9, FL, C1, ti, [[8.74, 10.24, FL + 2.15, FL + 2.50, 'v']]);
+  const arc = 0.525, spring = FL + 2.40 - arc;
+  box(3.76, 8.10, 4.81, 8.22, FL + 2.40, C1, M.int, G.pb);
+  for (let i = 0; i < 12; i++) {
+    const a = (i + 0.5) / 12, w = 1.05 / 12, x = 3.76 + i * w, z = spring + Math.sqrt(Math.max(0, arc * arc - (x + w / 2 - 4.285) ** 2));
+    box(x, 8.10, x + w, 8.22, z, FL + 2.40, M.int, G.pb);
+  }
+  LBS.push(['Escalera', 1.72, 6.6, 1], ['Arco', 4.28, 8.6, 1]);
+} else if (ESC2 === 'u' || ESC2 === 'abierta') {
   // U de 1 m por tramo: arranca en el hall abierto (pie libre 1 × 1,2), 10 escalones al norte, descanso de 1,01, 6 al sur;
   // llega al pasillo de PA (y 8,3), que hace de rellano de 1,2. Muro de piedra con hogar en x 3,27→3,55.
   const xa = WX + 0.1, xm = xa + (compact?.93:1), xb = XL, y0 = 7.24, yD = y0 + 10 * run;
@@ -382,6 +410,7 @@ if(alt){
  slab(3.41,8.3,7.55,11,C1,S1,M.pisoInt,M.int,M.int,G.pa);
 }else slab(WX, frontPA, 9.0, 8.3, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
 if (ESC2 === 'balcon') slab(WX, 8.3, 2.1, 9.3, C1, S1, M.pisoInt, M.int, M.rev, G.pa);      // rellano de llegada
+if (arco) { slab(2.22, 8.3, 4.93, 9.9, C1, S1, M.pisoInt, M.int, M.int, G.pa); slab(3.545, 9.9, 4.93, 10.9, C1, S1, M.pisoInt, M.int, M.int, G.pa); }
 if (BAL === 'escritorio') slab(XL, 8.3, 6.3, 8.8, C1, S1, M.pisoInt, M.int, M.rev, G.pa);
 // Baño y dormitorios alineados a 7 m por eje hacia el distribuidor.
 // Muro único a 3,50 m por eje. Alturas absolutas compartidas con rollers y sol.
@@ -437,6 +466,7 @@ else {
   rail(WX + 0.1, 8.29, compact?2.18:WX + 1.15, 8.33);                       // sobre el 1.er tramo
   const yb = BAL === 'escritorio' ? 8.8 : 8.3;
   if(alt){rail(7.49,7.64,7.55,10.9);rail(7.55,7.64,8.9,7.70)}
+  else if(arco){rail(4.93,8.29,6.07,8.33);rail(4.89,8.33,4.93,10.9);rail(2.22,8.33,2.26,9.9);rail(2.26,9.86,3.545,9.9)}
   else rail(XL + 0.28, yb - 0.01, aligned?6.07:5.99, yb + 0.03);
   if (BAL === 'escritorio') tag('mueble', () => box(XL + 0.3, 8.3, 6.28, 8.75, S1 + 0.72, S1 + 0.76, M.wood, G.furn));
 }
@@ -598,7 +628,15 @@ function placedFurniture(dx,dn){
    part:(g,x,n,...args)=>part(g,x+dx,n+dn,...args)};
 }
 function living(){
- {
+ // Con el arco la TV va en el tabique del distribuidor y el living mira al oeste.
+ const X=arco?x=>15.755-x:x=>x,turn=arco?-1:1;
+ if(arco){
+ box(4.93,8.40,5.11,10.15,.15,2.15,M.wood,G.furn);
+ for(let j=0;j<24;j++)soft(5.133,8.44+.073*j,1.14,.04,.054,1.98,oak,.005);
+ soft(5.205,9.49,1.34,.075,1.56,.90,M.metal,.019);
+ soft(5.248,9.49,1.34,.014,1.51,.856,tvMaterial,.006);
+ soft(5.15,9.49,.48,.38,2.09,.25,oak,.02);
+ }else{
  const {soft,box}=placedFurniture(alt?-.55:0,0);
  // Sofá frente al muro este. El respaldo deja 1,02 m hasta las sillas.
  box(11.52,8.16,11.70,10.4,.15,2.93,M.wood,G.furn);
@@ -607,17 +645,18 @@ function living(){
  soft(11.382,9.26,1.34,.014,1.51,.856,tvMaterial,.006);
  soft(11.48,9.26,.48,.38,2.09,.25,oak,.02);
  }
- box(7.75,8.16,10.94,10.24,FL,FL+.018,M.rug,G.furn);
- soft(8.165,9.2,.365,.95,2.12,.31,sage,.082);
- soft(7.79,9.2,.71,.19,2.1,.71,sage,.085);
+ if(arco)box(5.35,8.40,8.0,10.20,FL,FL+.018,M.rug,G.furn);
+ else box(7.75,8.16,10.94,10.24,FL,FL+.018,M.rug,G.furn);
+ soft(X(8.165),9.2,.365,.95,2.12,.31,sage,.082);
+ soft(X(7.79),9.2,.71,.19,2.1,.71,sage,.085);
  for(const y of [8.56,9.2,9.84]){
-  soft(8.26,y,.56,.75,.62,.187,linen,.078);
-  soft(7.96,y,.858,.225,.61,.497,linen,.09).rotation.z=-.16;
+  soft(X(8.26),y,.56,.75,.62,.187,linen,.078);
+  soft(X(7.96),y,.858,.225,.61,.497,linen,.09).rotation.z=-.16*turn;
  }
- for(const y of [8.21,10.19])soft(8.16,y,.63,.92,.125,.43,sage,.05);
- for(const y of [8.48,9.95])soft(8.23,y,.824,.204,.406,.413,y>9?clove:sage,.082).rotation.z=-.34;
- disk(9.54,9.17,.494,.43,.077,oak);disk(9.54,9.17,.331,.154,.34,M.anth);
- disk(9.62,9.29,.61,.058,.16,ceramic);
+ for(const y of [8.21,10.19])soft(X(8.16),y,.63,.92,.125,.43,sage,.05);
+ for(const y of [8.48,9.95])soft(X(8.23),y,.824,.204,.406,.413,y>9?clove:sage,.082).rotation.z=-.34*turn;
+ disk(X(9.54),9.17,.494,.43,.077,oak);disk(X(9.54),9.17,.331,.154,.34,M.anth);
+ disk(X(9.62),9.29,.61,.058,.16,ceramic);
  soft(9.45,9.06,.55,.21,.29,.035,sage);
 
 }
@@ -828,8 +867,11 @@ const lavat = (x1, y1, x2, y2, z0) => tag('lavatorio', () => { box(x1, y1, x2, y
 {
  const {box,soft,disk,oval,part}=placedFurniture(0,shift);
 tag('mesada',()=>{
- box(5.55,4.1,7.90,4.67,FL,1.03,M.anth,F);
- box(5.55,4.1,7.90,4.70,1.03,1.07,M.top,F);
+ // Con el arco la cocina mide 3,60 y la mesada vuelve 1,10 m contra el hall.
+ const west=arco?5.30:5.55;
+ box(west,4.1,7.90,4.67,FL,1.03,M.anth,F);
+ box(west,4.1,7.90,4.70,1.03,1.07,M.top,F);
+ if(arco){box(5.30,4.67,5.87,5.73,FL,1.03,M.anth,F);box(5.30,4.70,5.90,5.73,1.03,1.07,M.top,F)}
 });
 // Heladera doble de 91 cm en reserva de 100 cm contra la cochera.
 tag('heladera',()=>box(7.925,4.12,8.835,4.79,FL,2.04,M.steel,F));
@@ -845,13 +887,20 @@ tag('celosia',()=>{
   box(x-.025,3.07,x+.025,3.17,0,2.75,M.slat,G.gal).rotation.y=.18;
  }
 });
-tag('isla',()=>{
+if(arco)tag('isla',()=>{
+ // Desayunador de 1,90 × 0,80 contra el tabique del hall.
+ box(5.30,5.86,7.05,6.38,FL,1.03,oak,F);
+ box(5.30,5.82,7.20,6.62,1.03,1.07,M.top,F);
+ soft(7.15,6.20,.59,.059,.76,.88,M.top,.008);
+ for(let i=0;i<19;i++)soft(5.36+i*.088,6.39,.59,.061,.028,.88,oak,.005);
+});
+else tag('isla',()=>{
  box(6.23,5.90,7.83,6.46,FL,1.03,oak,F);
  box(6.18,5.86,7.88,6.74,1.03,1.07,M.top,F);
  for(const x of [6.21,7.85])soft(x,6.30,.59,.059,.87,.88,M.top,.008);
  for(let i=0;i<18;i++)soft(6.28+i*.088,6.47,.59,.061,.028,.88,oak,.005);
 });
-for(const x of [6.65,7.41]){
+for(const x of arco?[5.85,6.65]:[6.65,7.41]){
  for(const dx of [-.145,.145])for(const dy of [-.125,.125])disk(x+dx,6.79+dy,.46,.017,.62,M.anth);
  soft(x,6.79,.802,.435,.39,.1,linen,.046);
  soft(x,6.956,.94,.44,.069,.29,sage,.033);
@@ -898,8 +947,15 @@ for(const sign of [1,-1]){
  }
 }
 // La torre se carga desde el sur. La pileta se usa desde el lado alto.
+if(arco){
+ // Mesada de 1,30 × 0,80 con pileta y lavarropas, contra la fachada norte.
+ tag('lavarropas',()=>box(2.97,10.22,3.60,10.88,FL,FL+.86,M.white,F));
+ box(2.36,10.12,2.95,10.88,FL,.90,oak,F);
+ box(2.34,10.10,3.64,10.90,.90,.94,M.top,F);
+}else{
 tag('lavarropas',()=>box(2.45,9.53,3.05,10.18,FL,FL+(compact?.86:1.72),M.white,F));
 box(1.76,8.93,2.24,9.42,FL,.984,oak,F);
+}
 
 // PA: dos nichos libres de 1,80 × 0,60 contra el distribuidor.
 // Cada retorno de 10 cm separa el placard de la hoja de acceso.
@@ -1092,13 +1148,16 @@ for(const x of [1.66,3.685]){
 for(let i=0;i<24;i++)box(1.36+i*.092,14.84,1.415+i*.092,14.88,.58,1.56,oak,F);
 // Cocina y lavado
 basin(7.375,4.443+shift,1.071,.615,.367);tap(7.26,4.224+shift,1.083);
-basin(2,9.175,.988,.43,.44);tap(1.84,9.31,1.005);
+// Con el arco el lavado queda bajo el segundo tramo, con el frente hacia el sur.
+const wash=arco?{x:2.64,n:10.5,z:.944,wx:3.285,wn:10.22-9.53}:{x:2,n:9.175,z:.988,wx:2.75,wn:0};
+basin(wash.x,wash.n,wash.z,.43,.44);tap(wash.x-.16,wash.n+.135,wash.z+.017);
 for(const h of compact?[.565]:[.565,1.425]){
- disk(2.75,9.512,h,.227,.04,satin).rotation.x=Math.PI/2;
- disk(2.75,9.481,h,.175,.025,screen).rotation.x=Math.PI/2;
- soft(2.75,9.507,h+.327,.57,.025,.112,ceramic,.006);
- soft(2.62,9.48,h+.33,.21,.02,.066,M.anth,.003);
- disk(2.925,9.47,h+.33,.04,.026,satin).rotation.x=Math.PI/2;
+ const x=wash.wx,n=wash.wn;
+ disk(x,9.512+n,h,.227,.04,satin).rotation.x=Math.PI/2;
+ disk(x,9.481+n,h,.175,.025,screen).rotation.x=Math.PI/2;
+ soft(x,9.507+n,h+.327,.57,.025,.112,ceramic,.006);
+ soft(x-.13,9.48+n,h+.33,.21,.02,.066,M.anth,.003);
+ disk(x+.175,9.47+n,h+.33,.04,.026,satin).rotation.x=Math.PI/2;
 }
 
 soft(6.08,4.415+shift,1.082,.52,.47,.018,screen);
@@ -1212,7 +1271,7 @@ for(const [x,z] of [[7.58,.14],[7.75,.19]]){
 }
 soft(6.65,4.49+shift,1.087,.22,.298,.024,oak,.012);
 for(let j=0;j<4;j++)disk(6.65+.04*Math.cos(j*1.6),4.49+shift+.058*Math.sin(j*1.6),1.136,.047,.074,std(j%2?'#be7626':'#ab4835'));
-for(const [x,n,z,rot] of [[3.638,8.83,2.61,1],[3.09,14.926,2.52,2],[3.84,6.49,5.54,0],[7.79,6.48,5.54,0],[7.74,6.80,5.54,2]]){
+for(const [x,n,z,rot] of [arco?[5.02,10.5,2.61,1]:[3.638,8.83,2.61,1],[3.09,14.926,2.52,2],[3.84,6.49,5.54,0],[7.79,6.48,5.54,0],[7.74,6.80,5.54,2]]){
  const unit=new THREE.Group();unit.position.set(x,z,-n);unit.rotation.y=rot*Math.PI/2;
  const panel=(w,h,d,y,u,m)=>{
   const p=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,.014),m);
@@ -1254,8 +1313,8 @@ function setSun(){
 const $=id=>document.getElementById(id);
 // LED por circuito. El horario automático se puede reemplazar por ambiente.
 const circuits=[
- ['Hall',4.2,screenN-.25,3.14,3.8],['Living',alt?10.2:9.5,9.37,3.14,4.8],['Cocina',7.63,5.65,3.14,3.4],
- ['Comedor',diningX,diningN,alt?3.14:4.14,4.2],['Toilette',2,4.69,3.14,2.3],['Lavandería',2.52,8.64,2.46,2.7],
+ ['Hall',4.2+entry,screenN-.25,3.14,3.8],['Living',arco?6.6:alt?10.2:9.5,9.37,3.14,4.8],['Cocina',7.63,5.65,3.14,3.4],
+ ['Comedor',diningX,diningN,alt?3.14:4.14,4.2],['Toilette',2,4.85,3.14,2.3],['Lavandería',arco?3:2.52,arco?9.3:8.64,arco?3.14:2.46,2.7],
  ['Vestidor',4.06,13.25,3.14,2.8],['Baño suite',2.04,12.9,3.14,2.7],['Suite',3.5,16.65,3.14,3.9],
  ['Escalera',2.45,8.66,5.99,4],['Baño PA',2,5.35,5.99,2.6],['Dormitorio 2',4.31,5.1,5.99,3.3],
  ['Dormitorio 3',7.41,5.28,5.99,3.35],['Estudio',alt?4.86:7.74,9.04,5.99,3.5],
@@ -1377,6 +1436,14 @@ if(alt){
  views[24]=['Biblioteca de pared a pared','Biblioteca',[5.53,4.91,-9.82],[3.45,4.59,-9.6],79];
  views[29]=['Pasarela sobre el living','Doble altura',[6.96,4.92,-8.44],[8.47,2.25,-9.67],82];
 }
+if(arco){
+ views[16]=['Lavadero bajo el segundo tramo','Lavadero',[2.6,1.62,-8.45],[3.05,1.0,-10.6],92];
+ views[17]=['Arco y distribuidor','Arco',[5.45,1.5,-7.12],[4.15,1.75,-8.75],80];
+ views[19]=['Privacidad del hall','Acceso',[4.11,1.68,-5.43],[4.6,1.47,-7.16],83];
+ views[25]=['Escalera en L desde el hall','Escalera',[3.2,1.68,-6.1],[1.72,2.3,-9.6],80];
+ views[26]=['Primer tramo hacia el giro','Primer tramo',[1.72,2.35,-7.3],[1.85,2.75,-10.6],80];
+ views[27]=['Segundo tramo sobre el lavadero','Descanso',[1.75,3.95,-10.4],[3.9,4.4,-10.3],90];
+}
 if(aligned){
  views[6]=['Estudio alineado desde el jardín','Alineación',[16,10,-21],[8.4,3.3,-10],49];
  views[8][2]=[4.69,1.67,-17.74];
@@ -1384,11 +1451,13 @@ if(aligned){
  views[24]=['Biblioteca y guardado','Biblioteca',[8.05,4.94,-10.46],[6.33,4.63,-9.54],86];
  views[29]=['Doble altura del comedor','Doble altura',[4.9,4.95,-7.42],[5.55,1.4,-9.55],83];
 }
+// Con el arco la doble altura se mira desde el rellano de llegada.
+if(arco)views[29]=['Doble altura sobre el living','Doble altura',[4.6,4.95,-9.9],[6.6,1.5,-9.2],82];
 let index=0,study=false,dirty=false;
 const awning=box(1.36,SY+.12,5.19,SY+.96,2.91,3.04,M.anth,G.roof);
 for(let i=0;i<3;i++){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.44+i*.07,.019,6,48),circuits[3].face);
- ring.position.set(aligned?diningX:alt?5.77:4.97,alt?2.36+i*.23:4.15+i*.48,aligned?-diningN:alt?-9.24:-9.65);ring.rotation.x=1.2+i*.38;G.pa.add(ring)
+ ring.position.set(aligned?diningX:alt?5.77:4.97,alt||arco?2.36+i*.23:4.15+i*.48,aligned?-diningN:alt?-9.24:-9.65);ring.rotation.x=1.2+i*.38;G.pa.add(ring)
 }
 // Superficie superior libre para fotovoltaica y patio de equipos ventilado.
 const roofStudy=new THREE.Group();S.add(roofStudy);
@@ -1498,6 +1567,15 @@ const stops=[
  ['Primer tramo',1.73,8.84,1.394,0,.48],['Descanso',2.75,10.45,2.106,Math.PI,-.1],
  alt?['Pasarela',6.97,9,S1,-1.35,-.65]:['Doble altura',4.98,7.42,S1,.1,-.25]
 ];
+if(arco){
+ stops[0]=['Entrada',4.17,3.3,0,0];
+ stops[1]=['Living',8.3,7.75,0,1.2];
+ stops[3]=['Comedor',8.9,10.55,0,-1.2];
+ stops[17]=['Lavandería',3.0,8.95,0,.6,-.38];
+ stops[24]=['Hall',4.2,5.7,.15,.3,-.12];
+ stops[25]=['Primer tramo',1.72,8.84,FL+st*8,0,.48];
+ stops[26]=['Descanso',1.72,10.4,FL+st*12,-1.57,-.1];
+}
 if(aligned){
  stops[11]=['Estudio',7.03,9.85,S1,-1.96,-.28];
  stops[12]=['Galería norte',9.21,13.77,FL,Math.PI];
@@ -1718,7 +1796,7 @@ if(window.flushPlan)Object.assign(alignedThumbs,{"1": "c6b/alineado/frente1.webp
 const livingThumbs={0: 'c6b/living/0.webp', 1: 'c6b/living/1.webp', 2: 'c6b/living/2.webp', 3: 'c6b/living/3.webp', 4: 'c6b/living/4.webp', 5: 'c6b/living/5.webp', 6: 'c6b/living/6.webp', 7: 'c6b/living/7.webp', 8: 'c6b/living/8.webp', 14: 'c6b/living/14.webp', 16: 'c6b/living/16.webp', 17: 'c6b/living/17.webp', 20: 'c6b/living/20.webp', 23: 'c6b/living/23.webp', 24: 'c6b/living/24.webp', 25: 'c6b/living/25.webp', 26: 'c6b/living/26.webp', 27: 'c6b/living/27.webp', 28: 'c6b/living/28.webp', 29: 'c6b/living/29.webp'};
 views.forEach(([title,label],i)=>{
  $('scene').add(new Option(title,i));let b=document.createElement('button');b.title=title;
- const preview=aligned&&alignedThumbs[i]?alignedThumbs[i]:alt&&livingThumbs[i]?livingThumbs[i]:(hallL?'c6b/vistas/':'c6b/libre/vistas/')+i+'.webp';
+ const preview=arco?'c6b/arco/'+i+'.webp':aligned&&alignedThumbs[i]?alignedThumbs[i]:alt&&livingThumbs[i]?livingThumbs[i]:(hallL?'c6b/vistas/':'c6b/libre/vistas/')+i+'.webp';
  b.innerHTML='<img src="'+preview+'" alt="">'+label;
  b.onclick=()=>choose(i);$('views').append(b);
 });
@@ -2081,7 +2159,15 @@ if(aligned){
  const garden=tours[0];
  const turn=garden.findIndex(q=>q[0]===7.18&&q[1]===10.27);
  garden.splice(turn,2,[7.18,10.60,-1.57,.3],[8,10.60,0,.3],[8,12,0,.6]);
-}else if(alt){
+}
+if(arco){
+ // Ingreso corrido 40 cm, escalera en L y paso por el arco hacia el vestidor.
+ tours[0].splice(1,tours[0].findIndex(q=>q[0]===8&&q[1]===12)-1,[4.17,3.3,0,1],[4.17,6.3,1.57,.3],[3.45,6.3,0,.3],[3.45,7.62,-1.57,.4],[8.6,7.62,0,.4],[8.6,10.6,1.57,.3],[8,10.6,0,.3]);
+ tours[1].splice(1,tours[1].findIndex(q=>q[0]===4.22)-1,[4.17,3.3,0,1],[4.17,6.3,1.57,.3],[3.45,6.3,0,.3],[3.45,7.62,-1.57,.4],[4.28,7.62,0,.4],[4.28,10.32,0,1],[4.28,11.85,0,1]);
+ const pa=tours[2];
+ pa.splice(1,pa.findIndex(q=>q[0]===5.25)-1,[4.17,3.3,0,1],[4.17,6.3,1.57,.3],[1.72,6.4,0,1],[1.72,10.4,-1.57,.5],[4.25,10.4,-Math.PI,.5],[4.25,7.62,-1.57,1]);
+}
+if(!aligned&&alt){
  const pa=tours[2];
  pa.splice(pa.findIndex(q=>q[0]===6.49),5,[6.98,7.61,0,.5],[6.98,9.55,-1.57,2,-.69],[6.98,10.3,0,0],[6.98,11.84,-1.52,1.9]);
  for(const q of pa)if(q[0]===2.78)q[0]=2.65;
