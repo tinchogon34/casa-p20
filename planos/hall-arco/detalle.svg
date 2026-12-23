@@ -81,6 +81,10 @@
 <path transform="matrix(1,0,0,-1,0,1330)" stroke-width="2.8" stroke-linecap="butt" stroke-dasharray="6,4" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#145c55" d="M137.92 985.48H385.44"/>
 <path transform="matrix(1,0,0,-1,0,1330)" stroke-width="2.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#145c55" d="M385.44 985.48 365.7296 997.5645"/>
 <path transform="matrix(1,0,0,-1,0,1330)" stroke-width="2.8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#145c55" d="M385.44 985.48 365.7296 973.3955"/>
+<path transform="matrix(1,0,0,-1,0,1330)" d="M558.16 769.24H574.48V1035.8H558.16Z" fill="#bc9977" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1330)" d="M558.16 1035.8H574.48V1103.8H558.16Z" fill="#5898a2" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1330)" d="M574.48 1035.8H601.68V1103.8H574.48Z" fill="#bb8b60" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1330)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M562.24 1037.16V1102.44"/>
 <path transform="matrix(1,0,0,-1,0,1330)" d="M69.92 179H298.4V383H69.92Z" fill="#dcebee" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1330)" d="M69.92 334.04H298.4V383H69.92Z" fill="#abdad2" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1330)" d="M298.4 342.2H325.6V399.32H298.4Z" fill="#223b38" fill-rule="evenodd"/>
