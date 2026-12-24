@@ -1,8 +1,29 @@
 # P20 · Planta baja con acceso retranqueado
 
-[Planta y detalle en PDF](P20-Acceso.pdf) · [Planta editable](planta-baja.svg) · [Detalle editable](detalle.svg) · [Versión anterior con arco](anterior/README.md)
+[Planta y dos detalles en PDF](P20-Acceso.pdf) · [Planta editable](planta-baja.svg) · [Detalle editable](detalle.svg) · [Versión anterior con arco](anterior/README.md)
 
 ![Planta baja con acceso frente al lavadero](planta-baja.png)
+
+## Living ampliado · Avance de 30 cm
+
+![Distribución del sector social y la galería](sector-social.png)
+
+[Detalle social editable](sector-social.svg) · [Planta previa al avance](https://github.com/tinchogon34/casa-p20/tree/8e3e358/planos/hall-arco)
+
+Se desplazan ambos ventanales hacia el jardín sin mover la suite, la cocina, el lavadero ni el borde de cubierta. Se conserva el asador en el extremo. La franja útil incorporada mide 6,34 × 0,30 m (1,902 m²).
+
+| Zona de uso | Antes | Ahora |
+|---|---:|---:|
+| Living | 14,33 m² | 16,00 m² |
+| Comedor | 10,93 m² | 11,17 m² |
+| Cocina | 9,36 m² | 9,36 m² |
+| Total integrado | 34,62 m² | 36,53 m² |
+
+Superficies aproximadas redondeadas al final. Se asigna la circulación junto al desayunador una sola vez y se corre el límite de uso 16,6 cm hacia el comedor. Los totales sin redondear son 34,624 y 36,526 m². Este reparto no define tabiques ni superficie computable.
+
+El sofá de 2,30 m deja 1,17 m hasta la cara interior del ventanal. Entre el respaldo y la silla más próxima hay 1,14 m en la posición dibujada. La mesa exterior de 1,80 × 0,90 m queda paralela a la fachada. Los 2,60 m de profundidad dejan 85 cm por lado antes de descontar sillas. Mantener la circulación por las cabeceras.
+
+El reglamento de Las Palmas, apartado 2.2.1, incluye las galerías al 100 % en el FOS. Se conserva la huella techada prevista. Para el IPV, distinguir el ítem 1 de la grilla técnica (galerías y aleros al 100 %) del límite de 140 m² de las preguntas frecuentes (libre de aleros y galerías). Si se excluyen galería y porche, el balance interior respecto de la planta previa al retranqueo es +1,062 m². Confirmar clasificación, medición por muros y total de ambas plantas con el IPV.
 
 ## Ingreso y circulación
 

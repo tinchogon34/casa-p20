@@ -4,6 +4,7 @@
 <text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1220)" font-size="47" font-family="DejaVuSerif"><tspan y="-1095" x="40 74.31 104.578 123.472 145.938 173.95001 204.03002 232.04203 246.98802 277.06803 292.10804 314.57405 342.39805 368.71806 387.61207 415.62406 430.57008 458.58207 473.62208 488.56809 507.4621 529.9281 557.9401 584.4951 612.3191 634.7851 653.6791 668.71908 698.98709">Entrada directa al travertino</tspan></text>
 <path transform="matrix(1,0,0,-1,0,1220)" d="M52.76 223.4H554.6V936.80007H52.76Z" fill="#f3eddf" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1220)" d="M521.39 444.8H911.30007V924.5H521.39Z" fill="#dce6d7" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M574.28 924.5H911.30007V961.4H574.28Z" fill="#abdad2" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1220)" d="M566.9 137.3H911.30007V444.8H566.9Z" fill="#eee4d5" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1220)" d="M40.46 137.3H65.06V949.1H40.46Z" fill="#223b38" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1220)" d="M65.06 137.3H271.7V272.6H65.06Z" fill="#dcebee" fill-rule="evenodd"/>
@@ -97,14 +98,16 @@
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width=".8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#bb8b60" d="M446.5536 686.3086 454.6051 684.7071"/>
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width=".8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#bb8b60" d="M454.6051 684.7071 462.7575 683.7423"/>
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width=".8" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#bb8b60" d="M462.7575 683.7423 470.9604 683.42"/>
-<path transform="matrix(1,0,0,-1,0,1220)" d="M40.46 924.5H911.30007V949.1H40.46Z" fill="#223b38" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1220)" stroke-width="24.969" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M589.04 936.8H911.3"/>
-<path transform="matrix(1,0,0,-1,0,1220)" stroke-width="9.84" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M589.04 936.8H911.3"/>
-<path transform="matrix(1,0,0,-1,0,1220)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M589.04 936.8H911.3"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M40.46 924.5H574.28V949.1H40.46Z" fill="#223b38" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M549.68 936.8H574.27999V986H549.68Z" fill="#223b38" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M574.28 961.4H911.30007V986H574.28Z" fill="#223b38" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" stroke-width="24.969" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M589.04 973.7H911.3"/>
+<path transform="matrix(1,0,0,-1,0,1220)" stroke-width="9.84" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M589.04 973.7H911.3"/>
+<path transform="matrix(1,0,0,-1,0,1220)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M589.04 973.7H911.3"/>
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width="25.83" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#f3eddf" d="M389.78 936.8H500.48"/>
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width="2" stroke-linecap="butt" stroke-dasharray="5,2" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#bb8b60" d="M389.78 936.8H500.48"/>
 <text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1220)" font-size="19" font-family="DejaVuSans" font-weight="bold"><tspan y="-967.55" x="383.4241 398.1301 404.6471 411.2591 423.6471 436.52909 447.83409 456.91609 463.43309 477.03709 490.0901">Al vestidor</tspan></text>
-<text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1220)" font-size="19" font-family="DejaVuSans" font-weight="bold"><tspan y="-967.55" x="715.6002 731.1992 744.02426 750.54129 763.4233 772.7903 779.3073">Galer&#x00ed;a</tspan></text>
+<text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1220)" font-size="19" font-family="DejaVuSans" font-weight="bold"><tspan y="-1004.45" x="715.6002 731.1992 744.02426 750.54129 763.4233 772.7903 779.3073">Galer&#x00ed;a</tspan></text>
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width="6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#3463b0" d="M366.41 787.97H470.96"/>
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width="6" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#3463b0" d="M389.78 936.8H500.48"/>
 <text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1220)" font-size="20" font-family="DejaVuSans" font-weight="bold"><tspan y="-660.05" x="341.3411 354.0811 367.5811 380.6211 394.1211 408.4411 422.0011 431.86109">Lavadero</tspan></text>
@@ -114,11 +117,11 @@
 <path transform="matrix(1,0,0,-1,0,1220)" d="M521.39 592.4H530V770.75H521.39Z" fill="#223b38" fill-rule="evenodd"/>
 <text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1220)" font-size="18" font-family="DejaVuSans" font-weight="bold"><tspan y="-682.19" x="542.7255 555.0015">TV</tspan></text>
 <text fill="#8e4b2e" xml:space="preserve" transform="matrix(1 0 -0 1 0 1220)" font-size="17" font-family="DejaVuSans" font-weight="bold"><tspan y="-538.28" x="224.1519 235.9839 242.44391 254.27591 266.1079 272.02394">2,71 m</tspan></text>
-<path transform="matrix(1,0,0,-1,0,1220)" d="M800.6 513.68H905.14999V796.57998H800.6Z" fill="#145c55" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1220)" d="M807.98 521.06H895.31V605.93H807.98Z" fill="#abdad2" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1220)" d="M807.98 612.08H895.31V696.95H807.98Z" fill="#abdad2" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1220)" d="M807.98 703.1H895.31V787.97H807.98Z" fill="#abdad2" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1220)" d="M744.02 731.39C744.02 757.2038 723.0938 778.13 697.28 778.13 671.4662 778.13 650.54 757.2038 650.54 731.39 650.54 705.5762 671.4662 684.65 697.28 684.65 723.0938 684.65 744.02 705.5762 744.02 731.39" fill="#bb8b60" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M810.44 534.59H914.99V817.49H810.44Z" fill="#145c55" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M817.82 541.97H905.15V626.83999H817.82Z" fill="#abdad2" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M817.82 632.99H905.15V717.86H817.82Z" fill="#abdad2" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M817.82 724.01H905.15V808.88H817.82Z" fill="#abdad2" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1220)" d="M751.4 700.64C751.4 726.4538 730.4738 747.38 704.66 747.38 678.8462 747.38 657.92 726.4538 657.92 700.64 657.92 674.8262 678.8462 653.9 704.66 653.9 730.4738 653.9 751.4 674.8262 751.4 700.64" fill="#bb8b60" fill-rule="evenodd"/>
 <text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1220)" font-size="23" font-family="DejaVuSans" font-weight="bold"><tspan y="-829.79" x="654.463 669.114 677.003 691.99899 699.88796 716.2639">Living</tspan></text>
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width="2.8" stroke-linecap="butt" stroke-dasharray="6,4" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#145c55" d="M428.525 254.15V439.88"/>
 <path transform="matrix(1,0,0,-1,0,1220)" stroke-width="2.8" stroke-linecap="butt" stroke-dasharray="6,4" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#145c55" d="M428.525 439.88 461.12 501.38"/>
