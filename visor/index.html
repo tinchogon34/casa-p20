@@ -20,11 +20,12 @@
 <div id="modes">
  <button id="walk" class="primary"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 2-4 5-1 2 4 4 1M13 8l-2 7 4 3 1 4M11 14l-2 5-4 2"/></svg>Recorrer</button>
  <select id="hallChoice" aria-label="Distribución del hall" title="Comparar recibidores"><option value="l">Hall en L</option><option value="libre">Hall libre</option></select>
+ <button class="real" aria-pressed="false" title="Luz real calculada en la GPU con la cámara quieta">Realista</button>
  <button id="photos"><svg viewBox="0 0 24 24"><path d="M2 6h5l2-3h6l2 3h5v14H2z"/><circle cx="12" cy="13" r="4"/></svg>Renders</button>
  <button class="control" aria-label="Luces y puertas" title="Luces y puertas"><svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg></button>
 </div>
 <div id="hud" hidden>
- <div class="walktop"><button id="leave">‹ Salir</button><select id="dest" aria-label="Ir a un ambiente"></select><button class="control">Controles</button></div>
+ <div class="walktop"><button id="leave">‹ Salir</button><select id="dest" aria-label="Ir a un ambiente"></select><button class="real" aria-pressed="false" title="Luz real calculada en la GPU con la cámara quieta">Realista</button><button class="control">Controles</button></div>
  <div id="tourbar"><button id="viewAndes">Andes</button><select id="guide" aria-label="Visita automática"><option value="">Visita guiada</option></select><button hidden id="cancelTour">Detener visita</button><details id="localMap"><summary>Plano</summary><canvas id="navigator" width="300" height="460"></canvas></details></div>
  <details id="walkSun"><summary></summary>
  <label>Fecha<input type="range" id="walkDay" min="1" max="365"></label>

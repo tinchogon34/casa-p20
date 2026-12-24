@@ -1799,6 +1799,7 @@ const refine={frame:0,n:0,timer:0,total:innerWidth<900?24:72,on:!/[?&]simple\b/.
  let grab,sum,sunHome=new THREE.Vector3(),hemiHome=0,ambHome=0,last=0,slow=0;
  const halton=(i,b)=>{let f=1,x=0;while(i){f/=b;x+=f*(i%b);i=Math.floor(i/b)}return x};
  refine.stop=()=>{
+  refine.real?.stop();
   clearTimeout(refine.timer);cancelAnimationFrame(refine.frame);refine.frame=0;
   if(!refine.n)return;
   refine.n=0;sun.position.copy(sunHome);hemi.intensity=hemiHome;amb.intensity=ambHome;skyLight.intensity=0;
@@ -1832,7 +1833,7 @@ const refine={frame:0,n:0,timer:0,total:innerWidth<900?24:72,on:!/[?&]simple\b/.
   R.autoClear=auto;R.clippingPlanes=clip;
   refine.frame=requestAnimationFrame(step);
  };
- refine.start=()=>{clearTimeout(refine.timer);if(refine.on&&!trazado&&R.capabilities.isWebGL2)refine.timer=setTimeout(()=>{last=slow=0;refine.frame=requestAnimationFrame(step)},320)};
+ refine.start=()=>{clearTimeout(refine.timer);if(refine.real?.on&&!trazado&&!R.clippingPlanes.length){refine.real.start();return}if(refine.on&&!trazado&&R.capabilities.isWebGL2)refine.timer=setTimeout(()=>{last=slow=0;refine.frame=requestAnimationFrame(step)},320)};
 }
 function draw(){
  refine.stop();
@@ -2518,6 +2519,21 @@ function hint(){
  $('lamp').setAttribute('aria-pressed',c.lamp.intensity>0);
 }
 $('lamp').onclick=()=>toggleLight(closest);
+{
+ const buttons=document.querySelectorAll('.real');
+ const status=t=>buttons.forEach(b=>b.textContent=t||'Realista');
+ const mark=()=>buttons.forEach(b=>b.setAttribute('aria-pressed',!!refine.real?.on));
+ const activate=async()=>{
+  if(refine.real){refine.real.on=!refine.real.on;mark();status('');draw();return}
+  status('Cargando…');
+  try{
+   if(!window.p20Realista)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='c6b/realista.js';s.onload=ok;s.onerror=no;document.head.append(s)});
+   refine.real=await window.p20Realista({R,S,cam,sun,hemi,redraw:draw,status});
+  }catch(e){status('No disponible');return}
+  mark();status('');draw();
+ };
+ buttons.forEach(b=>{b.hidden=!R.capabilities.isWebGL2||location.protocol==='file:';b.onclick=activate});
+}
 $('use').onclick=()=>{if(action)setDoor(action)};
 function pose(smooth=0){
  motionResolution();const previous=cam.position.y;

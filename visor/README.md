@@ -26,7 +26,7 @@ Para generar el archivo autónomo desde esta carpeta, ejecutá `python empaqueta
 
 ### Imagen y materiales
 
-Los acabados usan mapas de color y relieve CC0 de Poly Haven. Con la cámara quieta, el visor promedia hasta 72 cuadros (24 en pantallas chicas) con sombra solar suave y luz de cielo. Si el equipo no acompaña se detiene solo, y con `?simple` en la dirección no se activa. Las miniaturas se regeneran con `c6b/miniaturas.mjs`. Es una representación, no un cálculo de iluminación.
+Los acabados usan mapas de color y relieve CC0 de Poly Haven. Con la cámara quieta, el visor promedia hasta 72 cuadros (24 en pantallas chicas) con sombra solar suave y luz de cielo. Si el equipo no acompaña se detiene solo, y con `?simple` en la dirección no se activa. El botón **Realista** traza la luz en la GPU mientras la cámara está quieta: sombras, reflejos y dos rebotes, más un ambiente aproximado para el resto. Al moverse vuelve a la imagen rápida. Trabaja por mosaicos, espera a que la GPU termine cada uno y deja pausas. El código está en `c6b/realista.js`, que se descarga sólo al activarlo, y usa three-gpu-pathtracer 0.0.16 y three-mesh-bvh 0.6.0 (MIT, `lib/realista/`). No funciona en las vistas de planta cortada ni en el archivo sin conexión. Las miniaturas se regeneran con `c6b/miniaturas.mjs`. Es una representación, no un cálculo de iluminación.
 
 ## Comparación de distribuciones
 
