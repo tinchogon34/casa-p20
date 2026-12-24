@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P20 · Ventanal plegable</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:840px;padding:20px;background:#fcfaf4;color:#223b38;font:16px/1.45 system-ui}h1{font:normal clamp(27px,5vw,42px) Georgia;margin:.4em 0}small{font-weight:bold;color:#145c55;letter-spacing:.09em}button,select{font:inherit;background:white;color:inherit;border:1px solid #bacac1;padding:9px;border-radius:8px}button{background:#145c55;color:white;cursor:pointer}section{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}input[type=range]{width:100%;accent-color:#145c55}svg{width:100%;display:block}#warning{background:#f6e4d3;color:#763927;padding:10px;border-radius:6px}p{margin:10px 0}footer{font-size:14px;border-top:1px solid #c0c8bd;padding-top:10px}label{cursor:pointer}#sheet{display:none}
+@page{size:810px 1180px;margin:18px}
+@media print{body{padding:0}section,#warning{display:none}#sheet{display:block}svg{max-height:735px}h1{font-size:34px}}
+</style>
+<small>P20 &nbsp; / &nbsp; PLANTA BAJA &nbsp; · &nbsp; ESTUDIO DE ABERTURAS</small>
+<h1>Del living a la galería</h1>
+<section>
+<select id="mode" aria-label="Tipo de vano"><option value="pier">Con tramo central de 35 cm</option><option value="free">Vano continuo a verificar</option></select>
+<button id="closeBtn">Cerrar</button><button id="openBtn">Abrir</button>
+<label for="angle">Plegado hacia afuera · <b id="value"></b></label>
+<input id="angle" type="range" min="0" max="100" value="100">
+<label><input id="chairs" type="checkbox" checked> Posición de uso (desmarcá para despejar)</label>
+</section>
+<p id="sheet"></p>
+<svg id="plan" viewBox="0 0 870 790" role="img" aria-label="Planta del living, comedor y galería con hojas plegables hacia el jardín"></svg>
+<p id="summary"></p>
+<p id="warning"></p>
+<p><b>Para abrir o cerrar</b>, apartá las tres sillas del lado del vidrio y desplazá la mesa 10 cm hacia el jardín. Dejá 90 cm libres a lo largo de los vanos y volvé a colocar las sillas cuando los paquetes estén trabados.</p>
+<footer>Esquema de anteproyecto. En azul, las hojas. La banda rayada indica la reserva de maniobra. Los anchos de hoja son módulos nominales. Paquete estimado de 36 cm por lado, sin descontar marcos. Confirmar herrajes, peso del vidrio, dintel, guía, drenaje y distancia al fuego.</footer>
+<script>
+const get=id=>document.getElementById(id), ink='#223b38',timber='#b98760',blue='#176892'
+const X=x=>40+(x-4.55)*99,Y=y=>51+(14-y)*99
+let out=''
+function rect(x,y,w,h,c){out+='<rect x="'+X(x)+'" y="'+Y(y+h)+'" width="'+w*99+'" height="'+h*99+'" fill="'+c+'"/>'}
+function line(x,y,u,v,c=ink,w=3){out+='<line x1="'+X(x)+'" y1="'+Y(y)+'" x2="'+X(u)+'" y2="'+Y(v)+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(x,y,r,c){out+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+r*99+'" fill="'+c+'"/>'}
+function label(x,y,msg,size=19,c=ink){out+='<text x="'+X(x)+'" y="'+Y(y)+'" fill="'+c+'" font-family="sans-serif" font-weight="600" font-size="'+size+'" text-anchor="middle">'+msg+'</text>'}
+function draw(){
+ const pier=get('mode').value==='pier',chairs=get('chairs').checked,p=+get('angle').value/100
+ const groups=pier?[[5.48,1,3.32],[11.65,-1,2.50]]:[[5.48,1,3.085],[11.65,-1,3.085]]
+ out='<defs><pattern id="stripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#d8a058" stroke-width="3"/></pattern></defs>'
+ rect(5.36,11.4,7.49,2.6,'#dae7d4')
+ rect(4.93,7,3.666,4.2,'#e1ece5');rect(8.596,7.7,3.104,3.5,'#f4dfd1')
+ rect(4.55,9.85,.38,1.05,'#f8cedd');rect(4.81,8,.12,1.85,timber)
+ rect(4.93,8.2,.07,1.45,ink);label(5.28,8.9,'TV')
+ rect(7.28,7.73,.85,2.3,ink);for(let i=0;i<3;i++)rect(7.34,7.79+i*.74,.71,.69,'#abc8bf')
+ dot(6.42,9.08,.38,timber)
+ rect(9.725,8.65,.85,1.6,timber)
+ for(let s of [-1,1])for(let j=-1;j<2;j++)dot(10.15+s*.67,9.45+j*.56,.214,timber)
+ const shift=chairs?0:.10;rect(8.35,12.25+shift,1.8,.9,timber)
+ for(let x of [8.65,9.25,9.85]){dot(x,13.4+shift,.215,timber);if(chairs)dot(x,12,.215,'#b75b42')}
+ rect(12,11.55,.85,2.25,timber);label(12.425,12.63,'Asador',17)
+ rect(4.55,10.9,.81,.2,ink);rect(5.16,11.1,.2,.3,ink)
+ rect(5.36,11.2,.12,.2,ink);rect(11.65,11.2,.25,.2,ink);rect(11.7,7.5,.2,3.7,ink);rect(8.9,7.5,2.8,.2,ink)
+ if(pier)rect(8.80,11.2,.35,.2,ink)
+ label(8.8,14.18,'JARDÍN',17);label(6.69,13.12,'Galería',23);label(6.69,12.76,'2,60 m de fondo',17)
+ label(9.25,12.61+shift,'1,80 × 0,90',18,'white')
+ label(6.28,9.9,'Living · 16 m²');label(10.15,8.05,'Comedor · 11,17 m²')
+ label(6.65,7.26,'Hacia el hall y la cocina',17)
+ let clear=[]
+ for(const [start,dir,width] of groups){
+  const leaf=width/4,theta=Math.acos(.09/leaf)*p, dx=dir*leaf*Math.cos(theta),dy=leaf*Math.sin(theta)
+  rect(dir===1?start:start-width,11.4,width,.9,'url(#stripe)')
+  for(let i=0;i<4;i++){
+   const x=start+i*dx, y=11.4+(i%2)*dy
+   line(x,y,x+dx,11.4+((i+1)%2)*dy,blue,6);dot(x,y,.04,ink)
+  }
+  dot(start+4*dx,11.4,.04,ink)
+  clear.push(Math.max(0,width-4*Math.abs(dx)))
+ }
+ const m=x=>x.toFixed(2).replace('.',',')+' m'
+ if(pier){label(7.14,10.68,'Vano 3,32 m',20,blue);label(10.40,10.68,'Vano 2,50 m',20,blue)}
+ else label(8.55,10.68,'Vano continuo de 6,17 m',21,blue)
+ get('value').textContent=Math.round(100*p)+' %'
+ get('plan').innerHTML=out
+ get('summary').innerHTML='<b>Hueco estimado en esta posición</b> · '+(pier?clear.map(m).join(' y ')+' con tramo central.':m(clear[0]+clear[1])+' sin tramo central, sujeto a cálculo estructural.')
+ get('warning').textContent=chairs?'Las sillas invaden el recorrido de las hojas durante la maniobra. Desmarcá la casilla para ver la franja despejada.':'Mesa corrida 10 cm hacia el jardín. Quedan 95 cm despejados junto al vidrio.'
+
+ get('sheet').textContent=(pier?'A   /   Dos vanos con tramo central de 35 cm':'B   /   Vano único condicionado a cálculo sismorresistente')+'   ·   '+(p===0?'Cerrado':'Abierto')
+}
+for(const id of ['mode','angle','chairs'])get(id).oninput=draw
+get('closeBtn').onclick=()=>{get('angle').value=0;draw()}
+get('openBtn').onclick=()=>{get('angle').value=100;draw()}
+draw()
+</script>
+</html>

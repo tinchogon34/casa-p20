@@ -4,6 +4,18 @@
 
 ![Planta baja con acceso frente al lavadero](planta-baja.png)
 
+## Ventanales plegables hacia la galería
+
+[Simulador local para abrir en el navegador](plegables.html) · [Tres vistas del plegado](P20-Plegables.pdf)
+
+![Dos aperturas con las hojas apiladas en los extremos](plegables.png)
+
+Se proponen cuatro hojas hacia el lado de la suite en el vano del living (3,32 m) y cuatro hacia el asador en el comedor (2,50 m). Se conserva el tramo central de 35 cm. La alternativa de 6,17 m corridos depende de verificación sismorresistente del pórtico, dintel y apoyos. No retirar el tramo central sin proyecto estructural.
+
+El simulador representa hojas de espesor idealizado y reserva 9 cm por hoja apilada. Confirmar dimensiones, pesos, cierres, protección de dedos y retención contra el viento con el fabricante. Revisar especialmente la separación de solo 35 cm en planta entre el extremo derecho del vano y el asador, la ubicación definitiva de la parrilla y su exposición al calor. No usar el asador junto al paquete sin resolver esta interferencia.
+
+Para Mendoza, evaluar DVH de seguridad y perfiles con ruptura de puente térmico, ensayos de hermeticidad, guía enrasada con drenaje exterior y pendiente alejándose de la vivienda. Verificar que el sistema permita paso diario y salida exterior. La banda rayada de 90 cm representa la maniobra y debe mantenerse libre durante todo el movimiento.
+
 ## Living ampliado · Avance de 30 cm
 
 ![Distribución del sector social y la galería](sector-social.png)
