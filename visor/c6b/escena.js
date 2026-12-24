@@ -1361,7 +1361,7 @@ let daylight=.79;
 function exposure(){
  const {x,y,z}=cam.position,n=-z;
  const inside=y<5.95&&(x>1.2&&x<9&&n>frontPA&&n<11||y<3.1&&(x>9&&x<XC&&n>7.7&&n<11||x>1.2&&x<5.2&&n>10.9&&n<SY));
- R.toneMappingExposure=daylight*(inside&&daylight<1?1.32:1);
+ R.toneMappingExposure=refine.real?.exposure(daylight)??daylight*(inside&&daylight<1?1.32:1);
 }
 function setSun(){
  const {alt,x,y,z}=solar(dayOfYear,hour,rotation),v=new THREE.Vector3(x,y,z);
@@ -1799,7 +1799,6 @@ const refine={frame:0,n:0,timer:0,total:innerWidth<900?24:72,on:!/[?&]simple\b/.
  let grab,sum,sunHome=new THREE.Vector3(),hemiHome=0,ambHome=0,last=0,slow=0;
  const halton=(i,b)=>{let f=1,x=0;while(i){f/=b;x+=f*(i%b);i=Math.floor(i/b)}return x};
  refine.stop=()=>{
-  refine.real?.stop();
   clearTimeout(refine.timer);cancelAnimationFrame(refine.frame);refine.frame=0;
   if(!refine.n)return;
   refine.n=0;sun.position.copy(sunHome);hemi.intensity=hemiHome;amb.intensity=ambHome;skyLight.intensity=0;
@@ -1824,7 +1823,8 @@ const refine={frame:0,n:0,timer:0,total:innerWidth<900?24:72,on:!/[?&]simple\b/.
   sun.position.copy(sunHome).add(new THREE.Vector3(Math.cos(t)*q,Math.sin(t*1.7)*q*.5,Math.sin(t)*q));
   const w=halton(i,2)*Math.PI*2,h=Math.sqrt(halton(i,3)*.94);
   skyLight.position.copy(tgt.position).add(new THREE.Vector3(Math.cos(w)*h,Math.sqrt(1-h*h),Math.sin(w)*h).multiplyScalar(60));
-  hemi.intensity=hemiHome*.72;amb.intensity=ambHome*.9;skyLight.intensity=hemiHome*.6;
+  // Con la luz de la casa ya calculada, el cielo sale del volumen.
+  if(!refine.lit){hemi.intensity=hemiHome*.72;amb.intensity=ambHome*.9;skyLight.intensity=hemiHome*.6}
   R.shadowMap.needsUpdate=true;R.render(S,cam);
   R.copyFramebufferToTexture(origin,grab);
   const auto=R.autoClear,clip=R.clippingPlanes;R.clippingPlanes=[];R.shadowMap.needsUpdate=false;
@@ -1833,14 +1833,15 @@ const refine={frame:0,n:0,timer:0,total:innerWidth<900?24:72,on:!/[?&]simple\b/.
   R.autoClear=auto;R.clippingPlanes=clip;
   refine.frame=requestAnimationFrame(step);
  };
- refine.start=()=>{clearTimeout(refine.timer);if(refine.real?.on&&!trazado&&!R.clippingPlanes.length){refine.real.start();return}if(refine.on&&!trazado&&R.capabilities.isWebGL2)refine.timer=setTimeout(()=>{last=slow=0;refine.frame=requestAnimationFrame(step)},320)};
+ refine.start=()=>{clearTimeout(refine.timer);if(refine.on&&!trazado&&R.capabilities.isWebGL2)refine.timer=setTimeout(()=>{last=slow=0;refine.frame=requestAnimationFrame(step)},320)};
 }
 function draw(){
  refine.stop();
  if(dirty)return;dirty=true;
  requestAnimationFrame(()=>{
  dirty=false;
- window.p20Horizonte?.();exposure();
+ window.p20Horizonte?.();
+ refine.real?.check(refine.lit=!!(refine.real.on&&refine.real.ready&&!trazado&&!R.clippingPlanes.length));exposure();
  R.render(S,cam);$('loading')?.remove();window.p20Refine=refine;refine.start();
  if(trazado){
   const saved=R.clippingPlanes,auto=R.autoClear;
@@ -2524,11 +2525,16 @@ $('lamp').onclick=()=>toggleLight(closest);
  const status=t=>buttons.forEach(b=>b.textContent=t||'Realista');
  const mark=()=>buttons.forEach(b=>b.setAttribute('aria-pressed',!!refine.real?.on));
  const activate=async()=>{
-  if(refine.real){refine.real.on=!refine.real.on;mark();status('');draw();return}
+  if(refine.real){refine.real.toggle();mark();return}
   status('Cargando…');
   try{
    if(!window.p20Realista)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='c6b/realista.js';s.onload=ok;s.onerror=no;document.head.append(s)});
-   refine.real=await window.p20Realista({R,S,cam,sun,hemi,redraw:draw,status});
+   refine.real=await window.p20Realista({R,S,cam,sun,hemi,amb,lamps:circuits.map(c=>c.lamp),
+    // Las puertas interiores no cuentan: abrirlas o cerrarlas no obliga a recalcular.
+    skip:o=>o.userData.paisaje||!!o.userData.owners||o.parent===doorRoot&&o.userData.door?.label!=='Entrada',
+    // Todo lo que cambia la luz. Lo anterior a «|» cambia además la geometría.
+    state:()=>[awning.visible,canopy.visible,roofStudy.visible,...shades.map(s=>s.mode)]+'|'+[sun.position.toArray().map(v=>v.toFixed(1)),sun.intensity.toFixed(2),hemi.intensity.toFixed(2),...circuits.map(c=>c.lamp.intensity.toFixed(2))],
+    redraw:draw,status});
   }catch(e){status('No disponible');return}
   mark();status('');draw();
  };
@@ -2705,7 +2711,7 @@ $('june').onclick=june;
 {
 let landscape=false;
 try{landscape=localStorage.getItem('p20CPaisaje')==='1'}catch{/* Visor sin almacenamiento local. */}
-const env=new THREE.Group();env.visible=false;S.add(env);
+const env=new THREE.Group();env.visible=false;env.userData.paisaje=true;S.add(env);
 const trueNorth=new THREE.Group();env.add(trueNorth);
 const quiet=o=>{o.traverse(c=>{c.raycast=()=>{};c.castShadow=false});return o};
 let pseed=11;const rnd=(a=0,b=1)=>{pseed=(pseed*16807)%2147483647;return a+(b-a)*(pseed-1)/2147483646};
