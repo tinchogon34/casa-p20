@@ -2522,20 +2522,19 @@ function hint(){
 $('lamp').onclick=()=>toggleLight(closest);
 {
  const buttons=document.querySelectorAll('.real');
- const status=t=>buttons.forEach(b=>b.textContent=t||'Realista');
+ const status=t=>{buttons.forEach(b=>b.textContent=t||'Realista');mark()};
  const mark=()=>buttons.forEach(b=>b.setAttribute('aria-pressed',!!refine.real?.on));
  const activate=async()=>{
   if(refine.real){refine.real.toggle();mark();return}
   status('Cargando…');
   try{
    if(!window.p20Realista)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='c6b/realista.js';s.onload=ok;s.onerror=no;document.head.append(s)});
-   refine.real=await window.p20Realista({R,S,cam,sun,hemi,amb,lamps:circuits.map(c=>c.lamp),
-    // Las puertas interiores no cuentan: abrirlas o cerrarlas no obliga a recalcular.
+   refine.real=await window.p20Realista({R,S,cam,sun,hemi,amb,lamps:circuits.map(c=>c.lamp),casa:$('houseChoice').value+(window.hallL?'':'-libre'),
+    // Sólo para hornear.mjs: qué piezas no entran en el cálculo (puertas interiores, paisaje) y qué lo define.
     skip:o=>o.userData.paisaje||!!o.userData.owners||o.parent===doorRoot&&o.userData.door?.label!=='Entrada',
-    // Todo lo que cambia la luz. Lo anterior a «|» cambia además la geometría.
     state:()=>[awning.visible,canopy.visible,roofStudy.visible,...shades.map(s=>s.mode)]+'|'+[sun.position.toArray().map(v=>v.toFixed(1)),sun.intensity.toFixed(2),hemi.intensity.toFixed(2),...circuits.map(c=>c.lamp.intensity.toFixed(2))],
     redraw:draw,status});
-  }catch(e){status('No disponible');return}
+  }catch(e){console.warn('Realista:',e.message);status('No disponible');return}
   mark();status('');draw();
  };
  buttons.forEach(b=>{b.hidden=!R.capabilities.isWebGL2||location.protocol==='file:';b.onclick=activate});
