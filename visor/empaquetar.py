@@ -1,5 +1,6 @@
 """Genera el visor C6b que se puede abrir sin servidor."""
 import base64
+import json
 import mimetypes
 import re
 from pathlib import Path
@@ -12,28 +13,19 @@ def uri(path):
 def script(match):
     src=match[1]
     js=(root/src).read_text()
-    if src in ('c6b/docs.js','c6b/escena.js'):
-        for file in (root/'c6b/alineado').glob('*'):
-            name=file.relative_to(root).as_posix()
-            if file.is_file() and name in js:
-                js=js.replace(name,uri(name))
-        for image in (root/'c6b/living').glob('*.webp'):
-            name=image.relative_to(root).as_posix()
-            if name in js:
-                js=js.replace(name,uri(name))
     if src=='c6b/docs.js':
         js=re.sub('<p class="archives">.*?</p>','',js)
-        for name in ('dormitorios.png','estudio.png','ventanas-pa.png','cocina.png','cocina.jpg','frente.jpg','libre/planta.png','libre/Plantas.pdf','libre/lavadero.png','libre/acceso.jpg','libre/giro.jpg','planta.png','acceso.jpg','giro.jpg','alta.png','jardin.jpg','balcon.jpg','alineacion.jpg','tendedero.jpg','tiraje.png','lavadero.png','Plantas.pdf'):
-            js=js.replace('c6b/'+name,uri('c6b/'+name))
+        js=re.sub(r'c6b/[\w/-]+\.(?:png|jpg|webp|pdf)',lambda m:uri(m[0]),js)
     if src=='c6b/escena.js':
         for file in ('P20-Andes.pdf','P20-Andes.kml','horizonte.csv'):
             js=js.replace('descargas/'+file,uri('descargas/'+file))
-        textures={f.stem:uri(f.relative_to(root)) for f in (root/'materiales').glob('*.jpg')}
-        js=js.replace("'materiales/'+name+'.jpg'",'('+str(textures)+')[name]')
-        thumbs=[uri(f'c6b/vistas/{n}.webp') for n in range(33)]
-        old=[uri(f'c6b/libre/vistas/{n}.webp') for n in range(33)]
-        js='const thumbnails=window.hallL?'+str(thumbs)+':'+str(old)+';\n'+js.replace("(hallL?'c6b/vistas/':'c6b/libre/vistas/')+i+'.webp'", "thumbnails[i]")
-        js=js.replace("'renders/'+file+'.jpg'", "thumbnails[photos.find(x=>x[0]===file)[1]]")
+        textures={f.stem:uri(f.relative_to(root)) for f in (root/'materiales').glob('*.webp')}
+        js=js.replace("'materiales/'+name+'_nor.webp'","texturas[name+'_nor']").replace("'materiales/'+name+'.webp'",'texturas[name]')
+        folders=re.findall(r"'(c6b/[\w/]+/)'",js[js.index('const thumbs='):].split('\n')[0])
+        images={f:[uri(f'{f}{n}.webp') for n in range(33)] for f in folders}
+        js='const texturas='+json.dumps(textures)+',miniaturas='+json.dumps(images)+';\n'+js.replace("thumbs+i+'.webp'",'miniaturas[thumbs][i]')
+        js=js.replace("'renders/'+file+'.jpg'","miniaturas[thumbs][photos.find(x=>x[0]===file)[1]]")
+        assert "'materiales/'" not in js
     return '<script>\n'+js.replace('</script>',r'<\/script>')+'\n</script>'
 
 page=(root/'index.html').read_text()
@@ -44,10 +36,10 @@ assert 'vistas/' not in page and '<script src' not in page
 import argparse
 parser=argparse.ArgumentParser()
 choice=parser.add_mutually_exclusive_group()
-choice.add_argument('--living', action='store_true', help='Abrir Living 2 m por defecto')
-choice.add_argument('--estudio', action='store_true', help='Abrir el estudio alineado')
-args=parser.parse_args()
-default='estudio' if args.estudio else 'living' if args.living else 'c6b'
+names={'living':'P20-Living.html','estudio':'P20-Estudio.html','frente':'P20-Frente.html','arco':'P20-Arco.html','acceso':'P20-Acceso.html'}
+for key in names:
+    choice.add_argument('--'+key, action='store_const', dest='casa', const=key, help='Abrir esta variante por defecto')
+default=parser.parse_args().casa or 'c6b'
 page=page.replace("hallParams.get('casa')||'c6b'", f"hallParams.get('casa')||'{default}'")
-name='P20-Estudio.html' if args.estudio else 'P20-Living.html' if args.living else 'Casa-P20.html'
+name=names.get(default,'Casa-P20.html')
 (root.parent.parent/name).write_text(page)

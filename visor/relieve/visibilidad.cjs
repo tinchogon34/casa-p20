@@ -1,5 +1,7 @@
 // Línea de vista a la silueta. Geometría del lote sin el paisaje de ambientación.
-const {S,M,support}=require('../modelo.cjs'),T=require('../lib/three.min.js'),fs=require('fs'),vm=require('vm');
+// Uso desde visor: node relieve/visibilidad.cjs [--c6b [--living|--estudio|--frente|--arco|--acceso]]
+// Con --c6b escribe relieve/visuales-<variante>.json. c6b/visuales.mjs los inserta en la escena.
+const {S,M,support,variante}=require('../modelo.cjs'),T=require('../lib/three.min.js'),fs=require('fs'),vm=require('vm');
 const data=vm.runInNewContext(fs.readFileSync(__dirname+'/../horizonte.js','utf8')+';horizonteP20');
 const ray=new T.Raycaster(),objs=[],D=Math.PI/180;
 S.traverseVisible(o=>{if(o.isMesh&&![M.glass,M.rail,M.water,M.led].includes(o.material))objs.push(o)});
@@ -25,4 +27,4 @@ for(const [name,x,n,z] of sites){
  console.log(name,floor,JSON.stringify(spans.filter(([a,b])=>b-a>=2)),occluder);
  report.push({name,x,n,floor,spans,occluder});
 }
-fs.writeFileSync(__dirname+'/visibilidad.json',JSON.stringify(report)+'\n');
+fs.writeFileSync(__dirname+(process.argv.includes('--c6b')?'/visuales-'+variante+'.json':'/visibilidad.json'),JSON.stringify(report)+'\n');

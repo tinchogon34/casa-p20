@@ -30,7 +30,10 @@ const links='<h3>Documentación de referencia</h3><p>'+[
 ].map(([url,label])=>source(base+encodeURI(url),label)).join('<br>')+'</p>';
 const climate=window.livingPlan?`<h2>Sol sobre el living</h2>
 <p>La galería mide 3 m. El paño alto fijo de 1,20 × 0,65 m mira al jardín. Probá el 21 de junio y el 21 de diciembre y compará el sol que recibe cada abertura.</p>
-<p>Los medidores estiman la fracción de vidrio soleada con una orientación supuesta de 13°. El corte inferior estudia únicamente el ventanal bajo. La luz difusa y el consumo energético requieren otro cálculo.</p>`:`<h2>Sol y sombra en C6b</h2>
+<p>Los medidores estiman la fracción de vidrio soleada con una orientación supuesta de 13°. El corte inferior estudia únicamente el ventanal bajo. La luz difusa y el consumo energético requieren otro cálculo.</p>`:window.alignedPlan?`<h2>Sol y sombra · ${document.title.replace('P20 · ','')}</h2>
+<p>Elegí la fecha y la hora de Mendoza. La flecha norte usa una rotación estimada de 13°. La orientación debe confirmarse con la mensura.</p>
+<p>La galería de 3 m protege las corredizas del living y del comedor, que tienen cortinas independientes. El estudio recibe luz por su ventana norte. La escalera y la doble altura no tienen ventanas en planta alta.</p>
+<p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`:`<h2>Sol y sombra en C6b</h2>
 <p>Elegí la fecha y la hora de Mendoza. La flecha norte usa una rotación estimada de 13°. La orientación debe confirmarse con la mensura.</p>
 <p>Las cortinas del living y comedor se controlan por separado. Se mantiene la doble altura sobre la mesa. La escalera y el vacío del comedor quedan sin ventanas en la planta alta. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
 <p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`;
@@ -126,7 +129,7 @@ if(window.arcoPlan){
  <div id="cnav"></div>
  <p>Toilette de 1,68 × 1,50 m con corrediza de 82 cm. Lavadero de 1,30 × 2,68 m con pileta, lavarropas y mesada, con puerta de 85 cm desde el distribuidor. Distribuidor de 1,05 × 2,54 m detrás de la TV, con arco de 2,40 m al living, puerta de 90 cm al vestidor y vidrio alto de 1,50 × 0,35 m.</p>
  <p>Supuesto del 3D, pendiente en las láminas: el segundo tramo desembarca en un rellano de planta alta sobre el lavadero y el distribuidor, con baranda hacia el living. La doble altura queda en la franja entre la TV y el estudio. Revisar en corte el hueco de losa, las vigas, los apoyos y la altura libre.</p>
- <p>Planta alta, estudio y galería como en Estudio alineado. Superficie sin recalcular para esta variante. Ninguna variante está aprobada.</p>
+ <p>Planta alta, estudio y galería como en Estudio alineado. Superficie por ejes con el rellano supuesto: PB 91,89 + PA 51,27 = <b>143,16 m²</b>. Son 4,52 m² más que Estudio alineado y supera los 140 m² de la alternativa I del IPV. Casi todo el aumento viene de cerrar parte de la doble altura para llegar con la escalera en L. Con el mismo criterio de la tabla del proyecto, sin validar por el IPV. Ninguna variante está aprobada.</p>
  <h3>Planta baja con arco</h3><img class="drawing" src="c6b/arco/planta-baja.png" alt="Planta baja con arco, escalera en L, toilette y lavadero ampliados">
  <h3>Detalle del hall</h3><img class="drawing" src="c6b/arco/detalle.png" alt="Detalle de tabiques y espacio bajo la escalera">
  <a download="P20-Hall-L.pdf" href="c6b/arco/P20-Hall-L.pdf">Descargar las dos láminas en PDF</a>${links}`;
@@ -136,7 +139,7 @@ if(window.accesoPlan){
  <div id="cnav"></div>
  <p>Travertino en L de 2,71 m hacia el hall y 1,85 m hacia el living, donde apoya la TV. Lavadero transversal de 2,47 × 1,61 m con pileta y lavarropas, sin secadora, con puerta de 85 cm desde el paso privado. Paso de 1,47 × 1,05 m desde el living hasta la puerta de 90 cm del vestidor. Armario de 1,00 × 1,05 m bajo el giro de la escalera.</p>
  <p>Escalera en L de 1 m como en la variante con arco: 12 alzadas al norte, descanso de 1 × 1 m y 6 alzadas al este. Supuesto del 3D, pendiente en las láminas: el segundo tramo desembarca en un rellano de planta alta sobre el lavadero y el paso, con baranda hacia el living. Revisar en corte el hueco de losa, las vigas, los apoyos y la altura libre.</p>
- <p>El porche crece 2,00 × 0,42 m. Confirmar el cómputo del IPV y del barrio. Planta alta, estudio y galería como en Estudio alineado. Superficie sin recalcular. Ninguna variante está aprobada.</p>
+ <p>El porche crece 2,00 × 0,42 m. Confirmar el cómputo del IPV y del barrio. Planta alta, estudio y galería como en Estudio alineado. Superficie por ejes con el rellano supuesto: PB 90,97 + PA 51,27 = <b>142,24 m²</b>. Son 3,60 m² más que Estudio alineado y supera los 140 m² de la alternativa I del IPV. Casi todo el aumento viene de cerrar parte de la doble altura para llegar con la escalera en L. Con el mismo criterio de la tabla del proyecto, sin validar por el IPV. Ninguna variante está aprobada.</p>
  <h3>Planta baja con acceso retranqueado</h3><img class="drawing" src="c6b/acceso/planta-baja.png" alt="Planta baja con acceso frente al lavadero">
  <h3>Detalle del acceso</h3><img class="drawing" src="c6b/acceso/detalle.png" alt="Detalle del ingreso y del paso transversal">
  <a download="P20-Acceso.pdf" href="c6b/acceso/P20-Acceso.pdf">Descargar planta y detalle en PDF</a>${links}`;
