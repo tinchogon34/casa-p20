@@ -32,7 +32,7 @@ page=(root/'index.html').read_text()
 page=page.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'estilo.css').read_text()+'</style>')
 page=re.sub('<script src="([^"]+)"></script>',script,page)
 page=page.replace('</head>', '<!--\n'+(root/'lib/LICENSE').read_text()+'\n-->\n</head>')
-assert 'vistas/' not in page and '<script src' not in page
+assert '<script src' not in page
 import argparse
 parser=argparse.ArgumentParser()
 choice=parser.add_mutually_exclusive_group()

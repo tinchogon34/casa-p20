@@ -1376,7 +1376,7 @@ function setSun(){
   const nt = alt < 3 * D ? 1 : 0;
   power(nt,sky);
   for(const [m,k] of mirrored)m.envMapIntensity=k*(.12+.88*day);
-  daylight=nt?1.25:.79;
+  daylight=nt?1.1:.79;
   document.getElementById('hr').value = Math.round(hour*60); document.getElementById('hl').textContent = clock(hour)+' h';
 }
 
@@ -2510,7 +2510,7 @@ function hint(){
  const n=-person.z;
  if(person.x<3.27&&n>=6.5&&n<11&&person.y<3.34)closest=9;
  const x=person.x;
- if(person.y<1&&n>7.6&&n<11&&x>3.3&&x<11.8)closest=(x<(arco?socialMid:7.8))===arco?1:3;
+ if(person.y<1&&n>7.6&&n<11&&x>3.3&&x<11.8)closest=(x<socialMid)===arco?1:3;
  // El lavadero queda bajo la escalera o junto a ella y comparte cota con el estar.
  if(person.y<1&&(acc?x>2.34&&x<4.81&&n>8.12&&n<9.73:arco?x>2.34&&x<3.64&&n>8.22&&n<10.9:x<XL&&n>8.3&&n<11))closest=5;
  const c=circuits[closest];

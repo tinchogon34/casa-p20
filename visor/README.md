@@ -15,9 +15,18 @@ La corrediza del comedor pasa de 3,32 a 2,50 m. En el eje A (x = 6,13 m) quedan 
 | Estudio alineado | 92,37 | 46,27 | 138,64 | 146,99 |
 | Frente alineado | 94,68 | 46,27 | 140,95 | 149,45 |
 
+| Hall con arco | 91,89 | 51,27 | 143,16 | sin calcular |
+| Acceso retranqueado | 90,97 | 51,27 | 142,24 | sin calcular |
+
+Arco y Acceso superan los 140 m² por ejes. El rellano de llegada de la escalera en L es un supuesto del 3D y ocupa 5,72 m² de la doble altura. La PA se obtiene con 7,88 × 7,38 menos los huecos de 2,60, 1,325 y 2,964 m². La PB descuenta el porche de 2,20 m de ancho por 1,20 m (arco) o 1,62 m (acceso).
+
 Cotas nominales en metros y superficies en m². En la segunda opción avanzan 38 cm la cocina y el toilette. La puerta sigue en el eje 5,20. El incremento por ejes es (7,88 − 1,80) × 0,38 = 2,31 m². La PA se estima con 7,88 × 7,38 menos la escalera de 1,91 × 2,60 y el vacío. El cálculo exterior usa muros de 20 cm sin revestimientos. Ambos cálculos excluyen cochera, galería y aleros. Confirmar deducciones y rango de 139 a 140 m² de la alternativa I con el IPV según la resolución 609/23, art. 6 y el ítem 1 de la grilla. Ninguna cifra constituye una aprobación.
 
-Para generar el archivo autónomo desde esta carpeta, ejecutá `python empaquetar.py --estudio`. Para probar las variantes con Playwright y Chromium, ejecutá `node c6b/probar-alineado.cjs`.
+Para generar el archivo autónomo desde esta carpeta, ejecutá `python empaquetar.py --estudio`. También acepta `--living`, `--frente`, `--arco` y `--acceso`. `node c6b/probar-variantes.cjs` comprueba sin navegador las seis variantes: paradas, visitas, luces, teclas y equipos apoyados. Con Playwright y Chromium está `node c6b/probar-alineado.cjs`.
+
+### Imagen y materiales
+
+Los acabados usan mapas de color y relieve CC0 de Poly Haven. Con la cámara quieta, el visor promedia hasta 72 cuadros (24 en pantallas chicas) con sombra solar suave y luz de cielo. Si el equipo no acompaña se detiene solo, y con `?simple` en la dirección no se activa. Las miniaturas se regeneran con `c6b/miniaturas.mjs`. Es una representación, no un cálculo de iluminación.
 
 ## Comparación de distribuciones
 

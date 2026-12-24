@@ -5,14 +5,18 @@ const THREE=require('./lib/three.min.js');
 const world={THREE,S:new THREE.Scene(),ctex:()=>new THREE.Texture(),std:(color,o)=>new THREE.MeshStandardMaterial({color,...o}),
  radius:.19,height:1.72,walking:true,person:{},document:{querySelectorAll:()=>[]},
  R:{shadowMap:{}},draw(){},study:false,window:{matchMedia:()=>({matches:true})},performance,cancelAnimationFrame(){}};
+let variante='',compacta=false,west=process.argv.includes('--c6b')?5:4;
 const take=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
 if(process.argv.includes('--c6b'))({kitchenWindow:world.kitchenWindow,southPA:world.southPA,officeDoor:world.officeDoor}=require('./modelo.cjs'));
 // Constantes de cabecera (planta alternativa, fondo y bordes) que usan los fragmentos.
-world.window.livingPlan=process.argv.includes('--living');
+if(process.argv.includes('--c6b')){
+ const m=require('./modelo.cjs');variante=m.variante;compacta=m.banderas.alignedPlan;
+ Object.assign(world.window,m.banderas);if(m.banderas.arcoPlan)west=4;
+}
 vm.runInNewContext((src.includes('const alt=')?take('const alt=','const cv = document'):'')+take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
-assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?[12,7,5,3,1,1,2,2,2,1]:[16,9,7,3,1,2,3,3,3,1]);
+assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?(variante==='living'?[12,6,6,3,1,1,1,3,2,1]:compacta?[11,6,5,3,1,1,1,2,2,1]:[12,7,5,3,1,1,2,2,2,1]):[16,9,7,3,1,2,3,3,3,1]);
 for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
  commandShade(shades,mode);
  for(const l of ambientShade.value)assert(Math.abs(l-(.025+.975*k))<1e-6);
@@ -25,15 +29,15 @@ for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
   assert.equal(blocksShade(e?s.c-.11:m,s.bottom,e?-m:-s.c+.11),!!mode,s.label);
  }
 }
-const pass=shades.find(s=>s.room===(process.argv.includes('--c6b')?5:4)&&s.label.endsWith('paso'));
-Object.assign(world.person,{x:7.5,y:.15,z:-10.9});
+const pass=shades.find(s=>s.room===west&&s.label.endsWith('paso'));
+Object.assign(world.person,{x:7.8,y:.15,z:-10.9});
 commandShade([pass],2);
 assert.equal(pass.mode,0);
 world.person.z=-8;
 commandShade([pass],2);
-assert(blocksShade(7.5,.15,-10.9));
+assert(blocksShade(7.8,.15,-10.9));
 assert(!blocksShade(6,.15,-10.9));
-ray.origin.set(7.5,1,-8);ray.direction.set(0,0,-1);
+ray.origin.set(7.8,1,-8);ray.direction.set(0,0,-1);
 assert.equal(shadeFactor(4),0);
 ray.origin.x=6;
 assert.equal(shadeFactor(4),1);

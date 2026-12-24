@@ -1,6 +1,6 @@
 // Línea de vista a la silueta. Geometría del lote sin el paisaje de ambientación.
 // Uso desde visor: node relieve/visibilidad.cjs [--c6b [--living|--estudio|--frente|--arco|--acceso]]
-// Con --c6b escribe relieve/visuales-<variante>.json. c6b/visuales.mjs los inserta en la escena.
+// Con --c6b escribe relieve/visuales-<variante>.json. la tabla visuales de c6b/escena.js los inserta en la escena.
 const {S,M,support,variante}=require('../modelo.cjs'),T=require('../lib/three.min.js'),fs=require('fs'),vm=require('vm');
 const data=vm.runInNewContext(fs.readFileSync(__dirname+'/../horizonte.js','utf8')+';horizonteP20');
 const ray=new T.Raycaster(),objs=[],D=Math.PI/180;
