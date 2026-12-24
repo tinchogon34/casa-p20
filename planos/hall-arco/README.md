@@ -4,6 +4,14 @@
 
 ![Planta baja con acceso frente al lavadero](planta-baja.png)
 
+## Suite al patio
+
+Dormitorio de 3,94 × 3,27 m con respaldo al norte sobre muro ciego. Colchón king de 2 × 2 m, 10 cm para el respaldo, mesas de 45 × 39 cm y mueble suspendido de 1,20 × 0,25 m. Pasos nominales de 70 cm al oeste, 1,24 m al este y 92 cm al pie.
+
+La corrediza este de 2,20 × 2,40 m abre desde el lado del vestidor hacia la cabecera. El paso teórico de 1,10 m se reduce con perfiles y topes. Comprobar vidrio de seguridad, encuentro con el piso exterior, drenaje, dintel y apoyo junto a la esquina. Verificar iluminación y ventilación reglamentarias con la abertura única.
+
+En el visor elegir «Estudio alineado», «Frente alineado» o «Living 2 m» y luego «Suite». C6b original conserva la versión previa. Este cambio sincroniza el dormitorio, las demás áreas del visor siguen perteneciendo a cada variante.
+
 ## Living y paso a la suite
 
 ![Vista ilustrativa desde el sofá](living-piedra.jpg)

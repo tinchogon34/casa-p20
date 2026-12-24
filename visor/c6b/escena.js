@@ -246,7 +246,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
   return;
  }
  const n=shower?4:hinge||patio?1:slide?2:Math.ceil(w/1.3),width=patio?.94:(w-.07)/n;
- const side=shower||(s>3&&k==='p')||pocket&&dir==='y'?1:-1;
+ const side=(compact&&label==='Suite al jardín')||shower||(s>3&&k==='p')||pocket&&dir==='y'?1:-1;
  for(let i=0;i<n;i++){
   const pivot=new THREE.Group();base.add(pivot);
   const glass=alt&&label==='Terraza'||!hinge&&!pocket, depth=shower?.016:glass?.044:pocket?.026:.046;
@@ -366,8 +366,11 @@ if (ESC2 === 'u' || ESC2 === 'abierta') {
 const eastWing=5.26, YD=14.78;
 slab(WX,11,eastWing,SY,0,FL,M.pisoInt,M.int,M.rev,G.pb);
 wall('y',WX,11,SY,0,C1,te,[[13.51,14.5,1.90,2.53,'v','op']],{out:-1});
-wall('y',eastWing,11,SY,0,C1,te,[[compact?15.87:16.22,compact?17.70:18.05,FL,2.75,'p']],{out:1});
-wall('x',SY,WX,eastWing,0,C1,te,[[2.48,4.64,.60,2.70,'v']],{out:1});
+// Salida este. La hoja del lado del vestidor corre hacia la cabecera.
+const suiteDoor=compact?[15.06,17.26,FL,FL+2.40]:[16.22,18.05,FL,2.75];
+const [suiteStart,suiteEnd,suiteSill,suiteTop]=suiteDoor, suiteMid=(suiteStart+suiteEnd)/2;
+wall('y',eastWing,11,SY,0,C1,te,[[...suiteDoor,'p']],{out:1});
+wall('x',SY,WX,eastWing,0,C1,te,compact?[]:[[2.48,4.64,.60,2.70,'v']],{out:1});
 wall('y',2.90,11,YD,FL,C1,ti,[[11.25,12.15,FL,2.4,'c']]);
 wall('x',YD,WX,eastWing,FL,C1,ti,[[3.62,4.56,FL,2.4,'o']]);
 slab(1,11,5.36,SY+.10,C1,S1,M.roofTop,M.int,M.rev,G.roof);
@@ -865,9 +868,18 @@ for(const x of [6.65,7.41]){
 tag('mesa',()=>box(diningX-.44,diningN-.86,diningX+.44,diningN+.86,.88,.93,oak,F));
 for(const n of [diningN-.71,diningN+.60])box(diningX-.29,n,diningX+.29,n+.10,FL,.88,oak,F);
 // Dormitorio y dos frentes abiertos de 2,50 m.
+if(compact){
+ // Entre caras interiores x 1,22–5,16 e y 14,84–18,11.
+ tag('cama',()=>box(1.92,16.01,3.92,18.01,FL,.60,M.bed,F));
+ for(const x of [1.38,4.01])tag('mesa_luz',()=>box(x,17.65,x+.45,18.04,.36,.64,oak,F));
+ tag('mueble_tv',()=>box(2.32,14.84,3.52,15.09,.43,.65,oak,F));
+ box(2.36,14.86,3.48,14.91,.98,1.62,screen,F);
+ box(1.66,15.52,4.18,17.45,FL,FL+.009,M.rug,F);
+}else{
 tag('cama',()=>box(1.93,14.84,3.53,16.84,FL,.60,M.bed,F));
 for(const x of [1.4,3.55])tag('mesa_luz',()=>box(x,14.84,x+(x>3?.27:.46),15.3,FL,.6,oak,F));
 box(1.95,16.97,3.51,17.82,FL,FL+.01,M.rug,F);
+}
 for(const sign of [1,-1]){
  const x=sign===1?3.26:4.86;
  const panel=(n,h,w,d,z,m=oak,offset=0)=>soft(x+offset*sign,n,h,w,d,z,m,.005);
@@ -1070,6 +1082,17 @@ fronts(6.23,7.03,3,5.884-shift);
 fronts(7.03,7.83,3,5.884-shift);
 }
 // Respaldo suite
+if(compact){
+ box(1.22,18.08,5.16,18.11,.40,1.56,oak,F);
+ for(let i=0;i<6;i++)soft(1.995+i*.37,18.046,1.02,.364,.068,.87,linen,.023);
+ for(const x of [1.605,4.235]){
+  soft(x,17.661,.50,.426,.026,.23,linen,.009);
+  soft(x,17.644,.54,.094,.014,.013,satin,.005);
+  soft(x,17.843,.647,.449,.387,.019,ceramic,.007);
+  disk(x,17.84,.77,.024,.234,satin);
+  disk(x,17.84,.99,.118,.185,linen);
+ }
+}else{
 
 for(let i=0;i<5;i++)soft(2.07+i*.34,14.94,1.005,.332,.12,.78,linen,.033);
 for(const x of [1.68]){
@@ -1078,18 +1101,19 @@ for(const x of [1.68]){
  oval(x,14.96,1.91,.31,.025,.31,clove);
  soft(x,14.96,1.65,.37,.02,.22,sage,.01);
 }
+}
 // Dormitorios, ropa de cama y apliques
-for(const [x,y,z,w,d,axis] of [[2.73,15.84,.6,1.6,2,0],...(aligned?[[3.45,4.905,3.9,.98,1.93,0],[8.27,4.905,3.9,.98,1.93,0]]:[[3.82,4.87,3.9,1,1.9,-1],[7.87,4.74,3.9,1.6,2,1]])]){
- const place=(a,b,h,W,D,H,mat)=>soft(x+(axis?-axis*b:a),y+(axis?a:b),z+h,axis?D:W,axis?W:D,H,mat,.066);
+for(const [x,y,z,w,d,axis,reverseBed] of [compact?[2.92,17.01,.6,2,2,0,true]:[2.73,15.84,.6,1.6,2,0],...(aligned?[[3.45,4.905,3.9,.98,1.93,0],[8.27,4.905,3.9,.98,1.93,0]]:[[3.82,4.87,3.9,1,1.9,-1],[7.87,4.74,3.9,1.6,2,1]])]){
+ const place=(a,b,h,W,D,H,mat)=>soft(x+(axis?-axis*b:a),y+(axis?a:reverseBed?-b:b),z+h,axis?D:W,axis?W:D,H,mat,.066);
  place(0,0,.067,w,d,.158,ceramic);
  place(0,.238,.171,w+.036,d-.49,.129,linen);
  place(0,.589,.245,w+.047,.44,.062,sage);
  for(const i of w>1?[-.37,.37]:[0])place(i,-.7,.189,.66,.395,.16,ceramic);
 }
-for(const x of [1.66,3.685]){
+if(!compact)for(const x of [1.66,3.685]){
  disk(x,15.04,.72,.024,.234,satin);disk(x,15.04,.912,.118,.185,linen);
 }
-for(let i=0;i<24;i++)box(1.36+i*.092,14.84,1.415+i*.092,14.88,.58,1.56,oak,F);
+if(!compact)for(let i=0;i<24;i++)box(1.36+i*.092,14.84,1.415+i*.092,14.88,.58,1.56,oak,F);
 // Cocina y lavado
 basin(7.375,4.443+shift,1.071,.615,.367);tap(7.26,4.224+shift,1.083);
 basin(2,9.175,.988,.43,.44);tap(1.84,9.31,1.005);
@@ -1372,20 +1396,20 @@ const views=[
 ];
 if(alt){
  views[5]=['Living hacia la galería','Living',[7.86,1.58,-7.28],[8.61,2.85,-9.58],91];
- views[8][2]=[4.69,1.67,-17.74];
  views[23]=['Trabajo hacia el jardín','Estudio',[4.18,4.94,-8.52],[5.69,4.47,-9.83],87];
  views[24]=['Biblioteca de pared a pared','Biblioteca',[5.53,4.91,-9.82],[3.45,4.59,-9.6],79];
  views[29]=['Pasarela sobre el living','Doble altura',[6.96,4.92,-8.44],[8.47,2.25,-9.67],82];
 }
 if(aligned){
  views[6]=['Estudio alineado desde el jardín','Alineación',[16,10,-21],[8.4,3.3,-10],49];
- views[8][2]=[4.69,1.67,-17.74];
  views[23]=['Trabajo hacia el jardín','Estudio',[6.82,4.94,-8.48],[8.55,4.52,-9.88],88];
  views[24]=['Biblioteca y guardado','Biblioteca',[8.05,4.94,-10.46],[6.33,4.63,-9.54],86];
  views[29]=['Doble altura del comedor','Doble altura',[4.9,4.95,-7.42],[5.55,1.4,-9.55],83];
 }
+if(compact)views[8]=['Suite · salida al patio','Suite',[4.24,1.60,-14.64],[3.43,1.17,-17.45],81];
 let index=0,study=false,dirty=false;
-const awning=box(1.36,SY+.12,5.19,SY+.96,2.91,3.04,M.anth,G.roof);
+if(compact)$('shade').closest('label').hidden=true;
+const awning=compact?null:box(1.36,SY+.12,5.19,SY+.96,2.91,3.04,M.anth,G.roof);
 for(let i=0;i<3;i++){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(.44+i*.07,.019,6,48),circuits[3].face);
  ring.position.set(aligned?diningX:alt?5.77:4.97,alt?2.36+i*.23:4.15+i*.48,aligned?-diningN:alt?-9.24:-9.65);ring.rotation.x=1.2+i*.38;G.pa.add(ring)
@@ -1487,7 +1511,7 @@ function stride(dx,dz){
 const stops=[
  ['Entrada',3.81,3.3,0,0],['Living',7.15,7.65,0,-1.07],['Cocina',8.39,7.43,0,2.56],
  ['Comedor',7.12,10.37,0,2.16],['Galería',7.36,12,0,0],['Jardín',7.34,26.8,0,3.14],
- ['Suite',4.56,compact?17.53:17.98,0,2.35],['Escalera',1.73,6.56,0,0],['Distribuidor PA',3.18,7.64,S1,-1.57],
+ ['Suite',compact?4.18:4.56,compact?15.29:17.98,0,compact?.53:2.35],['Escalera',1.73,6.56,0,0],['Distribuidor PA',3.18,7.64,S1,-1.57],
  ['Dormitorio 2',5.22,6.14,S1,2.42],['Dormitorio 3',6.51,6.13,S1,-2.42],
  ['Estudio',alt?4.32:6.72,9.96,S1,-2.40,-.32],['Terraza',7.38,11.79,S1,-1.52],['Cochera',10.65,1.35,0,0],
  ['Toilette',2.24,4.94,0,1.57],['Baño suite',2.39,11.65,0,.46],
@@ -1526,7 +1550,7 @@ const sampleGroups=[
  ['Ventanal del living',9.15,XC-.15,.15,2.75,11.021],
  ['Living norte',9.15,XC-.15,.15,2.75,11.021],
  ['Paso al jardín',diningStart,8.8,.15,2.95,11.021],
- ['Suite este',compact?15.87:16.22,compact?17.70:18.05,.15,2.75,5.381,true],
+ ['Suite este',...suiteDoor,5.381,true],
  ['Dormitorio 2 sur',...southPA[0],frontPA-.02,false,true],
  ['Dormitorio 3 sur',...southPA[1],frontPA-.02,false,true],
  ...(alt?[['Living · ventana alta',7.95,9.15,4.85,5.50,11.021]]:[])
@@ -1543,7 +1567,7 @@ function probes(p){
  ray.direction.set(p.x,p.y,p.z);
  const relevant=blockers.filter(({o,b})=>o.visible&&b.max.y>.55&&(p.x>0?b.max.x>1.7:b.min.x<(alt?11.1:9.03)));
  $('probes').innerHTML=sampleGroups.map(({name,points,east,south},id)=>{
- if(id===4||id===6)return '';
+ if(id===4||id===6||(compact&&id===2))return '';
  let count=0;
  if(p.y>0&&(east?p.x>0:south?p.z>0:p.z<0)){
  for(const point of points){
@@ -1718,7 +1742,7 @@ if(window.flushPlan)Object.assign(alignedThumbs,{"1": "c6b/alineado/frente1.webp
 const livingThumbs={0: 'c6b/living/0.webp', 1: 'c6b/living/1.webp', 2: 'c6b/living/2.webp', 3: 'c6b/living/3.webp', 4: 'c6b/living/4.webp', 5: 'c6b/living/5.webp', 6: 'c6b/living/6.webp', 7: 'c6b/living/7.webp', 8: 'c6b/living/8.webp', 14: 'c6b/living/14.webp', 16: 'c6b/living/16.webp', 17: 'c6b/living/17.webp', 20: 'c6b/living/20.webp', 23: 'c6b/living/23.webp', 24: 'c6b/living/24.webp', 25: 'c6b/living/25.webp', 26: 'c6b/living/26.webp', 27: 'c6b/living/27.webp', 28: 'c6b/living/28.webp', 29: 'c6b/living/29.webp'};
 views.forEach(([title,label],i)=>{
  $('scene').add(new Option(title,i));let b=document.createElement('button');b.title=title;
- const preview=aligned&&alignedThumbs[i]?alignedThumbs[i]:alt&&livingThumbs[i]?livingThumbs[i]:(hallL?'c6b/vistas/':'c6b/libre/vistas/')+i+'.webp';
+ const preview=compact&&i===8?'c6b/alineado/suite-patio.webp':aligned&&alignedThumbs[i]?alignedThumbs[i]:alt&&livingThumbs[i]?livingThumbs[i]:(hallL?'c6b/vistas/':'c6b/libre/vistas/')+i+'.webp';
  b.innerHTML='<img src="'+preview+'" alt="">'+label;
  b.onclick=()=>choose(i);$('views').append(b);
 });
@@ -1761,7 +1785,7 @@ $('north').onchange=e=>{rotation=Math.min(180,Math.max(-180,+e.target.value));e.
 $('seasons').onclick=e=>{if(e.target.dataset.day){dayOfYear=+e.target.dataset.day;update()}};
 $('date').onchange=e=>{if(e.target.value&&e.target.validity.valid)dayOfYear=(e.target.valueAsNumber-Date.UTC(2026,0,1))/86400000+1;update()};
 $('deciduous').onchange=lighting;
-$('shade').onchange=e=>{awning.visible=e.target.checked;lighting()};
+if(awning)$('shade').onchange=e=>{awning.visible=e.target.checked;lighting()};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('detail')}};
 if(!document.fullscreenEnabled)$('full').style.display='none';
 // Acabados en escala métrica. Se conserva la textura procedural hasta que termine la carga.
@@ -1916,9 +1940,9 @@ function layoutShade(s,f,b){
  cloth.updateWorldMatrix(true,false);
  s.bounds.setFromObject(cloth);
 }
-roller(0,'Norte',2,'N',SY,2.48,4.64,.60,2.70);
-roller(0,'Este · fijo',7,'E',5.26,compact?15.87:16.22,compact?16.785:17.135,.15,2.75,true);
-roller(0,'Este · paso',7,'E',5.26,compact?16.785:17.135,compact?17.70:18.05,.15,2.75,true);
+if(!compact)roller(0,'Norte',2,'N',SY,2.48,4.64,.60,2.70);
+roller(0,compact?'Este · paso':'Este · fijo',7,'E',eastWing,suiteStart,suiteMid,suiteSill,suiteTop,true);
+roller(0,compact?'Este · fijo':'Este · paso',7,'E',eastWing,suiteMid,suiteEnd,suiteSill,suiteTop,true);
 roller(1,'Sur',8,'S',frontPA,...southPA[0]);
 roller(2,'Sur',9,'S',frontPA,...southPA[1]);
 if(aligned)roller(3,'Estudio',3,'N',11,...officeDoor);
@@ -2062,7 +2086,7 @@ let yaw=0,pitch=0,action,closest,frameId,last=0,drag,padId,noticeUntil=0;
 // Tramos en metros de planta. Cada parada incluye ángulo de mirada y tiempo de observación.
 const tours=[
  ['Jardín',[3.81,3.3,0,1],[3.81,6.32,-.38,1],[5.41,6.39,0,.3],[5.41,7.57,-1.57,.4],[7.18,7.57,0,1],[7.18,10.27,-1.57,1],[7.40,12,-1.33,1],[7.36,14.95,0,1],[7.36,18.9,-.72,1.8],[7.35,26.8,-Math.PI,2.2]],
- ['Suite',[3.81,3.3,0,1],[3.81,6.32,-1.57,.4],[5.41,6.39,0,0],[5.41,7.81,1.57,.4],[4.12,7.81,0,0],[4.12,10.32,0,1],[4.06,11.85,0,1],[4.22,14.36,0,0],[4.23,15.78,0,0],[4.34,17.87,2.45,2]],
+ ['Suite',[3.81,3.3,0,1],[3.81,6.32,-1.57,.4],[5.41,6.39,0,0],[5.41,7.81,1.57,.4],[4.12,7.81,0,0],[4.12,10.32,0,1],[4.06,11.85,0,1],[4.22,14.36,0,0],[4.23,15.78,0,0],[4.34,compact?17.25:17.87,2.45,2]],
 
  ['Planta alta',[3.81,3.3,0,1],[3.8,6.63,1.56,0],[1.73,6.63,0,1],[1.73,10.45,-1.57,.5],[2.78,10.45,-Math.PI,.5],[2.78,7.62,-1.57,1],[5.25,7.62,-2.96,1],[6.49,7.60,-1.57,.4],[7.39,7.60,0,1],[7.39,9.55,-2.36,2.5,-.36],[7.025,10.32,0,0],[7.025,11.84,-1.52,1.9]]
 ];
@@ -2202,7 +2226,7 @@ const photoURL=file=>'renders/'+file+'.jpg';
 function showPhoto(i){
  photo=(i+photos.length)%photos.length;
  const [file,n]=photos[photo];
- $('shot').src=photoURL(file);
+ $('shot').src=compact&&n===8?'c6b/alineado/suite-patio.webp':photoURL(file);
  $('shot').alt=views[n][0];$('caption').textContent=(photo+1)+' / '+photos.length+' · '+views[n][0];
 }
 $('photos').onclick=()=>{showPhoto(Math.max(0,photos.findIndex(p=>p[1]===index)));gallery.showModal()};
@@ -2393,7 +2417,7 @@ function june(){
  const saved=canopy.visible;
  canopy.visible=!$('deciduous').checked;
  const rooms=[
- ['Estar',alt?[5,10]:[5]],['Comedor',[0]],['Suite',[2,7]],['Dormitorio 2',[8]],['Dormitorio 3',[9]],['Estudio',[3]]
+ ['Estar',alt?[5,10]:[5]],['Comedor',[0]],['Suite',compact?[7]:[2,7]],['Dormitorio 2',[8]],['Dormitorio 3',[9]],['Estudio',[3]]
  ];
  const totals=rooms.map(()=>0);
  const active=blockers.filter(({o,b})=>o.visible&&b.max.y>.6);

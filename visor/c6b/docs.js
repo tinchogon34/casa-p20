@@ -121,11 +121,17 @@ if(window.alignedPlan){
  <h3>Planta alta</h3><img class="drawing" src="c6b/alineado/alta.png" alt="Distribución sin balcón">
  <a download="P20-alineaciones.pdf" href="c6b/alineado/planos.pdf">Descargar las dos variantes en PDF</a>${links}`;
 }
+if(window.alignedPlan||window.livingPlan){
+ audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Suite al patio · planta baja</h3>
+ <img class="drawing" src="c6b/alineado/suite.png" alt="Cabecera al norte y salida al este desde el vestidor">
+ <p>Corrediza de 2,20 × 2,40 m. Levantá la cortina «Este · paso» antes de salir al patio. La cara norte queda ciega. Los planos generales anteriores muestran la suite previa.</p>`);
+}
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
- for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=window.alignedPlan&&i===6?'Alineación':n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
