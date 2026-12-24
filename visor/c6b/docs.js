@@ -131,13 +131,23 @@ if(window.arcoPlan){
  <h3>Detalle del hall</h3><img class="drawing" src="c6b/arco/detalle.png" alt="Detalle de tabiques y espacio bajo la escalera">
  <a download="P20-Hall-L.pdf" href="c6b/arco/P20-Hall-L.pdf">Descargar las dos láminas en PDF</a>${links}`;
 }
+if(window.accesoPlan){
+ audit=`<h2>P20 · Acceso retranqueado</h2><p>Puerta de 1,15 m retranqueada 42 cm y alineada con el toilette. Sin el brazo transversal del hall: desde el umbral interior hay 2,28 m hasta el travertino. Se mantiene la pared lateral de la cocina, de 3,60 m, con desayunador de 1,90 × 0,80 m.</p>
+ <div id="cnav"></div>
+ <p>Travertino en L de 2,71 m hacia el hall y 1,85 m hacia el living, donde apoya la TV. Lavadero transversal de 2,47 × 1,61 m con pileta y lavarropas, sin secadora, con puerta de 85 cm desde el paso privado. Paso de 1,47 × 1,05 m desde el living hasta la puerta de 90 cm del vestidor. Armario de 1,00 × 1,05 m bajo el giro de la escalera.</p>
+ <p>Escalera en L de 1 m como en la variante con arco: 12 alzadas al norte, descanso de 1 × 1 m y 6 alzadas al este. Supuesto del 3D, pendiente en las láminas: el segundo tramo desembarca en un rellano de planta alta sobre el lavadero y el paso, con baranda hacia el living. Revisar en corte el hueco de losa, las vigas, los apoyos y la altura libre.</p>
+ <p>El porche crece 2,00 × 0,42 m. Confirmar el cómputo del IPV y del barrio. Planta alta, estudio y galería como en Estudio alineado. Superficie sin recalcular. Ninguna variante está aprobada.</p>
+ <h3>Planta baja con acceso retranqueado</h3><img class="drawing" src="c6b/acceso/planta-baja.png" alt="Planta baja con acceso frente al lavadero">
+ <h3>Detalle del acceso</h3><img class="drawing" src="c6b/acceso/detalle.png" alt="Detalle del ingreso y del paso transversal">
+ <a download="P20-Acceso.pdf" href="c6b/acceso/P20-Acceso.pdf">Descargar planta y detalle en PDF</a>${links}`;
+}
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
  for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
-  b.textContent=window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?'Arco':n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
+  b.textContent=window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?(window.accesoPlan?'Paso':'Arco'):n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
  }
 };
