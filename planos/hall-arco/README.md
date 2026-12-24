@@ -1,6 +1,6 @@
 # P20 · Planta baja con acceso retranqueado
 
-[Planta y dos detalles en PDF](P20-Acceso.pdf) · [Planta editable](planta-baja.svg) · [Detalle editable](detalle.svg) · [Versión anterior con arco](anterior/README.md)
+[Planta y alternativas en PDF](P20-Acceso.pdf) · [Planta editable](planta-baja.svg) · [Detalle editable](detalle.svg) · [Versión anterior con arco](anterior/README.md)
 
 ![Planta baja con acceso frente al lavadero](planta-baja.png)
 
@@ -40,6 +40,16 @@ La escalera en L conserva el ancho nominal de 1 m. La cocina conserva el ancho d
 | Armario bajo el giro de escalera | 1,00 × 1,05 m de reserva en planta |
 | Paso transversal desde el living | 1,47 × 1,05 m entre caras interiores |
 | Puertas hacia el lavadero y el vestidor | 0,85 m y 0,90 m, abren hacia cada ambiente |
+
+## Guardado y alternativa de cochera
+
+[Detalle de guardado y plazas](guardado.svg) · [Implantación opcional](implantacion-90.svg)
+
+La planta base suma un armario de 1,55 × 0,45 m con corredizas en el lavadero. Conserva el armario del paso y deja 1,16 m frente al nuevo mueble con la puerta del lavadero cerrada. La hoja de 85 cm no alcanza el mueble. Coordinar el anclaje con las instalaciones y el revestimiento de la cara opuesta.
+
+Las láminas 4 y 5 estudian desplazar la casa 90 cm para pasar de 5,10 × 4,50 a 5,10 × 5,40 m de estacionamiento sin modificar los ambientes. El estacionamiento empieza a 3 m de la calle y la fachada principal a 4,80 m. Se pierden 90 cm de jardín trasero. Con dos autos de 1,85 × 4,70 m quedan 45 cm por lateral y 50 cm centrales, sin espejos ni columnas. Probar apertura, maniobras y ubicación de cargadores. No se añade superficie techada a la base.
+
+El esquema usa 17,21 × 30,38 m de referencia. Comprobar la mensura, los retiros de las dos plantas, el acceso vehicular máximo de 5 m para dos coches contiguos y la clasificación de la parrilla. La parrilla de la planta base queda antes de la mitad del terreno. Si se considera una parrilla independiente, revisar su posición como indica la lámina 5. Ver el reglamento provisorio de Las Palmas, puntos 2.7.1 y 2.7.2 y páginas 11–12, y la cláusula sobre parrilla independiente.
 
 ## Controles pendientes
 
