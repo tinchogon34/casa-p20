@@ -12,7 +12,7 @@ const fs=require('node:fs'),path=require('node:path');
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,130))});
   await p.route('http://localhost/**',route=>{
    const url=new URL(route.request().url());
-   if(url.pathname==='/offline.html')return route.fulfill({path:path.resolve(root,'../../P20-Estudio.html')});
+   if(url.pathname==='/offline.html')return route.fulfill({path:path.resolve(root,process.argv.includes('--suite')?'../../P20-Suite.html':'../../P20-Estudio.html')});
    const f=path.resolve(root,'.'+url.pathname);
    if(!f.startsWith(root+path.sep)||!fs.existsSync(f))return route.abort();
    if(!f.endsWith('/escena.js'))return route.fulfill({path:f});
@@ -21,6 +21,7 @@ const fs=require('node:fs'),path=require('node:path');
   for(const key of ['estudio','frente','offline']){
    await p.goto('http://localhost/'+(key==='offline'?'offline.html':'index.html?test='+key+'#casa='+key),{timeout:120000});
    await p.waitForFunction(()=>window.projectGeo&&!document.querySelector('#loading'),null,{timeout:100000});
+   if(key==='offline'&&process.argv.includes('--suite'))assert.equal(await p.locator('#scene').inputValue(),'8');
    const report=await p.evaluate(()=>{
     const {wall,box}=window.projectGeo;
     const hit=(dir,c,a,b)=>wall.some(w=>w.dir===dir&&w.c===c&&w.a===a&&w.b===b);
@@ -29,6 +30,22 @@ const fs=require('node:fs'),path=require('node:path');
      box.some(([x,y,u,v,h])=>x===6.07&&y===8.3&&u===9&&v===11&&h===3.15),
      !box.some(([x,y,u,v,h])=>x===3.1&&y===11&&h===3.35)];
     const paths=[];
+    if(window.testPath){
+     const {doors,arrange,support}=window.testPath;
+     const exit=doors.find(d=>d.label==='Suite al jardín');
+     checks.push(Math.abs(exit.w-2.2)<.001,Math.abs(exit.H-2.4)<.001,
+      support(5.26,-15.60,.15)===null,
+      wall.some(w=>w.dir==='x'&&w.c===18.21&&!w.ops.length));
+     arrange(exit,1);
+     checks.push(support(5.26,-16.75,.15)===null);
+     let floor=.15;
+     for(let i=0;i<=200;i++){
+      const x=4.09+Math.max(0,i-100)*.024, n=13.6+Math.min(i,100)*.02;
+      floor=support(x,-n,floor);
+      if(floor===null)throw Error('Paso al patio obstruido en '+[x,n]);
+     }
+     arrange(exit,0);
+    }
     if(window.testPath){
      const {doors,arrange,support,tours}=window.testPath;
      for(const [name,...pts] of tours){

@@ -25,6 +25,7 @@ def script(match):
         images={f:[uri(f'{f}{n}.webp') for n in range(33)] for f in folders}
         js='const texturas='+json.dumps(textures)+',miniaturas='+json.dumps(images)+';\n'+js.replace("thumbs+i+'.webp'",'miniaturas[thumbs][i]')
         js=js.replace("'renders/'+file+'.jpg'","miniaturas[thumbs][photos.find(x=>x[0]===file)[1]]")
+        js=js.replace("'c6b/alineado/suite-patio.webp'",json.dumps(uri('c6b/alineado/suite-patio.webp')))
         assert "'materiales/'" not in js
     return '<script>\n'+js.replace('</script>',r'<\/script>')+'\n</script>'
 
@@ -39,7 +40,12 @@ choice=parser.add_mutually_exclusive_group()
 names={'living':'P20-Living.html','estudio':'P20-Estudio.html','frente':'P20-Frente.html','arco':'P20-Arco.html','acceso':'P20-Acceso.html'}
 for key in names:
     choice.add_argument('--'+key, action='store_const', dest='casa', const=key, help='Abrir esta variante por defecto')
-default=parser.parse_args().casa or 'c6b'
+choice.add_argument('--suite', action='store_true', help='Abrir la suite al patio del estudio alineado')
+args=parser.parse_args()
+if args.suite:
+    args.casa='estudio'
+    page=page.replace("hallParams.get('vista')??(aligned?3:alt?5:19)", "hallParams.get('vista')??8")
+default=args.casa or 'c6b'
 page=page.replace("hallParams.get('casa')||'c6b'", f"hallParams.get('casa')||'{default}'")
-name=names.get(default,'Casa-P20.html')
+name='P20-Suite.html' if args.suite else names.get(default,'Casa-P20.html')
 (root.parent.parent/name).write_text(page)

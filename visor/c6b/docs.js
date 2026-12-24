@@ -135,20 +135,30 @@ if(window.arcoPlan){
  <a download="P20-Hall-L.pdf" href="c6b/arco/P20-Hall-L.pdf">Descargar las dos láminas en PDF</a>${links}`;
 }
 if(window.accesoPlan){
- audit=`<h2>P20 · Acceso retranqueado</h2><p>Puerta de 1,15 m retranqueada 42 cm y alineada con el toilette. Sin el brazo transversal del hall: desde el umbral interior hay 2,28 m hasta el travertino. Se mantiene la pared lateral de la cocina, de 3,60 m, con desayunador de 1,90 × 0,80 m.</p>
+ audit=`<h2>P20 · Acceso y suite al patio</h2><p>Los ventanales del living y del comedor avanzan 30 cm hacia el jardín. Suman 1,90 m² interiores y la galería queda de 2,60 m. El sector social llega a unos 36,5 m². Vanos de 3,32 m en el living y 2,50 m en el comedor, con 35 cm entre ambos.</p>
  <div id="cnav"></div>
- <p>Travertino en L de 2,71 m hacia el hall y 1,85 m hacia el living, donde apoya la TV. Lavadero transversal de 2,47 × 1,61 m con pileta y lavarropas, sin secadora, con puerta de 85 cm desde el paso privado. Paso de 1,47 × 1,05 m desde el living hasta la puerta de 90 cm del vestidor. Armario de 1,00 × 1,05 m bajo el giro de la escalera.</p>
- <p>Escalera en L de 1 m como en la variante con arco: 12 alzadas al norte, descanso de 1 × 1 m y 6 alzadas al este. Supuesto del 3D, pendiente en las láminas: el segundo tramo desembarca en un rellano de planta alta sobre el lavadero y el paso, con baranda hacia el living. Revisar en corte el hueco de losa, las vigas, los apoyos y la altura libre.</p>
- <p>El porche crece 2,00 × 0,42 m. Confirmar el cómputo del IPV y del barrio. Planta alta, estudio y galería como en Estudio alineado. Superficie por ejes con el rellano supuesto: PB 90,97 + PA 51,27 = <b>142,24 m²</b>. Son 3,60 m² más que Estudio alineado y supera los 140 m² de la alternativa I del IPV. Casi todo el aumento viene de cerrar parte de la doble altura para llegar con la escalera en L. Con el mismo criterio de la tabla del proyecto, sin validar por el IPV. Ninguna variante está aprobada.</p>
- <h3>Planta baja con acceso retranqueado</h3><img class="drawing" src="c6b/acceso/planta-baja.png" alt="Planta baja con acceso frente al lavadero">
+ <p>Piedra clara irregular en L de 2,71 m hacia el hall y 1,85 m hacia el living, donde apoya la TV. Termina en el paso a la suite, de 1,47 × 1,05 m, con jambas, dintel y puertas en blanco cálido y armario de roble al fondo. Vestidor con ventana V1 traslúcida de 0,40 × 1,40 m hacia la galería: paño inferior fijo y superior que abre hacia adentro.</p>
+ <p>Lavadero de 2,47 × 1,61 m con pileta, lavarropas y un guardado nuevo de 1,55 × 0,45 m con corredizas. Quedan 1,16 m libres al frente. Puerta de entrada de 1,15 m retranqueada 42 cm. Cocina de 3,60 m con desayunador de 1,90 × 0,80 m.</p>
+ <p>Supuestos del 3D, pendientes en las láminas: la escalera en L desembarca en un rellano de planta alta sobre el lavadero y el paso, y una viga sostiene el muro del estudio sobre el sector ampliado. El vano de 3,32 m ocupa el paño que Estudio alineado reservaba para un apoyo bajo la biblioteca. Un profesional debe definir viga, apoyos y respuesta sísmica antes de adoptarlo.</p>
+ <p>Superficie por ejes con el rellano supuesto: PB 92,93 + PA 51,27 = <b>144,20 m²</b>. Son 5,56 m² más que Estudio alineado y supera los 140 m² de la alternativa I del IPV. El avance del ventanal suma 1,96 m². Con el mismo criterio de la tabla del proyecto, sin validar por el IPV. Ninguna variante está aprobada.</p>
+ <h3>Planta baja</h3><img class="drawing" src="c6b/acceso/planta-baja.png" alt="Planta baja con suite al patio y living ampliado">
+ <h3>Living, comedor y galería</h3><img class="drawing" src="c6b/acceso/sector-social.png" alt="Avance de 30 cm hacia el jardín">
  <h3>Detalle del acceso</h3><img class="drawing" src="c6b/acceso/detalle.png" alt="Detalle del ingreso y del paso transversal">
- <a download="P20-Acceso.pdf" href="c6b/acceso/P20-Acceso.pdf">Descargar planta y detalle en PDF</a>${links}`;
+ <h3>Guardado y cochera</h3><img class="drawing" src="c6b/acceso/guardado.png" alt="Guardado del lavadero y alternativa de cochera">
+ <p>La cochera de 5,40 m, que corre la casa 90 cm hacia el fondo, y los ventanales plegables son alternativas en estudio y no están en el 3D.</p>
+ <a download="P20-Acceso.pdf" href="c6b/acceso/P20-Acceso.pdf">Descargar las láminas en PDF</a> · <a download="P20-Plegables.pdf" href="c6b/acceso/P20-Plegables.pdf">Alternativa plegable en PDF</a>${links}`;
+}
+if(window.alignedPlan||window.livingPlan){
+ audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Suite al patio · planta baja</h3>
+ <img class="drawing" src="c6b/alineado/suite.png" alt="Cabecera al norte y salida al este desde el vestidor">
+ <p>Corrediza de 2,20 × 2,40 m. Levantá la cortina «Este · paso» antes de salir al patio. La cara norte queda ciega.${window.accesoPlan?'':' Los planos generales anteriores muestran la suite previa.'}</p>`);
 }
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
- for(const [i,n] of [[3,'Planta 3D'],[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?(window.accesoPlan?'Paso':'Arco'):n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);

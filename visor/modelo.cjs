@@ -14,6 +14,6 @@ const variante=variantes.find(v=>process.argv.includes('--'+v))||'c6b';
 const arcoPlan=variante==='arco'||variante==='acceso';
 const banderas={hallL:arcoPlan||!process.argv.includes('--libre'),livingPlan:variante==='living',flushPlan:variante==='frente',
  accesoPlan:variante==='acceso',arcoPlan,alignedPlan:arcoPlan||variante==='estudio'||variante==='frente'};
-const world={THREE,document,innerWidth:1280,window:{...banderas}};
+const world={THREE,document,ImageData:class{},innerWidth:1280,window:{...banderas}};
 vm.runInNewContext(fs.readFileSync('lib/rounded.js','utf8')+'\n'+src+'const awning='+view+fs.readFileSync('cubierta.js','utf8')+';roofStudy.visible=false;S.updateMatrixWorld(true);'+physics+';Object.assign(window,{GEO,S,M,officeDoor:typeof officeDoor==="undefined"?null:officeDoor,southPA:typeof southPA==="undefined"?null:southPA,kitchenWindow:typeof kitchenWindow==="undefined"?null:kitchenWindow,oak,sage,linen,screen,satin,ceramic,drop,support,doors,arrange,person,stride,stops,solids,advanceDoor,start:()=>walking=true});})();',world);
 module.exports=Object.assign(world.window,{variante,banderas,scene});

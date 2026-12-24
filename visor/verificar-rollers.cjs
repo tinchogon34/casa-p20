@@ -13,15 +13,17 @@ if(process.argv.includes('--c6b')){
  const m=require('./modelo.cjs');variante=m.variante;compacta=m.banderas.alignedPlan;
  Object.assign(world.window,m.banderas);if(m.banderas.arcoPlan)west=4;
 }
-vm.runInNewContext((src.includes('const alt=')?take('const alt=','const cv = document'):'')+take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
+vm.runInNewContext((src.includes('const alt=')?take('const alt=','const cv = document'):'')+(src.includes('const suiteDoor=')?'const FL=.15;'+take('const eastWing=','slab(WX,11,eastWing')+take('const suiteDoor=','if(acc){\n // V1'):'')+take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
-assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?(variante==='living'?[12,6,6,3,1,1,1,3,2,1]:compacta?[11,6,5,3,1,1,1,2,2,1]:[12,7,5,3,1,1,2,2,2,1]):[16,9,7,3,1,2,3,3,3,1]);
+assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?(variante==='living'?[11,5,6,2,1,1,1,3,2,1]:compacta?[10,5,5,2,1,1,1,2,2,1]:[12,7,5,3,1,1,2,2,2,1]):[16,9,7,3,1,2,3,3,3,1]);
 for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
  commandShade(shades,mode);
  for(const l of ambientShade.value)assert(Math.abs(l-(.025+.975*k))<1e-6);
  sampleGroups.forEach(({points,name},i)=>{
   if(i===4||i===6&&process.argv.includes('--c6b'))return;
+  // En las variantes compactas la cara norte de la suite es ciega.
+  if(name==='Suite norte'&&(compacta||variante==='living'))return;
   for(const p of points)assert.equal(shadeFactor(i,p),k,name);
  });
  for(const s of shades.filter(s=>s.pass)){
@@ -29,14 +31,16 @@ for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
   assert.equal(blocksShade(e?s.c-.11:m,s.bottom,e?-m:-s.c+.11),!!mode,s.label);
  }
 }
+// En Acceso el ventanal avanza 30 cm.
+const north=variante==='acceso'?11.3:11;
 const pass=shades.find(s=>s.room===west&&s.label.endsWith('paso'));
-Object.assign(world.person,{x:7.8,y:.15,z:-10.9});
+Object.assign(world.person,{x:7.8,y:.15,z:.1-north});
 commandShade([pass],2);
 assert.equal(pass.mode,0);
 world.person.z=-8;
 commandShade([pass],2);
-assert(blocksShade(7.8,.15,-10.9));
-assert(!blocksShade(6,.15,-10.9));
+assert(blocksShade(7.8,.15,.1-north));
+assert(!blocksShade(6,.15,.1-north));
 ray.origin.set(7.8,1,-8);ray.direction.set(0,0,-1);
 assert.equal(shadeFactor(4),0);
 ray.origin.x=6;
