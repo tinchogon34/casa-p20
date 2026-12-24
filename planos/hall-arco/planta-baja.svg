@@ -40,10 +40,11 @@
 <path transform="matrix(1,0,0,-1,0,1340)" d="M759.9 414.5H773.30007V675.8H759.9Z" fill="#223b38" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1340)" d="M44.34 642.3H335.12V655.7H44.34Z" fill="#223b38" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1340)" d="M321.72 662.4H773.3V675.80007H321.72Z" fill="#223b38" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M166.28 644.98H174.31999V906.27999H166.28Z" fill="#223b38" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M166.28 728.06H174.31999V906.28H166.28Z" fill="#223b38" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1340)" d="M47.02 898.24H332.44V906.27999H47.02Z" fill="#223b38" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" stroke-width="14.07" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#f3eddf" d="M170.3 665.75V726.05"/>
-<path transform="matrix(1,0,0,-1,0,1340)" stroke-width="2" stroke-linecap="butt" stroke-dasharray="5,2" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#bb8b60" d="M170.3 665.75V726.05"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M47.02 732.75H166.28V740.79H47.02Z" fill="#223b38" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" stroke-width="14.07" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#f3eddf" d="M111.34 736.77H166.28"/>
+<path transform="matrix(1,0,0,-1,0,1340)" stroke-width="2" stroke-linecap="butt" stroke-dasharray="5,2" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#bb8b60" d="M111.34 736.77H166.28"/>
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="14.07" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#f3eddf" d="M218.54 902.26H281.52"/>
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="2" stroke-linecap="butt" stroke-dasharray="5,2" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#bb8b60" d="M218.54 902.26H281.52"/>
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="13.601" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M328.42 921.02V1068.42"/>
@@ -74,6 +75,9 @@
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="13.601" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M51.04 817.17V883.5"/>
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="5.36" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M51.04 817.17V883.5"/>
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M51.04 817.17V883.5"/>
+<path transform="matrix(1,0,0,-1,0,1340)" stroke-width="13.601" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M51.04 688.53V715.33"/>
+<path transform="matrix(1,0,0,-1,0,1340)" stroke-width="5.36" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M51.04 688.53V715.33"/>
+<path transform="matrix(1,0,0,-1,0,1340)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M51.04 688.53V715.33"/>
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="13.601" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M402.12 180H502.62"/>
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="5.36" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#ffffff" d="M402.12 180H502.62"/>
 <path transform="matrix(1,0,0,-1,0,1340)" stroke-width="1" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#5898a2" d="M402.12 180H502.62"/>
@@ -83,19 +87,23 @@
 <path transform="matrix(1,0,0,-1,0,1340)" d="M174.32 728.06H214.52V896.9H174.32Z" fill="#bb8b60" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1340)" d="M281.52 728.06H321.72V896.9H281.52Z" fill="#bb8b60" fill-rule="evenodd"/>
 <text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1340)" font-size="16" font-family="DejaVuSans" font-weight="bold"><tspan y="-701.93" x="203.2067 215.5907 226.4387 235.95871 243.6067 249.09471 260.55073 271.54273">Vestidor</tspan></text>
-<text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1340)" font-size="15" font-family="DejaVuSans" font-weight="bold"><tspan y="-740.12" x="96.77047 108.20047 118.32547 129.00547">Ba&#x00f1;o</tspan></text>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 831.24H166.28V898.24H57.74Z" fill="#abdad2" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 750.84H76.5V776.30007H57.74Z" fill="#ffffff" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M99.28 763.57C99.28 770.6006 93.58058 776.3 86.55 776.3 79.51942 776.3 73.82 770.6006 73.82 763.57 73.82 756.5394 79.51942 750.84 86.55 750.84 93.58058 750.84 99.28 756.5394 99.28 763.57" fill="#ffffff" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M71.14 750.84H86.55V776.30007H71.14Z" fill="#ffffff" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M94.59 763.57C94.59 768.0104 90.99037 771.61 86.55 771.61 82.10963 771.61 78.51 768.0104 78.51 763.57 78.51 759.1296 82.10963 755.53 86.55 755.53 90.99037 755.53 94.59 759.1296 94.59 763.57" fill="#dcebee" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 794.39H76.5V819.85006H57.74Z" fill="#ffffff" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M99.28 807.12C99.28 814.1506 93.58058 819.85 86.55 819.85 79.51942 819.85 73.82 814.1506 73.82 807.12 73.82 800.0894 79.51942 794.39 86.55 794.39 93.58058 794.39 99.28 800.0894 99.28 807.12" fill="#ffffff" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M71.14 794.39H86.55V819.85006H71.14Z" fill="#ffffff" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M94.59 807.12C94.59 811.5604 90.99037 815.16 86.55 815.16 82.10963 815.16 78.51 811.5604 78.51 807.12 78.51 802.6796 82.10963 799.08 86.55 799.08 90.99037 799.08 94.59 802.6796 94.59 807.12" fill="#dcebee" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M59.08 659.72H85.880008V714.66H59.08Z" fill="#bb8b60" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M63.1 664.41H81.86V709.97H63.1Z" fill="#ffffff" fill-rule="evenodd"/>
-<path transform="matrix(1,0,0,-1,0,1340)" d="M74.825 687.19C74.825 688.4851 73.77511 689.535 72.48 689.535 71.18489 689.535 70.135 688.4851 70.135 687.19 70.135 685.8949 71.18489 684.845 72.48 684.845 73.77511 684.845 74.825 685.8949 74.825 687.19" fill="#5898a2" fill-rule="evenodd"/>
+<text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1340)" font-size="14" font-family="DejaVuSans" font-weight="bold"><tspan y="-787.69" x="115.6084 126.2764 135.7264 145.6944">Ba&#x00f1;o</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 841.29H166.28V898.24H57.74Z" fill="#abdad2" fill-rule="evenodd"/>
+<text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1340)" font-size="14" font-family="DejaVuSans" font-weight="bold"><tspan y="-864.07" x="87.35961 98.979618 108.94762 117.24962 127.21762">Ducha</tspan></text>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 753.185H76.5V778.645H57.74Z" fill="#ffffff" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M99.28 765.915C99.28 772.9456 93.58058 778.645 86.55 778.645 79.51942 778.645 73.82 772.9456 73.82 765.915 73.82 758.8844 79.51942 753.185 86.55 753.185 93.58058 753.185 99.28 758.8844 99.28 765.915" fill="#ffffff" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M71.14 753.185H86.55V778.645H71.14Z" fill="#ffffff" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M94.59 765.915C94.59 770.3554 90.99037 773.955 86.55 773.955 82.10963 773.955 78.51 770.3554 78.51 765.915 78.51 761.4746 82.10963 757.875 86.55 757.875 90.99037 757.875 94.59 761.4746 94.59 765.915" fill="#dcebee" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 803.435H76.5V828.895H57.74Z" fill="#ffffff" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M99.28 816.165C99.28 823.1956 93.58058 828.895 86.55 828.895 79.51942 828.895 73.82 823.1956 73.82 816.165 73.82 809.1344 79.51942 803.435 86.55 803.435 93.58058 803.435 99.28 809.1344 99.28 816.165" fill="#ffffff" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M71.14 803.435H86.55V828.895H71.14Z" fill="#ffffff" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M94.59 816.165C94.59 820.6054 90.99037 824.205 86.55 824.205 82.10963 824.205 78.51 820.6054 78.51 816.165 78.51 811.7246 82.10963 808.125 86.55 808.125 90.99037 808.125 94.59 811.7246 94.59 816.165" fill="#dcebee" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 655.7H166.28V732.75H57.74Z" fill="#f3eddf" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M61.09 655.7H128.09V679.15H61.09Z" fill="#bb8b60" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M65.11 660.39H124.07V674.46H65.11Z" fill="#ffffff" fill-rule="evenodd"/>
+<path transform="matrix(1,0,0,-1,0,1340)" d="M96.935 667.425C96.935 668.7201 95.88511 669.77 94.59 669.77 93.29489 669.77 92.245 668.7201 92.245 667.425 92.245 666.1299 93.29489 665.08 94.59 665.08 95.88511 665.08 96.935 666.1299 96.935 667.425" fill="#5898a2" fill-rule="evenodd"/>
+<text fill="#223b38" xml:space="preserve" transform="matrix(1 0 -0 1 0 1340)" font-size="14" font-family="DejaVuSans" font-weight="bold"><tspan y="-701.26" x="71.30852 82.144519 92.11252 98.80452 108.296527 118.320529 127.77052 137.73853">Anteba&#x00f1;o</tspan></text>
+<text fill="#145c55" xml:space="preserve" transform="matrix(1 0 -0 1 0 1340)" font-size="14" font-family="DejaVuSans" font-weight="bold"><tspan y="-697.24" x="17.97191 28.80791">V2</tspan></text>
 <path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 186.7H170.3V287.2H57.74Z" fill="#dcebee" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1340)" d="M57.74 210.82H76.5V236.28H57.74Z" fill="#ffffff" fill-rule="evenodd"/>
 <path transform="matrix(1,0,0,-1,0,1340)" d="M99.28 223.55C99.28 230.5806 93.58058 236.28 86.55 236.28 79.51942 236.28 73.82 230.5806 73.82 223.55 73.82 216.5194 79.51942 210.82 86.55 210.82 93.58058 210.82 99.28 216.5194 99.28 223.55" fill="#ffffff" fill-rule="evenodd"/>

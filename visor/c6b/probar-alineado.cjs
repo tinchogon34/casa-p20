@@ -12,7 +12,7 @@ const fs=require('node:fs'),path=require('node:path');
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,130))});
   await p.route('http://localhost/**',route=>{
    const url=new URL(route.request().url());
-   if(url.pathname==='/offline.html')return route.fulfill({path:path.resolve(root,process.argv.includes('--suite')?'../../P20-Suite.html':'../../P20-Estudio.html')});
+   if(url.pathname==='/offline.html')return route.fulfill({path:path.resolve(root,process.argv.includes('--antebano')?'../../P20-Antebano.html':process.argv.includes('--suite')?'../../P20-Suite.html':'../../P20-Estudio.html')});
    const f=path.resolve(root,'.'+url.pathname);
    if(!f.startsWith(root+path.sep)||!fs.existsSync(f))return route.abort();
    if(!f.endsWith('/escena.js'))return route.fulfill({path:f});
@@ -22,6 +22,7 @@ const fs=require('node:fs'),path=require('node:path');
    await p.goto('http://localhost/'+(key==='offline'?'offline.html':'index.html?test='+key+'#casa='+key),{timeout:120000});
    await p.waitForFunction(()=>window.projectGeo&&!document.querySelector('#loading'),null,{timeout:100000});
    if(key==='offline'&&process.argv.includes('--suite'))assert.equal(await p.locator('#scene').inputValue(),'8');
+   if(key==='offline'&&process.argv.includes('--antebano'))assert.equal(await p.locator('#scene').inputValue(),'33');
    const report=await p.evaluate(()=>{
     const {wall,box}=window.projectGeo;
     const hit=(dir,c,a,b)=>wall.some(w=>w.dir===dir&&w.c===c&&w.a===a&&w.b===b);
@@ -32,6 +33,18 @@ const fs=require('node:fs'),path=require('node:path');
     const paths=[];
     if(window.testPath){
      const {doors,arrange,support}=window.testPath;
+     const door=doors.find(d=>d.label==='Baño suite');
+     const screen=doors.find(d=>d.label==='Ducha suite');
+     checks.push(door.parts.length===1, Math.abs(door.parts[0].width-.75)<1e-6,
+      support(2.44,-12.31,.15)===null,support(2.44,-13.87,.15)===null,
+      wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===11.59&&o[1]===11.99)).length===2);
+     arrange(door,1);arrange(screen,1);
+     for(let i=0;i<=100;i++){
+      for(const [x,n] of [[4.08-i*.023,11.81],[2.44,11.81+i*.025]]){
+       if(support(x,-n,.15)===null)throw Error('Bloqueo antebaño '+[x,n]);
+      }
+     }
+     arrange(door,0);arrange(screen,0);
      const exit=doors.find(d=>d.label==='Suite al jardín');
      checks.push(Math.abs(exit.w-2.2)<.001,Math.abs(exit.H-2.4)<.001,
       support(5.26,-15.60,.15)===null,

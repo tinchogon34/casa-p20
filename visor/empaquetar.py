@@ -47,11 +47,12 @@ choice=parser.add_mutually_exclusive_group()
 choice.add_argument('--living', action='store_true', help='Abrir Living 2 m por defecto')
 choice.add_argument('--estudio', action='store_true', help='Abrir el estudio alineado')
 choice.add_argument('--suite', action='store_true', help='Abrir la suite al patio del estudio alineado')
+choice.add_argument('--antebano', action='store_true', help='Abrir el antebaño de la suite')
 args=parser.parse_args()
-if args.suite:
+if args.suite or args.antebano:
     args.estudio=True
-    page=page.replace("hallParams.get('vista')??(aligned?3:alt?5:19)", "hallParams.get('vista')??8")
+    page=page.replace("hallParams.get('vista')??(aligned?3:alt?5:19)", "hallParams.get('vista')??" + ('33' if args.antebano else '8'))
 default='estudio' if args.estudio else 'living' if args.living else 'c6b'
 page=page.replace("hallParams.get('casa')||'c6b'", f"hallParams.get('casa')||'{default}'")
-name='P20-Suite.html' if args.suite else 'P20-Estudio.html' if args.estudio else 'P20-Living.html' if args.living else 'Casa-P20.html'
+name='P20-Antebano.html' if args.antebano else 'P20-Suite.html' if args.suite else 'P20-Estudio.html' if args.estudio else 'P20-Living.html' if args.living else 'Casa-P20.html'
 (root.parent.parent/name).write_text(page)
