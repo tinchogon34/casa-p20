@@ -4,7 +4,17 @@
 
 ![Planta baja con acceso frente al lavadero](planta-baja.png)
 
-## Ventanales plegables hacia la galería
+## Living y paso a la suite
+
+![Vista ilustrativa desde el sofá](living-piedra.jpg)
+
+El revestimiento de piedra clara irregular termina al llegar al paso de 1,05 m. Se proponen jambas, dintel y puertas laterales en blanco cálido mate y armario de roble al fondo. Verificar anclajes y ancho libre terminado. La imagen ilustra los acabados y no define la geometría de obra.
+
+V1 del vestidor hacia la galería mide 0,40 × 1,40 m con antepecho de 0,70 m. Paño inferior fijo de 0,85 m y superior de 0,55 m de apertura limitada hacia adentro. Vidrio de seguridad traslúcido. Revisar apoyo de esquina y maniobra con la puerta abierta. Mantener despejada la cara exterior de V1 al elegir las hojas del living.
+
+## Ventanales amplios hacia la galería · Apertura por definir
+
+El plegado se conserva como alternativa de estudio.
 
 [Simulador local para abrir en el navegador](plegables.html) · [Tres vistas del plegado](P20-Plegables.pdf)
 
@@ -39,7 +49,7 @@ El reglamento de Las Palmas, apartado 2.2.1, incluye las galerías al 100 % en e
 
 ## Ingreso y circulación
 
-La puerta de 1,15 m se retranquea 42 cm hacia el interior y se alinea con el toilette. Se elimina el brazo transversal de 1,44 m del hall. Se mantiene la pared lateral de la cocina. El panel de travertino de la lavandería queda a 2,28 m de la cara interior del acceso y gira hacia el living. La TV se apoya en esa misma pared. La biblioteca del alzado anterior queda fuera de esta revisión.
+La puerta de 1,15 m se retranquea 42 cm hacia el interior y se alinea con el toilette. Se elimina el brazo transversal de 1,44 m del hall. Se mantiene la pared lateral de la cocina. El panel de piedra clara irregular de la lavandería queda a 2,28 m de la cara interior del acceso y gira hacia el living. La TV se apoya en esa misma pared. La biblioteca del alzado anterior queda fuera de esta revisión.
 
 La escalera en L conserva el ancho nominal de 1 m. La cocina conserva el ancho de 3,60 m y el desayunador de 1,90 × 0,80 m. El toilette continúa al frente y el baño de la suite mantiene su ventana lateral.
 
