@@ -37,6 +37,9 @@ def script(match):
     return '<script>\n'+js.replace('</script>',r'<\/script>')+'\n</script>'
 
 page=(root/'index.html').read_text()
+page=page.replace('galeria/index.html','P20-Ambientes.html')
+from galeria.empaquetar import html as gallery_html
+(root.parent.parent/'P20-Ambientes.html').write_text(gallery_html())
 page=page.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'estilo.css').read_text()+'</style>')
 page=re.sub('<script src="([^"]+)"></script>',script,page)
 page=page.replace('</head>', '<!--\n'+(root/'lib/LICENSE').read_text()+'\n-->\n</head>')

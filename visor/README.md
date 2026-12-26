@@ -1,5 +1,11 @@
 # Casa P20 · C6b
 
+## Galería de las dos plantas altas
+
+[Ambientes amueblados](galeria/index.html) · [Criterios de escala y reproducción](galeria/README.md)
+
+La galería usa la planta baja de acceso retranqueado y las dos opciones más recientes. Las variantes históricas del recorrido se conservan por separado.
+
 ## Estudio de 7,83 m² y galería sin balcón
 
 [Estudio alineado](index.html#casa=estudio&vista=3) · [Frente alineado](index.html#casa=frente&vista=1) · [Planta alta](index.html#casa=estudio&vista=4) · [Escritorio](index.html#casa=estudio&vista=23) · [Planos de ambas opciones](c6b/alineado/planos.pdf)
