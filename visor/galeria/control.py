@@ -30,7 +30,7 @@ for v in 'ab':
    assert any(not d['fill'] and d['width']>10 and match(op,r) for d,r in rows),op
    controls.append(['Vano',*op[:4]])
   checks=items if not alta else up+([('Cama 3',5.28,8.41),('Mesa 3',5.16,7.87)] if v=='a' else [('Cama 3',6.1,8.27),('Mesa 3',5.16,7.56)])
-  if alta:checks=checks+[("Durlock lateral",2.22,7.94),("Durlock fondo",2.32,9.80),("Durlock frente 1",3.82,7.94),("Durlock frente 2",3.82,9.04),("Estante largo",2.32,7.94),("Estante corto",2.72,9.45)]
+  if alta:checks=checks+[("Durlock lateral",2.22,7.94),("Durlock fondo",2.32,9.80),("Durlock frente 1",3.94,7.94),("Durlock frente 2",3.94,9.04),("Estante largo",2.32,7.94),("Estante corto",2.72,9.45)]
   for name,x,y in checks:
    if name=="Armario lavadero":
     # Dos módulos con junta final de 4 mm.
@@ -40,7 +40,18 @@ for v in 'ab':
    assert found,(name,x,y)
    controls.append([name,*found[0]])
   if alta:
-   for x,y,w,h in [(3.545,7.82,1.385,3.08),(4.93,7.82,.11,1.72)]:
+   # Tramos de tabique alineados, desde el estudio hasta el descanso.
+   for ref in [(3.92,5.37,.12,2.45),(3.94,7.94,.10,.30),(3.94,9.04,.10,.76),
+               (5.04,4.45,.12,5.09),(5.04,9.42,3.32,.12 if v=='a' else .20)]:
+    assert any(match(ref,r) and d['fill'] for d,r in rows),ref
+    parts=[ref]
+    if v=='b' and ref[1]==9.42:  # Ventana posterior entre dos jambas.
+     parts=[(5.04,9.42,.72,.20),(7.56,9.42,.80,.20)]
+     assert any(match([5.76,9.52,1.8,0],op) for op in scene['openings'])
+    for part in parts:assert any(match(part,b) and b[4]>=3.19 for b in scene['boxes']),part
+   assert any(match([5.04,9.54,.046,1.36] if v=='a' else [5.04,9.62,.20,1.48],b) for b in scene['boxes'])
+   assert abs(5.04-4.04-1)<1e-6
+   for x,y,w,h in [(3.545,7.82,1.495,3.08)]:
     assert any(match([x,y,w,h],r) and d['fill'] for d,r in rows)
     assert any(match([x,y,w,h],box) for box in scene['boxes'])
     controls.append(['Llegada',x,y,w,h])

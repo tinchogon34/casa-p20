@@ -70,27 +70,27 @@ for idx,key in enumerate(['pb','a','b']):
   txt(360,338,'98,27 m² en planta baja para ambas opciones.',12)
  else:
   for y,n in [(4.73,2),(7.84,3)]:tag(6.87,y,'Dormitorio '+str(n),'3,00 × 3,00')
-  tag(2.79,5.21,'Estudio en L','6,62 m²')
+  tag(2.79,5.21,'Estudio en L','6,53 m²')
   tag(4.03,3.74,'Balcón','1,85 × 1,05',7)
-  tag(2.86,6.80,'Baño','2,80 × 1,50')
+  tag(2.86,6.80,'Baño','2,70 × 1,50')
   tag(1.72,9.14,'Escalera','1,00 m',7)
-  tag(3.25,9.16,'Guardado','1,50 × 1,86',7)
+  tag(3.25,9.16,'Guardado','1,62 × 1,86',7)
   tag(4.14,10.1,'Llegada',size=7)
-  tag(4.59,6.65,'0,90',size=7)
-  tag(6.67,10.33,'Doble altura' if idx==1 else 'Cubierta baja','5,23 m²' if idx==1 else 'Sin acceso')
+  tag(4.54,6.65,'1,00',size=7)
+  tag(6.67,10.33,'Doble altura' if idx==1 else 'Cubierta baja','5,08 m²' if idx==1 else 'Sin acceso')
   dim(5.16,2.92,[(3.,'3,00')])
   dim(.98,7.82,[(1.5,'1,50'),(.12,''),(2.23,'2,23')],True)
   dim(8.97,9.42,[(3,'3,00'),(.12,''),(3,'3,00')],True)
-  dim(1.22,11.70,[(2.325,'2,325'),(1.385,'1,385'),(3.23,'3,23')])
+  dim(1.22,11.70,[(2.325,'2,325'),(1.495,'1,495'),(3.12,'3,12')])
   line(35,721,806,721)
   txt(35,760,'DISTRIBUCIÓN    /    MEDIDAS NOMINALES',12,'hebo',rust)
   texts=[
    ('Dormitorios','9,00 m² cada uno, incluido el placard de 1,50 × 0,60 m.'),
-   ('Estudio','Biblioteca de 2,80 × 0,30 m y escritorio de 1,55 × 0,60 m.'),
-   ('Circulación','Paso de 0,90 m, 1,12 m junto al guardado y 1,01 m en el giro.'),
+   ('Estudio','Biblioteca de 2,70 × 0,30 m y escritorio de 1,55 × 0,60 m.'),
+   ('Circulación','Paso recto de 1,00 m entre caras terminadas.'),
    ('Dormitorio 3','Ventana lateral de 1,80 m.' if idx==1 else 'Ventana de 1,80 m al jardín sobre cubierta baja.'),
-   ('Sobre el living','Vacío de 3,23 × 1,36 m más 2,80 × 0,30 m.' if idx==1 else 'Cubierta sin uso como terraza. No se incorpora superficie habitable.'),
-   ('Total preliminar','98,27 + 46,50 = 144,77 m²' if idx==1 else '98,27 + 46,00 = 144,27 m²')]
+   ('Sobre el living','Vacío de 3,12 × 1,36 m más 2,80 × 0,30 m.' if idx==1 else 'Cubierta sin uso como terraza. No se incorpora superficie habitable.'),
+   ('Total preliminar','98,27 + 46,65 = 144,92 m²' if idx==1 else '98,27 + 46,16 = 144,43 m²')]
   for i,(label,val) in enumerate(texts):
    txt(35,797+i*37,label,13,'hebo')
    txt(211,797+i*37,val,13)

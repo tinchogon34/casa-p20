@@ -47,7 +47,7 @@ def jpg(key):
 for v in 'ab':
  for f in range(3):
   key=v+str(f)
-  start(key,versions[v]+'    /    '+('144,77' if v=='a' else '144,27')+' m² estimados',names[f])
+  start(key,versions[v]+'    /    '+('144,92' if v=='a' else '144,43')+' m² estimados',names[f])
   pdf.addOutlineEntry(names[f]+' · '+versions[v],key)
   text(25,608,'Tocá un ambiente del plano.',13,'bold')
   variant(v,str(f))

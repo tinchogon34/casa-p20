@@ -42,9 +42,9 @@ pb=98.2694
 envolvente=1.82*(11.1-3.77)+2.12*(11.1-4.25)+3.40*(11.1-3.10)
 hueco=2.325*2.96-1.325*1.96
 assert abs(hueco-(2.96+1.325))<1e-6
-vacio=3.23*1.36+2.80*.30
-areas=[envolvente-hueco+3.20*.30-vacio,envolvente-hueco-3.23*1.48]
-assert abs(areas[0]-46.5048)<1e-6 and abs(areas[1]-45.9972)<1e-6
+vacio=3.12*1.36+2.80*.30
+areas=[envolvente-hueco+3.20*.30-vacio,envolvente-hueco-3.12*1.48]
+assert abs(areas[0]-46.6544)<1e-6 and abs(areas[1]-46.1600)<1e-6
 for idx,pa in enumerate(areas):
  A=idx==0
  tag=('Con altura','Sin altura')[idx]
@@ -56,43 +56,43 @@ for idx,pa in enumerate(areas):
  t(54,1173,'JARDÍN   ↑                    Cotas interiores en metros     /     Misma base de planta baja',18,'b',gray)
  origin(56,43,96)
  r(1.02,3.77,1.82,7.33,pale);r(2.84,4.25,2.12,6.85,pale);r(4.96,3.10,3.40,8,pale)
- r(1.22,3.97,1.62,2.23,sage);r(2.84,4.45,1.18,1.75,sage);r(4.02,4.45,1.02,.92,sage)
- r(1.22,6.32,2.80,1.5,blue)
+ r(1.22,3.97,1.62,2.23,sage);r(2.84,4.45,1.08,1.75,sage);r(3.92,4.45,1.12,.92,sage)
+ r(1.22,6.32,2.70,1.5,blue)
  r(1.22,7.82,2.325,3.08,soft)
- r(3.545,7.82,1.385,3.08,'#d7e7de');r(4.14,5.49,.90,2.33,'#d7e7de')
- r(4.93,7.82,.11,1.72,'#d7e7de')
+ r(3.545,7.82,1.495,3.08,'#d7e7de');r(4.04,5.49,1.00,2.33,'#d7e7de')
+
  r(5.16,11.10,3.20,.30,peach if A else soft)
- r(4.93,9.54,3.23,1.36,peach if A else soft)
+ r(5.04,9.54,3.12,1.36,peach if A else soft)
  if A:
   r(5.36,10.9,2.8,.30,peach)
   r(8.16,9.54,.20,1.86,ink);r(5.16,11.20,3.20,.20,ink)
   r(5.16,10.90,.20,.5,ink);r(1.02,10.90,4.34,.2,ink)
   win(5.53,11.30,8,11.30)
   txt(6.67,10.84,'Vidrio alto fijo',14,rust)
-  l(4.93,9.54,4.93,10.90,green,4)
+  l(5.04,9.54,5.04,10.90,green,4)
  else:
-  r(1.02,10.90,4.11,.20,ink);r(4.93,9.62,.20,1.48,ink)
-  r(5.13,9.62,3.23,1.48,soft)
-  for i in range(8):l(5.24,9.75+i*.20,8.30,9.75+i*.20,white,1)
+  r(1.02,10.90,4.22,.20,ink);r(5.04,9.62,.20,1.48,ink)
+  r(5.24,9.62,3.12,1.48,soft)
+  for i in range(8):l(5.31,9.75+i*.20,8.30,9.75+i*.20,white,1)
  txt(6.55,10.34,'Vacío sobre living' if A else 'Cubierta de PB',21,rust if A else gray)
- txt(6.55,10.02,'5,23 m²' if A else 'Sin acceso ni piso de PA',16,gray)
- for x,y,w,h in [(1.02,3.77,.2,7.33),(1.02,3.77,1.82,.2),(2.64,3.77,.20,.68),(2.64,4.25,2.52,.20),(4.96,3.10,.20,1.35),(4.96,3.10,3.4,.20),(8.16,3.10,.20,6.52),(5.04,4.45,.12,5.09),(5.04,6.30,3.12,.12),(4.93,9.42,3.43,.12 if A else .20),(1.22,6.20,2.92,.12),(4.02,5.37,.12,2.45),(4.02,5.37,1.02,.12),(1.22,7.82,2.325,.12)]:
+ txt(6.55,10.02,'5,08 m²' if A else 'Sin acceso ni piso de PA',16,gray)
+ for x,y,w,h in [(1.02,3.77,.2,7.33),(1.02,3.77,1.82,.2),(2.64,3.77,.20,.68),(2.64,4.25,2.52,.20),(4.96,3.10,.20,1.35),(4.96,3.10,3.4,.20),(8.16,3.10,.20,6.52),(5.04,4.45,.12,5.09),(5.04,6.30,3.12,.12),(5.04,9.42,3.32,.12 if A else .20),(1.22,6.20,2.82,.12),(3.92,5.37,.12,2.45),(3.92,5.37,1.12,.12),(1.22,7.82,2.70,.12)]:
   r(x,y,w,h,ink)
  # Baño girado: pared trasera de 12 cm dentro de la franja de escalera.
  r(1.22,6.32,.8,1.5,high);l(2.02,6.32,2.02,7.82,glass,2)
  win(1.12,6.93,1.12,7.33)
  for x in (2.37,3.07):
   r(x-.18,7.34,.36,.48,white);dot(x,7.34,.18,white);dot(x,7.34,.10,blue)
- r(3.44,7.42,.55,.40,wood);r(3.50,7.46,.43,.29,white)
- door(4.08,6.36,0,.80,blue,1)
- txt(1.61,6.56,'Ducha',14);txt(2.65,6.80,'Baño',18);txt(2.65,6.54,'2,80 × 1,50',15)
+ r(3.34,7.42,.55,.40,wood);r(3.40,7.46,.43,.29,white)
+ door(3.98,6.36,0,.80,blue,1)
+ txt(1.61,6.56,'Ducha',14);txt(2.65,6.80,'Baño',18);txt(2.65,6.54,'2,70 × 1,50',15)
  # Estudio
- r(1.22,5.90,2.80,.30,wood)
+ r(1.22,5.90,2.70,.30,wood)
  for x in range(1,7):l(1.22+x*.4,5.90,1.22+x*.4,6.20,paper,1)
  txt(2.62,5.99,'Biblioteca',14,white)
  r(1.22,4.16,.60,1.55,wood);dot(2.07,4.88,.20,gray);r(1.32,4.62,.07,.64,ink)
  door(4.99,5.43,-.80,0,sage,1)
- txt(3.22,5.33,'Estudio en L',18);txt(3.22,5.08,'6,62 m²',16)
+ txt(3.22,5.33,'Estudio en L',18);txt(3.22,5.08,'6,53 m²',16)
  win(3.24,4.35,4.74,4.35)
  r(3.10,3.20,1.85,1.05,'#e7cbb1')
  for i in range(7):l(3.10,3.20+i*.15,4.95,3.20+i*.15,wood,1)
@@ -118,24 +118,24 @@ for idx,pa in enumerate(areas):
  for i in range(4,12):l(1.22,6.985+i*.265,2.22,6.985+i*.265,white,3)
  for i in range(6):l(2.22+i*.265,9.9,2.22+i*.265,10.90,white,3)
  # Cuarto sobre el lavadero. Los tres cerramientos nuevos son de Durlock.
- r(2.22,7.94,1.70,1.96,tan)
- for x,y,w,h in [(2.22,7.94,.10,1.96),(2.32,9.80,1.60,.10),(3.82,7.94,.10,.30),(3.82,9.04,.10,.76)]:
+ r(2.22,7.94,1.82,1.96,tan)
+ for x,y,w,h in [(2.22,7.94,.10,1.96),(2.32,9.80,1.72,.10),(3.94,7.94,.10,.30),(3.94,9.04,.10,.76)]:
   r(x,y,w,h,green)
- r(2.32,7.94,.40,1.86,wood);r(2.72,9.45,1.10,.35,wood)
- door(3.87,8.24,0,.80,tan)
+ r(2.32,7.94,.40,1.86,wood);r(2.72,9.45,1.22,.35,wood)
+ door(3.99,8.24,0,.80,tan)
  txt(3.27,9.55,'Estantes',12,white)
- txt(3.26,9.23,'Guardado',15);txt(3.26,9.04,'1,50 × 1,86',13)
+ txt(3.26,9.23,'Guardado',15);txt(3.26,9.04,'1,62 × 1,86',13)
  txt(3.26,8.83,'Durlock',13,rust)
- path([(1.72,8.18),(1.72,10.4),(4.42,10.4),(4.42,8.37),(4.59,8.04),(4.59,5.77)],green)
- for x,y,s in [(4.59,7.50,'0,90 m'),(4.48,8.70,'1,12 m'),(4.42,9.66,'1,01 m')]:
-  r(x-.39,y-.07,.78,.27,'#d7e7de');txt(x,y,s,15,ink)
+ path([(1.72,8.18),(1.72,10.4),(4.54,10.4),(4.54,5.77)],green)
+ for y in [6.82,8.72,9.71]:
+  r(4.06,y-.07,.96,.27,'#d7e7de');txt(4.54,y,'1,00 m',14,ink)
  t(54,316,'CALLE    ↓                                   DORMITORIOS DE 9 m² CON PLACARD INCLUIDO',16,'b',green)
  line(54,284,956,284,'#c6c7bd',1)
  for x,cap,val in [(55,'PB SIN CAMBIOS','98,27 m²'),(283,'PA ESTIMADA',fmt(pa)+' m²'),(515,'TOTAL ESTIMADO',fmt(pa+pb)+' m²'),(758,'SOBRE 140 m²','+'+fmt(pb+pa-140)+' m²')]:
   t(x,249,cap,15,'b',gray);t(x,201,val,29,'b',rust if x>700 else ink)
  t(54,151,'Ventana lateral del dormitorio 3 y vidrio alto hacia la galería.' if A else 'Ventana posterior del dormitorio 3. Cubierta baja sobre el living.',19,'b',green)
- t(54,109,'Guardado de 2,79 m² útiles · Durlock de piso a techo, 10 cm · Puerta de 80 cm hacia adentro.',18)
- t(54,69,'Piso adicional de 2,597 m². Verificar losa, anclajes, paso e IPV. Sin escala de impresión.',18)
+ t(54,109,'Guardado de 3,01 m² útiles · Durlock de piso a techo, 10 cm · Puerta de 80 cm hacia adentro.',18)
+ t(54,69,'Pasillo recto de 1 m entre caras. Cielorraso a 2,80 m. Verificar losa, paso e IPV.',18)
  c.showPage();c.save()
  doc=fitz.open(str(output/(tag+'.pdf')))
  doc[0].get_pixmap(matrix=fitz.Matrix(.80,.80)).save(str(output/(tag+'.png')))
