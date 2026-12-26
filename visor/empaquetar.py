@@ -30,6 +30,11 @@ def script(match):
     return '<script>\n'+js.replace('</script>',r'<\/script>')+'\n</script>'
 
 page=(root/'index.html').read_text()
+page=page.replace('galeria/index.html','P20-Ambientes.html')
+# El archivo portátil no lleva los modelos anteriores.
+page=re.sub('<optgroup label="Anteriores">.*?</optgroup>','',page)
+from galeria.empaquetar import html as gallery_html
+(root.parent.parent/'P20-Ambientes.html').write_text(gallery_html())
 page=page.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'estilo.css').read_text()+'</style>')
 page=re.sub('<script src="([^"]+)"></script>',script,page)
 page=page.replace('</head>', '<!--\n'+(root/'lib/LICENSE').read_text()+'\n-->\n</head>')
@@ -37,7 +42,7 @@ assert '<script src' not in page
 import argparse
 parser=argparse.ArgumentParser()
 choice=parser.add_mutually_exclusive_group()
-names={'living':'P20-Living.html','estudio':'P20-Estudio.html','frente':'P20-Frente.html','arco':'P20-Arco.html','acceso':'P20-Acceso.html','altura':'P20-Con-altura.html','nivel':'P20-Sin-altura.html'}
+names={'living':'P20-Living.html','estudio':'P20-Estudio.html','frente':'P20-Frente.html','arco':'P20-Arco.html','acceso':'P20-Acceso.html','altura':'P20-Con-altura.html','nivel':'P20-Sin-altura.html','descanso':'P20-Escalera.html'}
 for key in names:
     choice.add_argument('--'+key, action='store_const', dest='casa', const=key, help='Abrir esta variante por defecto')
 choice.add_argument('--suite', action='store_true', help='Abrir la suite al patio del estudio alineado')

@@ -1,5 +1,28 @@
 # Casa P20 · C6b
 
+## Galería de las dos plantas altas
+
+[Ambientes amueblados](galeria/index.html) · [Criterios de escala y reproducción](galeria/README.md)
+
+La galería usa la planta baja de acceso retranqueado y las dos opciones más recientes. Las variantes históricas del recorrido se conservan por separado.
+
+## Qué rama se ve en cada diseño
+
+El selector de la izquierda ordena los diseños del más nuevo al más viejo.
+
+| Diseño | Enlace | Rama de origen |
+|---|---|---|
+| PA con altura y PA sin altura | [altura](index.html#casa=altura&vista=4) · [nivel](index.html#casa=nivel&vista=4) | `codex/p20-hall-arco` |
+| Acceso retranqueado | [acceso](index.html#casa=acceso&vista=3) | `codex/p20-hall-arco`, `codex/p20-acceso-3d` |
+| Hall con arco | [arco](index.html#casa=arco&vista=3) | `codex/p20-hall-arco` |
+| Frente alineado, Estudio alineado y Living 2 m | [frente](index.html#casa=frente&vista=1) · [estudio](index.html#casa=estudio&vista=3) · [living](index.html#casa=living&vista=5) | `codex/p20-living-2m` |
+| C6b original, con hall en L o libre | [c6b](index.html#casa=c6b) | ramas `codex/c6b*` |
+| C6b con ventana en la escalera | [descanso](index.html#casa=descanso&vista=26) | `codex/c6b-descanso` |
+| Opción C | [opcion-c](opcion-c/index.html) | `codex/opcion-c-navegable` |
+| Modelo con instalaciones | [anterior](anterior.html) | `codex/redes-p20`, `codex/estudio-p20` |
+
+En Acceso y en sus dos plantas altas, el segundo selector suma opciones en estudio: `op=plegables`, `op=cochera` (casa corrida 90 cm y estacionamiento de 5,40 m) y `op=ambas`. La base no las incluye. Las pruebas aceptan `--plegables` y `--cochera`. El asador no se mueve con la cochera larga. El relieve y las visuales usan siempre la posición original de la casa.
+
 ## Estudio de 7,83 m² y galería sin balcón
 
 [Estudio alineado](index.html#casa=estudio&vista=3) · [Frente alineado](index.html#casa=frente&vista=1) · [Planta alta](index.html#casa=estudio&vista=4) · [Escritorio](index.html#casa=estudio&vista=23) · [Planos de ambas opciones](c6b/alineado/planos.pdf)
@@ -26,7 +49,7 @@ La suite con cabecera al norte y corrediza este de 2,20 × 2,40 m está en todas
 
 Cotas nominales en metros y superficies en m². En la segunda opción avanzan 38 cm la cocina y el toilette. La puerta sigue en el eje 5,20. El incremento por ejes es (7,88 − 1,80) × 0,38 = 2,31 m². La PA se estima con 7,88 × 7,38 menos la escalera de 1,91 × 2,60 y el vacío. El cálculo exterior usa muros de 20 cm sin revestimientos. Ambos cálculos excluyen cochera, galería y aleros. Confirmar deducciones y rango de 139 a 140 m² de la alternativa I con el IPV según la resolución 609/23, art. 6 y el ítem 1 de la grilla. Ninguna cifra constituye una aprobación.
 
-Para generar el archivo autónomo desde esta carpeta, ejecutá `python empaquetar.py --estudio`. También acepta `--living`, `--frente`, `--arco`, `--acceso`, `--altura`, `--nivel`, `--suite` y `--antebano` (Estudio alineado abierto en esas vistas). `node c6b/probar-variantes.cjs` comprueba sin navegador las ocho variantes: paradas, visitas, luces, teclas y equipos apoyados. Con Playwright y Chromium está `node c6b/probar-alineado.cjs`.
+Para generar el archivo autónomo desde esta carpeta, ejecutá `python empaquetar.py --estudio`. También acepta `--living`, `--frente`, `--arco`, `--acceso`, `--altura`, `--nivel`, `--descanso`, `--suite` y `--antebano` (Estudio alineado abierto en esas vistas). `node c6b/probar-variantes.cjs` comprueba sin navegador las ocho variantes: paradas, visitas, luces, teclas y equipos apoyados. Con Playwright y Chromium está `node c6b/probar-alineado.cjs`.
 
 ### Imagen y materiales
 

@@ -137,8 +137,8 @@ if(window.arcoPlan){
 if(window.accesoPlan){
  audit=`<h2>P20 · Acceso y suite al patio</h2><p>Los ventanales del living y del comedor avanzan 30 cm hacia el jardín. Suman 1,90 m² interiores y la galería queda de 2,60 m. El sector social llega a unos 36,5 m². Vanos de 3,32 m en el living y 2,50 m en el comedor, con 35 cm entre ambos.</p>
  <div id="cnav"></div>
- <p>Piedra clara irregular en L de 2,71 m hacia el hall y 1,85 m hacia el living, donde apoya la TV. Termina en el paso a la suite, de 1,47 × 1,05 m, con jambas, dintel y puertas en blanco cálido y armario de roble al fondo. Vestidor con ventana V1 traslúcida de 0,40 × 1,40 m hacia la galería: paño inferior fijo y superior que abre hacia adentro.</p>
- <p>Lavadero de 2,47 × 1,61 m con pileta, lavarropas y un guardado nuevo de 1,55 × 0,45 m con corredizas. Quedan 1,16 m libres al frente. Puerta de entrada de 1,15 m retranqueada 42 cm. Cocina de 3,60 m con desayunador de 1,90 × 0,80 m.</p>
+ <p>Piedra clara irregular en L de 2,71 m hacia el hall y 1,90 m hacia el living, donde apoya la TV. Termina en el paso a la suite, de 1,47 × 1,00 m, con jambas, dintel y puertas en blanco cálido y armario de roble al fondo. Vestidor con ventana V1 traslúcida de 0,40 × 1,40 m hacia la galería: paño inferior fijo y superior que abre hacia adentro.</p>
+ <p>Lavadero de 2,47 × 1,66 m con pileta, lavarropas y un guardado nuevo de 1,55 × 0,45 m con corredizas. Quedan 1,21 m libres al frente. Puerta de entrada de 1,15 m retranqueada 42 cm. Cocina de 3,60 m con desayunador de 1,90 × 0,80 m.</p>
  <p>Supuestos del 3D, pendientes en las láminas: la escalera en L desembarca en un rellano de planta alta sobre el lavadero y el paso, y una viga sostiene el muro del estudio sobre el sector ampliado. El vano de 3,32 m ocupa el paño que Estudio alineado reservaba para un apoyo bajo la biblioteca. Un profesional debe definir viga, apoyos y respuesta sísmica antes de adoptarlo.</p>
  <p>Superficie por ejes con el rellano supuesto: PB 92,93 + PA 51,27 = <b>144,20 m²</b>. Son 5,56 m² más que Estudio alineado y supera los 140 m² de la alternativa I del IPV. El avance del ventanal suma 1,96 m². Con el mismo criterio de la tabla del proyecto, sin validar por el IPV. Ninguna variante está aprobada.</p>
  <h3>Planta baja</h3><img class="drawing" src="c6b/acceso/planta-baja.png" alt="Planta baja con suite al patio y living ampliado">
@@ -174,6 +174,18 @@ if(window.alignedPlan||window.livingPlan){
  <img class="drawing" src="c6b/alineado/suite.png" alt="Cabecera al norte y salida al este desde el vestidor">
  <p>Corrediza de 2,20 × 2,40 m. Levantá la cortina «Este · paso» antes de salir al patio. La cara norte queda ciega.${window.accesoPlan?'':' Los planos generales anteriores muestran la suite previa.'}</p>`);
 }
+if(window.plegables)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Opción · ventanales plegables</h3>
+ <p>Cuatro hojas de 3,32 m en el living, que se juntan del lado de la suite, y cuatro de 2,50 m en el comedor, del lado del asador. Abrilas desde Controles con «Living» y «Comedor». Hacia la galería barren hasta 80 cm: para moverlas hay que apartar las tres sillas de ese lado y correr la mesa 10 cm. El 3D no mueve esos muebles. Falta confirmar herrajes, dintel, guía y drenaje.</p>
+ <img class="drawing" src="c6b/acceso/plegables.png" alt="Planta con las hojas plegadas hacia la galería">`);
+if(window.cocheraLarga)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Opción · cochera de 5,40 m</h3>
+ <p>La casa se corre 90 cm hacia el fondo y el estacionamiento pasa de 5,10 × 4,50 a 5,10 × 5,40 m. Los ambientes no cambian y el jardín trasero pierde 90 cm. La ampliación se muestra sin techar. En el 3D el asador sigue junto a la galería. La lámina propone llevarlo a la mitad posterior. El relieve y las visuales de los Andes usan la posición original.</p>
+ <img class="drawing" src="c6b/acceso/implantacion-90.png" alt="Implantación con la casa desplazada hacia el fondo">`);
+if(window.landingPlan)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Ventana de la escalera</h3>
+ <p>Ventana norte de 1,20 × 0,80 m en el descanso. Abrila desde Controles con «Descanso · ventana». Con la ventana cerrada podés elegir ventilar o girar una hoja para limpiarla. El giro de limpieza invade el paso. En C6b original este muro quedó cerrado.</p>
+ <img class="drawing" src="c6b/descanso.png" alt="Ventana de dos hojas con medidas y giro sobre el descanso">`);
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);

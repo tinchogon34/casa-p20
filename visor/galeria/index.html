@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6f4ee">
+<title>Casa P20 · Recorrido por ambientes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#20392f;font:15px/1.45 system-ui,sans-serif;--ink:#153f33;--tan:#ae532e;--line:#dcded3}
+button,a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #c16435;outline-offset:3px}button:hover{color:#ac482a}button:disabled{opacity:.55}
+header,main,footer{width:min(1500px,94%);margin:auto}
+header,.row,.seg,.nav,.top,.caption,.controls,.modes{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{min-height:82px;border-bottom:1px solid var(--line)}
+.logo{font-size:23px;letter-spacing:-1px;font-weight:730;display:flex;align-items:center;gap:12px}.logo svg{width:39px}.eyebrow,small,figcaption{font-size:11px;text-transform:uppercase;letter-spacing:1.55px;font-weight:670}
+small,figcaption{color:#657365}.seg{background:#e8e9e1;border-radius:40px;gap:2px;padding:4px}.seg button{padding:10px 18px;border-radius:28px;font-weight:640;font-size:14px;white-space:nowrap}.seg .on{background:var(--ink);color:white;box-shadow:0 1px 3px #18332830}
+#area{font-size:14px;font-variant-numeric:tabular-nums;font-weight:630}.nav a{text-decoration:none}.nav{gap:20px}
+main{display:grid;grid-template-columns:minmax(350px,36%) minmax(0,1fr);gap:clamp(24px,3vw,58px);padding:27px 0}
+aside{display:flex;flex-direction:column;align-items:stretch;gap:13px}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:normal clamp(32px,3vw,44px)/1.1 Georgia,serif;letter-spacing:-1px}h2{font-size:32px}.floors{display:flex;gap:5px;border-bottom:1px solid var(--line)}.floors button{flex:1;padding:12px 3px;border-bottom:3px solid transparent;font-size:14px;font-weight:600}.floors .on{border-color:var(--ink);color:var(--ink)}.hint{color:#5a655e;font-size:13px}.paper{background:#fcfaf4;border:1px solid var(--line);border-radius:18px;padding:11px 4px 9px;position:relative}
+#plan{position:relative;max-width:100%;margin:auto;width:min(100%,52vh);background-size:100% 100%;background-repeat:no-repeat}
+figcaption{text-align:center;font-size:10px;letter-spacing:2px}
+.zone{position:absolute;display:grid;align-items:center;justify-items:center;z-index:1;border-radius:4px;min-height:27px}
+.zone:hover,.zone.active{background:#e8b26b38}.zone.active{outline:2px solid #b46135}
+.zone span{pointer-events:none;border-radius:14px;white-space:nowrap;font-size:clamp(10px,.82vw,12px);padding:4px 6px;font-weight:680;color:#244239;background:#ffffffed;box-shadow:0 1px 5px #283e3526}
+.zone.active span,.zone:hover span{background:#a64a29;color:white}.zone.active,.zone:hover{z-index:3}
+#show{min-width:0;align-self:start}.top{margin:0 0 15px;min-height:66px}.top small{display:block;margin-bottom:6px;color:var(--tan)}
+.controls button,.circle{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #c7cec4;background:#fffdf7;font-size:23px;line-height:1}
+#visual{aspect-ratio:4/3;position:relative;max-width:100%;background:#e2ddcf;border-radius:16px;overflow:hidden;isolation:isolate}
+#visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;display:block}
+#visual .badge,#zoom,.comparelbl{position:absolute;top:16px;left:15px;z-index:2;color:white;background:#17382edb;border-radius:28px;padding:9px 14px;backdrop-filter:blur(5px);font-size:12px;font-weight:570}
+#zoom{left:auto;right:15px;background:#fffdf5e8;color:var(--ink);display:flex;align-items:center;gap:8px}
+#visual .comparelbl{bottom:14px;top:auto;pointer-events:none}.right{left:auto!important;right:14px}
+#divider{position:absolute;top:0;bottom:0;width:2px;background:white;pointer-events:none}
+#divider::before{content:'↔';display:grid;place-items:center;font-size:20px;position:absolute;top:50%;transform:translate(-50%,-50%);background:white;border-radius:50%;height:42px;width:42px;box-shadow:0 2px 9px #2223}
+#swipe{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}#swipe:focus-visible + #divider{background:#be5727;width:4px}
+.caption{align-items:flex-start;margin:16px 0}.caption p{max-width:66ch;color:#41564d;font-size:15px}
+#compare{background:#dfebe3;color:#235543;border-radius:12px;white-space:nowrap;font-size:13px;padding:12px 16px;font-weight:620}#compare.on{background:var(--ink);color:white}
+#strip{display:flex;gap:10px;overflow:auto;scrollbar-width:thin;padding:4px 2px 9px}
+#strip button{flex:none;width:122px;text-align:left;border:2px solid transparent;padding:3px;border-radius:12px;font-size:12px;font-weight:580;overflow:hidden}
+#strip img{display:block;width:100%;height:68px;object-fit:cover;border-radius:8px;margin-bottom:5px}#strip button.on{border-color:#aa582f}
+#strip span{padding:0 3px}#choice{width:100%;border:1px solid #cbd1c4;background:#fffdf7;padding:12px;border-radius:12px;color:var(--ink);font:600 15px system-ui}
+#note{color:#67756c;font-size:13px;line-height:1.5;margin:8px 0}
+footer{padding:18px 0 36px 0;border-top:1px solid var(--line);font-size:13px;color:#55675b}
+details{max-width:74ch}summary{cursor:pointer;font-weight:650}details p{margin:12px 0}
+dialog{padding:0;border:none;width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;background:#0c1712;color:white}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center}dialog::backdrop{background:#0c1712}
+dialog img{width:100%;min-height:0;object-fit:contain;flex:1}
+dialog .row{width:100%;padding:14px 4%;font-size:15px}dialog button{color:white;padding:8px}dialog a{font-size:14px}dialog .circle{color:#254438}
+[hidden]{display:none!important}#back{display:none}
+@media(min-width:1100px){#show{max-width:min(100%,98vh);width:100%;margin:auto;margin-top:0}main{justify-items:stretch}#visual{max-height:72vh}#plan{min-width:min(370px,100%)}}
+@media(max-width:880px){header{flex-wrap:wrap;padding:14px 0;gap:11px}header .seg{order:3;width:100%}header .seg button{flex:1}#area{font-size:13px}main{grid-template-columns:1fr;padding:12px 0;gap:0}header,main,footer{width:93%}#show{display:none}.detail #show{display:block}.detail aside{display:none}#back{display:block;color:var(--ink);font-weight:670;margin:2px 0 14px}.top{min-height:54px}.controls{gap:6px}.controls button{width:36px;height:36px;font-size:19px}.caption{flex-wrap:wrap;gap:12px}.caption p{font-size:14px}#compare{width:100%}#plan{width:min(100%,480px)}.logo{font-size:20px}.logo svg{width:32px}aside{gap:11px}#visual .badge,#zoom{font-size:11px;top:10px;padding:7px 10px}#zoom{right:9px}.eyebrow{font-size:10px}h1{font-size:30px}.zone span{padding:4px;font-size:10px}.floors button{font-size:13px}#strip button{width:105px}#strip img{height:60px}#strip span{font-size:11px}.nav{gap:11px}#area{font-size:12px}}
+@media(max-width:370px){.zone span{font-size:9px;padding:3px}.logo{letter-spacing:0;font-size:18px}}
+#measure{background:#fcfaf4;color:#234238;max-width:700px;overflow:auto;display:none}
+#measure[open]{display:block}
+#measure .row{padding:10px 4%;background:#153f33;color:white}
+#measure p,#read{margin:12px 4%;font-size:14px}
+#objects{display:block;margin:14px auto 4px;padding:10px;width:92%;border:1px solid #bec7bb;border-radius:9px;font:16px system-ui;background:white;color:#153f33}
+#scalePlan{position:relative;margin:auto;width:min(97%,57vh);background-size:100% 100%}
+.metric{position:absolute;outline:1px solid #14735a;background:#217c5d33}
+.metric.opening{outline-color:#ac482a;background:#bc472d55}
+.metric.marked,.metric:hover{background:#ffb83aad;outline:3px solid #a74c16}
+.meter{position:absolute;right:3%;top:3%;border-bottom:4px solid #163d32;text-align:center;color:#153f33;font-size:12px;font-weight:700;background:#fff9}
+.actions{display:flex;gap:8px;margin-bottom:10px}.actions button{flex:1}#cameraBtn,#metricOpen,#metricRoom{border:1px solid #c2ccbf;border-radius:12px;font-weight:600;color:#204f41;padding:10px 14px;font-size:14px;background:#fcfaf4}
+#dim{font-weight:650;color:#244a3d;margin-bottom:6px;font-size:14px}
+body:has(dialog[open]){overflow:hidden}
+#where{color:var(--ink);background:#fcfaf4;max-width:640px;overflow:auto}
+#where[open]{display:block}#where .row{background:#153f33;color:white}#where p{margin:15px 5%}#cameraPlan{position:relative;margin:auto;width:94%;background:#e4e5dc}
+</style></head><body>
+<header>
+<div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 36V14H15V4H36V36H3ZM15 14H27V36M15 14V36M27 25H36"/></svg>Casa P20</div>
+<div class="seg" aria-label="Versión de planta alta"><button data-v="a">Con altura</button><button data-v="b">Sin altura</button></div>
+<div class="nav"><span id="area"></span><a id="home" href="../index.html">Visor 3D ↗</a></div>
+</header>
+<main>
+<aside><div class="floors"><button data-f="0">Planta baja</button><button data-f="1">Planta alta</button><button data-f="2">Exteriores</button></div>
+<p class="hint">Tocá un ambiente para ver cómo queda amueblado.</p>
+<figure class="paper"><figcaption>↑ &nbsp; Jardín</figcaption><div id="plan"></div><figcaption>Calle</figcaption></figure>
+<select id="choice" aria-label="Elegir ambiente"></select>
+<button id="metricOpen">Ver planta y medidas</button><p id="note"></p></aside>
+<section id="show"><button id="back">← Volver al plano</button><div class="top">
+<div aria-live="polite"><small id="position"></small><h1></h1></div>
+<div class="controls"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div></div>
+<div id="visual">
+<img id="photo" alt=""><span class="badge" id="badge"></span>
+<img id="second" alt="" hidden><input type="range" id="swipe" aria-label="Porcentaje visible de la opción con altura" min="0" max="100" value="50" hidden><div id="divider" hidden></div>
+<span class="comparelbl" hidden>Con altura</span><span class="comparelbl right" hidden>Sin altura</span>
+<button id="zoom">Ampliar ⤢</button></div>
+<div class="caption"><div><p id="dim"></p><p id="caption"></p></div><button id="compare">Comparar versiones</button></div>
+<div class="actions"><button id="metricRoom">Planta y medidas</button><button id="cameraBtn">Ubicar cámara</button></div><div id="strip" aria-label="Más vistas"></div>
+</section></main>
+<footer><details><summary>Medidas, materiales y alcance de las imágenes</summary>
+<p>Casa P20 · Las Palmas, Mendoza. Anteproyecto con planta baja común de 98,27 m² y dos plantas altas de 43,91 y 43,40 m² estimados. Ambas estimaciones superan los 140 m². El cómputo definitivo depende del IPV.</p>
+<p>Las plantas son la referencia de medida. Las perspectivas salen de un modelo en metros. En espacios reducidos se usa gran angular, que puede dar sensación de mayor profundidad. Altura interior de referencia de 2,80 m y entrepisos a 3,20 m. La doble altura ocupa 5,23 m² sobre el living.</p>
+<p>Se proponen roble, piedra, textiles naturales y carpintería oscura. Mobiliario, iluminación, equipamiento, vehículos y vegetación son ilustrativos. Las hojas hacia la galería se ilustran cerradas. El sistema de apertura queda por definir. La luz es de ambientación. No es un estudio solar ni una verificación de obra.</p>
+<p>Las vistas sin cambios se comparten. Las propuestas de planta alta corresponden a esta galería. El recorrido 3D anterior sigue disponible por separado.</p></details></footer>
+<dialog id="where"><div class="row"><strong id="camTitle"></strong><button id="whereClose">Cerrar ✕</button></div>
+<p>El punto marca la cámara. La flecha indica hacia dónde mira en planta.</p><div id="cameraPlan"></div><p id="camNote"></p>
+<p>El eje X va hacia la derecha. El eje Y va desde la calle al fondo. El gran angular puede hacer que los muebles más cercanos parezcan grandes.</p></dialog>
+<dialog id="measure"><div class="row"><strong id="scaleTitle"></strong><button id="measureClose">Cerrar ✕</button></div>
+<select id="objects" aria-label="Elemento del plano"></select>
+<p id="read" aria-live="polite"></p><div id="scalePlan"></div>
+<p>En verde se señalan huellas en planta y en terracota, aberturas. La barra representa dos metros. X se mide desde el lateral izquierdo e Y desde la calle, en los ejes de referencia del proyecto.</p><p>Los controles comparan la posición y las medidas horizontales nominales del modelo con el PDF. No incluyen alturas, perfiles, tapizados, herrajes ni holguras de obra.</p></dialog>
+<dialog id="large"><div class="row"><span id="largeTitle"></span><button id="close" aria-label="Cerrar">Cerrar ✕</button></div><img id="fullPic" alt=""><div class="row"><button id="left" class="circle" aria-label="Anterior">←</button><a id="save" download>Guardar imagen</a><button id="right" class="circle" aria-label="Siguiente">→</button></div></dialog>
+<script>
+const files=null;
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const path=file=>files?files[file]:'img/'+file
+const plans=[[.62,18.62,14,16],[.63,11.80,8.12,9.15],[0,30.38,17.21,30.38]]
+const levels=['Planta baja','Planta alta','Exteriores']
+const labels={a:'Con altura',b:'Sin altura'}
+const views=[
+['living','Living',0,[4.97,7.52,3.60,3.54],'Living','Sofá de 2,30 m frente al muro de piedra, con salida a la galería por un vano de 3,32 m.'],
+['altura','Hacia el jardín',0,null,'Techo del living',['La doble altura se concentra junto al jardín. El vidrio alto recibe luz por encima de la galería.','El cielorraso continúa a 2,80 m hasta la galería. Sobre este sector se propone una cubierta sin piso de planta alta.']],
+['muro','Muro de piedra',0,null,'Pared de TV','La TV se apoya en el lateral de la lavandería. El paso de la suite queda junto al extremo del muro.'],
+['comedor','Comedor',0,[8.60,7.72,3.07,3.43],'Comedor','Mesa de 1,60 × 0,85 m para seis. La abertura de 2,50 m conecta la mesa con la galería.'],
+['cocina','Cocina',0,[5.31,4.10,3.58,3.15],'Cocina','Desayunador de 1,90 × 0,80 m, heladera doble, alacena lateral y ventana horizontal de 1,50 × 0,80 m.'],
+['hall','Ingreso',0,[2.30,5.73,2.75,2.17],'Hall','Acceso retranqueado frente a la pared revestida de piedra. El paso hacia el living queda a la derecha.'],
+['toilette','Toilette',0,[1.14,4,1.84,1.62],'Toilette','Baño de visitas con lavamanos y ventana lateral.'],
+['escalera','Escalera',0,[1.14,6.20,1.08,4.52],'Subir','Escalera en L de 1 m de ancho. El desarrollo y la altura de paso quedan sujetos al corte estructural.'],
+['lavadero','Lavandería',0,[2.34,8.12,2.47,1.66],'Lavadero','2,47 × 1,66 m. Pileta, lavarropas y frente de guardado de 1,55 m, sin secadora.'],
+['paso','Acceso a la suite',0,[2.40,9.9,2.46,1],'Paso','Un metro de ancho entre caras. Las puertas dan al vestidor y al lavadero.'],
+['suite','Suite principal',0,[1.22,14.84,3.94,3.27],'Suite','3,94 × 3,27 m. Cama king de 2 × 2 m con cabecera al fondo y salida lateral al jardín.'],
+['ventanal','Desde la cama',0,null,'Ventanal','El ventanal lateral de la suite mide 2,20 × 2,40 m. La pared frente a la cama lleva el televisor.'],
+['vestidor','Vestidor',0,[2.96,11.13,2.20,3.56],'Vestidor','Dos frentes de 60 cm, con 1 m de paso y ventana angosta junto al ingreso.'],
+['antebano','Antebaño',0,[1.18,11.10,1.70,1.15],'Bacha','Abierto al vestidor. El mueble de 1 × 0,35 m deja 80 cm libres.'],
+['bano-suite','Baño de la suite',0,[1.18,12.35,1.70,2.35],'Baño','Inodoro, bidet y ducha de 1,62 × 0,85 m detrás de la puerta corrediza.'],
+['galeria','Galería',0,[5.39,11.42,6.41,2.57],'Galería','7,49 × 2,60 m. Mesa exterior y parrilla en el extremo, sin pérgola.'],
+['parrilla','Churrasquera',0,[11.93,11.41,1.14,2.58],'Asador','La boca se orienta hacia la galería. La altura del conducto y el tiraje requieren revisión técnica.'],
+['cochera','Cochera doble',0,[9.15,3,5,4.48],'Cochera','Huella base de 5,10 × 4,50 m. Los autos son ilustrativos. Hay que verificar el largo y las maniobras de los vehículos reales.'],
+['pasillo','Llegada a planta alta',1,[3.56,7.85,1.33,3.04],'Llegada',['Baranda sobre el living y luz alta desde el jardín. El armario de blancos mide 1,05 × 0,35 m.','Se cierra la pared hacia el living, junto al armario de blancos de 1,05 × 0,35 m.']],
+['dorm2','Dormitorio 2',1,[5.16,3.30,3,3],'Dorm. 2','3 × 3 m al frente. Placard de 1,50 × 0,60 m incluido en los 9 m², escritorio y cama individual.'],
+['dorm3','Dormitorio 3',1,[5.16,6.42,3,3],'Dorm. 3',['3 × 3 m. La ventana lateral evita abrir sobre la doble altura. El escritorio se ubica al costado de la cama.','3 × 3 m. La ventana mira hacia el jardín sobre la cubierta baja. Cambian la cama y el escritorio.']],
+['oficina','Estudio',1,[1.22,4.44,2.80,1.76],'Estudio','6,62 m² en L. Escritorio de 1,55 × 0,60 m, biblioteca de 2,80 m y salida al balcón.'],
+['balcon','Balcón del estudio',1,[3.10,3.20,1.85,1.05],'Balcón','1,85 × 1,05 m sobre la entrada. Baranda de vidrio y vista hacia la calle.'],
+['bano-pa','Baño compartido',1,[1.22,6.32,2.80,1.50],'Baño','2,80 × 1,50 m en un solo ambiente. Vanitory, inodoro, bidet y ducha de 1,50 × 0,80 m.'],
+['frente','Frente',2,[1.3,.4,13,4.75],'Frente','Entrada bajo el balcón del estudio, piedra clara en planta baja y cochera doble lateral.'],
+['patio','Desde el patio',2,[3,12.45,10,5.40],'Patio',['El vidrio alto sobre la galería ilumina el vacío del living. La ventana del dormitorio 3 da al lateral.','La ventana del dormitorio 3 está más atrás, sobre el techo bajo del living.']],
+['pileta','Pileta y solárium',2,[7.20,20.2,6.4,5.30],'Pileta','Pileta de referencia de 4,60 × 4 m, tomada del visor anterior. El paisaje se muestra como propuesta.'],
+['jardin','Jardín',2,[1.22,19,5.6,7.25],'Jardín','Vista junto a la pileta, hacia la vegetación del fondo.'],
+['aire','Vista aérea',2,[1.24,5.7,10.1,6.35],'Casa','Implantación de referencia sobre un lote de 17,21 × 30,38 m. El frente mira a la calle.'],
+['tendedero','Tendedero',2,[11.81,7.8,4.43,4.2],'Tendido','Franja de servicio junto al comedor entre la cochera y la churrasquera.']
+]
+const different=new Set(['living','altura','pasillo','patio','comedor','dorm3','aire','pileta'])
+const byId=id=>views.find(v=>v[0]===id)
+const asset=(id,v)=>path((different.has(id)?v:'a')+'-'+id+'.webp')
+let ver='a', floor=0, current=views[0], comparing=false
+if(files) $('#home').hidden=true
+const choice=$('#choice')
+choice.add(new Option('Elegí una vista…',''))
+levels.forEach((name,f)=>{
+ const group=document.createElement('optgroup')
+ group.label=name
+ views.filter(v=>v[2]===f).forEach(([id,title])=>group.append(new Option(title,id)))
+ choice.append(group)
+})
+choice.onchange=()=>{if(choice.value) go(choice.value)}
+function go(id,level=byId(id)[2],detail=true){
+ const hash='#'+ver+'/'+id+'/'+level+(detail?'/ver':'')
+ if(location.hash===hash) draw()
+ else location.hash=hash
+}
+function highlight(selector,key,value){
+ all(selector).forEach(b=>{
+  const on=b.dataset[key]===String(value)
+  b.classList.toggle('on',on)
+  b.setAttribute('aria-pressed',on)
+ })
+}
+function makePlan(){
+ const plan=$('#plan'),[x0,y0,w,h]=plans[floor]
+ plan.replaceChildren()
+ plan.style.aspectRatio=w+'/'+h
+ plan.style.backgroundImage='url("'+path(['pb',ver,'lote'][floor]+'.svg')+'")'
+ plan.style.maxWidth=floor===2?'min(100%, 36vh)':'100%'
+ const zone=(id,[x,y,a,b],label)=>{
+  const btn=document.createElement('button')
+  btn.className='zone'+(current[0]===id?' active':'')
+  btn.setAttribute('aria-label',byId(id)[1])
+  Object.assign(btn.style,{left:(x-x0)*100/w+'%',top:(y0-y-b)*100/h+'%',width:a*100/w+'%',height:b*100/h+'%'})
+  const tag=document.createElement('span')
+  tag.textContent=label
+  btn.append(tag)
+  btn.onclick=()=>go(id,floor)
+  plan.append(btn)
+ }
+ views.forEach(([id,,f,r,label])=>{if(f===floor&&r)zone(id,r,label)})
+ if(floor===1){
+  zone('escalera',[1.22,7.94,2.325,2.96],'Escalera')
+  zone('altura',[5.1,9.65,3.15,1.45],ver==='a'?'Doble altura':'Cubierta')
+  zone('pasillo',[4.14,5.49,.9,2.33],'Paso')
+ }
+}
+function swipe(){
+ const percent=$('#swipe').value
+ $('#second').style.clipPath='inset(0 '+(100-percent)+'% 0 0)'
+ $('#divider').style.left=percent+'%'
+}
+$('#swipe').oninput=swipe
+function compare(on){
+ comparing=on
+ all('#second,#swipe,#divider,.comparelbl').forEach(el=>el.hidden=!on)
+ $('#zoom').hidden=$('#badge').hidden=on
+ $('#compare').classList.toggle('on',on)
+ $('#compare').textContent=on?'Salir de la comparación':'Comparar versiones ↔'
+ const [id,title]=current
+ $('#photo').src=asset(id,on?'b':ver)
+ $('#photo').alt=title+' · '+labels[on?'b':ver]
+ if(on){
+  $('#second').src=asset(id,'a')
+  $('#second').alt=title+' · Con altura'
+  $('#swipe').value=50
+  swipe()
+ }
+}
+$('#compare').onclick=()=>compare(!comparing)
+function draw(){
+ const [version,id,f,mode]=location.hash.slice(1).split('/')
+ ver=version==='b'?'b':'a'
+ current=byId(id)||views[0]
+ floor=levels[f]?Number(f):current[2]
+ const detail=mode==='ver'
+ document.body.classList.toggle('detail',detail)
+ const [key,title,,,short,desc]=current
+ highlight('[data-v]','v',ver)
+ $('#home').href='../index.html#casa='+(ver==='a'?'altura':'nivel')+'&vista=4'
+ highlight('[data-f]','f',floor)
+ $('#area').textContent=(ver==='a'?'142,18':'141,67')+' m² est.'
+ $('#note').textContent=['Planta baja común · 98,27 m². Probá la vista hacia el jardín para comparar los techos.','Planta alta · '+(ver==='a'?'43,91':'43,40')+' m². El dormitorio 3 cambia de orientación de ventana.','Implantación esquemática · Jardín y pileta de referencia.'][floor]
+ choice.value=detail?key:''
+ makePlan()
+ $('h1').textContent=title
+ $('#position').textContent=levels[floor]+'  /  '+String(views.indexOf(current)+1).padStart(2,'0')+' de '+views.length
+ $('#badge').textContent=different.has(key)?labels[ver]:'Ambas versiones'
+ $('#metricRoom').textContent=current[2]===2?'Medidas de PB':'Planta y medidas'
+ $('#dim').textContent=dimension(key)
+ $('#caption').textContent=Array.isArray(desc)?desc[Number(ver==='b')]:desc
+ $('#compare').hidden=!different.has(key)
+ compare(false)
+ const strip=$('#strip')
+ strip.replaceChildren()
+ views.filter(v=>v[2]===floor||v===current).forEach(([id,name])=>{
+  const b=document.createElement('button'),im=new Image(),text=document.createElement('span')
+  b.onclick=()=>go(id,floor)
+  b.classList.toggle('on',id===key)
+  im.src=asset(id,ver)
+  im.alt=''
+  text.textContent=name
+  b.append(im,text)
+  strip.append(b)
+ })
+ const selected=$('#strip .on')
+ strip.scrollLeft=selected.offsetLeft-strip.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2
+ $('#largeTitle').textContent=title+' · '+labels[ver]
+ $('#fullPic').alt=title
+ $('#save').href=$('#fullPic').src=asset(key,ver)
+ $('#save').download='P20-'+ver+'-'+key+'.webp'
+ if(!$('#large').open&&matchMedia('(max-width:880px)').matches) window.scrollTo(0,0)
+}
+all('[data-v]').forEach(b=>b.onclick=()=>{
+ ver=b.dataset.v
+ go(current[0],floor,document.body.classList.contains('detail'))
+})
+all('[data-f]').forEach(b=>b.onclick=()=>go(views.find(v=>v[2]===+b.dataset.f)[0],+b.dataset.f,false))
+$('#back').onclick=()=>go(current[0],floor,false)
+function step(dir){go(views[(views.indexOf(current)+dir+views.length)%views.length][0])}
+$('#prev').onclick=$('#left').onclick=()=>step(-1)
+$('#next').onclick=$('#right').onclick=()=>step(1)
+$('#zoom').onclick=()=>$('#large').showModal()
+$('#close').onclick=()=>$('#large').close()
+document.addEventListener('keydown',e=>{
+ if($('#measure').open||$('#where').open)return
+ if(['SELECT','INPUT'].includes(e.target.tagName)) return
+ if(e.key==='ArrowRight')step(1)
+ if(e.key==='ArrowLeft')step(-1)
+})
+all('#visual,#fullPic').forEach(el=>{
+ let start
+ el.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
+ el.ontouchend=e=>{
+  if(!start||comparing)return
+  const t=e.changedTouches[0],dx=t.clientX-start.clientX
+  if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(t.clientY-start.clientY))step(dx<0?1:-1)
+ }
+})
+const checks={"pb": [["Vano", 3.62, 14.78, 0.94, 0], ["Vano", 2.02, 12.31, 0.82, 0], ["Vano", 1.12, 11.59, 0, 0.4], ["Vano", 5.26, 11.59, 0, 0.4], ["Vano", 1.12, 13.51, 0, 0.99], ["Vano", 5.26, 15.06, 0, 2.2], ["Vano", 1.12, 4.75, 0, 0.4], ["Vano", 2.12, 5.66, 0.82, 0], ["Vano", 3.67, 9.84, 0.85, 0], ["Vano", 3.86, 11, 0.9, 0], ["Vano", 3.6, 5.62, 1.15, 0], ["Vano", 6.36, 4, 1.5, 0], ["Vano", 5.48, 11.3, 3.32, 0], ["Vano", 9.15, 11.3, 2.5, 0], ["Respaldo", 1.22, 18.01, 3.94, 0.1], ["Cama king", 1.92, 16.01, 2.0, 2.0], ["Mesa izquierda", 1.38, 17.65, 0.45, 0.39], ["Mesa derecha", 4.01, 17.65, 0.45, 0.39], ["Mueble TV suite", 2.32, 14.84, 1.2, 0.25], ["Vestidor oeste", 2.96, 12.18, 0.6, 2.52], ["Vestidor este", 4.56, 12.18, 0.6, 2.52], ["Ducha suite", 1.22, 13.87, 1.62, 0.85], ["Vanitory", 1.27, 11.1, 1.0, 0.35], ["Vanitory visitas", 2.5, 4.16, 0.4, 0.66], ["Mesada", 5.3, 4.1, 2.6, 0.63], ["Retorno", 5.3, 4.73, 0.6, 1.1], ["Anafe", 6.03, 4.21, 0.6, 0.4], ["Bacha cocina", 7.0, 4.2, 0.7, 0.4], ["Heladera", 7.9, 4.1, 1.0, 0.8], ["Barra", 5.3, 5.83, 1.9, 0.8], ["Mesa comedor", 9.725, 8.65, 0.85, 1.6], ["Sofá", 7.28, 7.73, 0.85, 2.3], ["Mesada lavadero", 2.34, 8.12, 0.7, 1.66], ["Pileta", 2.41, 9.0, 0.56, 0.56], ["Lavarropas", 2.41, 8.27, 0.56, 0.56], ["Armario lavadero", 3.14, 8.12, 1.55, 0.45], ["Armario paso", 2.34, 9.9, 1.0, 1.0], ["Mesa galería", 8.35, 12.25, 1.8, 0.9], ["Parrilla", 12.0, 11.55, 0.85, 2.25], ["Galería", 5.36, 11.4, 7.49, 2.6], ["Cochera", 9.1, 3.0, 5.1, 4.5]], "a": [["Vano", 5.76, 3.2, 1.8, 0], ["Vano", 8.26, 7.33, 0, 1.8], ["Vano", 5.1, 5.46, 0, 0.8], ["Vano", 5.1, 6.46, 0, 0.8], ["Vano", 3.24, 4.35, 1.5, 0], ["Vano", 4.19, 5.43, 0.8, 0], ["Vano", 1.12, 6.93, 0, 0.4], ["Vano", 4.08, 6.36, 0, 0.8], ["Vano", 5.53, 11.3, 2.47, 0], ["Biblioteca", 1.22, 5.9, 2.8, 0.3], ["Escritorio", 1.22, 4.16, 0.6, 1.55], ["Cama 2", 6.1, 3.52, 1.96, 0.93], ["Mesa 2", 5.16, 4.14, 0.5, 1.02], ["Ducha PA", 1.22, 6.32, 0.8, 1.5], ["Balcón", 3.1, 3.2, 1.85, 1.05], ["Cama 3", 5.28, 8.41, 1.96, 0.93], ["Mesa 3", 5.16, 7.87, 0.93, 0.47], ["Llegada", 3.545, 7.82, 1.385, 3.08], ["Llegada", 4.93, 7.82, 0.11, 1.72]], "b": [["Vano", 5.76, 3.2, 1.8, 0], ["Vano", 5.76, 9.52, 1.8, 0], ["Vano", 5.1, 5.46, 0, 0.8], ["Vano", 5.1, 6.46, 0, 0.8], ["Vano", 3.24, 4.35, 1.5, 0], ["Vano", 4.19, 5.43, 0.8, 0], ["Vano", 1.12, 6.93, 0, 0.4], ["Vano", 4.08, 6.36, 0, 0.8], ["Biblioteca", 1.22, 5.9, 2.8, 0.3], ["Escritorio", 1.22, 4.16, 0.6, 1.55], ["Cama 2", 6.1, 3.52, 1.96, 0.93], ["Mesa 2", 5.16, 4.14, 0.5, 1.02], ["Ducha PA", 1.22, 6.32, 0.8, 1.5], ["Balcón", 3.1, 3.2, 1.85, 1.05], ["Cama 3", 6.1, 8.27, 1.96, 0.93], ["Mesa 3", 5.16, 7.56, 0.5, 1.02], ["Llegada", 3.545, 7.82, 1.385, 3.08], ["Llegada", 4.93, 7.82, 0.11, 1.72]]}
+function dimension(id){
+ const dims={
+ living:'16,00 m² de uso · Sofá 2,30 × 0,85 m',altura:'Paño bajo de 3,32 m · Separación de 0,35 m',muro:'Piedra 1,90 m · Paso 1,00 m',comedor:'11,17 m² de uso · Mesa 1,60 × 0,85 m',cocina:'3,60 × 2,60 m · 9,36 m² de uso',hall:'Puerta 1,15 m · Hasta el muro 2,28 m',toilette:'1,68 × 1,50 m · 2,52 m²',escalera:'Ancho 1,00 m · Hueco 2,325 × 2,96 m',lavadero:'2,47 × 1,66 m · 4,10 m²',paso:'Paso 1,47 × 1,00 m · Armario 1,00 × 1,00 m',suite:'3,94 × 3,27 m · 12,88 m²',ventanal:'Colchón 2 × 2 m · Paso al pie del mueble 0,92 m',vestidor:'Ancho 2,20 m · Frentes de 2,52 × 0,60 m',antebano:'1,62 × 1,15 m · 1,86 m²','bano-suite':'1,62 × 2,35 m · 3,81 m²',galeria:'7,49 × 2,60 m · Mesa 1,80 × 0,90 m',parrilla:'Huella de 0,85 × 2,25 m',cochera:'5,10 × 4,50 m · 22,95 m²',pasillo:'Paso 0,90 m · Frente a blancos 1,035 m',dorm2:'3,00 × 3,00 m · 9,00 m²',dorm3:'3,00 × 3,00 m · 9,00 m²',oficina:'6,62 m² en L · Biblioteca 2,80 × 0,30 m',balcon:'1,85 × 1,05 m · 1,94 m²','bano-pa':'2,80 × 1,50 m · 4,20 m²',frente:'Acceso retranqueado 0,42 m',patio:'Vanos de 3,32 y 2,50 m · Tramo de 0,35 m',pileta:'4,60 × 4,00 m de referencia',jardin:'Terreno de referencia de 17,21 × 30,38 m',aire:'Lote 17,21 × 30,38 m de referencia',tendedero:'Ubicación orientativa'
+ }
+ return dims[id]
+}
+function measure(level){
+ const f=level===1?1:0
+ const [x0,y0,w,h]=plans[f], name=f?ver:'pb'
+ const pts=checks[name], plan=$('#scalePlan'),sel=$('#objects')
+ $('#scaleTitle').textContent=levels[f]+' · '+(f?labels[ver]:'Ambas versiones')
+ plan.style.aspectRatio=w+'/'+h
+ plan.style.backgroundImage='url("'+path(name+'.svg')+'")'
+ plan.replaceChildren()
+ sel.replaceChildren(new Option('Todos los controles ('+pts.length+')',''))
+ const fmt=n=>n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:3})
+ const select=i=>{
+  sel.value=i
+  all('.metric').forEach((el,k)=>el.classList.toggle('marked',i!==''&&k===+i))
+  if(i==='')$('#read').textContent='Tocá una marca o elegí un elemento para ver las medidas.'
+  else{
+   const [label,x,y,a,b]=pts[+i]
+   $('#read').textContent=label+' · '+(a&&b?fmt(a)+' × '+fmt(b):fmt(a+b))+' m · X '+fmt(x)+' / Y '+fmt(y)+' m'
+  }
+ }
+ const order=pts.map((p,i)=>i).sort((i,j)=>pts[j][3]*pts[j][4]-pts[i][3]*pts[i][4])
+
+ pts.forEach(([label,x,y,a,b],i)=>{
+  const name=label==='Vano'?label+' '+(i+1)+' · '+fmt(a+b)+' m':label
+  const btn=document.createElement('button')
+  btn.title=name
+  btn.setAttribute('aria-label',name)
+  btn.className='metric'+(a*b?'':' opening')
+  Object.assign(btn.style,{left:(x-x0-(a?0:.10))*100/w+'%',top:(y0-y-b-(b?0:.10))*100/h+'%',width:(a||.2)*100/w+'%',height:(b||.2)*100/h+'%',zIndex:order.indexOf(i)+1})
+  btn.onclick=()=>select(String(i))
+  sel.add(new Option(name,i))
+  plan.append(btn)
+ })
+ sel.onchange=()=>select(sel.value)
+ const scale=document.createElement('div')
+ scale.className='meter'
+ scale.style.width=200/w+'%'
+ scale.textContent='2 m'
+ plan.append(scale)
+ select('')
+ $('#measure').showModal()
+}
+$('#measureClose').onclick=()=>$('#measure').close()
+$('#metricOpen').onclick=()=>measure(floor)
+$('#metricRoom').onclick=()=>measure(current[2]===2?0:current[2])
+
+const cameras={"dorm2": [[5.46, 6.04, 4.55], [6.32, 4.31, 4.19], 17, -0.55], "dorm3": [[5.46, 6.62, 4.6], [6.59, 8.46, 4.22], 17, -0.55], "oficina": [[4.1, 4.68, 4.62], [1.88, 5.42, 4.46], 17, -0.55], "bano-pa": [[3.975, 6.65, 4.58], [1.72, 7.28, 4.34], 16, -0.55], "suite": [[4.61, 15.1, 1.48], [2.84, 17.31, 1.18], 18, -0.55], "ventanal": [[1.41, 17.41, 1.39], [4.21, 15.88, 1.28], 18, -0.55], "vestidor": [[4.05, 11.24, 1.51], [4.05, 14.66, 1.29], 18, -0.55], "antebano": [[2.86, 12.13, 1.38], [1.71, 11.27, 1.27], 17, -0.55], "bano-suite": [[2.56, 12.44, 1.48], [1.84, 14.03, 1.19], 15, -0.55], "toilette": [[2.13, 5.55, 1.34], [2.07, 4.1, 1.02], 13, -0.55], "lavadero": [[4.07, 9.27, 1.3], [2.63, 8.96, 1.05], 14, -0.1], "paso": [[5.78, 10.47, 1.53], [3.42, 10.34, 1.33], 19, -0.55], "escalera": [[1.79, 6.43, 1.48], [1.72, 9.37, 2.13], 17, -0.55], "pasillo": [[3.67, 10.68, 4.67], [4.92, 8.81, 4.22], 15, -0.55], "hall": [[4.04, 5.86, 1.5], [3.67, 8.06, 1.31], 17, -0.55], "cocina": [[8.67, 7.47, 1.5], [6.7, 4.59, 1.32], 19, -0.55], "living": [[8.63, 7.26, 1.46], [6.24, 10.66, 1.93], 16, -0.55], "comedor": [[11.36, 7.91, 1.55], [8.26, 10.17, 1.33], 17, -0.55], "muro": [[8.74, 9.89, 1.53], [4.69, 9.26, 1.34], 23, -0.55], "altura": [[6.23, 8.83, 1.26], [6.67, 11.24, 2.78], 15, -0.55], "patio-interior": [[10.93, 8.06, 1.51], [9.52, 11.93, 1.22], 18, -0.55], "balcon": [[4.57, 4.12, 4.63], [3.1, 3.0, 3.95], 16, -1.18], "frente": [[6.55, -8.2, 2.03], [7.29, 4.05, 2.59], 24, -0.82], "patio": [[10.84, 24.5, 2.31], [7.05, 12.38, 2.69], 23, -0.78], "galeria": [[5.85, 13.69, 1.48], [10.46, 12.35, 1.23], 20, -0.39], "parrilla": [[10.46, 13.94, 1.46], [12.47, 12.83, 1.31], 17, -0.49], "cochera": [[12.92, 0.18, 1.53], [11.16, 4.69, 1.16], 19, -0.82], "pileta": [[14.93, 26.99, 2.43], [8.84, 20.14, 1.11], 19, -0.84], "jardin": [[14.71, 19.12, 1.56], [9.47, 22.51, 1.1], 19, -0.88], "aire": [[18.7, 32.3, 21], [8.56, 14.41, 0.2], 22, -1.31], "tendedero": [[12.38, 11.31, 1.44], [12.31, 9.08, 1.58], 16, -0.12]}
+function where(){
+ const [key,title,f]=current
+ const [[x,y,z],[a,b],mm]=cameras[key]
+ const [x0,y0,w,h]=plans[f]
+ const pad=f===2?1:0
+ const xmin=Math.min(x0,x-pad),xmax=Math.max(x0+w,x+pad)
+ const ymin=Math.min(y0-h,y-pad),ymax=Math.max(y0,y+pad)
+ const W=xmax-xmin,H=ymax-ymin
+ const k=W/95
+ const deg=Math.atan2(y-b,a-x)*180/Math.PI
+ const plan=$('#cameraPlan')
+ plan.style.aspectRatio=W+'/'+H
+ plan.style.maxWidth='min(94%,'+(W/H*59)+'vh)'
+ const src=path(['pb',ver,'lote'][f]+'.svg')
+ plan.innerHTML='<img alt="" style="position:absolute;left:'+100*(x0-xmin)/W+'%;top:'+100*(ymax-y0)/H+'%;width:'+100*w/W+'%;height:'+100*h/H+'%"><svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 '+W+' '+H+'"><path d="M'+(x-xmin)+' '+(ymax-y)+' L'+(a-xmin)+' '+(ymax-b)+'" stroke="#b34018" stroke-width="'+k*.48+'" stroke-dasharray="'+k+' '+k+'"/><g transform="translate('+(x-xmin)+' '+(ymax-y)+') rotate('+deg+') scale('+k+')"><path d="M0 -2 L8 0 L0 2Z" fill="#ae390f" stroke="white" stroke-width=".4"/><circle r="2" fill="#ae390f" stroke="white" stroke-width=".65"/></g></svg>'
+ plan.querySelector('img').src=src
+ const fmt=n=>n.toFixed(2).replace('.',',')
+ $('#camTitle').textContent=title+' · '+labels[ver]
+ $('#camNote').textContent='Cámara en X '+fmt(x)+' m · Y '+fmt(y)+' m · Z '+fmt(z)+' m sobre el nivel de PB. Focal de '+mm+' mm.'
+ $('#where').showModal()
+}
+$('#cameraBtn').onclick=where
+$('#whereClose').onclick=()=>$('#where').close()
+
+window.onhashchange=draw
+draw()
+</script></body></html>

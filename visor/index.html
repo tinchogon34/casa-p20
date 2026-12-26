@@ -9,12 +9,14 @@
 #details .cgo{display:inline-block;text-decoration:none;font-size:14px}
 #doc:has(.drawing){width:min(850px,94vw)}
 @media(max-width:800px){#review{display:inline-flex!important}}
-#hallChoice{background:#e3eee7;color:#184b41;border:0;border-radius:20px;padding:8px;font:600 13px system-ui;cursor:pointer}
+#hallChoice{max-width:112px;background:#e3eee7;color:#184b41;border:0;border-radius:20px;padding:8px;font:600 13px system-ui;cursor:pointer}
 @media(max-width:480px){#modes{gap:1px}#modes button{padding:0 7px;font-size:12px}#hallChoice{padding:6px 2px;font-size:12px}}
 #estimate label{display:grid;grid-template-columns:1fr minmax(100px,32%);align-items:center;gap:10px;margin:12px 0;font-size:15px}
 #estimate input{min-width:0;border:1px solid #a3bcb2;padding:10px;border-radius:8px;font:16px system-ui}
 #estimate output{display:block;background:#e3eee7;color:#16473d;padding:16px;border-radius:10px}
 #houseChoice{max-width:155px;cursor:pointer}
+nav .roomGallery{font:600 14px system-ui;color:#16493e;text-decoration:none;padding:6px 8px;border:1px solid #b7cdc6;border-radius:16px}
+@media(max-width:1100px){nav .roomGallery{font-size:12px;padding:5px}}@media(max-width:365px){nav .roomGallery{font-size:11px;padding:4px}}
 </style></head>
 <body>
 <div id="modes">
@@ -46,13 +48,16 @@
  <h3>Puertas y ventanas</h3>
  <div class="bar"><button id="openall">Abrir todas</button><button id="shutall">Cerrar todas</button></div>
  <div id="openings"></div>
+ <div id="stairRow" hidden><label for="stairMode">Modo de la ventana de la escalera</label>
+ <select id="stairMode"><option value="tilt">Ventilar</option><option value="left">Limpieza · izquierda</option><option value="right">Limpieza · derecha</option></select>
+ <p class="small">Cerrá «Descanso · ventana» antes de cambiar de modo. El giro de limpieza invade el paso.</p></div>
 </dialog>
 <dialog id="gallery"><img id="shot" alt=""><div class="bar"><button id="backpic" aria-label="Anterior">‹</button><span id="caption"></span><button id="nextpic" aria-label="Siguiente">›</button><button id="visit">Ver en 3D</button><button data-x aria-label="Cerrar">×</button></div></dialog>
 <canvas id="c" aria-label="Maqueta de Casa P20. Arrastrá para girar y usá la rueda para acercarte."></canvas>
 <header>
 <div class="brand"><svg viewBox="0 0 40 40"><path d="M3 32V12L20 4l17 8v20l-17 6zM3 12l17 8 17-8M20 20v18M11 35V16l17-8M28 35V16L11 8"/></svg><select id="houseChoice" class="variant" aria-label="Diseño de casa">
-<option value="c6b">C6b original</option><option value="living">Living 2 m</option><option value="estudio">Estudio alineado</option><option value="frente">Frente alineado</option><option value="arco">Hall con arco</option><option value="acceso">Acceso retranqueado</option><option value="altura">Acceso · PA con altura</option><option value="nivel">Acceso · PA sin altura</option></select></div>
-<nav><button id="model" class="active" data-icon="box">Modelo 3D</button><button id="solar" data-icon="sun">Estudio solar</button><button id="electric" data-icon="bolt">Instalaciones</button><button id="review" data-icon="list">Plano</button></nav>
+<optgroup label="26 dic · lo último"><option value="altura">PA con altura</option><option value="nivel">PA sin altura</option></optgroup><optgroup label="21 al 24 dic"><option value="acceso">Acceso retranqueado</option><option value="arco">Hall con arco</option></optgroup><optgroup label="18 y 19 dic"><option value="frente">Frente alineado</option><option value="estudio">Estudio alineado</option><option value="living">Living 2 m</option></optgroup><optgroup label="15 al 17 dic"><option value="c6b">C6b original</option><option value="descanso">C6b con ventana</option></optgroup><optgroup label="Anteriores"><option value="opcion-c/index.html">Opción C</option><option value="anterior.html">Modelo con instalaciones</option></optgroup></select></div>
+<nav><button id="model" class="active" data-icon="box">Modelo 3D</button><button id="solar" data-icon="sun">Estudio solar</button><button id="electric" data-icon="bolt">Instalaciones</button><button id="review" data-icon="list">Plano</button><a class="roomGallery" href="galeria/index.html">Ambientes</a></nav>
 <div class="actions"><button id="info" data-icon="info">Medidas</button><button id="full" title="Pantalla completa" data-icon="full"></button></div>
 </header>
 <main>
@@ -103,7 +108,11 @@ window.accesoPlan=house==='acceso'||!!window.paPlan;
 window.arcoPlan=house==='arco'||window.accesoPlan;
 window.alignedPlan=window.flushPlan||window.arcoPlan||house==='estudio';
 window.livingPlan=house==='living';
-document.getElementById('houseChoice').value=window.alignedPlan?house:window.livingPlan?'living':'c6b';
+window.landingPlan=house==='descanso';
+const extra=window.accesoPlan?hallParams.get('op'):null;
+window.plegables=extra==='plegables'||extra==='ambas';
+window.cocheraLarga=extra==='cochera'||extra==='ambas';
+document.getElementById('houseChoice').value=window.alignedPlan?house:window.livingPlan?'living':window.landingPlan?'descanso':'c6b';
 if(window.livingPlan||window.alignedPlan){
  document.getElementById('depth').value=3;
  document.getElementById('depthHint').textContent='La galería 3D mide 3 m. El control modifica solo este corte.';
@@ -114,9 +123,18 @@ if(window.alignedPlan){
  document.title='P20 · '+(window.paPlan?(house==='altura'?'Planta alta con altura':'Planta alta sin altura'):window.accesoPlan?'Acceso retranqueado':window.arcoPlan?'Hall con arco':window.flushPlan?'Frente alineado':'Estudio alineado');
  document.querySelector('.heading .eyebrow').textContent=document.title;
 }
+if(window.paPlan==='nivel')document.querySelector('.roomGallery').href+='#b/living/0';
 window.hallL=window.arcoPlan||hallParams.get('hall')!=='libre';
 document.getElementById('hallChoice').value=window.hallL?'l':'libre';
-if(window.arcoPlan){const h=document.getElementById('hallChoice');h.disabled=true;h.title=window.accesoPlan?'La planta define el hall':'El arco define el hall'}
+if(window.landingPlan)document.title=document.querySelector('.heading .eyebrow').textContent='P20 · C6b con ventana en la escalera';
+if(window.arcoPlan){
+ const h=document.getElementById('hallChoice');
+ if(window.accesoPlan){
+  h.innerHTML='<option value="">Base</option><option value="plegables">Plegables</option><option value="cochera">Cochera 5,40</option><option value="ambas">Ambas</option>';
+  h.title='Opciones en estudio';h.setAttribute('aria-label','Opciones en estudio');
+  h.value=window.plegables&&window.cocheraLarga?'ambas':window.plegables?'plegables':window.cocheraLarga?'cochera':'';
+ }else{h.disabled=true;h.title='El arco define el hall'}
+}
 </script>
 <script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script><script src="lib/rounded.js"></script><script src="solar.js"></script><script src="c6b/docs.js"></script><div id="sheets"></div><script src="horizonte.js"></script><script src="c6b/escena.js"></script>
 </body></html>

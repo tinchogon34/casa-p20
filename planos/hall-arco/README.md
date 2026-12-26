@@ -4,6 +4,18 @@
 
 ![Planta baja con acceso frente al lavadero](planta-baja.png)
 
+## Comparación vigente de planta alta
+
+[Dos opciones con la misma PB](dos-opciones/Comparacion.pdf) · [Superficies y controles](dos-opciones/README.md)
+
+## Antecedente de circulaciones · PB 1,00 m y PA 0,90 m
+
+[Planta alta propuesta y cómputo preliminar](pa-estudio/P20-PA-compacto.pdf)
+
+Los dos dormitorios superiores miden 3,00 × 3,00 m interiores, incluido el placard de 1,50 × 0,60 m. Se retiran 26 cm en ambos extremos del ala y 4 cm en el lateral. La cubierta estimada baja 1,972 m² respecto de la [versión anterior](pa-estudio/P20-PA-paso-90.pdf). Respecto del [plano con baño largo](pa-estudio/P20-PA-3x3.pdf), el baño superior se acorta a 1,50 × 2,80 m sin antebaño. Su cara exterior retrocede 46 cm en 1,82 m de ancho y la ventana lateral se desplaza 25 cm. La reducción adicional es de 0,8372 m². El total de 144,70 m² sigue superando el tope de 140 m² incluso bajo la hipótesis favorable del plano.
+
+Paso a la suite, giro de cocina y paso entre placares de 1,00 m entre caras terminadas. El tabique del lavadero se desplaza 5 cm hacia la suite. El distribuidor superior y la pasarela quedan en 90 cm útiles. Se conserva 1 m en la escalera y su descanso. Verificar terminaciones, altura libre y normativa antes de obra. Esta variante de PA no está integrada en el visor.
+
 ## Antebaño y baño de la suite
 
 [Detalle en A4, escala 1:25 al 100 %](antebano.pdf) · [Planta del sector](../../visor/c6b/alineado/antebano.png)
@@ -26,7 +38,7 @@ En el visor elegir «Estudio alineado», «Frente alineado» o «Living 2 m» y 
 
 ![Vista ilustrativa desde el sofá](living-piedra.jpg)
 
-El revestimiento de piedra clara irregular termina al llegar al paso de 1,05 m. Se proponen jambas, dintel y puertas laterales en blanco cálido mate y armario de roble al fondo. Verificar anclajes y ancho libre terminado. La imagen ilustra los acabados y no define la geometría de obra.
+El revestimiento de piedra clara irregular termina al llegar al paso de 1,00 m. Se proponen jambas, dintel y puertas laterales en blanco cálido mate y armario de roble al fondo. Verificar anclajes y ancho libre terminado. La imagen ilustra los acabados y no define la geometría de obra.
 
 V1 del vestidor hacia la galería mide 0,40 × 1,40 m con antepecho de 0,70 m. Paño inferior fijo de 0,85 m y superior de 0,55 m de apertura limitada hacia adentro. Vidrio de seguridad traslúcido. Revisar apoyo de esquina y maniobra con la puerta abierta. Mantener despejada la cara exterior de V1 al elegir las hojas del living.
 
@@ -75,17 +87,17 @@ La escalera en L conserva el ancho nominal de 1 m. La cocina conserva el ancho d
 
 | Elemento | Medidas nominales |
 |---|---|
-| Piedra hacia el hall y hacia el living | 2,71 m y 1,85 m |
-| Lavandería con pileta y lavarropas, sin secadora | 2,47 × 1,61 m · 3,98 m² |
-| Armario bajo el giro de escalera | 1,00 × 1,05 m de reserva en planta |
-| Paso transversal desde el living | 1,47 × 1,05 m entre caras interiores |
+| Piedra hacia el hall y hacia el living | 2,71 m y 1,90 m |
+| Lavandería con pileta y lavarropas, sin secadora | 2,47 × 1,66 m · 4,10 m² |
+| Armario bajo el giro de escalera | 1,00 × 1,00 m de reserva en planta |
+| Paso transversal desde el living | 1,47 × 1,00 m entre caras interiores |
 | Puertas hacia el lavadero y el vestidor | 0,85 m y 0,90 m, abren hacia cada ambiente |
 
 ## Guardado y alternativa de cochera
 
 [Detalle de guardado y plazas](guardado.svg) · [Implantación opcional](implantacion-90.svg)
 
-La planta base suma un armario de 1,55 × 0,45 m con corredizas en el lavadero. Conserva el armario del paso y deja 1,16 m frente al nuevo mueble con la puerta del lavadero cerrada. La hoja de 85 cm no alcanza el mueble. Coordinar el anclaje con las instalaciones y el revestimiento de la cara opuesta.
+La planta base suma un armario de 1,55 × 0,45 m con corredizas en el lavadero. Conserva el armario del paso y deja 1,21 m frente al nuevo mueble con la puerta del lavadero cerrada. La hoja de 85 cm no alcanza el mueble. Coordinar el anclaje con las instalaciones y el revestimiento de la cara opuesta.
 
 Las láminas 4 y 5 estudian desplazar la casa 90 cm para pasar de 5,10 × 4,50 a 5,10 × 5,40 m de estacionamiento sin modificar los ambientes. El estacionamiento empieza a 3 m de la calle y la fachada principal a 4,80 m. Se pierden 90 cm de jardín trasero. Con dos autos de 1,85 × 4,70 m quedan 45 cm por lateral y 50 cm centrales, sin espejos ni columnas. Probar apertura, maniobras y ubicación de cargadores. No se añade superficie techada a la base.
 

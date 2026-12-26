@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 // Este archivo fija las cotas de C6b, opción C y el visor anterior. Las variantes se prueban aparte.
-if(['living','estudio','frente','arco','acceso','altura','nivel'].some(v=>process.argv.includes('--'+v)))throw Error('Usá node c6b/probar-variantes.cjs');
+if(['living','estudio','frente','arco','acceso','altura','nivel','descanso'].some(v=>process.argv.includes('--'+v)))throw Error('Usá node c6b/probar-variantes.cjs');
 const {GEO,support,doors,arrange,person,stride,stops,advanceDoor,start}=require('./modelo.cjs');
 assert.equal(GEO.box.filter(b=>b[8]==="cama").length,3);
 assert(GEO.box.some(b=>b[8]==="escritorio" && b[4]>3.35));

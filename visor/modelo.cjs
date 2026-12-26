@@ -9,11 +9,12 @@ const src=scene.split('const orbit=')[0].replace(/const R = new THREE.WebGLRende
 const view=varianteC?scene.split('const awning=')[1].split('// Superficie superior libre')[0]:fs.readFileSync('visor.js','utf8').split('const awning=')[1].split('// ESTUDIO')[0];
 const physics=varianteC?scene.slice(scene.indexOf('// Coordenadas Three'),scene.indexOf('const blockers=[]')):fs.readFileSync('fisica.js','utf8');
 // Mismas banderas que index.html. Las variantes son excluyentes.
-const variantes=['living','estudio','frente','arco','acceso','altura','nivel'];
+const variantes=['living','estudio','frente','arco','acceso','altura','nivel','descanso'];
 const variante=variantes.find(v=>process.argv.includes('--'+v))||'c6b';
 const paPlan=variante==='altura'||variante==='nivel'?variante:'',accesoPlan=variante==='acceso'||!!paPlan,arcoPlan=variante==='arco'||accesoPlan;
 const banderas={hallL:arcoPlan||!process.argv.includes('--libre'),livingPlan:variante==='living',flushPlan:variante==='frente',
- accesoPlan,paPlan,arcoPlan,alignedPlan:arcoPlan||variante==='estudio'||variante==='frente'};
+ accesoPlan,paPlan,arcoPlan,alignedPlan:arcoPlan||variante==='estudio'||variante==='frente',
+ landingPlan:variante==='descanso',plegables:process.argv.includes('--plegables'),cocheraLarga:process.argv.includes('--cochera')};
 const world={THREE,document,ImageData:class{},innerWidth:1280,window:{...banderas}};
 vm.runInNewContext(fs.readFileSync('lib/rounded.js','utf8')+'\n'+src+'const awning='+view+fs.readFileSync('cubierta.js','utf8')+';roofStudy.visible=false;S.updateMatrixWorld(true);'+physics+';Object.assign(window,{GEO,S,M,officeDoor:typeof officeDoor==="undefined"?null:officeDoor,southPA:typeof southPA==="undefined"?null:southPA,kitchenWindow:typeof kitchenWindow==="undefined"?null:kitchenWindow,oak,sage,linen,screen,satin,ceramic,drop,support,doors,arrange,person,stride,stops,solids,advanceDoor,start:()=>walking=true});})();',world);
 module.exports=Object.assign(world.window,{variante,banderas,scene});

@@ -1,12 +1,13 @@
-// Invariantes comunes a las ocho variantes. Desde visor:
+// Invariantes comunes a las variantes y sus opciones. Desde visor:
 //   node c6b/probar-variantes.cjs            corre todas en paralelo
 //   node c6b/probar-variantes.cjs --acceso   corre una
 const path=require('node:path'),{spawn}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'..'));
-const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel'];
+const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel','descanso'],options=['plegables','cochera'];
+const runs=[...names.map(n=>[n]),['descanso','libre'],['altura',...options],['nivel',...options],['acceso','plegables'],['acceso','cochera']];
 const one=names.find(n=>process.argv.includes('--'+n));
 if(!one){
- for(const n of names)spawn(process.execPath,[__filename,'--'+n],{stdio:'inherit'}).on('exit',c=>{if(c)process.exitCode=1});
+ for(const run of runs)spawn(process.execPath,[__filename,...run.map(n=>'--'+n)],{stdio:'inherit'}).on('exit',c=>{if(c)process.exitCode=1});
 }else{
  if(one!=='c6b')process.argv.push('--c6b');
  const assert=require('node:assert/strict'),vm=require('node:vm'),THREE=require('../lib/three.min.js');
@@ -51,7 +52,7 @@ if(!one){
   if(name==='Planta alta'&&person.y<3.3)errors.push('La visita no llega a planta alta');
  }
  // Antebaño: corrediza de 75 cm, V1 y V2 enfrentadas y paso hasta la ducha con las hojas abiertas.
- if(one!=='c6b'){
+ if(one!=='c6b'&&one!=='descanso'){
   const bath=doors.find(d=>d.label==='Baño suite'),screen=doors.find(d=>d.label==='Ducha suite');
   assert(bath.parts.length===1&&Math.abs(bath.parts[0].width-.75)<1e-6,'Corrediza del baño');
   assert.equal(GEO.wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===11.59&&o[1]===11.99)).length,2,'V1 y V2');
@@ -61,8 +62,43 @@ if(!one){
   for(let i=0;i<=100;i++)for(const [x,n] of [[4.08-i*.0164,11.81],[2.44,11.81+i*.025]])
    if(support(x,-n,.15)===null){errors.push('Antebaño bloqueado en '+x.toFixed(2)+', '+n.toFixed(2));i=101;break}
  }
+ // Plegables: cuatro hojas por vano, paquete de 36 cm, sin invadir el interior y con el paso libre.
+ if(banderas.plegables)for(const [label,from,to,pack] of [['Living',5.48,8.8,1],['Comedor',9.15,11.65,-1]]){
+  const d=doors.find(q=>q.label===label);assert.equal(d.parts.length,4,label);
+  for(const v of [0,.25,.5,.75,1]){
+   arrange(d,v);
+   const ends=d.parts.flatMap(p=>[0,p.width].map(x=>p.pivot.localToWorld(new THREE.Vector3(x,0,0))));
+   assert(ends.every(q=>q.x>from+.03&&q.x<to-.03&&-q.z>11.3-1e-6),label+' fuera del vano');
+   for(let i=1;i<4;i++)assert(ends[2*i].distanceTo(ends[2*i-1])<1e-6,label+' hojas separadas');
+   if(v===1)assert(ends.every(q=>pack>0?q.x<from+.035+.361:q.x>to-.035-.361),label+' paquete');
+  }
+  for(let x=(pack>0?from+.66:from+.25);x<(pack>0?to-.25:to-.66);x+=.1)
+   if(support(x,-11.3,.15)===null)errors.push(label+' plegable bloqueado en '+x.toFixed(2));
+  arrange(d,0);
+  if(support((from+to)/2,-11.3,.15)!==null)errors.push(label+' plegable sin cerrar');
+ }
+ // Cochera larga: frente del terreno 90 cm más lejos y pileta 90 cm más cerca de la casa.
+ if(banderas.cocheraLarga){
+  const paving=GEO.box.find(b=>b[6]==='walk'&&b[0]===9&&b[3]===7.6);
+  assert.deepEqual([paving[1],paving[2]],[2.1,14.1],'Estacionamiento de 5,10 × 5,40 m');
+  assert(GEO.box.some(b=>b[6]==='water'&&Math.abs(b[1]-20.1)<1e-9),'Pileta');
+  assert.equal(support(10.5,-20.5,.05),null,'Borde de la pileta');
+ }
+ if(one==='descanso'){
+  const d=doors.find(q=>q.label==='Descanso · ventana');assert.equal(d.parts.length,2);
+  arrange(d,1);for(const p of d.parts)assert(Math.abs(Math.sin(p.pivot.rotation.x)*.734-.09)<1e-6,'Ventilación de 9 cm');
+  arrange(d,0);
+  for(const [i,mode] of ['left','right'].entries()){
+   d.mode=mode;arrange(d,1);
+   assert.equal(d.parts[1-i].pivot.rotation.y,0);
+   assert.equal(support(i?2.662:1.538,-10.55,2.106),null,'Barrido de limpieza');
+   assert.notEqual(support(2.10,-10.14,2.106),null,'Centro del descanso');
+   arrange(d,0);
+  }
+  d.mode='tilt';
+ }
  // Superficie de losa de planta alta: detecta huecos o rellanos que cambian el cómputo.
  const slabPA=GEO.box.filter(b=>b[7]==='pa'&&b[6]==='pisoInt'&&b[4]===3.15).reduce((s,b)=>s+(b[2]-b[0])*(b[3]-b[1]),0);
  assert.deepEqual(errors,[],one);
- console.log('OK ·',one,'·',stops.length,'paradas, 3 visitas,',fixed,'luces y equipos, losa PA',slabPA.toFixed(2),'m²');
+ console.log('OK ·',[one,...['libre',...options].filter(o=>process.argv.includes('--'+o))].join(' + '),'·',stops.length,'paradas, 3 visitas,',fixed,'luces y equipos, losa PA',slabPA.toFixed(2),'m²');
 }
