@@ -97,6 +97,17 @@ if(!one){
   }
   d.mode='tilt';
  }
+ // Pasillo de planta alta: 1,00 m libre entre caras, y guardado cerrado que se abre con su puerta.
+ if(banderas.paPlan){
+  const inside=GEO.box.filter(b=>b[0]<5.038&&b[2]>4.042&&b[1]<10.89&&b[3]>5.50&&b[4]<5.95&&b[5]>3.45&&b[6]!=='glass');
+  if(inside.length)errors.push('Pasillo invadido: '+JSON.stringify(inside.slice(0,3)));
+  for(const x of [4.02,5.06])if(!GEO.box.some(b=>b[0]<=x&&b[2]>=x&&b[1]<8&&b[3]>7.5&&b[5]>5.5&&b[4]<3.5))errors.push('Falta la cara del pasillo en '+x);
+  const d=doors.find(q=>q.label==='Guardado');
+  arrange(d,0);if(support(3.99,-8.64,3.4)!==null)errors.push('Guardado sin cerrar');
+  arrange(d,1);
+  for(let x=4.5;x>3.35;x-=.02)if(support(x,-8.72,3.4)===null){errors.push('Guardado bloqueado en '+x.toFixed(2));break}
+  arrange(d,0);
+ }
  // Superficie de losa de planta alta: detecta huecos o rellanos que cambian el cómputo.
  const slabPA=GEO.box.filter(b=>b[7]==='pa'&&b[6]==='pisoInt'&&b[4]===3.15).reduce((s,b)=>s+(b[2]-b[0])*(b[3]-b[1]),0);
  assert.deepEqual(errors,[],one);

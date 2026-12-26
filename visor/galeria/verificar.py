@@ -58,7 +58,7 @@ with sync_playwright() as p:
    page.click('#close')
    page.click('#back')
    page.wait_for_selector('#plan',state='visible')
- print('60 vistas móviles, 16 comparaciones')
+ print('62 vistas móviles, 16 comparaciones')
  page.set_viewport_size({'width':1330,'height':920})
  page.click('[data-f="0"]')
  page.click('[aria-label="Living"]')

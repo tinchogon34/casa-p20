@@ -49,7 +49,7 @@ window.p20Hornear=async function({R,S,cam,sun,hemi,amb,lamps,skip,state,redraw,s
  const shared={giOn:{value:0},giLow:{value:low},giSize:{value:dim.clone().multiplyScalar(cell)},giCell:{value:cell},giWhite:{value:new THREE.Color(1,1,1)}};
  vol.forEach((t,i)=>shared['gi'+i]={value:t.texture});
  const bvhData=new MeshBVHLib.MeshBVHUniformStruct(),paintData=new MeshBVHLib.FloatVertexAttributeTexture();
- const MAX=18,bulbs=Array.from({length:MAX},()=>new THREE.Vector4()),glow=Array.from({length:MAX},()=>new THREE.Vector3());
+ const MAX=20,bulbs=Array.from({length:MAX},()=>new THREE.Vector4()),glow=Array.from({length:MAX},()=>new THREE.Vector3());
  const common=`precision highp float;precision highp int;precision highp sampler2D;precision highp isampler2D;precision highp usampler2D;precision highp sampler3D;
   uniform vec3 low,dim;uniform float cell;uniform int cols,one;
  `,rays4=`${MeshBVHLib.shaderStructs}${MeshBVHLib.shaderIntersectFunction.replace(/bool intersectTriangles\([\s\S]*?\) \{/,m=>m.replace(/\bout /g,'inout '))}
