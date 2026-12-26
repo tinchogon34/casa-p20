@@ -8,14 +8,16 @@ Abrir [la galería](index.html) desde el visor o con el archivo portátil. En el
 
 ## Base y alcance
 
+Guardado de 1,50 × 1,86 m sobre la lavandería en ambas opciones, con tabiques de Durlock de piso a techo. Se suman 2,597 m² de piso, sujetos a verificación estructural.
+
 - [Planta baja](../../planos/hall-arco/P20-Acceso.pdf), primera página, estacionamiento base de 4,50 m.
 - [Dos opciones de planta alta](../../planos/hall-arco/dos-opciones/Comparacion.pdf), páginas 1 y 2.
 - Las plantas táctiles interiores provienen de las láminas vectoriales. La implantación exterior es esquemática. Las zonas transparentes de toque sirven para navegar y se amplían en objetos pequeños.
 - Una unidad de Blender equivale a un metro. X crece hacia la derecha del plano e Y desde la calle al jardín. Se modelaron los recintos y el mobiliario a partir de las cotas y coordenadas XY. El visor 3D histórico conserva su propia geometría.
-- La planta baja es común. Entre las 30 vistas por opción hay 22 compartidas y 8 pares para explorar el cambio del vacío, la ventana y el mobiliario del dormitorio 3. La variación de luz indirecta en otros ambientes se omite.
-- El control coteja huellas y vanos nominales de los PDF y el modelo, con una tolerancia digital de lectura de 0,5 mm. No equivale a una tolerancia de obra. Se comprueban 41 elementos comunes, 19 en PA con altura y 18 sin altura. Quedan fuera de este cotejo las dimensiones de accesorios, sillas, textiles, vehículos y detalles de terminación. Los volúmenes de puertas cerradas representan las hojas en sus posiciones, sin simular giros ni pasos libres.
+- La planta baja es común. Entre las 31 vistas por opción hay 23 compartidas y 8 pares para explorar el cambio del vacío, la ventana y el mobiliario del dormitorio 3. La variación de luz indirecta en otros ambientes se omite.
+- El control coteja huellas y vanos nominales de los PDF y el modelo, con una tolerancia digital de lectura de 0,5 mm. No equivale a una tolerancia de obra. Se comprueban 41 elementos comunes, 26 en PA con altura y 25 sin altura. Quedan fuera de este cotejo las dimensiones de accesorios, sillas, textiles, vehículos y detalles de terminación. Los volúmenes de puertas cerradas representan las hojas en sus posiciones, sin simular giros ni pasos libres.
 - Altura interior de referencia de 2,80 m y entrepiso a 3,20 m. La luz, el paisaje, el tendedero, los detalles de carpinterías, la decoración y los objetos sin cota son propuestas. Las perspectivas usan focales cortas en interiores. Para medir, usar las plantas A3 al 100 %. Verificar la barra de cinco metros con una regla de 100 mm.
-- Los 142,18 y 141,67 m² son preliminares. Consultar el cómputo al IPV. Verificar en corte el hueco de escalera y los apoyos, en particular el encuentro con el baño superior y la lavandería. Verificar con el profesional estructura, retiros, ventilación, cochera, seguridad de carpinterías y tiraje.
+- Los 144,77 y 144,27 m² son preliminares. Consultar el cómputo al IPV. Verificar en corte el hueco de escalera y los apoyos, en particular el encuentro con el baño superior y la lavandería. Verificar con el profesional estructura, retiros, ventilación, cochera, seguridad de carpinterías y tiraje.
 
 ## Reproducción
 
@@ -27,7 +29,7 @@ for version in a b; do
   blender -b -t 2 --python-exit-code 1 -P modelo.py -- "$version" 320
 done
 python control.py
-SPP=6 blender -b -t 2 --python-exit-code 1 -P modelo.py -- a 1024 living altura muro comedor cocina hall toilette escalera lavadero paso suite ventanal vestidor antebano bano-suite galeria parrilla cochera pasillo dorm2 dorm3 oficina balcon bano-pa frente patio pileta jardin aire tendedero
+SPP=6 blender -b -t 2 --python-exit-code 1 -P modelo.py -- a 1024 guardado living altura muro comedor cocina hall toilette escalera lavadero paso suite ventanal vestidor antebano bano-suite galeria parrilla cochera pasillo dorm2 dorm3 oficina balcon bano-pa frente patio pileta jardin aire tendedero
 SPP=6 blender -b -t 2 --python-exit-code 1 -P modelo.py -- b 1024 living altura comedor pasillo dorm3 patio pileta aire
 python empaquetar.py /tmp/P20-Ambientes.html
 python verificar.py /tmp/P20-Ambientes.html /tmp/mapas

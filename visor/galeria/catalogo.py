@@ -47,7 +47,7 @@ def jpg(key):
 for v in 'ab':
  for f in range(3):
   key=v+str(f)
-  start(key,versions[v]+'    /    '+('142,18' if v=='a' else '141,67')+' m² estimados',names[f])
+  start(key,versions[v]+'    /    '+('144,77' if v=='a' else '144,27')+' m² estimados',names[f])
   pdf.addOutlineEntry(names[f]+' · '+versions[v],key)
   text(25,608,'Tocá un ambiente del plano.',13,'bold')
   variant(v,str(f))
@@ -70,7 +70,7 @@ for i,(id,title,f,_,short,desc) in enumerate(views):
   start(v+id,names[f]+'    /    '+(versions[v] if diff else 'Ambas versiones'),title)
   if not diff:pdf.bookmarkPage('b'+id)
   pdf.addOutlineEntry(title+(' · '+versions[v] if diff else ''),v+id)
-  text(25,606,'Vista %02d de 30'%(i+1),12,'bold',soft)
+  text(25,606,'Vista %02d de 31'%(i+1),12,'bold',soft)
   if diff:variant(v,id)
   else:text(240,606,'Vista compartida entre las dos opciones',12,'reg',soft)
   pdf.drawImage(jpg(v+'-'+id),24,205,512,384)
@@ -94,7 +94,7 @@ for k,items in checks.items():
   for pos,val in [(25,name+(' '+str(j+1) if name=='Vano' else '')),(230,fmt(x)),(310,fmt(y)),(392,fmt(w)+' × '+fmt(d) if w*d else fmt(w+d))]:text(pos,y0,val,9)
  if k!='pb':
   notes=['Las posiciones X e Y se miden desde el lateral izquierdo y la calle. En muebles se toma la esquina inferior izquierda de la huella. En aberturas se toma el inicio del vano en el eje del muro.','Las plantas definen la geometría horizontal. Se adoptaron 2,80 m de altura libre y 3,20 m entre niveles. Los perfiles, acabados, herrajes y la iluminación son ilustrativos. Las vistas de gran angular pueden exagerar la profundidad.','El cómputo preliminar excluye porche, balcón, cochera, galería y hueco de escalera. Confirmar cómputo y estructura antes de construir.']
-  yy=339
+  yy=282
   for note in notes:
    for line in simpleSplit(note,'reg',12,500):text(25,yy,line,12,'reg',soft);yy-=16
    yy-=10

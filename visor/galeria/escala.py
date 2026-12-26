@@ -73,7 +73,8 @@ for idx,key in enumerate(['pb','a','b']):
   tag(2.79,5.21,'Estudio en L','6,62 m²')
   tag(4.03,3.74,'Balcón','1,85 × 1,05',7)
   tag(2.86,6.80,'Baño','2,80 × 1,50')
-  tag(2.45,9.14,'Escalera','2,325 × 2,96')
+  tag(1.72,9.14,'Escalera','1,00 m',7)
+  tag(3.25,9.16,'Guardado','1,50 × 1,86',7)
   tag(4.14,10.1,'Llegada',size=7)
   tag(4.59,6.65,'0,90',size=7)
   tag(6.67,10.33,'Doble altura' if idx==1 else 'Cubierta baja','5,23 m²' if idx==1 else 'Sin acceso')
@@ -86,13 +87,14 @@ for idx,key in enumerate(['pb','a','b']):
   texts=[
    ('Dormitorios','9,00 m² cada uno, incluido el placard de 1,50 × 0,60 m.'),
    ('Estudio','Biblioteca de 2,80 × 0,30 m y escritorio de 1,55 × 0,60 m.'),
-   ('Circulación','Paso de 0,90 m y 1,035 m delante del armario de ropa blanca.'),
+   ('Circulación','Paso de 0,90 m, 1,12 m junto al guardado y 1,01 m en el giro.'),
    ('Dormitorio 3','Ventana lateral de 1,80 m.' if idx==1 else 'Ventana de 1,80 m al jardín sobre cubierta baja.'),
    ('Sobre el living','Vacío de 3,23 × 1,36 m más 2,80 × 0,30 m.' if idx==1 else 'Cubierta sin uso como terraza. No se incorpora superficie habitable.'),
-   ('Total preliminar','98,27 + 43,91 = 142,18 m²' if idx==1 else '98,27 + 43,40 = 141,67 m²')]
+   ('Total preliminar','98,27 + 46,50 = 144,77 m²' if idx==1 else '98,27 + 46,00 = 144,27 m²')]
   for i,(label,val) in enumerate(texts):
    txt(35,797+i*37,label,13,'hebo')
    txt(211,797+i*37,val,13)
+  txt(35,1018,"Guardado · Durlock de piso a techo de 10 cm, puerta de 80 cm y estantes en L. Piso nuevo de 2,597 m².",12,"hebo",rust)
   txt(35,1043,'La escalera necesita verificación en corte. El cómputo y la estructura están pendientes de revisión.',12,'helv',soft)
  line(35,1078,806,1078)
  txt(35,1109,'CONTROL DE IMPRESIÓN',10,'hebo',rust)

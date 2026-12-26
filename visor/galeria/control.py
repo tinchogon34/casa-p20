@@ -30,6 +30,7 @@ for v in 'ab':
    assert any(not d['fill'] and d['width']>10 and match(op,r) for d,r in rows),op
    controls.append(['Vano',*op[:4]])
   checks=items if not alta else up+([('Cama 3',5.28,8.41),('Mesa 3',5.16,7.87)] if v=='a' else [('Cama 3',6.1,8.27),('Mesa 3',5.16,7.56)])
+  if alta:checks=checks+[("Durlock lateral",2.22,7.94),("Durlock fondo",2.32,9.80),("Durlock frente 1",3.82,7.94),("Durlock frente 2",3.82,9.04),("Estante largo",2.32,7.94),("Estante corto",2.72,9.45)]
   for name,x,y in checks:
    if name=="Armario lavadero":
     # Dos módulos con junta final de 4 mm.

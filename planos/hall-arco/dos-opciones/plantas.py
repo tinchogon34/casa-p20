@@ -40,10 +40,11 @@ def fmt(x):return f'{x:.2f}'.replace('.',',')
 # Perímetro por franjas, sin solapes. Referencia XY de la PB.
 pb=98.2694
 envolvente=1.82*(11.1-3.77)+2.12*(11.1-4.25)+3.40*(11.1-3.10)
-hueco=2.325*2.96
+hueco=2.325*2.96-1.325*1.96
+assert abs(hueco-(2.96+1.325))<1e-6
 vacio=3.23*1.36+2.80*.30
 areas=[envolvente-hueco+3.20*.30-vacio,envolvente-hueco-3.23*1.48]
-assert abs(areas[0]-43.9078)<1e-6 and abs(areas[1]-43.4002)<1e-6
+assert abs(areas[0]-46.5048)<1e-6 and abs(areas[1]-45.9972)<1e-6
 for idx,pa in enumerate(areas):
  A=idx==0
  tag=('Con altura','Sin altura')[idx]
@@ -116,20 +117,25 @@ for idx,pa in enumerate(areas):
  # Escalera y circulación
  for i in range(4,12):l(1.22,6.985+i*.265,2.22,6.985+i*.265,white,3)
  for i in range(6):l(2.22+i*.265,9.9,2.22+i*.265,10.90,white,3)
- l(3.545,7.82,3.545,9.9,gray,4);l(2.22,9.90,3.545,9.90,gray,2)
- txt(2.88,9.02,'Hueco',16);txt(2.88,8.78,'escalera',16)
- path([(1.72,8.18),(1.72,10.4),(4.13,10.4),(4.13,8.37),(4.59,8.04),(4.59,5.77)],green)
- rect(X+4.18*k,Y+7.43*k,.82*k,.28*k,'#d7e7de');txt(4.59,7.5,'0,90 m',15,green)
- r(4.58,8.20,.35,1.05,wood);l(4.60,8.20,4.60,9.25,white,1.5)
- rect(X+3.58*k,Y+8.63*k,.95*k,.25*k,'#d7e7de');txt(4.06,8.70,'1,035 m',14,ink)
- c.saveState();c.translate(X+4.81*k,Y+8.725*k);c.rotate(90);t(0,0,'Blancos',13,'b',white,True);c.restoreState()
+ # Cuarto sobre el lavadero. Los tres cerramientos nuevos son de Durlock.
+ r(2.22,7.94,1.70,1.96,tan)
+ for x,y,w,h in [(2.22,7.94,.10,1.96),(2.32,9.80,1.60,.10),(3.82,7.94,.10,.30),(3.82,9.04,.10,.76)]:
+  r(x,y,w,h,green)
+ r(2.32,7.94,.40,1.86,wood);r(2.72,9.45,1.10,.35,wood)
+ door(3.87,8.24,0,.80,tan)
+ txt(3.27,9.55,'Estantes',12,white)
+ txt(3.26,9.23,'Guardado',15);txt(3.26,9.04,'1,50 × 1,86',13)
+ txt(3.26,8.83,'Durlock',13,rust)
+ path([(1.72,8.18),(1.72,10.4),(4.42,10.4),(4.42,8.37),(4.59,8.04),(4.59,5.77)],green)
+ for x,y,s in [(4.59,7.50,'0,90 m'),(4.48,8.70,'1,12 m'),(4.42,9.66,'1,01 m')]:
+  r(x-.39,y-.07,.78,.27,'#d7e7de');txt(x,y,s,15,ink)
  t(54,316,'CALLE    ↓                                   DORMITORIOS DE 9 m² CON PLACARD INCLUIDO',16,'b',green)
  line(54,284,956,284,'#c6c7bd',1)
  for x,cap,val in [(55,'PB SIN CAMBIOS','98,27 m²'),(283,'PA ESTIMADA',fmt(pa)+' m²'),(515,'TOTAL ESTIMADO',fmt(pa+pb)+' m²'),(758,'SOBRE 140 m²','+'+fmt(pb+pa-140)+' m²')]:
   t(x,249,cap,15,'b',gray);t(x,201,val,29,'b',rust if x>700 else ink)
  t(54,151,'Ventana lateral del dormitorio 3 y vidrio alto hacia la galería.' if A else 'Ventana posterior del dormitorio 3. Cubierta baja sobre el living.',19,'b',green)
- t(54,109,'Se descuenta el hueco libre de la escalera. Se excluyen balcón, galería, porche y cochera.',18)
- t(54,69,'Confirmar criterio IPV, alturas de paso, apoyos, ventilación y retiros. Sin escala de impresión.',18)
+ t(54,109,'Guardado de 2,79 m² útiles · Durlock de piso a techo, 10 cm · Puerta de 80 cm hacia adentro.',18)
+ t(54,69,'Piso adicional de 2,597 m². Verificar losa, anclajes, paso e IPV. Sin escala de impresión.',18)
  c.showPage();c.save()
  doc=fitz.open(str(output/(tag+'.pdf')))
  doc[0].get_pixmap(matrix=fitz.Matrix(.80,.80)).save(str(output/(tag+'.png')))
