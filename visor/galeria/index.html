@@ -61,6 +61,9 @@ dialog .row{width:100%;padding:14px 4%;font-size:15px}dialog button{color:white;
 body:has(dialog[open]){overflow:hidden}
 #where{color:var(--ink);background:#fcfaf4;max-width:640px;overflow:auto}
 #where[open]{display:block}#where .row{background:#153f33;color:white}#where p{margin:15px 5%}#cameraPlan{position:relative;margin:auto;width:94%;background:#e4e5dc}
+#walk{margin:20px 0}#walk h2{font-size:20px}#walk div{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#walk figure{margin:0}#walk img{display:block;width:100%;border-radius:12px}#walk figcaption{font-size:15px;line-height:1.45;padding:8px 0}
+@media(max-width:600px){#walk div{grid-template-columns:1fr}}
 </style></head><body>
 <header>
 <div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 36V14H15V4H36V36H3ZM15 14H27V36M15 14V36M27 25H36"/></svg>Casa P20</div>
@@ -83,6 +86,7 @@ body:has(dialog[open]){overflow:hidden}
 <button id="zoom">Ampliar ⤢</button></div>
 <div class="caption"><div><p id="dim"></p><p id="caption"></p></div><button id="compare">Comparar versiones</button></div>
 <div class="actions"><button id="metricRoom">Planta y medidas</button><button id="cameraBtn">Ubicar cámara</button></div><div id="strip" aria-label="Más vistas"></div>
+<section id="walk" hidden><h2></h2><div></div></section>
 </section></main>
 <footer><details><summary>Medidas, materiales y alcance de las imágenes</summary>
 <p>Casa P20 · Las Palmas, Mendoza. Anteproyecto con planta baja común de 98,27 m² y dos plantas altas de 46,65 y 46,16 m² estimados. Ambas estimaciones superan los 140 m². El cómputo definitivo depende del IPV.</p>
@@ -232,6 +236,28 @@ function draw(){
  $('#caption').textContent=Array.isArray(desc)?desc[Number(ver==='b')]:desc
  $('#compare').hidden=!different.has(key)
  compare(false)
+ const walk=$('#walk')
+ walk.hidden=key!=='pasillo'
+ const steps=$('#walk div')
+ steps.replaceChildren()
+ if(!walk.hidden){
+  $('#walk h2').textContent='Pasillo · '+labels[ver]
+  const examples=[
+   [ver+'-giro',ver==='a'?'Al subir, la baranda de vidrio permite ver el living.':'Al subir, una pared cierra la vista hacia la cubierta baja.'],
+   [ver+'-ida','Al girar a la derecha, el guardado y el baño quedan a tu derecha. Los dormitorios quedan a la izquierda y el estudio al fondo.'],
+   ['a-puerta','En ambas versiones la puerta de 80 cm abre hacia el guardado de Durlock. Los estantes forman una L.'],
+   ['a-vuelta','Regreso desde los dormitorios. El baño y el guardado quedan en la misma línea. Esta vista corresponde a la versión con altura.']
+  ]
+  for(const [id,description] of examples){
+   if(ver==='b'&&id==='a-vuelta')continue
+   const fig=document.createElement('figure'),im=new Image(),cap=document.createElement('figcaption')
+   im.src=path('P20-'+id+'.jpg')
+   im.alt=description
+   cap.textContent=description
+   fig.append(im,cap)
+   steps.append(fig)
+  }
+ }
  const strip=$('#strip')
  strip.replaceChildren()
  views.filter(v=>v[2]===floor||v===current).forEach(([id,name])=>{

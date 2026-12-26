@@ -6,9 +6,21 @@
 
 ![Con altura](Con%20altura.png)
 
+[Recorrer el pasillo en la galería](../../../visor/galeria/index.html#a/pasillo/1/ver)
+
+| Al subir la escalera | Hacia el estudio |
+|---|---|
+| ![Llegada](../../../visor/galeria/img/P20-a-giro.jpg) | ![Pasillo](../../../visor/galeria/img/P20-a-ida.jpg) |
+
 ## B · Sin altura
 
 ![Sin altura](Sin%20altura.png)
+
+[Recorrer el pasillo en la galería](../../../visor/galeria/index.html#b/pasillo/1/ver)
+
+| Al subir la escalera | Hacia el estudio |
+|---|---|
+| ![Llegada](../../../visor/galeria/img/P20-b-giro.jpg) | ![Pasillo](../../../visor/galeria/img/P20-b-ida.jpg) |
 
 ## Distribución compartida
 
