@@ -4,7 +4,7 @@
 // Hay que repetirlo si cambian muros, muebles, colores o lámparas. Usa la GPU con pausas, de a un diseño.
 import {spawn} from 'node:child_process';import {mkdtempSync,rmSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';import {tmpdir} from 'node:os';import {gzipSync} from 'node:zlib';
-const all=['c6b','c6b-libre','living','living-libre','estudio','estudio-libre','frente','frente-libre','arco','acceso'];
+const all=['c6b','c6b-libre','living','living-libre','estudio','estudio-libre','frente','frente-libre','arco','acceso','altura','nivel'];
 const [base,...names]=process.argv.slice(2),out=new URL('./luz/',import.meta.url).pathname;mkdirSync(out,{recursive:true});
 const dir=mkdtempSync(join(tmpdir(),'hornear-')),port=9400+process.pid%500,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const chrome=spawn('google-chrome',['--headless=new',`--remote-debugging-port=${port}`,'--use-angle=gl-egl','--ignore-gpu-blocklist','--no-first-run',`--user-data-dir=${dir}`,'--window-size=1100,700','about:blank'],{stdio:'ignore'});

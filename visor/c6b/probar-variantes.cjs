@@ -1,9 +1,9 @@
-// Invariantes comunes a las seis variantes. Desde visor:
+// Invariantes comunes a las ocho variantes. Desde visor:
 //   node c6b/probar-variantes.cjs            corre todas en paralelo
 //   node c6b/probar-variantes.cjs --acceso   corre una
 const path=require('node:path'),{spawn}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'..'));
-const names=['c6b','living','estudio','frente','arco','acceso'];
+const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel'];
 const one=names.find(n=>process.argv.includes('--'+n));
 if(!one){
  for(const n of names)spawn(process.execPath,[__filename,'--'+n],{stdio:'inherit'}).on('exit',c=>{if(c)process.exitCode=1});

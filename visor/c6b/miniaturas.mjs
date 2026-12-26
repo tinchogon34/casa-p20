@@ -1,5 +1,5 @@
 // Capturas de las vistas con Chrome headless. Desde visor, con 'python -m http.server 8941' corriendo:
-//   node c6b/miniaturas.mjs http://127.0.0.1:8941/index.html /tmp/vistas c6b,c6b-libre,living,estudio,frente,arco,acceso all 440 350
+//   node c6b/miniaturas.mjs http://127.0.0.1:8941/index.html /tmp/vistas c6b,c6b-libre,living,estudio,frente,arco,acceso,altura,nivel all 440 350
 // Después convertir cada PNG a WebP en la carpeta que indica `thumbs` en escena.js.
 import {spawn} from 'node:child_process';import {mkdtempSync,rmSync,writeFileSync,mkdirSync} from 'node:fs';import {join} from 'node:path';
 const [base,out,vars,vs='all',W='880',H='700',clean='1']=process.argv.slice(2);

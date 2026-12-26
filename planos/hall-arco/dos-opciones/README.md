@@ -12,7 +12,7 @@
 
 ## Distribución compartida
 
-Se mantienen las versiones anteriores como antecedentes. Esta comparación no modifica la planta baja ni el visor. Ejecutar `python plantas.py` con ReportLab, PyMuPDF y las fuentes DejaVu para regenerar las dos láminas.
+Se mantienen las versiones anteriores como antecedentes. Esta comparación no modifica la planta baja. Ambas están en el visor como [con altura](../../../visor/index.html#casa=altura&vista=4) y [sin altura](../../../visor/index.html#casa=nivel&vista=4). Ejecutar `python plantas.py` con ReportLab, PyMuPDF y las fuentes DejaVu para regenerar las dos láminas.
 
 Ambas propuestas agrupan los accesos en una distribución de 90 cm y convierten el ensanche de llegada en un espacio para ropa blanca de 1,05 × 0,35 m, con 1,035 m de paso nominal al frente. El estudio en L suma 2,80 × 1,75 + 1,62 × 0,48 + 1,02 × 0,92 = 6,616 m². El balcón se reduce a 1,85 × 1,05 m para librar el retorno del dormitorio. Comprobar el barrido de la puerta junto a la salida al balcón y las dimensiones terminadas de los marcos.
 

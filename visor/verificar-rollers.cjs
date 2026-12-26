@@ -32,7 +32,7 @@ for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
  }
 }
 // En Acceso el ventanal avanza 30 cm.
-const north=variante==='acceso'?11.3:11;
+const north=['acceso','altura','nivel'].includes(variante)?11.3:11;
 const pass=shades.find(s=>s.room===west&&s.label.endsWith('paso'));
 Object.assign(world.person,{x:7.8,y:.15,z:.1-north});
 commandShade([pass],2);

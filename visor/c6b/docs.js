@@ -147,10 +147,22 @@ if(window.accesoPlan){
  <h3>Guardado y cochera</h3><img class="drawing" src="c6b/acceso/guardado.png" alt="Guardado del lavadero y alternativa de cochera">
  <p>La cochera de 5,40 m, que corre la casa 90 cm hacia el fondo, y los ventanales plegables son alternativas en estudio y no están en el 3D.</p>
  <h3>Planta alta · dos opciones en estudio</h3>
- <p>Todavía no están en el 3D. «Con altura» conserva un vacío de 5,23 m² sobre el living y suma 142,18 m². «Sin altura» deja el living a un nivel y suma 141,67 m². Son estimaciones que descuentan el hueco de la escalera, otro criterio que el de los 144,20 m² de arriba. Ambas superan los 140 m².</p>
+ <p>Están en el 3D: elegí «Acceso · PA con altura» o «Acceso · PA sin altura» en el selector de diseño. «Con altura» conserva un vacío de 5,23 m² sobre el living y suma 142,18 m². «Sin altura» deja el living a un nivel y suma 141,67 m². Son estimaciones que descuentan el hueco de la escalera, otro criterio que el de los 144,20 m² de Acceso. Ambas superan los 140 m².</p>
  <img class="drawing" src="c6b/acceso/pa-con-altura.png" alt="Planta alta con vacío sobre el living">
  <img class="drawing" src="c6b/acceso/pa-sin-altura.png" alt="Planta alta sin vacío sobre el living">
  <a download="P20-Plantas-altas.pdf" href="c6b/acceso/P20-Plantas-altas.pdf">Las dos plantas altas en PDF</a> · <a download="P20-Acceso.pdf" href="c6b/acceso/P20-Acceso.pdf">Descargar las láminas en PDF</a> · <a download="P20-Plegables.pdf" href="c6b/acceso/P20-Plegables.pdf">Alternativa plegable en PDF</a>${links}`;
+}
+if(window.paPlan){
+ const con=window.paPlan==='altura';
+ audit=audit.replace(/<h2>[\s\S]*?<div id="cnav"><\/div>/,`<h2>P20 · Planta alta ${con?'con altura':'sin altura'}</h2><p>${con?'Un vacío de 5,23 m² sobre el living, con vidrio alto fijo hacia el jardín. El dormitorio 3 ventila al este.':'Living con techo a un nivel y cubierta baja sin acceso. El dormitorio 3 ventila al jardín.'} La planta baja es la de Acceso.</p>
+ <div id="cnav"></div>
+ <p>Dos dormitorios de 3,00 × 3,00 m con placard incluido, baño de 2,80 × 1,50 m, estudio en L de 6,62 m² con balcón de 1,85 × 1,05 m sobre el ingreso, distribuidor de 90 cm y ropa blanca de 1,05 × 0,35 m.</p>
+ <p>Superficie estimada: PB 98,27 + PA ${con?'43,91':'43,40'} = <b>${con?'142,18':'141,67'} m²</b>. Descuenta el hueco de la escalera y excluye balcón, galería, porche y cochera. Supera los 140 m². Consultar el criterio al IPV.</p>
+ <p>Supuestos del 3D que las láminas no definen: ${con?'vidrio alto entre 70 cm y 2,40 m del piso de planta alta, ':''}ventanas con antepecho de 1 m, cielorraso del lavadero bajo el hueco de la escalera y equipos de cubierta corridos 60 cm. El muro este de los dormitorios cae sobre la cocina y el living, sin muro debajo, y los dormitorios vuelan 80 cm sobre el frente: necesitan vigas y apoyos que debe definir un profesional.</p>
+ <img class="drawing" src="c6b/acceso/${con?'pa-con-altura':'pa-sin-altura'}.png" alt="Planta alta ${con?'con':'sin'} altura">`)
+ // El texto de superficie y el rellano corresponden a la planta alta de Acceso.
+ .replace(/<p>Supuestos del 3D, pendientes en las láminas:[\s\S]*?Ninguna variante está aprobada\.<\/p>/,'')
+ .replace(/<h3>Planta alta · dos opciones en estudio<\/h3>[\s\S]*?(?=<a download="P20-Plantas-altas)/,'<h3>Descargas</h3>');
 }
 if(window.alignedPlan||window.livingPlan){
  audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
@@ -168,7 +180,7 @@ el('review').onclick=el('info').onclick=()=>{
  setupEstimate();
  for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
-  b.textContent=window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?(window.accesoPlan?'Paso':'Arco'):n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
+  b.textContent=window.paPlan&&i===6?'PA jardín':window.paPlan==='nivel'&&i===29?'Cubierta baja':window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?(window.accesoPlan?'Paso':'Arco'):n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
  }
 };
