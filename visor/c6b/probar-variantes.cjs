@@ -50,6 +50,17 @@ if(!one){
   }
   if(name==='Planta alta'&&person.y<3.3)errors.push('La visita no llega a planta alta');
  }
+ // Antebaño: corrediza de 75 cm, V1 y V2 enfrentadas y paso hasta la ducha con las hojas abiertas.
+ if(one!=='c6b'){
+  const bath=doors.find(d=>d.label==='Baño suite'),screen=doors.find(d=>d.label==='Ducha suite');
+  assert(bath.parts.length===1&&Math.abs(bath.parts[0].width-.75)<1e-6,'Corrediza del baño');
+  assert.equal(GEO.wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===11.59&&o[1]===11.99)).length,2,'V1 y V2');
+  for(const d of doors)arrange(d,0);
+  if(support(2.44,-12.31,.15)!==null||support(2.44,-13.87,.15)!==null)errors.push('Baño o ducha sin cerrar');
+  arrange(bath,1);arrange(screen,1);
+  for(let i=0;i<=100;i++)for(const [x,n] of [[4.08-i*.0164,11.81],[2.44,11.81+i*.025]])
+   if(support(x,-n,.15)===null){errors.push('Antebaño bloqueado en '+x.toFixed(2)+', '+n.toFixed(2));i=101;break}
+ }
  // Superficie de losa de planta alta: detecta huecos o rellanos que cambian el cómputo.
  const slabPA=GEO.box.filter(b=>b[7]==='pa'&&b[6]==='pisoInt'&&b[4]===3.15).reduce((s,b)=>s+(b[2]-b[0])*(b[3]-b[1]),0);
  assert.deepEqual(errors,[],one);

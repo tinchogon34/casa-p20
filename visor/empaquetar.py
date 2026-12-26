@@ -22,7 +22,7 @@ def script(match):
         textures={f.stem:uri(f.relative_to(root)) for f in (root/'materiales').glob('*.webp')}
         js=js.replace("'materiales/'+name+'_nor.webp'","texturas[name+'_nor']").replace("'materiales/'+name+'.webp'",'texturas[name]')
         folders=re.findall(r"'(c6b/[\w/]+/)'",js[js.index('const thumbs='):].split('\n')[0])
-        images={f:[uri(f'{f}{n}.webp') for n in range(33)] for f in folders}
+        images={f:[uri(f'{f}{n}.webp') for n in range(34) if (root/f'{f}{n}.webp').exists()] for f in folders}
         js='const texturas='+json.dumps(textures)+',miniaturas='+json.dumps(images)+';\n'+js.replace("thumbs+i+'.webp'",'miniaturas[thumbs][i]')
         js=js.replace("'renders/'+file+'.jpg'","miniaturas[thumbs][photos.find(x=>x[0]===file)[1]]")
         js=js.replace("'c6b/alineado/suite-patio.webp'",json.dumps(uri('c6b/alineado/suite-patio.webp')))
@@ -41,11 +41,12 @@ names={'living':'P20-Living.html','estudio':'P20-Estudio.html','frente':'P20-Fre
 for key in names:
     choice.add_argument('--'+key, action='store_const', dest='casa', const=key, help='Abrir esta variante por defecto')
 choice.add_argument('--suite', action='store_true', help='Abrir la suite al patio del estudio alineado')
+choice.add_argument('--antebano', action='store_true', help='Abrir el antebaño de la suite')
 args=parser.parse_args()
-if args.suite:
+if args.suite or args.antebano:
     args.casa='estudio'
-    page=page.replace("hallParams.get('vista')??(aligned?3:alt?5:19)", "hallParams.get('vista')??8")
+    page=page.replace("hallParams.get('vista')??(aligned?3:alt?5:19)", "hallParams.get('vista')??" + ('33' if args.antebano else '8'))
 default=args.casa or 'c6b'
 page=page.replace("hallParams.get('casa')||'c6b'", f"hallParams.get('casa')||'{default}'")
-name='P20-Suite.html' if args.suite else names.get(default,'Casa-P20.html')
+name='P20-Antebano.html' if args.antebano else 'P20-Suite.html' if args.suite else names.get(default,'Casa-P20.html')
 (root.parent.parent/name).write_text(page)

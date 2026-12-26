@@ -4,6 +4,16 @@
 
 ![Planta baja con acceso frente al lavadero](planta-baja.png)
 
+## Antebaño y baño de la suite
+
+[Detalle en A4, escala 1:25 al 100 %](antebano.pdf) · [Planta del sector](../../visor/c6b/alineado/antebano.png)
+
+El largo interior de 3,62 m se reparte entre antebaño de 1,15 m, tabique de 12 cm, sanitarios en 1,50 m y ducha de 85 cm. Se conservan los 1,62 m de ancho. El mueble de 1,00 × 0,35 m deja 80 cm libres. Inodoro y bidet a 75 cm entre ejes. El paso a la ducha queda del lado de la puerta. La corrediza de acceso al baño se recoge al oeste. Confirmar que el bastidor admita 75 cm de paso terminado.
+
+V2 fija traslúcida en el lateral oeste, enfrentada a V1 del vestidor. Se mantiene el paño alto del baño. Prever extracción independiente al exterior y verificar reglamento, drenajes e instalaciones antes de obra. El giro del ingreso existente se mantiene delante de V1. Sin cambios en escalera, paso privado, superficies ni dormitorio.
+
+En el visor, vista «Antebaño» en las tres variantes compactas. Para generar el HTML desde visor ejecutar `python empaquetar.py --antebano` y probar con `node c6b/probar-alineado.cjs --antebano`. La planta detallada sigue el acceso de esta revisión de PB. La ubicación de la puerta de entrada a la suite en cada modelo 3D se conserva.
+
 ## Suite al patio
 
 Dormitorio de 3,94 × 3,27 m con respaldo al norte sobre muro ciego. Colchón king de 2 × 2 m, 10 cm para el respaldo, mesas de 45 × 39 cm y mueble suspendido de 1,20 × 0,25 m. Pasos nominales de 70 cm al oeste, 1,24 m al este y 92 cm al pie.
