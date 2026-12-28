@@ -1,10 +1,16 @@
 # Casa P20 · C6b
 
+## Planta alta vigente · Opción 3
+
+[Planos y maqueta 3D](pa3/index.html) · [PDF](pa3/plantas.pdf) · [Superficies y verificación](../planos/hall-arco/dos-opciones/README.md)
+
+El botón PA · 3D abre las dos variantes actuales. El recorrido de casa completa y las galerías siguientes conservan la geometría histórica.
+
 ## Galería de las dos plantas altas
 
 [Ambientes amueblados](galeria/index.html) · [Criterios de escala y reproducción](galeria/README.md)
 
-La galería usa la planta baja de acceso retranqueado y las dos opciones más recientes. Las variantes históricas del recorrido se conservan por separado.
+La galería usa la planta baja de acceso retranqueado y las dos opciones previas al baño en L. Las variantes históricas del recorrido se conservan por separado.
 
 ## Estudio de 7,83 m² y galería sin balcón
 

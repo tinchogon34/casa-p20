@@ -1,5 +1,7 @@
 # P20 · Ambientes
 
+Galería histórica. [Ver la opción 3 vigente](../pa3/index.html).
+
 [Catálogo interactivo en PDF](descargas/P20-Ambientes.pdf) · [Plantas A3 a escala 1:50](descargas/P20-Plantas-1-50.pdf) · [HTML sin conexión](descargas/P20-Ambientes.html) · [Paquete de fuentes](descargas/P20-Galeria.zip)
 
 ![Living con y sin doble altura](descargas/P20-Living.jpg)
@@ -11,7 +13,7 @@ Abrir [la galería](index.html) desde el visor o con el archivo portátil. En el
 Guardado de 1,62 × 1,86 m sobre la lavandería en ambas opciones, con tabiques de Durlock de piso a techo. Se suman 2,597 m² de piso, sujetos a verificación estructural.
 
 - [Planta baja](../../planos/hall-arco/P20-Acceso.pdf), primera página, estacionamiento base de 4,50 m.
-- [Dos opciones de planta alta](../../planos/hall-arco/dos-opciones/Comparacion.pdf), páginas 1 y 2.
+- [Dos opciones de planta alta](../../planos/hall-arco/pa-anterior/Comparacion.pdf), páginas 1 y 2.
 - Las plantas táctiles interiores provienen de las láminas vectoriales. La implantación exterior es esquemática. Las zonas transparentes de toque sirven para navegar y se amplían en objetos pequeños.
 - Una unidad de Blender equivale a un metro. X crece hacia la derecha del plano e Y desde la calle al jardín. Se modelaron los recintos y el mobiliario a partir de las cotas y coordenadas XY. El visor 3D histórico conserva su propia geometría.
 - La planta baja es común. Entre las 31 vistas por opción hay 23 compartidas y 8 pares para explorar el cambio del vacío, la ventana y el mobiliario del dormitorio 3. La variación de luz indirecta en otros ambientes se omite.

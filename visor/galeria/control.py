@@ -4,7 +4,7 @@ import fitz,json,os
 os.chdir(Path(__file__).parent)
 base=Path('../../planos/hall-arco')
 pb=fitz.open(base/'P20-Acceso.pdf')
-pa=fitz.open(base/'dos-opciones/Comparacion.pdf')
+pa=fitz.open(base/'pa-anterior/Comparacion.pdf')
 def rects(page,alta):
  k,ox,oy=(96,56,1297) if alta else (67,-24,1428)
  for d in page.get_drawings():
