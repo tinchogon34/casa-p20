@@ -10,7 +10,7 @@ with sync_playwright() as engine:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.set_content(portable())
     page.set_default_timeout(7000)
-    for key,total in [('b','139,47'), ('a','139,96')]:
+    for key,total in [('b','140,28'), ('a','140,77')]:
         page.click('[data-id='+key+']')
         page.wait_for_function("document.querySelector('#drawing').naturalWidth>0")
         assert total in page.inner_text('#metric')
@@ -22,6 +22,9 @@ with sync_playwright() as engine:
                 assert page.evaluate("document.querySelector('#drawing').src.startsWith('data:image/png')")
         page.click('#model')
         assert page.is_visible('canvas')
+        assert 'Supera los 140' in page.inner_text('#notice')
+        assert page.evaluate("Math.abs(new THREE.Box3().setFromObject(scene.getObjectByName('mesada')).getSize(new THREE.Vector3()).x-1.40) < .001")
+        assert page.evaluate("plantas[version].walls.some(([x,y,w,d])=>x===2.32 && y===9.8 && w===1.4 && d===.1)")
         for i in range(10):
             page.select_option('#view',str(i))
             assert page.evaluate('view')==i

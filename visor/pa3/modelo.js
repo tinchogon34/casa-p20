@@ -7,7 +7,7 @@ const views=[
  ['Planta alta','Girá la maqueta o elegí un ambiente para entrar.'],
  ['Desde arriba','Jardín arriba · Calle abajo'],
  ['Estudio','6,22 m² · Biblioteca de 2,50 m y ventanal de 2,20 m',4.48,5.46,1.52,1.7,5.97,1.18],
- ['Baño en L','4,12 m² · Inodoro, bidet y vanitory compacto',3.31,7.14,1.54,2.97,8.9,.95],
+ ['Baño en L',plantas.bath.area+' m² · Mesada de 1,40 m, cajones y estantes para toallas',3.31,7.14,1.54,3.02,9.15,1.03],
  ['Ducha','1,10 × 0,82 m · Ventana lateral alta',3.55,7.4,1.48,1.53,7.4,1.24],
  ['Dormitorio bebé','3 × 3 m · Placard incluido',5.43,6.89,1.55,6.52,5.03,1.0],
  ['Dormitorio flexible','3 × 3 m · Placard incluido',5.23,7.42,1.5,6.54,9.42,1],
@@ -57,18 +57,18 @@ function architecture(data,A){
  studioFront();
  // Paños de losa sin cubrir el hueco de escalera ni el vacío del living.
  for(const [x,y,w,d] of [[1.02,4.7,3.74,3.24],[4.76,3.9,3.4,A?6.44:6.52],
- [1.02,7.94,.2,3.16],[2.22,7.94,1.62,1.46],[3.84,7.94,.92,3.16],
+ [1.02,7.94,.2,3.16],plantas.bath.slab,[3.84,7.94,.92,3.16],
  [3.545,9.90,.295,1],[1.22,10.9,2.62,.2],[4.76,A?10.34:10.42,A?.08:.28,A?.76:.68]])
   box(x,y,w,d,.2,-.2,0xd7c7b2);
  if(!A)box(5.04,10.42,3.12,.68,.15,-.22,0xaca89e);
  else rail(4.84,10.34,.56);
- rail(3.82,9.4,.5);
+
  for(let i=0;i<7;i++)box(1.22,8.045+i*.265,1,.264,.17,(i-13)*.17,oak);
  box(1.22,9.90,1,1,.17,-7*.17,oak);
  for(let i=0;i<5;i++)box(2.22+i*.265,9.9,.264,1,.17,(i-6)*.17,oak);
  for(const [x,y,w,d] of [[1.22,4.9,3.62,1.13],[1.22,6.03,2.5,.85],[4.96,4.1,3,6.12]])
   box(x,y,w,d,.008,0,0xe1c3a0);
- box(1.22,7,2.5,.82,.012,0,0xc0d1cd);box(2.32,7.82,1.4,1.48,.012,0,0xc0d1cd);
+ box(1.22,7,2.5,.82,.012,0,0xc0d1cd);box(2.32,7.82,1.4,1.98,.012,0,0xc0d1cd);
  const holes=[];
  for(const [x,y,u,v] of data.windows){
   if(balcony && y===4.80 && v===y){
@@ -136,16 +136,30 @@ function furniture(A){
  box(1.22,7,1.1,.82,.03,.012,linen);
  box(2.31,7.5,.02,.32,2.10,.04,0x86c6cd,0,.32);
  box(1.41,7.76,.025,.05,1.5,.75,iron);box(1.33,7.5,.19,.31,.028,2.23,iron);
- for(const y of [8.18,8.85]){
+ for(const y of plantas.bath.fixtures){
   box(2.32,y-.15,.44,.30,.29,.01,linen,.08);
   oval(2.645,y,.65,.36,.16,.28,linen);
   oval(2.70,y,.42,.255,.014,.44,0xb8d3cf);
   if(y>8.5)box(2.32,y-.17,.16,.34,.37,.44,linen,.05);
   else box(2.43,y-.018,.075,.035,.11,.44,iron);
  }
- box(3.12,8.94,.58,.36,.46,.36,oak);
- box(3.12,8.94,.58,.36,.08,.82,linen,.02);box(3.18,8.98,.46,.25,.01,.90,0xa4bdbe);
- box(3.4,9.25,.025,.04,.13,.9,iron);box(3.12,9.27,.58,.025,.83,1.11,0xa1babb);
+ // Mesada al fondo. La bacha se alinea con la zona libre junto al inodoro.
+ const [cx,cy,cw,cd]=plantas.bath.counter;
+ box(cx,cy+.035,cw,cd-.035,.53,.31,walnut);
+ for(const z of [.32,.58]){
+  box(2.99,cy+.01,.72,.03,.245,z,oak,.008);
+  box(3.25,cy,.2,.02,.018,z+.19,iron);
+ }
+ box(cx,cy,cw,cd,.06,.84,linen,.014).name='mesada';
+ box(...plantas.bath.sink,.01,.90,0xa4bdbe);
+ box(3.32,9.74,.025,.035,.14,.9,iron);
+ box(3.32,9.63,.025,.135,.025,1.04,iron);
+ box(2.36,9.77,1.32,.025,.91,1.05,0xa1babb);
+ for(const z of [.32,.58]){
+  box(2.34,cy+.005,.63,.025,.245,z,walnut);
+  box(2.35,cy,.61,.016,.22,z+.01,iron);
+  for(let i=0;i<3;i++)box(2.43,cy-.008,.44,.06,.06,z+.015+i*.064,i===1?sage:linen,.02);
+ }
  // Dormitorios.
  for(const y of [6.5,7.22]){
   box(6.31,y,1.5,.6,2.65,0,walnut);
@@ -234,7 +248,7 @@ function update(){
  $('#drawing').src=imageUrl(key);
  $('#drawing').alt=(facade?'Fachada de calle':views[0][0]+(version==='a'?' con doble altura':' sin doble altura'))+(canopy?' con balcón y visera grafito':balcony?' con balcón abierto':' sin balcón');
  $('#metric').textContent='PA '+data.area+' m² · Casa '+data.total+' m²'+(balcony?' sin computar balcón':'');
- $('#notice').textContent=balcony?'En consulta · Balcón de 2,99 m². Lindero a 1,20 m del piso transitable. Regla general de 3 m.':'';
+ $('#notice').textContent='Supera los 140 m² en '+data.excess+' m² sin contar el balcón. '+(balcony?'En consulta · Balcón de 2,99 m². Lindero a 1,20 m del piso transitable. Regla general de 3 m.':'');
  for(const b of document.querySelectorAll('[data-balcony]'))b.setAttribute('aria-pressed',b.dataset.balcony===(canopy?'roof':balcony?'yes':'no'));
  $('#view').options[views.length-1].disabled=!balcony;
  $('#front').setAttribute('aria-pressed',facade);

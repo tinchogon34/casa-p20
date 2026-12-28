@@ -53,11 +53,21 @@ stair=2.62*1.96+2.325
 void=3.12*.56+2.8*.30
 # Frente retirado 80 cm. El baño recupera una parte del hueco original.
 office=2.5*1.98+1.12*1.13
-bathroom=2.50*.82+1.40*1.48
-slab=base-1.66*.80-stair+1.62*1.46
+# La cara exterior del nuevo cierre coincide con el borde del tramo superior.
+extension=[2.22,7.94,1.62,1.96]
+counter=[2.32,9.37,1.40,.43]
+sink=[3.06,9.42,.52,.28]
+fixtures=[8.14,8.83]
+assert math.isclose(extension[1]+extension[3],9.90)
+assert math.isclose(counter[1]+counter[3]+.10,9.90)
+assert math.isclose(3.84-2.22,extension[2])
+assert fixtures[1]+.18 < counter[1] and sink[0] > 2.32+.65
+bathroom=2.50*.82+1.40*1.98
+model['bath']=dict(slab=extension,counter=counter,sink=sink,fixtures=fixtures,area=fmt(bathroom))
+slab=base-1.66*.80-stair+extension[2]*extension[3]
 areas=[slab+3.20*.30-void,slab-3.12*.68]
-assert math.isclose(office,6.2156) and math.isclose(bathroom,4.122)
-assert all(math.isclose(a+pb,b) for a,b in zip(areas,[139.9632,139.4688]))
+assert math.isclose(office,6.2156) and math.isclose(bathroom,4.822)
+assert all(math.isclose(a+pb,b) for a,b in zip(areas,[140.7732,140.2788]))
 # Puertas hacia el interior. Comprobación del radio contra las huellas cercanas.
 def sweep(cx,cy,radius,box):
  x,y,w,d=box
@@ -95,21 +105,21 @@ def officeplan():
  txt(3.19,5.99,'Estudio',19);txt(3.19,5.71,'al frente',15);txt(3.19,5.46,'6,22 m²',14,green)
  win(1.94,4.80,4.14,4.80)
 def bath():
- r(2.22,7.82,.10,1.58);r(2.32,9.30,1.40,.10);r(3.72,7.94,.12,1.46);l(3.84,9.40,3.84,9.90,green,4)
+ r(2.22,7.82,.10,2.08);r(2.32,9.80,1.40,.10);r(3.72,7.94,.12,1.96)
  r(1.22,6.88,2.62,.12);r(3.72,6.84,.12,1.1)
- r(1.22,7.00,2.5,.82,blue);r(2.32,7.82,1.4,1.48,blue)
- r(2.32,7.94,1.4,1.36,'#b6dcd7')
+ r(1.22,7.00,2.5,.82,blue);r(2.32,7.82,1.4,1.98,blue)
+ r(2.32,7.94,1.4,1.86,'#b6dcd7')
  r(1.22,7,1.1,.82,high)
  win(1.12,7.18,1.12,7.58)
  l(2.32,7.50,2.32,7.82,glass,3);l(2.32,7,2.32,7.50,glass,1.4,[3,2])
- for y,lab in [(8.85,'I'),(8.18,'B')]:
+ for y,lab in zip(fixtures,['B','I']):
   r(2.32,y-.18,.47,.36,white);dot(2.79,y,.18,white);dot(2.79,y,.1,blue);txt(2.52,y-.05,lab,13)
- r(3.12,8.94,.58,.36,wood);r(3.18,8.98,.46,.28,white)
+ r(*counter,wood);r(*sink,white);dot(3.32,9.75,.025,green)
  slide(3.78,7.02,3.78,7.82);l(3.79,7.84,3.79,8.68,wood,3)
  txt(1.77,7.44,'Ducha',15);txt(1.77,7.19,'1,10 × 0,82',13)
- txt(3.00,7.51,'Baño en L',16);txt(3,7.24,'4,12 m²',14)
+ txt(3.00,7.51,'Baño en L',16);txt(3,7.24,fmt(bathroom)+' m²',14)
  win(3.88,11,4.72,11)
-assert round(2.5*1.98+1.12*1.13,2)==6.22 and round(2.5*.82+1.4*1.48,2)==4.12
+assert round(2.5*1.98+1.12*1.13,2)==6.22 and round(2.5*.82+1.4*1.98,2)==4.82
 # El balcón ocupa la cubierta del acceso, fuera del área interior.
 balcony=dict(x=1.02, y=3.90, width=3.74, depth=.80, wall=.18, fascia=.20, top=3.25)
 gross=balcony['width']*balcony['depth']
@@ -129,7 +139,7 @@ for mode,j in [(m,i) for m in ('techo','abierto','base') for i in range(2)]:
  if not with_balcony:
   name+=' - sin balcon'
   key+='-base'
- data=dict(walls=[],windows=[],doors=[],total=fmt(pa+pb),area=fmt(pa),full=fmt(pa+pb+gross))
+ data=dict(walls=[],windows=[],doors=[],total=fmt(pa+pb),excess=fmt(pa+pb-140),area=fmt(pa),full=fmt(pa+pb+gross))
  c=Canvas(name+'.pdf',pagesize=(1020,1340),invariant=1);c.setTitle('P20 | '+name)
  rect(0,0,1020,1340,paper)
  t(52,1283,'CASA P20     /     PLANTA ALTA      •      '+('A    CON DOBLE ALTURA' if A else 'B    SIN DOBLE ALTURA'),20,'b',green)
@@ -186,15 +196,15 @@ for mode,j in [(m,i) for m in ('techo','abierto','base') for i in range(2)]:
   txt(2.97,4.38,'Ventanal de 2,20 m  ·  Calle',16,gray)
  t(52,291,'CALLE   ↓           01   Cambiador       02   Butaca       B   Bidet       I   Inodoro',18,'b',green)
  line(52,266,953,266,stone,1)
- last=('BALCÓN BRUTO',fmt(gross)+' m²') if with_balcony else ('SALDO A 140',fmt(140-pa-pb)+' m²')
+ last=('BALCÓN BRUTO',fmt(gross)+' m²') if with_balcony else ('EXCESO S/ 140',fmt(pa+pb-140)+' m²')
  for x,cap,val in [(54,'PB ORIGINAL','98,27 m²'),(282,'PLANTA ALTA',fmt(pa)+' m²'),(514,'SIN BALCÓN',fmt(pa+pb)+' m²'),(754,*last)]:
   t(x,226,cap,15,'b',gray);t(x,181,val,29,'b',rust if x>700 else ink)
  if with_balcony:
   t(52,128,'Lindero a 1,20 m del piso transitable. Regla general de 3 m (art. 2.7).',19,'b',rust)
-  t(52,91,'Consultar al barrio. El muro lateral de 18 cm no acredita una excepción.',17)
+  t(52,91,'Se supera el objetivo de 140 m² aun sin el balcón. Consultar retiros con el barrio.',17)
   t(52,56,'Si el IPV computa todo el balcón, la casa suma '+data['full']+' m². Verificar losa y baranda.',17)
  else:
-  t(52,122,'El cálculo descuenta el vacío de 2,59 m². Margen muy ajustado.' if A else 'La franja de 50 cm junto al descanso queda abierta sobre la escalera.',20,'b',green)
+  t(52,122,'Baño ampliado sobre la lavandería. Se supera el objetivo de 140 m².',20,'b',green)
   t(52,77,'Anteproyecto. Verificar losa, altura de escalera, desagües, ventilación y cómputo IPV.',17)
  c.showPage();c.save()
  d=fitz.open(name+'.pdf');d[0].get_pixmap(matrix=fitz.Matrix(.9,.9)).save(name+'.png')
