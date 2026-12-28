@@ -15,8 +15,8 @@ def script(match):
     js=(root/src).read_text()
     if src=='c6b/docs.js':
         js=re.sub('<p class="archives">.*?</p>','',js)
-        js=re.sub(r'c6b/[\w/-]+\.(?:png|jpg|webp|pdf)|pa3/[\w-]+\.(?:png|pdf)',lambda m:uri(m[0]),js)
-        js=js.replace('pa3/index.html','P20-Opcion-3.html')
+        js=re.sub(r'c6b/[\w/-]+\.(?:png|jpg|webp|pdf)|pa3(?:-anterior)?/[\w-]+\.(?:png|pdf)',lambda m:uri(m[0]),js)
+        js=js.replace('pa3/index.html','P20-Opcion-3.html').replace('pa3-anterior/index.html','P20-Opcion-3-anterior.html')
     if src=='c6b/escena.js':
         for file in ('P20-Andes.pdf','P20-Andes.kml','horizonte.csv'):
             js=js.replace('descargas/'+file,uri('descargas/'+file))
@@ -31,13 +31,14 @@ def script(match):
     return '<script>\n'+js.replace('</script>',r'<\/script>')+'\n</script>'
 
 page=(root/'index.html').read_text()
-page=page.replace('galeria/index.html','P20-Ambientes.html').replace('pa3/index.html','P20-Opcion-3.html')
+page=page.replace('galeria/index.html','P20-Ambientes.html').replace('pa3/index.html','P20-Opcion-3.html').replace('pa3-anterior/index.html','P20-Opcion-3-anterior.html')
 # El archivo portátil no lleva los modelos anteriores.
 page=re.sub('<optgroup label="Anteriores">.*?</optgroup>','',page)
 from galeria.empaquetar import html as gallery_html
 from pa3.empaquetar import portable
 (root.parent.parent/'P20-Ambientes.html').write_text(gallery_html().replace('../pa3/index.html','P20-Opcion-3.html'))
 (root.parent.parent/'P20-Opcion-3.html').write_text(portable())
+(root.parent.parent/'P20-Opcion-3-anterior.html').write_text(portable(root/'pa3-anterior'))
 page=page.replace('<link rel="stylesheet" href="estilo.css">','<style>'+(root/'estilo.css').read_text()+'</style>')
 page=re.sub('<script src="([^"]+)"></script>',script,page)
 page=page.replace('</head>', '<!--\n'+(root/'lib/LICENSE').read_text()+'\n-->\n</head>')
@@ -45,7 +46,7 @@ assert '<script src' not in page
 import argparse
 parser=argparse.ArgumentParser()
 choice=parser.add_mutually_exclusive_group()
-names={'living':'P20-Living.html','estudio':'P20-Estudio.html','frente':'P20-Frente.html','arco':'P20-Arco.html','acceso':'P20-Acceso.html','altura':'P20-Con-altura.html','nivel':'P20-Sin-altura.html','altura3':'P20-Opcion-3-con-altura.html','nivel3':'P20-Opcion-3-sin-altura.html','descanso':'P20-Escalera.html'}
+names={'living':'P20-Living.html','estudio':'P20-Estudio.html','frente':'P20-Frente.html','arco':'P20-Arco.html','acceso':'P20-Acceso.html','altura':'P20-Con-altura.html','nivel':'P20-Sin-altura.html','altura4':'P20-Doble-altura.html','altura3':'P20-Opcion-3-con-altura.html','nivel3':'P20-Opcion-3-sin-altura.html','descanso':'P20-Escalera.html'}
 for key in names:
     choice.add_argument('--'+key, action='store_const', dest='casa', const=key, help='Abrir esta variante por defecto')
 choice.add_argument('--suite', action='store_true', help='Abrir la suite al patio del estudio alineado')

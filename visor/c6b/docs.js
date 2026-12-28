@@ -165,18 +165,27 @@ if(window.paPlan){
  .replace(/<p>Supuestos del 3D, pendientes en las láminas:[\s\S]*?Ninguna variante está aprobada\.<\/p>/,'')
  .replace(/<h3>Planta alta · dos opciones en estudio<\/h3>[\s\S]*?(?=<a download="P20-Plantas-altas)/,'<h3>Descargas</h3>');
 }
-if(window.opcionTres){
+if(window.dobleAmplia){
+ audit=audit.replace(/<h2>[\s\S]*?(?=<h3>Descargas<\/h3>)/,`<h2>P20 · A · Con doble altura, sin balcón</h2><p>Dos dormitorios al frente, estudio lateral y un vacío de 5,58 m² sobre el living. La planta baja es la de Acceso.</p>
+ <div id="cnav"></div>
+ <p>Dormitorio de la bebé de 3,00 × 3,00 m. Dormitorio 3 de 9,11 m² en L, que ocupa el lugar del balcón, con placard de 1,10 × 0,60 m. Los dos tienen ventana de 1,80 m a la calle. Estudio de 3,00 × 2,04 m con ventana al este, escritorio de 1,60 × 0,70 m y biblioteca de 3,00 m. Baño en L de 4,82 m² con mesada de 1,40 × 0,43 m. Pasillo de 1,00 m.</p>
+ <p>Superficie estimada: PB 98,27 + PA 42,50 = <b>140,77 m²</b>. <b>Supera en 0,77 m² el objetivo de 140 m².</b> Si el IPV computa el vacío, el total llega a 146,35 m². Descuenta el hueco de la escalera y excluye galería, porche y cochera. Confirmar el criterio con el IPV.</p>
+ <p>Supuestos del 3D que las láminas no definen: la mampara telescópica y las alturas de las ventanas. Un profesional debe definir el borde de losa del vacío, su baranda segura para niños, las vigas y los apoyos. Revisar también desagües, altura de paso en la escalera, ventilación y el ancho útil del dormitorio en L.</p>
+ <p><a href="pa3/index.html#a">Maqueta 3D de la planta alta</a></p>
+ <img class="drawing" src="pa3/a.png" alt="Alternativa A con doble altura"><h3>Frente</h3><img class="drawing" src="pa3/frente-a.png" alt="Frente propuesto">`)
+ .replace(/<a download="P20-Plantas-altas\.pdf"[^>]*>[^<]*<\/a>/,'<a download="P20-PA.pdf" href="pa3/plantas.pdf">Alternativas A y B en PDF</a>');
+}else if(window.opcionTres){
  const con=window.paPlan==='altura',fr=window.frenteEstudio;
- const drawings={altura:{visera:'pa3/a.png',abierto:'pa3/a-abierto.png',base:'pa3/a-base.png'},nivel:{visera:'pa3/b.png',abierto:'pa3/b-abierto.png',base:'pa3/b-base.png'}},fronts={visera:'pa3/frente-techo.png',abierto:'pa3/frente.png',base:'pa3/frente-base.png'};
+ const drawings={altura:{visera:'pa3-anterior/a.png',abierto:'pa3-anterior/a-abierto.png',base:'pa3-anterior/a-base.png'},nivel:{visera:'pa3/b.png',abierto:'pa3-anterior/b-abierto.png',base:'pa3-anterior/b-base.png'}},fronts={visera:'pa3/frente-techo.png',abierto:'pa3-anterior/frente.png',base:'pa3-anterior/frente-base.png'};
  const balcony=fr==='base'?'':`<h3>Balcón${fr==='visera'?' con visera grafito':' abierto'} · en consulta</h3><p>Balcón de 3,56 × 0,80 m entre paredes, corrediza de 2,20 m y pared lateral de 18 cm.${fr==='visera'?' Visera de 3,74 × 0,80 m y canto de 20 cm, alineada con el frente y el borde superior del dormitorio.':''}</p><p><b>Falta la autorización del barrio.</b> El piso queda a 1,20 m del lindero y la regla general del art. 2.7 pide 3 m. La pared lateral no garantiza una excepción. Si el IPV computa los 2,99 m² del balcón, la casa llega a ${con?'143,77':'143,27'} m².</p>`;
  audit=audit.replace(/<h2>[\s\S]*?(?=<h3>Descargas<\/h3>)/,`<h2>P20 · Opción 3 ${con?'con altura':'sin altura'}</h2><p>Estudio al frente, baño en L y dormitorio para la bebé. ${con?'Un vacío de 2,59 m² sobre el living. El dormitorio flexible ventila al este.':'Living con techo a un nivel. El dormitorio flexible ventila al jardín.'} La planta baja es la de Acceso.</p>
  <div id="cnav"></div>
  <p>Dos dormitorios de 3,00 × 3,00 m con placard incluido. Estudio de 6,22 m² con ventanal de 2,20 m a la calle, biblioteca de 2,50 m y escritorio de 1,40 × 0,65 m. Baño en L de 4,82 m² sobre el lavadero, con puerta corrediza, mesada de 1,40 × 0,43 m, cajones y estantes para toallas, y ducha de 1,10 × 0,82 m junto a una ventana lateral alta. Pasillo de 1,00 m. Sin cuarto de guardado.</p>${balcony}
  <p>Superficie estimada${fr==='base'?'':' sin computar el balcón'}: PB 98,27 + PA ${con?'42,50':'42,01'} = <b>${con?'140,77':'140,28'} m²</b>. <b>Supera en ${con?'0,77':'0,28'} m² el objetivo de 140 m².</b>${con?' Si el IPV computa el vacío, el total llega a 143,36 m².':''} Descuenta el hueco de la escalera y excluye galería, porche y cochera. Confirmar el criterio con el IPV.</p>
  <p>Supuestos del 3D que las láminas no definen: ${fr==='base'?'una cubierta baja sobre el ingreso en lugar del balcón, ':''}la mampara telescópica y las alturas de las ventanas. Los muros de planta alta que no caen sobre muros de planta baja necesitan vigas y apoyos que debe definir un profesional. Revisar también desagües, altura de paso en la escalera y ventilación.</p>
- <p><a href="pa3/index.html#${con?'a':'b'}${fr==='visera'?'':'-'+fr}">Maqueta 3D de la planta alta</a></p>
+ <p><a href="${con||fr!=='visera'?'pa3-anterior/index.html':'pa3/index.html'}#${con?'a':'b'}${fr==='visera'?'':'-'+fr}">Maqueta 3D de la planta alta</a></p>
  <img class="drawing" src="${drawings[window.paPlan][fr]}" alt="Opción 3 ${con?'con':'sin'} doble altura"><h3>Frente</h3><img class="drawing" src="${fronts[fr]}" alt="Frente propuesto">`)
- .replace(/<a download="P20-Plantas-altas\.pdf"[^>]*>[^<]*<\/a>/,'<a download="P20-Opcion-3.pdf" href="pa3/plantas.pdf">Opción 3 en PDF</a>');
+ .replace(/<a download="P20-Plantas-altas\.pdf"[^>]*>[^<]*<\/a>/,'<a download="P20-Opcion-3.pdf" href="'+(con||fr!=='visera'?'pa3-anterior/plantas.pdf':'pa3/plantas.pdf')+'">Opción 3 en PDF</a>');
 }
 if(window.alignedPlan||window.livingPlan){
  audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
@@ -204,7 +213,7 @@ const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
- for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],...(window.paPlan?[[34,window.opcionTres?'Baño en L':'Guardado PA'],...(window.opcionTres&&window.frenteEstudio!=='base'?[[35,'Balcón']]:[])]:[]),[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],...(window.paPlan?[[34,window.opcionTres?'Baño en L':'Guardado PA'],...(['visera','abierto'].includes(window.frenteEstudio)?[[35,'Balcón']]:[])]:[]),[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=window.paPlan&&i===6?'PA jardín':window.paPlan==='nivel'&&i===29?'Cubierta baja':window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?(window.accesoPlan?'Paso':'Arco'):n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);

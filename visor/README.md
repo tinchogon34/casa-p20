@@ -4,7 +4,7 @@
 
 [Planos y maqueta 3D](pa3/index.html) · [PDF](pa3/plantas.pdf) · [Superficies y verificación](../planos/hall-arco/dos-opciones/README.md)
 
-El recorrido de casa completa la incluye como `#casa=altura3` y `#casa=nivel3`, con plegables, cochera larga y tres frentes del estudio: balcón con visera grafito (predeterminado), `fr=abierto` y `fr=base`. Desde esos diseños, el botón PA · 3D abre la maqueta de planta alta. Las galerías siguientes conservan la geometría anterior.
+El botón PA · 3D alterna entre A (doble altura de 5,58 m², sin balcón) y B (sin doble altura, con balcón y visera grafito en consulta). El recorrido de casa completa incluye A como `#casa=altura4` y B como `#casa=nivel3`. La versión anterior con altura sigue en `#casa=altura3` y su maqueta en [pa3-anterior](pa3-anterior/index.html). Todas aceptan plegables y cochera larga; `altura3` y `nivel3` comparan además tres frentes del estudio: balcón con visera grafito (predeterminado), `fr=abierto` y `fr=base`. Desde esos diseños, el botón PA · 3D abre la maqueta de planta alta. Las galerías siguientes conservan la geometría anterior.
 
 ## Galería de las dos plantas altas
 
@@ -18,7 +18,8 @@ El selector de la izquierda ordena los diseños del más nuevo al más viejo.
 
 | Diseño | Enlace | Rama de origen |
 |---|---|---|
-| Opción 3 con altura y sin altura | [altura3](index.html#casa=altura3&vista=4) · [nivel3](index.html#casa=nivel3&vista=4) | `codex/p20-hall-arco` |
+| A con doble altura y sin balcón | [altura4](index.html#casa=altura4&vista=4) | `codex/p20-hall-arco` |
+| Opción 3 con altura anterior y B sin altura | [altura3](index.html#casa=altura3&vista=4) · [nivel3](index.html#casa=nivel3&vista=4) | `codex/p20-hall-arco` |
 | PA con altura y PA sin altura | [altura](index.html#casa=altura&vista=4) · [nivel](index.html#casa=nivel&vista=4) | `codex/p20-hall-arco` |
 | Acceso retranqueado | [acceso](index.html#casa=acceso&vista=3) | `codex/p20-hall-arco`, `codex/p20-acceso-3d` |
 | Hall con arco | [arco](index.html#casa=arco&vista=3) | `codex/p20-hall-arco` |

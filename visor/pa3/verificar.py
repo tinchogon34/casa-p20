@@ -14,29 +14,32 @@ with sync_playwright() as engine:
         page.click('[data-id='+key+']')
         page.wait_for_function("document.querySelector('#drawing').naturalWidth>0")
         assert total in page.inner_text('#metric')
-        for mode in ('yes','no','roof'):
-            page.click('[data-balcony='+mode+']')
-            for tab in ('front','plan'):
-                page.click('#'+tab)
-                page.wait_for_function("document.querySelector('#drawing').naturalWidth>0")
-                assert page.evaluate("document.querySelector('#drawing').src.startsWith('data:image/png')")
+        for tab in ('front','plan'):
+            page.click('#'+tab)
+            page.wait_for_function("document.querySelector('#drawing').naturalWidth>0")
+            assert page.evaluate("document.querySelector('#drawing').src.startsWith('data:image/png')")
+            assert ('sin balcón' in page.get_attribute('#drawing','alt')) == (key=='a')
         page.click('#model')
         assert page.is_visible('canvas')
         assert 'Supera los 140' in page.inner_text('#notice')
         assert page.evaluate("Math.abs(new THREE.Box3().setFromObject(scene.getObjectByName('mesada')).getSize(new THREE.Vector3()).x-1.40) < .001")
         assert page.evaluate("plantas[version].walls.some(([x,y,w,d])=>x===2.32 && y===9.8 && w===1.4 && d===.1)")
-        for i in range(10):
+        for i in range(10 if key=='b' else 9):
             page.select_option('#view',str(i))
             assert page.evaluate('view')==i
             assert page.evaluate('document.body.scrollWidth<=innerWidth')
-        assert page.evaluate("scene.getObjectByName('visera').geometry.parameters.width") == 3.74
-        page.click('[data-balcony=yes]')
-        assert page.evaluate("!scene.getObjectByName('visera') && !!scene.getObjectByName('baranda')")
-        page.click('[data-balcony=no]')
-        assert page.evaluate("view===2 && !scene.getObjectByName('baranda')")
-        page.click('[data-balcony=roof]')
+        if key=='b':
+            assert page.evaluate("scene.getObjectByName('visera').geometry.parameters.width") == 3.74
+            page.click('[data-id=a]')
+            assert page.evaluate("view===2 && !scene.getObjectByName('baranda') && camera.position.x===5.16")
+            page.click('[data-id=b]')
+            assert page.evaluate("camera.position.x===4.48")
+        else:
+            assert page.evaluate("!scene.getObjectByName('visera') && !!scene.getObjectByName('biblioteca')")
+            assert page.evaluate("plantas.a.walls.some(([x,y,w])=>x===4.84 && y===9.26 && w===3.32)")
+            assert page.evaluate("document.querySelector('#view').options[9].disabled")
         page.click('#doors')
-        assert page.evaluate("new Set(scene.children.filter(o=>o.name==='hoja corrediza').map(o=>o.position.x)).size") == (1 if key=='b' else 2)
+        assert page.evaluate("new Set(scene.children.filter(o=>o.name==='hoja corrediza').map(o=>o.position.x)).size") == (1 if key=='b' else 0)
         page.click('#light')
         assert page.evaluate('opened && lights')==(key=='b')
         page.click('#reset')

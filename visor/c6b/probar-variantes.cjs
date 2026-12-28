@@ -3,8 +3,8 @@
 //   node c6b/probar-variantes.cjs --acceso   corre una
 const path=require('node:path'),{spawn}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'..'));
-const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel','altura3','nivel3','descanso'],options=['plegables','cochera','abierto','base'];
-const runs=[...names.map(n=>[n]),['descanso','libre'],['altura','plegables','cochera'],['nivel','plegables','cochera'],['altura3','plegables','cochera'],['nivel3','plegables','cochera'],['altura3','abierto'],['nivel3','abierto'],['altura3','base'],['nivel3','base'],['acceso','plegables'],['acceso','cochera']];
+const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel','altura3','nivel3','altura4','descanso'],options=['plegables','cochera','abierto','base'];
+const runs=[...names.map(n=>[n]),['descanso','libre'],['altura','plegables','cochera'],['nivel','plegables','cochera'],['altura3','plegables','cochera'],['nivel3','plegables','cochera'],['altura4','plegables','cochera'],['altura3','abierto'],['nivel3','abierto'],['altura3','base'],['nivel3','base'],['acceso','plegables'],['acceso','cochera']];
 const one=names.find(n=>process.argv.includes('--'+n));
 if(!one){
  for(const run of runs)spawn(process.execPath,[__filename,...run.map(n=>'--'+n)],{stdio:'inherit'}).on('exit',c=>{if(c)process.exitCode=1});
@@ -101,7 +101,7 @@ if(!one){
  if(banderas.opcionTres){
   const inside=GEO.box.filter(b=>b[0]<4.838&&b[2]>3.842&&b[1]<10.89&&b[3]>6.16&&b[4]<5.95&&b[5]>3.45&&b[6]!=='glass');
   if(inside.length)errors.push('Pasillo invadido: '+JSON.stringify(inside.slice(0,3)));
-  if(banderas.frenteEstudio!=='base'){
+  if(['visera','abierto'].includes(banderas.frenteEstudio)){
    const d=doors.find(q=>q.label==='Balcón del estudio');arrange(d,0);
    if(support(3.6,-4.8,3.4)!==null||support(2.4,-4.8,3.4)!==null)errors.push('Corrediza del balcón sin cerrar');
    arrange(d,1);
@@ -109,6 +109,18 @@ if(!one){
    for(let x=1.45;x<4.5;x+=.05)if(support(x,-4.31,3.4)===null){errors.push('Balcón bloqueado en '+x.toFixed(2));break}
    if(support(3,-3.95,3.4)!==null||support(1.1,-4.3,3.4)!==null)errors.push('Balcón sin baranda o pared');
    arrange(d,0);
+  }
+  if(banderas.dobleAmplia){
+   // Vacío de 3,12 × 1,52 + 2,80 × 0,30 = 5,58 m², con baranda del lado del pasillo.
+   let open=0;const solid=GEO.box.filter(b=>b[4]<3.349&&b[5]>3.1&&b[5]<3.45);
+   for(let x=4.845;x<7.96;x+=.01)for(let n=9.385;n<11.2;n+=.01)if((n<10.9||x>5.16)&&!solid.some(b=>b[0]<x&&b[2]>x&&b[1]<n&&b[3]>n))open+=1e-4;
+   if(open<5.15||open>5.65)errors.push('Doble altura de '+open.toFixed(2)+' m²');
+   for(let n=9.45;n<10.9;n+=.1)if(support(4.87,-n,3.4)!==null)errors.push('Vacío sin baranda en '+n.toFixed(2));
+   for(const [name,cells] of [['Dormitorio 3',[[4.4,5.7],[3.4,5.3],[1.9,5.4]]],['Estudio',[[5.3,7.68],[5.6,8.4],[6.5,8.4]]]]){
+    const d=doors.find(q=>q.label===name);arrange(d,1);
+    for(const [x,n] of cells)if(support(x,-n,3.4)===null)errors.push(name+' bloqueado en '+[x,n]);
+    arrange(d,0);
+   }
   }
   const bath=doors.find(q=>q.label==='Baño PA'),shower=doors.find(q=>q.label==='Ducha PA');
   arrange(bath,0);arrange(shower,0);
