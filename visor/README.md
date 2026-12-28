@@ -4,7 +4,7 @@
 
 [Planos y maqueta 3D](pa3/index.html) · [PDF](pa3/plantas.pdf) · [Superficies y verificación](../planos/hall-arco/dos-opciones/README.md)
 
-El recorrido de casa completa la incluye como `#casa=altura3` y `#casa=nivel3`, con plegables y cochera larga. Desde esos diseños, el botón PA · 3D abre la maqueta de planta alta. Las galerías siguientes conservan la geometría anterior.
+El recorrido de casa completa la incluye como `#casa=altura3` y `#casa=nivel3`, con plegables, cochera larga y tres frentes del estudio: balcón con visera grafito (predeterminado), `fr=abierto` y `fr=base`. Desde esos diseños, el botón PA · 3D abre la maqueta de planta alta. Las galerías siguientes conservan la geometría anterior.
 
 ## Galería de las dos plantas altas
 

@@ -1,4 +1,13 @@
 const plantas = {
+  "balcony": {
+    "x": 1.02,
+    "y": 3.9,
+    "width": 3.74,
+    "depth": 0.8,
+    "wall": 0.18,
+    "fascia": 0.2,
+    "top": 3.25
+  },
   "a": {
     "walls": [
       [
@@ -191,6 +200,7 @@ const plantas = {
     ],
     "total": "139,96",
     "area": "41,69",
+    "full": "142,96",
     "slide": [
       3.78,
       7.02,
@@ -372,6 +382,7 @@ const plantas = {
     ],
     "total": "139,47",
     "area": "41,20",
+    "full": "142,46",
     "slide": [
       3.78,
       7.02,

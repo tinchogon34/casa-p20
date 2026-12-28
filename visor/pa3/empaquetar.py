@@ -15,12 +15,12 @@ def script(match):
     return '<script>' + code.replace('</script>', r'<\/script>') + '\n</script>'
 
 def portable():
-    images = {key: url(key+'.png', 'image/png') for key in 'ab'}
+    images = {key: url(key+'.png', 'image/png') for key in ('a','b','a-base','b-base','frente','frente-base','frente-techo','a-abierto','b-abierto')}
     page = (root/'index.html').read_text()
     page = re.sub(r'<footer>.*?</footer>', '', page)
     page = re.sub(r'<script src="([^"]+)"></script>', script, page)
     page = page.replace('src="b.png"', '')
-    page = page.replace("version+'.png'", '(' + json.dumps(images) + ')[version]')
+    page = page.replace("key=>key+'.png'", 'key=>(' + json.dumps(images) + ')[key]')
     page = page.replace('href="plantas.pdf"', 'href="'+url('plantas.pdf','application/pdf')+'"')
     return page.replace('<html lang="es-AR">','<html lang="es-AR">\n<!-- '+(root.parent/'lib/LICENSE').read_text()+' -->')
 

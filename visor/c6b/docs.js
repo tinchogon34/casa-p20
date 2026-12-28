@@ -166,14 +166,16 @@ if(window.paPlan){
  .replace(/<h3>Planta alta · dos opciones en estudio<\/h3>[\s\S]*?(?=<a download="P20-Plantas-altas)/,'<h3>Descargas</h3>');
 }
 if(window.opcionTres){
- const con=window.paPlan==='altura';
+ const con=window.paPlan==='altura',fr=window.frenteEstudio;
+ const drawings={altura:{visera:'pa3/a.png',abierto:'pa3/a-abierto.png',base:'pa3/a-base.png'},nivel:{visera:'pa3/b.png',abierto:'pa3/b-abierto.png',base:'pa3/b-base.png'}},fronts={visera:'pa3/frente-techo.png',abierto:'pa3/frente.png',base:'pa3/frente-base.png'};
+ const balcony=fr==='base'?'':`<h3>Balcón${fr==='visera'?' con visera grafito':' abierto'} · en consulta</h3><p>Balcón de 3,56 × 0,80 m entre paredes, corrediza de 2,20 m y pared lateral de 18 cm.${fr==='visera'?' Visera de 3,74 × 0,80 m y canto de 20 cm, alineada con el frente y el borde superior del dormitorio.':''}</p><p><b>Falta la autorización del barrio.</b> El piso queda a 1,20 m del lindero y la regla general del art. 2.7 pide 3 m. La pared lateral no garantiza una excepción. Si el IPV computa los 2,99 m² del balcón, la casa llega a ${con?'142,96':'142,46'} m².</p>`;
  audit=audit.replace(/<h2>[\s\S]*?(?=<h3>Descargas<\/h3>)/,`<h2>P20 · Opción 3 ${con?'con altura':'sin altura'}</h2><p>Estudio al frente, baño en L y dormitorio para la bebé. ${con?'Un vacío de 2,59 m² sobre el living. El dormitorio flexible ventila al este.':'Living con techo a un nivel. El dormitorio flexible ventila al jardín.'} La planta baja es la de Acceso.</p>
  <div id="cnav"></div>
- <p>Dos dormitorios de 3,00 × 3,00 m con placard incluido. Estudio de 6,22 m² con ventanal de 2,20 m a la calle, biblioteca de 2,50 m y escritorio de 1,40 × 0,65 m. Baño en L de 4,12 m² con puerta corrediza y ducha de 1,10 × 0,82 m junto a una ventana lateral alta. Pasillo de 1,00 m. Sin balcón ni guardado.</p>
- <p>Superficie estimada: PB 98,27 + PA ${con?'41,69':'41,20'} = <b>${con?'139,96':'139,47'} m²</b>. Queda ${con?'0,04 m²':'0,53 m²'} por debajo de los 140 m².${con?' Si el IPV computa el vacío, el total llega a 142,55 m².':''} Descuenta el hueco de la escalera y excluye galería, porche y cochera. Confirmar el criterio con el IPV.</p>
- <p>Supuestos del 3D que las láminas no definen: una cubierta baja sobre el ingreso en lugar del balcón, el cielorraso del lavadero bajo la franja abierta de 50 cm junto a la escalera, sus barandas, la mampara telescópica y las alturas de las ventanas. Los muros de planta alta que no caen sobre muros de planta baja necesitan vigas y apoyos que debe definir un profesional. Revisar también desagües, altura de paso en la escalera y ventilación.</p>
- <p><a href="pa3/index.html#${con?'a':'b'}">Maqueta 3D de la planta alta</a></p>
- <img class="drawing" src="pa3/${con?'a':'b'}.png" alt="Opción 3 ${con?'con':'sin'} doble altura">`)
+ <p>Dos dormitorios de 3,00 × 3,00 m con placard incluido. Estudio de 6,22 m² con ventanal de 2,20 m a la calle, biblioteca de 2,50 m y escritorio de 1,40 × 0,65 m. Baño en L de 4,12 m² con puerta corrediza y ducha de 1,10 × 0,82 m junto a una ventana lateral alta. Pasillo de 1,00 m. Sin cuarto de guardado.</p>${balcony}
+ <p>Superficie estimada${fr==='base'?'':' sin computar el balcón'}: PB 98,27 + PA ${con?'41,69':'41,20'} = <b>${con?'139,96':'139,47'} m²</b>. Queda ${con?'0,04 m²':'0,53 m²'} por debajo de los 140 m².${con?' Si el IPV computa el vacío, el total llega a 142,55 m².':''} Descuenta el hueco de la escalera y excluye galería, porche y cochera. Confirmar el criterio con el IPV.</p>
+ <p>Supuestos del 3D que las láminas no definen: ${fr==='base'?'una cubierta baja sobre el ingreso en lugar del balcón, ':''}el cielorraso del lavadero bajo la franja abierta de 50 cm junto a la escalera, sus barandas, la mampara telescópica y las alturas de las ventanas. Los muros de planta alta que no caen sobre muros de planta baja necesitan vigas y apoyos que debe definir un profesional. Revisar también desagües, altura de paso en la escalera y ventilación.</p>
+ <p><a href="pa3/index.html#${con?'a':'b'}${fr==='visera'?'':'-'+fr}">Maqueta 3D de la planta alta</a></p>
+ <img class="drawing" src="${drawings[window.paPlan][fr]}" alt="Opción 3 ${con?'con':'sin'} doble altura"><h3>Frente</h3><img class="drawing" src="${fronts[fr]}" alt="Frente propuesto">`)
  .replace(/<a download="P20-Plantas-altas\.pdf"[^>]*>[^<]*<\/a>/,'<a download="P20-Opcion-3.pdf" href="pa3/plantas.pdf">Opción 3 en PDF</a>');
 }
 if(window.alignedPlan||window.livingPlan){
@@ -202,7 +204,7 @@ const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
- for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],...(window.paPlan?[[34,window.opcionTres?'Baño en L':'Guardado PA']]:[]),[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],...(window.paPlan?[[34,window.opcionTres?'Baño en L':'Guardado PA'],...(window.opcionTres&&window.frenteEstudio!=='base'?[[35,'Balcón']]:[])]:[]),[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=window.paPlan&&i===6?'PA jardín':window.paPlan==='nivel'&&i===29?'Cubierta baja':window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?(window.accesoPlan?'Paso':'Arco'):n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);

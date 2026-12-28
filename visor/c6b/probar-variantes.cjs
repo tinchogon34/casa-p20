@@ -3,8 +3,8 @@
 //   node c6b/probar-variantes.cjs --acceso   corre una
 const path=require('node:path'),{spawn}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'..'));
-const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel','altura3','nivel3','descanso'],options=['plegables','cochera'];
-const runs=[...names.map(n=>[n]),['descanso','libre'],['altura',...options],['nivel',...options],['altura3',...options],['nivel3',...options],['acceso','plegables'],['acceso','cochera']];
+const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel','altura3','nivel3','descanso'],options=['plegables','cochera','abierto','base'];
+const runs=[...names.map(n=>[n]),['descanso','libre'],['altura','plegables','cochera'],['nivel','plegables','cochera'],['altura3','plegables','cochera'],['nivel3','plegables','cochera'],['altura3','abierto'],['nivel3','abierto'],['altura3','base'],['nivel3','base'],['acceso','plegables'],['acceso','cochera']];
 const one=names.find(n=>process.argv.includes('--'+n));
 if(!one){
  for(const run of runs)spawn(process.execPath,[__filename,...run.map(n=>'--'+n)],{stdio:'inherit'}).on('exit',c=>{if(c)process.exitCode=1});
@@ -101,6 +101,15 @@ if(!one){
  if(banderas.opcionTres){
   const inside=GEO.box.filter(b=>b[0]<4.838&&b[2]>3.842&&b[1]<10.89&&b[3]>6.16&&b[4]<5.95&&b[5]>3.45&&b[6]!=='glass');
   if(inside.length)errors.push('Pasillo invadido: '+JSON.stringify(inside.slice(0,3)));
+  if(banderas.frenteEstudio!=='base'){
+   const d=doors.find(q=>q.label==='Balcón del estudio');arrange(d,0);
+   if(support(3.6,-4.8,3.4)!==null||support(2.4,-4.8,3.4)!==null)errors.push('Corrediza del balcón sin cerrar');
+   arrange(d,1);
+   if(![2.45,3.6].some(x=>{for(let n=5.3;n>4.3;n-=.02)if(support(x,-n,3.4)===null)return false;return true}))errors.push('Salida al balcón bloqueada');
+   for(let x=1.45;x<4.5;x+=.05)if(support(x,-4.31,3.4)===null){errors.push('Balcón bloqueado en '+x.toFixed(2));break}
+   if(support(3,-3.95,3.4)!==null||support(1.1,-4.3,3.4)!==null)errors.push('Balcón sin baranda o pared');
+   arrange(d,0);
+  }
   const bath=doors.find(q=>q.label==='Baño PA'),shower=doors.find(q=>q.label==='Ducha PA');
   arrange(bath,0);arrange(shower,0);
   if(support(3.78,-7.42,3.4)!==null||support(2.32,-7.3,3.4)!==null)errors.push('Baño o ducha de planta alta sin cerrar');

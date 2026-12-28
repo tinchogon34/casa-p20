@@ -1,6 +1,9 @@
 'use strict';
 // Coordenadas de las láminas en metros. Norte del dibujo hacia -Z.
 const $=s=>document.querySelector(s), T=THREE, canvas=$('canvas');
+// El visor completo enlaza con #a, #b, #a-abierto o #b-base.
+let balcony=!location.hash.endsWith('-base'), canopy=balcony&&!location.hash.endsWith('-abierto'), facade=false;
+const imageUrl=key=>key+'.png';
 const views=[
  ['Planta alta','Girá la maqueta o elegí un ambiente para entrar.'],
  ['Desde arriba','Jardín arriba · Calle abajo'],
@@ -10,10 +13,11 @@ const views=[
  ['Dormitorio bebé','3 × 3 m · Placard incluido',5.43,6.89,1.55,6.52,5.03,1.0],
  ['Dormitorio flexible','3 × 3 m · Placard incluido',5.23,7.42,1.5,6.54,9.42,1],
  ['Pasillo','Paso de 1 m · Estudio al fondo',4.32,10.51,1.55,4.32,6.2,1.3],
- ['Descanso','Ventana al jardín junto a la escalera',4.3,8.35,1.6,3.33,10.65,.95]
+ ['Descanso','Ventana al jardín junto a la escalera',4.3,8.35,1.6,3.33,10.65,.95],
+ ['Balcón','3,56 m entre paredes · 80 cm de fondo bruto',4.50,4.32,1.54,1.45,4.21,.96]
 ];
 views.forEach(([v],i)=>$('#view').add(new Option(v,i)));
-let version=location.hash==='#a'?'a':'b', view=0, opened=false, lights=false, flat=true;
+let version=location.hash.startsWith('#a')?'a':'b', view=0, opened=false, lights=false, flat=true;
 let renderer,scene,camera,orbit,roof,sun,ambient,drag,angle,pitch;
 const cream=0xede4d6,oak=0xb88660,walnut=0x855639,iron=0x263633,linen=0xfffaf0,sage=0x849f91;
 function box(x,y,w,d,h,z=0,color=cream,r=0,alpha=1){
@@ -27,7 +31,31 @@ function rail(x,y,len){
  box(x,y,.025,len,1.1,0,0x91c7cb,0,.46);
  box(x,y,.035,len,.045,1.1,iron);
 }
+// La cubierta del acceso se conserva en ambas alternativas.
+function studioFront(){
+ const {x,y,width,depth,wall,top,fascia}=plantas.balcony;
+ box(x,y,width,depth,.19,-.21,0xb1ada1);
+ if(!balcony)return;
+ if(canopy)box(x,y,width,depth,fascia,top-fascia,0x323337).name='visera';
+ box(x,y,wall,depth,top+.02-(canopy?fascia:0),-.02,cream).name='muro lateral';
+ for(let i=0;i<8;i++)box(x+wall,y+i*depth/8,width-wall,depth/8-.004,.02,-.02,oak);
+ box(x+wall,y+.02,width-wall,.018,1.09,0,0x90bcca,0,.38).name='baranda';
+ for(const z of [0,1.09])box(x+wall,y+.01,width-wall,.035,z?.026:.046,z,iron);
+ for(const n of [1,2])box(x+wall+(width-wall)*n/3,y+.019,.008,.02,1.09,0,0x849fa4);
+}
+function slider(x,y,w){
+ const h=2.45;
+ for(const z of [0,h-.04])box(x,y-.065,w,.13,.04,z,iron);
+ for(const pos of [x,x+w-.04])box(pos,y-.065,.04,.13,h,0,iron);
+ for(let i=0;i<2;i++){
+  const start=x+(i&&!opened?w/2:0),track=y-.046+i*.06;
+  box(start,track,w/2,.022,h-.08,.04,0xa8d5e0,0,.34).name='hoja corrediza';
+  for(const edge of [start,start+w/2-.04])box(edge,track-.009,.04,.04,h-.08,.04,iron);
+  if(i)box(start+.045,track,.025,.07,.28,.9,iron);
+ }
+}
 function architecture(data,A){
+ studioFront();
  // Paños de losa sin cubrir el hueco de escalera ni el vacío del living.
  for(const [x,y,w,d] of [[1.02,4.7,3.74,3.24],[4.76,3.9,3.4,A?6.44:6.52],
  [1.02,7.94,.2,3.16],[2.22,7.94,1.62,1.46],[3.84,7.94,.92,3.16],
@@ -44,6 +72,9 @@ function architecture(data,A){
  box(1.22,7,2.5,.82,.012,0,0xc0d1cd);box(2.32,7.82,1.4,1.48,.012,0,0xc0d1cd);
  const holes=[];
  for(const [x,y,u,v] of data.windows){
+  if(balcony && y===4.80 && v===y){
+   holes.push([x,y,u,v,0,2.45]);slider(x,y,u-x);continue;
+  }
   const side=x===u,low=side&&x<2?1.55:1,high=side&&x<2?2.22:2.45;
   holes.push([x,y,u,v,low,high]);
   const pane=(a,b,z,h,c=iron,opacity=1)=>box(x+(side?-.025:a),y+(side?a:-.025),side?.05:b,side?b:.05,h,z,c,0,opacity);
@@ -199,22 +230,41 @@ function init(){
 }
 function update(){
  const data=plantas[version];
- $('#drawing').src=version+'.png';$('#metric').textContent='PA '+data.area+' m² · Casa '+data.total+' m²';
- if($('#tour'))$('#tour').href='../index.html#casa='+(version==='a'?'altura3':'nivel3');
+ const key=facade?(canopy?'frente-techo':balcony?'frente':'frente-base'):
+  version+(canopy?'':balcony?'-abierto':'-base');
+ $('#drawing').src=imageUrl(key);
+ $('#drawing').alt=(facade?'Fachada de calle':views[0][0]+(version==='a'?' con doble altura':' sin doble altura'))+(canopy?' con balcón y visera grafito':balcony?' con balcón abierto':' sin balcón');
+ $('#metric').textContent='PA '+data.area+' m² · Casa '+data.total+' m²'+(balcony?' sin computar balcón':'');
+ $('#notice').textContent=balcony?'En consulta · Balcón de 2,99 m². Lindero a 1,20 m del piso transitable. Regla general de 3 m.':'';
+ for(const b of document.querySelectorAll('[data-balcony]'))b.setAttribute('aria-pressed',b.dataset.balcony===(canopy?'roof':balcony?'yes':'no'));
+ $('#view').options[views.length-1].disabled=!balcony;
+ $('#front').setAttribute('aria-pressed',facade);
+ if($('#tour'))$('#tour').href='../index.html#casa='+(version==='a'?'altura3':'nivel3')+(canopy?'':balcony?'&fr=abierto':'&fr=base');
  $('#drawing').hidden=!flat;canvas.hidden=flat;$('#tools').hidden=flat;
  for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',b.dataset.id===version);
- $('#plan').setAttribute('aria-pressed',flat);$('#model').setAttribute('aria-pressed',!flat);
+ $('#plan').setAttribute('aria-pressed',flat&&!facade);$('#model').setAttribute('aria-pressed',!flat);
  $('#doors').textContent=opened?'Cerrar puertas':'Abrir puertas';
  $('#light').textContent=lights?'Apagar luces':'Encender luces';
  $('#hint').textContent=flat?'':view<2?'Arrastrá para girar · Pellizcá para acercar':'Arrastrá para mirar alrededor';
- $('#info').textContent=(flat?'':views[view][1]+' · ')+(version==='a'?'Vacío de 2,59 m² sobre el living. Ventana lateral del dormitorio flexible.':'Sin doble altura. El dormitorio flexible abre al jardín.');
+ $('#info').textContent=facade?'Frente común a ambas alturas. Materiales y paisaje ilustrativos.':(flat?'':views[view][1]+' · ')+(version==='a'?'Vacío de 2,59 m² sobre el living. Ventana lateral del dormitorio flexible.':'Sin doble altura. El dormitorio flexible abre al jardín.');
+ if(canopy)$('#info').textContent+=' Visera grafito de 3,74 × 0,80 m y canto de 20 cm.';
+ if(balcony)$('#info').textContent+=' Si el IPV computa el balcón completo, el total sería de '+plantas[version].full+' m².';
 }
 for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>{
  version=b.dataset.id;update();if(!flat)build();
 };
-$('#plan').onclick=()=>{flat=true;update()};
+for(const b of document.querySelectorAll('[data-balcony]'))b.onclick=()=>{
+ canopy=b.dataset.balcony==='roof';
+ balcony=b.dataset.balcony!=='no';
+ const reset=!balcony && view===views.length-1;
+ if(reset){view=2;$('#view').value=view}
+ update();
+ if(!flat){build();if(reset)center()}
+};
+$('#front').onclick=()=>{flat=facade=true;update()};
+$('#plan').onclick=()=>{flat=true;facade=false;update()};
 $('#model').onclick=()=>{
- try{if(!renderer)init();flat=false;update();build();resize()}
+ try{if(!renderer)init();flat=facade=false;update();build();resize()}
  catch(err){flat=true;update();$('#hint').textContent='No se pudo iniciar el 3D. Podés ver las dos plantas o descargar el PDF.';console.error(err)}
 };
 $('#doors').onclick=()=>{opened=!opened;update();build()};

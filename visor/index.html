@@ -105,6 +105,7 @@ window.flushPlan=house==='frente';
 // Dos plantas altas sobre la misma planta baja de Acceso.
 window.opcionTres=house==='altura3'||house==='nivel3';
 window.paPlan=/^(altura|nivel)3?$/.test(house)?house.replace('3',''):'';
+window.frenteEstudio=window.opcionTres?(['abierto','base'].includes(hallParams.get('fr'))?hallParams.get('fr'):'visera'):'';
 window.accesoPlan=house==='acceso'||!!window.paPlan;
 window.arcoPlan=house==='arco'||window.accesoPlan;
 window.alignedPlan=window.flushPlan||window.arcoPlan||house==='estudio';
@@ -124,7 +125,7 @@ if(window.alignedPlan){
  document.title='P20 · '+(window.paPlan?((window.opcionTres?'Opción 3 ':'Planta alta ')+(window.paPlan==='altura'?'con altura':'sin altura')):window.accesoPlan?'Acceso retranqueado':window.arcoPlan?'Hall con arco':window.flushPlan?'Frente alineado':'Estudio alineado');
  document.querySelector('.heading .eyebrow').textContent=document.title;
 }
-if(window.opcionTres){const a=document.querySelector('.roomGallery');a.textContent='PA · 3D';a.href='pa3/index.html'+(window.paPlan==='altura'?'#a':'#b')}
+if(window.opcionTres){const a=document.querySelector('.roomGallery');a.textContent='PA · 3D';a.href='pa3/index.html'+(window.paPlan==='altura'?'#a':'#b')+(window.frenteEstudio==='visera'?'':'-'+window.frenteEstudio)}
 else if(window.paPlan==='nivel')document.querySelector('.roomGallery').href+='#b/living/0';
 window.hallL=window.arcoPlan||hallParams.get('hall')!=='libre';
 document.getElementById('hallChoice').value=window.hallL?'l':'libre';
@@ -134,7 +135,14 @@ if(window.arcoPlan){
  if(window.accesoPlan){
   h.innerHTML='<option value="">Base</option><option value="plegables">Plegables</option><option value="cochera">Cochera 5,40</option><option value="ambas">Ambas</option>';
   h.title='Opciones en estudio';h.setAttribute('aria-label','Opciones en estudio');
-  h.value=window.plegables&&window.cocheraLarga?'ambas':window.plegables?'plegables':window.cocheraLarga?'cochera':'';
+  const now=window.opcionActual=window.plegables&&window.cocheraLarga?'ambas':window.plegables?'plegables':window.cocheraLarga?'cochera':'';
+  h.value=now;
+  if(window.opcionTres){
+   const fronts={visera:'Balcón con visera',abierto:'Balcón abierto',base:'Sin balcón'},label=h.selectedOptions[0].textContent,mark=(on,t)=>(on?'✓ ':'')+t;
+   for(const o of h.options)o.textContent=mark(o.value===now,o.textContent);
+   h.innerHTML='<option value="actual" hidden>'+fronts[window.frenteEstudio].replace('Balcón con v','V')+(now?' · '+label:'')+'</option><optgroup label="Frente del estudio">'+Object.entries(fronts).map(([k,t])=>'<option value="fr-'+k+'">'+mark(k===window.frenteEstudio,t)+'</option>').join('')+'</optgroup><optgroup label="Galería y cochera">'+h.innerHTML+'</optgroup>';
+   h.value='actual';h.title='Frente y opciones en estudio';
+  }
  }else{h.disabled=true;h.title='El arco define el hall'}
 }
 </script>

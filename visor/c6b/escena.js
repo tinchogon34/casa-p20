@@ -18,11 +18,13 @@ const socialWest=arco?4:5, socialEast=arco?5:4, socialMid=arco?8.8:7.1;
 const up=window.paPlan, conAltura=up==='altura';
 // Opción 3 de planta alta: baño en L sobre el lavadero, estudio al frente y sin balcón. Con y sin altura.
 const tres=!!up&&!!window.opcionTres;
+// Frente del estudio en la opción 3: balcón con visera grafito, balcón abierto o ventana sin balcón.
+const visera=tres&&window.frenteEstudio==='visera',balcon=visera||tres&&window.frenteEstudio==='abierto';
 // Límites de planta alta para luz y cortinas: cara de dormitorios, tabique entre ellos, fondo, y baño, paso y puerta del estudio.
 const zonesPA=tres?[4.96,7.16,10.28,6.94,3.78,6.09]:[5.10,6.36,9.48,6.26,3.98,5.43];
 const frontPA=tres?4:up?3.20:aligned?3.62:3.5, distribution=up?99:aligned?7.12:7;
 // Vanos de planta alta: desde, hasta, antepecho y dintel absolutos.
-const officeDoor=tres?[1.94,4.14,4.35,5.75]:up?[3.24,4.74,3.35,5.65]:aligned?[6.645,8.445,4.25,5.65]:alt?[4.05,5.85,4.25,5.65]:[6.575,8.375,3.37,5.47];
+const officeDoor=balcon?[1.94,4.14,3.35,5.80]:tres?[1.94,4.14,4.35,5.75]:up?[3.24,4.74,3.35,5.65]:aligned?[6.645,8.445,4.25,5.65]:alt?[4.05,5.85,4.25,5.65]:[6.575,8.375,3.37,5.47];
 const southPA=tres?[[5.56,7.36,4.35,5.75]]:up?[[5.76,7.56,4.35,5.75]]:aligned?[[3.33,5.33,4.35,5.75],[6.42,8.42,4.35,5.75]]:[[3.09,5.09,4.35,5.75],[6.45,8.45,4.35,5.75]];
 const dorm3=tres?conAltura?{face:'E',c:8.06,dims:[8.12,9.92,4.35,5.75]}:{face:'N',c:10.32,dims:[5.56,7.36,4.35,5.75]}:conAltura?{face:'E',c:8.26,dims:[7.33,9.13,4.35,5.75]}:up?{face:'N',c:9.52,dims:[5.76,7.56,4.35,5.75]}:{face:'S',c:frontPA,dims:southPA[1]};
 const frontPB=window.flushPlan?frontPA:4, shift=frontPB-4;
@@ -573,14 +575,22 @@ if(tres){
  // Franja abierta de 50 cm junto a la escalera. El lavadero conserva su cielorraso.
  box(2.22,9.4,3.84,9.9,C1,C1+.06,M.int,pa);
  // Cubierta de planta baja al frente, al este y, sin altura, sobre el living.
- box(3.12,3.9,4.90,5.52,C1-.15,C1,M.rev,pa);low(1,3.88,4.74,4.68);low(8.18,3.88,9,conAltura?11:10.42);
+ box(3.12,3.9,4.90,5.52,C1-.15,C1,M.rev,pa);
+ if(balcon){
+  // Balcón de 3,74 × 0,80 m con pared lateral de 18 cm. La visera se alinea con el parapeto del dormitorio.
+  const top=visera?P2-.2:P2;
+  slab(1,3.88,4.74,4.68,C1,T,M.deck,M.rev,M.rev,pa);box(1,3.88,1.2,4.68,T,top,M.rev,pa);
+  if(visera)box(1,3.88,4.74,4.68,top,P2,M.anth,G.roof);
+  box(1.2,3.92,4.74,3.94,S1+.05,S1+1.09,M.rail,pa,false);box(1.2,3.91,4.74,3.95,S1+1.09,S1+1.13,M.metal,pa);box(1.2,3.91,4.74,3.95,S1,S1+.05,M.metal,pa);
+ }else low(1,3.88,4.74,4.68);
+ low(8.18,3.88,9,conAltura?11:10.42);
  if(conAltura){floor(7.96,10.34,8.18,11.42);floor(5.36,11.2,7.96,11.42);box(4.96,10.9,5.36,11,C1,S1,M.int,pa)}
  else low(4.87,10.42,9,11);
  const ext=(dir,c,a,b,ops,out,e)=>wall(dir,c,a,b,S1,C2,te,ops,{g:pa,out,e});
  const inner=(dir,c,a,b,ops=[],t=ti)=>wall(dir,c,a,b,S1,C2,t,ops,{g:pa});
  const leaf=(a,b,label,reverse,sense)=>[a,b,S1,S1+2.25,'d',{label,reverse,sense}];
  ext('y',WX,4.70,11.1,[[7.18,7.58,S1+1.55,S1+2.22,'v','baño oeste']],-1,[.02,.02]);
- ext('x',4.80,1.02,4.76,[[...officeDoor,'v','Estudio · sur']],-1,[.02,0]);
+ ext('x',4.80,1.02,4.76,[[...officeDoor,...(balcon?['p','balcón']:['v','Estudio · sur'])]],-1,[.02,0]);
  ext('y',4.86,3.90,4.70,[],-1,[.02,0]);inner('y',4.86,4.70,4.90,[],te);
  ext('x',4,4.76,8.16,[[...southPA[0],'v','Dormitorio 2 · sur']],-1,[.02,.02]);
  ext('y',8.06,3.90,conAltura?11.4:10.42,conAltura?[[...dorm3.dims,'v','Dormitorio 3 · este']]:[],1,[.02,.02]);
@@ -1976,7 +1986,10 @@ if(tres){
 if(compact)views[8]=['Suite · salida al patio','Suite',[4.24,1.60,-14.64],[3.43,1.17,-17.45],81];
 if(compact){
  views.push(['Antebaño desde el vestidor','Antebaño',[4.34,1.60,-11.90],[1.84,1.36,-11.54],67]);
- if(tres)views.push(['Baño en L hacia el vanitory','Baño en L',[3.42,4.94,-7.14],[2.92,4.2,-9.0],86]);
+ if(tres){
+  views.push(['Baño en L hacia el vanitory','Baño en L',[3.42,4.94,-7.14],[2.92,4.2,-9.0],86]);
+  if(balcon)views.push(['Balcón del estudio','Balcón',[4.52,4.94,-4.32],[1.5,4.35,-4.25],84]);
+ }
  else if(up)views.push(['Guardado sobre el lavadero','Guardado',[3.80,4.94,-8.10],[2.65,4.25,-9.55],86]);
  views[12]=['Baño y antebaño','Baño suite',[2.10,7.65,-12.90],[2.10,.10,-12.91],39,2];
 }
@@ -2147,6 +2160,7 @@ if(tres){
  stops[16]=['Baño PA',3.3,7.42,S1,.25,-.3];
  stops[22]=['Biblioteca',2.95,5.40,S1,0];
  stops[27][1]=4.3;
+ if(balcon)stops.push(['Balcón',3.6,4.31,S1+.004,Math.PI,-.1]);
 }
 
 const blockers=[];
@@ -2647,7 +2661,7 @@ roller(0,compact?'Este · paso':'Este · fijo',7,'E',eastWing,suiteStart,suiteMi
 roller(0,compact?'Este · fijo':'Este · paso',7,'E',eastWing,suiteMid,suiteEnd,suiteSill,suiteTop,true);
 roller(1,'Sur',8,'S',frontPA,...southPA[0]);
 roller(2,{S:'Sur',E:'Este',N:'Norte'}[dorm3.face],9,dorm3.face,dorm3.c,...dorm3.dims);
-if(tres)roller(3,'Sur',3,'S',4.80,...officeDoor);
+if(tres)roller(3,balcon?'Balcón · paso':'Sur',3,'S',4.80,...officeDoor,balcon);
 else if(up)roller(3,'Balcón · paso',3,'S',4.35,...officeDoor,true);
 else if(aligned)roller(3,'Estudio',3,'N',11,...officeDoor);
 else if(alt){
@@ -3026,7 +3040,7 @@ $('lamp').onclick=()=>toggleLight(closest);
   status('Cargando…');
   try{
    if(!window.p20Realista)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='c6b/realista.js';s.onload=ok;s.onerror=no;document.head.append(s)});
-   refine.real=await window.p20Realista({R,S,cam,sun,hemi,amb,lamps:circuits.map(c=>c.lamp),casa:$('houseChoice').value+(lotDY?'-cochera':window.hallL?'':'-libre'),
+   refine.real=await window.p20Realista({R,S,cam,sun,hemi,amb,lamps:circuits.map(c=>c.lamp),casa:$('houseChoice').value+(tres&&!visera?balcon?'-abierto':'-base':'')+(lotDY&&(!balcon||visera)?'-cochera':window.hallL?'':'-libre'),
     // Sólo para hornear.mjs: qué piezas no entran en el cálculo (puertas interiores, paisaje) y qué lo define.
     skip:o=>o.userData.paisaje||!!o.userData.owners||o.parent===doorRoot&&o.userData.door?.label!=='Entrada',
     state:()=>[awning?.visible,canopy.visible,roofStudy.visible,...shades.map(s=>s.mode)]+'|'+[sun.position.toArray().map(v=>v.toFixed(1)),sun.intensity.toFixed(2),hemi.intensity.toFixed(2),...circuits.map(c=>c.lamp.intensity.toFixed(2))],
@@ -3063,7 +3077,7 @@ $('walk').onclick=()=>{
  document.body.classList.add('walking');$('hud').hidden=false;
  R.clippingPlanes=[];caps[1].visible=caps[2].visible=roofStudy.visible=false;
  cam.near=.035;fit();lighting();
- jump(({2:5,3:1,4:8,5:1,6:aligned?5:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:arco?1:3,18:19,19:24,21:14,22:16,23:11,24:11,25:7,26:25,27:26,28:8,29:27,30:10,31:9,32:8,33:stops.findIndex(q=>q[0]==='Antebaño'),34:tres?16:stops.findIndex(q=>q[0]==='Guardado')})[index]??0);
+ jump(({2:5,3:1,4:8,5:1,6:aligned?5:22,7:23,8:6,9:2,10:21,11:13,12:15,13:16,14:12,15:18,16:17,17:arco?1:3,18:19,19:24,21:14,22:16,23:11,24:11,25:7,26:25,27:26,28:8,29:27,30:10,31:9,32:8,33:stops.findIndex(q=>q[0]==='Antebaño'),35:stops.findIndex(q=>q[0]==='Balcón'),34:tres?16:stops.findIndex(q=>q[0]==='Guardado')})[index]??0);
 };
 $('leave').onclick=()=>{
  stopInput();walking=false;orbit.enabled=true;cam.near=.1;
@@ -3164,8 +3178,13 @@ window.overlayP20=(group,level)=>{
 // Mantener el encuadre elegido al reconstruir la geometría y sus colisiones.
 const requested=Number(hallParams.get('vista')??(aligned?3:alt?5:19));
 choose(views[requested]?requested:19);update();
+let fr=window.frenteEstudio||'',chosen=window.accesoPlan?window.opcionActual:$('hallChoice').value;
 $('houseChoice').onchange=$('hallChoice').onchange=()=>{
- const casa=$('houseChoice').value,second=$('hallChoice').value,next={casa,vista:index};
+ const pick=$('hallChoice').value;
+ // En la opción 3 el mismo selector cambia el frente o la opción y conserva lo demás.
+ if(pick.startsWith('fr-'))fr=pick.slice(3);else if(pick!=='actual')chosen=pick;
+ const casa=$('houseChoice').value,second=chosen,next={casa,vista:index};
+ if(/3$/.test(casa)&&fr&&fr!=='visera')next.fr=fr;
  if(/\.html$/.test(casa)){location.href=casa;return}
  // El segundo selector elige el recibidor o, en Acceso y sus plantas altas, las opciones.
  if(window.accesoPlan){if(second&&['acceso','altura','nivel','altura3','nivel3'].includes(casa))next.op=second}

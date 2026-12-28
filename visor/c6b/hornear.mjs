@@ -4,7 +4,7 @@
 // Hay que repetirlo si cambian muros, muebles, colores o lámparas. Usa la GPU con pausas, de a un diseño.
 import {spawn} from 'node:child_process';import {mkdtempSync,rmSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';import {tmpdir} from 'node:os';import {gzipSync} from 'node:zlib';
-const all=['c6b','c6b-libre','living','living-libre','estudio','estudio-libre','frente','frente-libre','arco','acceso','altura','nivel','descanso','descanso-libre','acceso-cochera','altura-cochera','nivel-cochera','altura3','nivel3','altura3-cochera','nivel3-cochera'];
+const all=['c6b','c6b-libre','living','living-libre','estudio','estudio-libre','frente','frente-libre','arco','acceso','altura','nivel','descanso','descanso-libre','acceso-cochera','altura-cochera','nivel-cochera','altura3','nivel3','altura3-cochera','nivel3-cochera',...['altura3','nivel3'].flatMap(q=>[q+'-abierto',q+'-base',q+'-base-cochera'])];
 const [base,...names]=process.argv.slice(2),out=new URL('./luz/',import.meta.url).pathname;mkdirSync(out,{recursive:true});
 const dir=mkdtempSync(join(tmpdir(),'hornear-')),port=9400+process.pid%500,wait=ms=>new Promise(r=>setTimeout(r,ms));
 const chrome=spawn('google-chrome',['--headless=new',`--remote-debugging-port=${port}`,'--use-angle=gl-egl','--ignore-gpu-blocklist','--no-first-run',`--user-data-dir=${dir}`,'--window-size=1100,700','about:blank'],{stdio:'ignore'});
@@ -16,9 +16,9 @@ try{
  const run=async e=>{const r=(await send('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result;if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description);return r.result.value};
  const until=async(e,s)=>{for(let i=0;i<s*5;i++){if(await run(e))return;await wait(200)}throw Error('Sin respuesta: '+e)};
  for(const name of names.length?names:all){
-  const [casa,libre]=name.split('-');
+  const [casa,...rest]=name.split('-'),fr=rest.find(q=>/abierto|base/.test(q)),libre=rest.find(q=>q!==fr);
   await send('Page.navigate',{url:'about:blank'});await wait(300);
-  await send('Page.navigate',{url:base+'#casa='+casa+(libre==='cochera'?'&op=cochera':'&hall='+(libre||'l'))});
+  await send('Page.navigate',{url:base+'#casa='+casa+(fr?'&fr='+fr:'')+(libre==='cochera'?'&op=cochera':'&hall='+(libre||'l'))});
   await until('!!window.p20Refine&&!document.querySelector("#loading")',60);
   await run(`new Promise((ok,no)=>{const s=document.createElement('script');s.src='c6b/hornear.js';s.onload=()=>{window.p20Realista=window.p20Hornear;ok()};s.onerror=no;document.head.append(s)})`);
   await run('document.querySelector(".real").click()');

@@ -14,13 +14,26 @@ with sync_playwright() as engine:
         page.click('[data-id='+key+']')
         page.wait_for_function("document.querySelector('#drawing').naturalWidth>0")
         assert total in page.inner_text('#metric')
+        for mode in ('yes','no','roof'):
+            page.click('[data-balcony='+mode+']')
+            for tab in ('front','plan'):
+                page.click('#'+tab)
+                page.wait_for_function("document.querySelector('#drawing').naturalWidth>0")
+                assert page.evaluate("document.querySelector('#drawing').src.startsWith('data:image/png')")
         page.click('#model')
         assert page.is_visible('canvas')
-        for i in range(9):
+        for i in range(10):
             page.select_option('#view',str(i))
             assert page.evaluate('view')==i
             assert page.evaluate('document.body.scrollWidth<=innerWidth')
+        assert page.evaluate("scene.getObjectByName('visera').geometry.parameters.width") == 3.74
+        page.click('[data-balcony=yes]')
+        assert page.evaluate("!scene.getObjectByName('visera') && !!scene.getObjectByName('baranda')")
+        page.click('[data-balcony=no]')
+        assert page.evaluate("view===2 && !scene.getObjectByName('baranda')")
+        page.click('[data-balcony=roof]')
         page.click('#doors')
+        assert page.evaluate("new Set(scene.children.filter(o=>o.name==='hoja corrediza').map(o=>o.position.x)).size") == (1 if key=='b' else 2)
         page.click('#light')
         assert page.evaluate('opened && lights')==(key=='b')
         page.click('#reset')

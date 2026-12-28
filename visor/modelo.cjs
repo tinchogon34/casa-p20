@@ -13,7 +13,7 @@ const variantes=['living','estudio','frente','arco','acceso','altura','nivel','a
 const variante=variantes.find(v=>process.argv.includes('--'+v))||'c6b';
 const opcionTres=/3$/.test(variante),paPlan=/^(altura|nivel)/.test(variante)?variante.replace('3',''):'',accesoPlan=variante==='acceso'||!!paPlan,arcoPlan=variante==='arco'||accesoPlan;
 const banderas={hallL:arcoPlan||!process.argv.includes('--libre'),livingPlan:variante==='living',flushPlan:variante==='frente',
- accesoPlan,paPlan,opcionTres,arcoPlan,alignedPlan:arcoPlan||variante==='estudio'||variante==='frente',
+ accesoPlan,paPlan,opcionTres,frenteEstudio:opcionTres?process.argv.includes('--base')?'base':process.argv.includes('--abierto')?'abierto':'visera':'',arcoPlan,alignedPlan:arcoPlan||variante==='estudio'||variante==='frente',
  landingPlan:variante==='descanso',plegables:process.argv.includes('--plegables'),cocheraLarga:process.argv.includes('--cochera')};
 const world={THREE,document,ImageData:class{},innerWidth:1280,window:{...banderas}};
 vm.runInNewContext(fs.readFileSync('lib/rounded.js','utf8')+'\n'+src+'const awning='+view+fs.readFileSync('cubierta.js','utf8')+';roofStudy.visible=false;S.updateMatrixWorld(true);'+physics+';Object.assign(window,{GEO,S,M,officeDoor:typeof officeDoor==="undefined"?null:officeDoor,southPA:typeof southPA==="undefined"?null:southPA,kitchenWindow:typeof kitchenWindow==="undefined"?null:kitchenWindow,oak,sage,linen,screen,satin,ceramic,drop,support,doors,arrange,person,stride,stops,solids,advanceDoor,start:()=>walking=true});})();',world);
