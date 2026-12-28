@@ -115,9 +115,12 @@ if(!one){
   if(support(3.78,-7.42,3.4)!==null||support(2.32,-7.3,3.4)!==null)errors.push('Baño o ducha de planta alta sin cerrar');
   arrange(bath,1);arrange(shower,1);
   for(let x=4.3;x>1.6;x-=.02)if(support(x,-7.28,3.4)===null){errors.push('Baño en L bloqueado en '+x.toFixed(2));break}
-  for(let n=7.28;n<8.68;n+=.02)if(support(3.36,-n,3.4)===null){errors.push('Vanitory bloqueado en '+n.toFixed(2));break}
+  for(let n=7.28;n<9.08;n+=.02)if(support(3.36,-n,3.4)===null){errors.push('Mesada bloqueado en '+n.toFixed(2));break}
   arrange(bath,0);arrange(shower,0);
-  if(support(3.68,-9.95,3.4)!==null||support(3.85,-9.65,3.4)!==null)errors.push('Franja de la escalera sin protección');
+  // El baño llega hasta el segundo tramo: losa continua y cierre completo contra la escalera y el pasillo.
+  const covers=(x,n,z)=>GEO.box.some(b=>b[0]<=x&&b[2]>=x&&b[1]<=n&&b[3]>=n&&b[4]<=z&&b[5]>=z);
+  for(const n of [9.45,9.7])if(!covers(3,n,3.3))errors.push('Falta losa del baño en '+n);
+  for(const z of [3.6,4.6,5.7])for(const [x,n] of [[3,9.85],[2.27,9.65],[3.78,9.65]])if(!covers(x,n,z))errors.push('Baño abierto en '+[x,n,z]);
  }else if(banderas.paPlan){
   const inside=GEO.box.filter(b=>b[0]<5.038&&b[2]>4.042&&b[1]<10.89&&b[3]>5.50&&b[4]<5.95&&b[5]>3.45&&b[6]!=='glass');
   if(inside.length)errors.push('Pasillo invadido: '+JSON.stringify(inside.slice(0,3)));

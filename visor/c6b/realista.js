@@ -68,7 +68,12 @@ window.p20Realista=async function({R,S,cam,sun,hemi,amb,lamps,casa,redraw,status
     if(giK>0.){
      vec4 g0=texture(gi0,giQ);
      if(g0.a<1e-5)giK=0.;
-     else giE=max(vec3(0.),g0.rgb+2.*(texture(gi1,giQ).rgb*giN.x+texture(gi2,giQ).rgb*giN.y+texture(gi3,giQ).rgb*giN.z))/g0.a;
+     else{
+      // De espaldas a una lámpara el rojo se anula antes que el azul: ahí vale el brillo con el tono medio, sin halos.
+      vec3 giM=max(g0.rgb,vec3(1e-6)),giD=giM+2.*(texture(gi1,giQ).rgb*giN.x+texture(gi2,giQ).rgb*giN.y+texture(gi3,giQ).rgb*giN.z),giR=giD/giM;
+      const vec3 giL=vec3(.2126,.7152,.0722);
+      giE=mix(giM*max(.04,dot(giD,giL)/dot(giM,giL)),max(vec3(0.),giD),smoothstep(0.,.5,min(giR.r,min(giR.g,giR.b))))/g0.a;
+     }
      // Como en una foto de interiores: levanta los ambientes en penumbra sin quemar lo que se ve afuera.
      giE*=giSky;
      giE*=giWhite*pow(max(1.,.5/max(dot(giE,vec3(.2126,.7152,.0722)),.004)),.35);

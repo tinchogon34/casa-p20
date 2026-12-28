@@ -48,7 +48,7 @@ La corrediza del comedor pasa de 3,32 a 2,50 m. En el eje A (x = 6,13 m) quedan 
 | Hall con arco | 91,89 | 51,27 | 143,16 | sin calcular |
 | Acceso y suite al patio | 92,93 | 51,27 | 144,20 | sin calcular |
 
-Las plantas altas nuevas se computan con otro criterio, que descuenta el hueco de la escalera: con altura 98,27 + 46,65 = 144,92 y sin altura 98,27 + 46,16 = 144,43. La opción 3 da 98,27 + 41,69 = 139,96 y 98,27 + 41,20 = 139,47. Incluyen el guardado sobre el lavadero y el pasillo recto de 1,00 m.
+Las plantas altas nuevas se computan con otro criterio, que descuenta el hueco de la escalera: con altura 98,27 + 46,65 = 144,92 y sin altura 98,27 + 46,16 = 144,43, con el guardado sobre el lavadero y el pasillo recto de 1,00 m. La opción 3 da 98,27 + 42,50 = 140,77 y 98,27 + 42,01 = 140,28.
 
 Arco y Acceso superan los 140 m² por ejes. El rellano de llegada de la escalera en L es un supuesto del 3D y ocupa 5,72 m² de la doble altura. La PA se obtiene con 7,88 × 7,38 menos los huecos de 2,60, 1,325 y 2,964 m². La PB descuenta el porche de 2,20 m de ancho por 1,20 m (arco) o 1,62 m (acceso). En Acceso suma el avance del ventanal, 6,54 × 0,30 = 1,96 m².
 
