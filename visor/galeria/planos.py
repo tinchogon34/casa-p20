@@ -4,7 +4,7 @@ import fitz,re,os
 os.chdir(Path(__file__).parent)
 base=Path('../../planos/hall-arco')
 for i,name in enumerate(['pb','a','b']):
- pdf=fitz.open(base/('P20-Acceso.pdf' if not i else 'dos-opciones/Comparacion.pdf'))
+ pdf=fitz.open(base/('P20-Acceso.pdf' if not i else 'pa-anterior/Comparacion.pdf'))
  page=pdf[max(0,i-1)]
  svg=page.get_svg_image(text_as_path=False)
  svg=re.sub('<text .*?</text>','',svg,flags=re.S)

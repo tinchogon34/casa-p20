@@ -4,7 +4,7 @@
 
 ![Planta baja con acceso frente al lavadero](planta-baja.png)
 
-## Comparación vigente de planta alta
+## Planta alta vigente · Opción 3, baño en L y estudio al frente
 
 [Dos opciones con la misma PB](dos-opciones/Comparacion.pdf) · [Superficies y controles](dos-opciones/README.md)
 

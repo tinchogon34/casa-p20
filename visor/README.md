@@ -1,10 +1,16 @@
 # Casa P20 · C6b
 
+## Planta alta vigente · Opción 3
+
+[Planos y maqueta 3D](pa3/index.html) · [PDF](pa3/plantas.pdf) · [Superficies y verificación](../planos/hall-arco/dos-opciones/README.md)
+
+El recorrido de casa completa la incluye como `#casa=altura3` y `#casa=nivel3`, con plegables y cochera larga. Desde esos diseños, el botón PA · 3D abre la maqueta de planta alta. Las galerías siguientes conservan la geometría anterior.
+
 ## Galería de las dos plantas altas
 
 [Ambientes amueblados](galeria/index.html) · [Criterios de escala y reproducción](galeria/README.md)
 
-La galería usa la planta baja de acceso retranqueado y las dos opciones más recientes. Las variantes históricas del recorrido se conservan por separado.
+La galería usa la planta baja de acceso retranqueado y las dos opciones previas al baño en L. Las variantes históricas del recorrido se conservan por separado.
 
 ## Qué rama se ve en cada diseño
 
@@ -12,6 +18,7 @@ El selector de la izquierda ordena los diseños del más nuevo al más viejo.
 
 | Diseño | Enlace | Rama de origen |
 |---|---|---|
+| Opción 3 con altura y sin altura | [altura3](index.html#casa=altura3&vista=4) · [nivel3](index.html#casa=nivel3&vista=4) | `codex/p20-hall-arco` |
 | PA con altura y PA sin altura | [altura](index.html#casa=altura&vista=4) · [nivel](index.html#casa=nivel&vista=4) | `codex/p20-hall-arco` |
 | Acceso retranqueado | [acceso](index.html#casa=acceso&vista=3) | `codex/p20-hall-arco`, `codex/p20-acceso-3d` |
 | Hall con arco | [arco](index.html#casa=arco&vista=3) | `codex/p20-hall-arco` |
@@ -21,7 +28,7 @@ El selector de la izquierda ordena los diseños del más nuevo al más viejo.
 | Opción C | [opcion-c](opcion-c/index.html) | `codex/opcion-c-navegable` |
 | Modelo con instalaciones | [anterior](anterior.html) | `codex/redes-p20`, `codex/estudio-p20` |
 
-En Acceso y en sus dos plantas altas, el segundo selector suma opciones en estudio: `op=plegables`, `op=cochera` (casa corrida 90 cm y estacionamiento de 5,40 m) y `op=ambas`. La base no las incluye. Las pruebas aceptan `--plegables` y `--cochera`. El asador no se mueve con la cochera larga. El relieve y las visuales usan siempre la posición original de la casa.
+En Acceso y en sus cuatro plantas altas, el segundo selector suma opciones en estudio: `op=plegables`, `op=cochera` (casa corrida 90 cm y estacionamiento de 5,40 m) y `op=ambas`. La base no las incluye. Las pruebas aceptan `--plegables` y `--cochera`. El asador no se mueve con la cochera larga. El relieve y las visuales usan siempre la posición original de la casa.
 
 ## Estudio de 7,83 m² y galería sin balcón
 
@@ -41,11 +48,11 @@ La corrediza del comedor pasa de 3,32 a 2,50 m. En el eje A (x = 6,13 m) quedan 
 | Hall con arco | 91,89 | 51,27 | 143,16 | sin calcular |
 | Acceso y suite al patio | 92,93 | 51,27 | 144,20 | sin calcular |
 
-Las plantas altas nuevas se computan con otro criterio, que descuenta el hueco de la escalera: con altura 98,27 + 46,65 = 144,92 y sin altura 98,27 + 46,16 = 144,43. Incluyen el guardado sobre el lavadero y el pasillo recto de 1,00 m.
+Las plantas altas nuevas se computan con otro criterio, que descuenta el hueco de la escalera: con altura 98,27 + 46,65 = 144,92 y sin altura 98,27 + 46,16 = 144,43. La opción 3 da 98,27 + 41,69 = 139,96 y 98,27 + 41,20 = 139,47. Incluyen el guardado sobre el lavadero y el pasillo recto de 1,00 m.
 
 Arco y Acceso superan los 140 m² por ejes. El rellano de llegada de la escalera en L es un supuesto del 3D y ocupa 5,72 m² de la doble altura. La PA se obtiene con 7,88 × 7,38 menos los huecos de 2,60, 1,325 y 2,964 m². La PB descuenta el porche de 2,20 m de ancho por 1,20 m (arco) o 1,62 m (acceso). En Acceso suma el avance del ventanal, 6,54 × 0,30 = 1,96 m².
 
-La suite con cabecera al norte y corrediza este de 2,20 × 2,40 m está en todas las variantes menos C6b original, igual que el antebaño abierto al vestidor (vanitory de 1,00 × 0,35 m, corrediza al baño, ventanas V1 y V2 enfrentadas). Acceso incorpora además el living 30 cm más profundo, el guardado del lavadero, la piedra clara irregular y el paso en blanco cálido de `planos/hall-arco`. La viga bajo el muro del estudio es un supuesto del 3D: el vano de 3,32 m ocupa el paño reservado al apoyo del eje A. La cochera de 5,40 m y las hojas plegables son alternativas y no se modelan. Las dos plantas altas de `planos/hall-arco/dos-opciones` son los diseños `#casa=altura` y `#casa=nivel`, sobre la planta baja de Acceso.
+La suite con cabecera al norte y corrediza este de 2,20 × 2,40 m está en todas las variantes menos C6b original, igual que el antebaño abierto al vestidor (vanitory de 1,00 × 0,35 m, corrediza al baño, ventanas V1 y V2 enfrentadas). Acceso incorpora además el living 30 cm más profundo, el guardado del lavadero, la piedra clara irregular y el paso en blanco cálido de `planos/hall-arco`. La viga bajo el muro del estudio es un supuesto del 3D: el vano de 3,32 m ocupa el paño reservado al apoyo del eje A. La cochera de 5,40 m y las hojas plegables son alternativas y no se modelan. Las plantas altas de `planos/hall-arco/dos-opciones` son los diseños `#casa=altura3` y `#casa=nivel3`, y las de `planos/hall-arco/pa-anterior` son `#casa=altura` y `#casa=nivel`, sobre la planta baja de Acceso.
 
 Cotas nominales en metros y superficies en m². En la segunda opción avanzan 38 cm la cocina y el toilette. La puerta sigue en el eje 5,20. El incremento por ejes es (7,88 − 1,80) × 0,38 = 2,31 m². La PA se estima con 7,88 × 7,38 menos la escalera de 1,91 × 2,60 y el vacío. El cálculo exterior usa muros de 20 cm sin revestimientos. Ambos cálculos excluyen cochera, galería y aleros. Confirmar deducciones y rango de 139 a 140 m² de la alternativa I con el IPV según la resolución 609/23, art. 6 y el ítem 1 de la grilla. Ninguna cifra constituye una aprobación.
 

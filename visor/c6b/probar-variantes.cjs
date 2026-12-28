@@ -3,8 +3,8 @@
 //   node c6b/probar-variantes.cjs --acceso   corre una
 const path=require('node:path'),{spawn}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'..'));
-const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel','descanso'],options=['plegables','cochera'];
-const runs=[...names.map(n=>[n]),['descanso','libre'],['altura',...options],['nivel',...options],['acceso','plegables'],['acceso','cochera']];
+const names=['c6b','living','estudio','frente','arco','acceso','altura','nivel','altura3','nivel3','descanso'],options=['plegables','cochera'];
+const runs=[...names.map(n=>[n]),['descanso','libre'],['altura',...options],['nivel',...options],['altura3',...options],['nivel3',...options],['acceso','plegables'],['acceso','cochera']];
 const one=names.find(n=>process.argv.includes('--'+n));
 if(!one){
  for(const run of runs)spawn(process.execPath,[__filename,...run.map(n=>'--'+n)],{stdio:'inherit'}).on('exit',c=>{if(c)process.exitCode=1});
@@ -98,7 +98,18 @@ if(!one){
   d.mode='tilt';
  }
  // Pasillo de planta alta: 1,00 m libre entre caras, y guardado cerrado que se abre con su puerta.
- if(banderas.paPlan){
+ if(banderas.opcionTres){
+  const inside=GEO.box.filter(b=>b[0]<4.838&&b[2]>3.842&&b[1]<10.89&&b[3]>6.16&&b[4]<5.95&&b[5]>3.45&&b[6]!=='glass');
+  if(inside.length)errors.push('Pasillo invadido: '+JSON.stringify(inside.slice(0,3)));
+  const bath=doors.find(q=>q.label==='Baño PA'),shower=doors.find(q=>q.label==='Ducha PA');
+  arrange(bath,0);arrange(shower,0);
+  if(support(3.78,-7.42,3.4)!==null||support(2.32,-7.3,3.4)!==null)errors.push('Baño o ducha de planta alta sin cerrar');
+  arrange(bath,1);arrange(shower,1);
+  for(let x=4.3;x>1.6;x-=.02)if(support(x,-7.28,3.4)===null){errors.push('Baño en L bloqueado en '+x.toFixed(2));break}
+  for(let n=7.28;n<8.68;n+=.02)if(support(3.36,-n,3.4)===null){errors.push('Vanitory bloqueado en '+n.toFixed(2));break}
+  arrange(bath,0);arrange(shower,0);
+  if(support(3.68,-9.95,3.4)!==null||support(3.85,-9.65,3.4)!==null)errors.push('Franja de la escalera sin protección');
+ }else if(banderas.paPlan){
   const inside=GEO.box.filter(b=>b[0]<5.038&&b[2]>4.042&&b[1]<10.89&&b[3]>5.50&&b[4]<5.95&&b[5]>3.45&&b[6]!=='glass');
   if(inside.length)errors.push('Pasillo invadido: '+JSON.stringify(inside.slice(0,3)));
   for(const x of [4.02,5.06])if(!GEO.box.some(b=>b[0]<=x&&b[2]>=x&&b[1]<8&&b[3]>7.5&&b[5]>5.5&&b[4]<3.5))errors.push('Falta la cara del pasillo en '+x);

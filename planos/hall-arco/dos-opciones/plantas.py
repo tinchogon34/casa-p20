@@ -2,7 +2,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.colors import HexColor as H
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-import fitz
+import fitz, json, shutil
 for n,f in zip('abs',['DejaVuSans','DejaVuSans-Bold','DejaVuSerif']):pdfmetrics.registerFont(TTFont(n,'/usr/share/fonts/truetype/dejavu/'+f+'.ttf'))
 from pathlib import Path
 output=Path(__file__).resolve().parent
@@ -17,129 +17,149 @@ sage='#dce6d7';blue='#dcebee';peach='#f5ded0';rust='#ac482a';pale='#f3eddf';gray
 def origin(x,y,k0):
  global X,Y,k
  X,Y,k=x,y,k0
-def r(x,y,w,h,col=ink):rect(X+x*k,Y+y*k,w*k,h*k,col)
+def r(x,y,w,h,col=ink):
+ if col==ink: data["walls"].append([x,y,w,h])
+ rect(X+x*k,Y+y*k,w*k,h*k,col)
 def l(x,y,u,v,col=ink,w=1,ds=[]):line(X+x*k,Y+y*k,X+u*k,Y+v*k,col,w,ds)
 def txt(x,y,s,z=13,col=ink):t(X+x*k,Y+y*k,s,z,'b',col,True)
 def dot(x,y,a,col):c.setFillColor(H(col));c.circle(X+x*k,Y+y*k,a*k,fill=1,stroke=0)
 def wall(x,y,u,v,d=.12):r(x-d/2,y-d/2,u-x+d,v-y+d)
 def win(x,y,u,v):
+ data["windows"].append([x,y,u,v])
  l(x,y,u,v,glass,k*.203);l(x,y,u,v,white,k*.08);l(x,y,u,v,glass,1)
 def door(x,y,a,b,col=pale,side=1):
+ data["doors"].append([x,y,a,b,side])
  l(x,y,x+a,y+b,col,.21*k)
  u,v=-b*side,a*side
  l(x,y,x+u,y+v,wood,2.5)
  pts=[(x+a*math.cos(i*.07854)+u*math.sin(i*.07854),y+b*math.cos(i*.07854)+v*math.sin(i*.07854)) for i in range(21)]
  for p,q in zip(pts,pts[1:]):l(*p,*q,wood,.8)
 def slide(x,y,u,v):
+ data["slide"]=[x,y,u,v]
  l(x,y,u,v,pale,k*.21);l(x,y,u,v,wood,2,[5,2])
 def path(pts,col=rust):
  for p,q in zip(pts,pts[1:]):l(*p,*q,col,2.8,[6,4])
  (a,b),(x,y)=pts[-2:];ang=math.atan2(b-y,a-x)
  for e in [-.55,.55]:l(x,y,x+.17*math.cos(ang+e),y+.17*math.sin(ang+e),col,2.8)
 def fmt(x):return f'{x:.2f}'.replace('.',',')
-# Perímetro por franjas, sin solapes. Referencia XY de la PB.
+import os
+os.chdir(output)
+assets=output.parents[2]/"visor/pa3"
+model={}
+pdf=fitz.open()
 pb=98.2694
-envolvente=1.82*(11.1-3.77)+2.12*(11.1-4.25)+3.40*(11.1-3.10)
-hueco=2.325*2.96-1.325*1.96
-assert abs(hueco-(2.96+1.325))<1e-6
-vacio=3.12*1.36+2.80*.30
-areas=[envolvente-hueco+3.20*.30-vacio,envolvente-hueco-3.12*1.48]
-assert abs(areas[0]-46.6544)<1e-6 and abs(areas[1]-46.1600)<1e-6
-for idx,pa in enumerate(areas):
- A=idx==0
- tag=('Con altura','Sin altura')[idx]
- c=Canvas(str(output/(tag+'.pdf')),pagesize=(1020,1340))
- c.setTitle('P20 · Planta alta · '+tag)
- rect(0,0,1020,1340,paper)
- t(52,1282,'P20   /   PLANTA ALTA   •   '+tag.upper()+'              ESTUDIO PRELIMINAR',21,'b',green)
- t(50,1215,'Doble altura hacia el jardín' if A else 'Living con techo a un nivel',47,'s')
- t(54,1173,'JARDÍN   ↑                    Cotas interiores en metros     /     Misma base de planta baja',18,'b',gray)
- origin(56,43,96)
- r(1.02,3.77,1.82,7.33,pale);r(2.84,4.25,2.12,6.85,pale);r(4.96,3.10,3.40,8,pale)
- r(1.22,3.97,1.62,2.23,sage);r(2.84,4.45,1.08,1.75,sage);r(3.92,4.45,1.12,.92,sage)
- r(1.22,6.32,2.70,1.5,blue)
- r(1.22,7.82,2.325,3.08,soft)
- r(3.545,7.82,1.495,3.08,'#d7e7de');r(4.04,5.49,1.00,2.33,'#d7e7de')
+base=7.14*7.20-2.08*.8
+stair=2.62*1.96+2.325
+void=3.12*.56+2.8*.30
+# Frente retirado 80 cm. El baño recupera una parte del hueco original.
+office=2.5*1.98+1.12*1.13
+bathroom=2.50*.82+1.40*1.48
+slab=base-1.66*.80-stair+1.62*1.46
+areas=[slab+3.20*.30-void,slab-3.12*.68]
+assert math.isclose(office,6.2156) and math.isclose(bathroom,4.122)
+assert all(math.isclose(a+pb,b) for a,b in zip(areas,[139.9632,139.4688]))
+# Puertas hacia el interior. Comprobación del radio contra las huellas cercanas.
+def sweep(cx,cy,radius,box):
+ x,y,w,d=box
+ return math.hypot(max(0,x-cx,cx-x-w),max(0,y-cy,cy-y-d))-radius
+assert sweep(4.8,6.09,.82,(1.22,6.58,2.50,.30))>0
+assert sweep(4.90,7.04,.8,(5.00,4.89,.69,1.28))>0
+assert math.hypot(4.80-2.21,6.09-5.81)>.82+.293
+assert sweep(4.90,7.28,.8,(4.96,8.60,.93,.47))>0
+def writing(x,y,s,z=15):txt(x,y,s,z,ink)
+def front():
+ r(5,4.89,.69,1.28,wood);r(5.04,4.93,.61,1.20,white)
+ for i in range(10):l(5.64,4.98+i*.12,5.70,4.98+i*.12,wood,1)
+ txt(5.34,5.48,'Cuna',13)
+ r(7.43,5.27,.53,.94,wood);r(7.47,5.31,.45,.86,white)
+ txt(7.69,5.67,'01',14)
+ dot(7.40,4.64,.36,'#c89d83');dot(7.40,4.64,.26,'#e3c5ae')
+ txt(7.4,4.58,'02',14)
+ txt(6.54,5.63,'Bebé',20);txt(6.54,5.32,'3,00 × 3,00',15)
+def bed(x,y):
+ r(x,y,1.96,.93,white);r(x+.06,y+.08,1.27,.77,'#a2bdaf');r(x+1.52,y+.13,.35,.67,soft)
+def closet(y):
+ r(6.31,y,1.50,.60,wood);txt(7.06,y+.24,'Placard',15,white)
+ l(6.33,y+.05,7.79,y+.05,white,1)
+def desk(x,y):
+ r(x,y,.93,.47,wood);dot(x+.47,y-.22,.19,stone)
 
- r(5.16,11.10,3.20,.30,peach if A else soft)
- r(5.04,9.54,3.12,1.36,peach if A else soft)
+def officeplan():
+ r(1.22,4.90,2.50,1.98,sage);r(3.72,4.90,1.12,1.13,sage)
+ r(3.72,6.03,.12,.95);r(3.72,6.03,1.12,.12)
+ r(1.22,6.58,2.50,.30,wood)
+ txt(2.47,6.64,'Biblioteca  ·  2,50 m',14,white)
+ r(1.22,5.11,.65,1.4,wood);r(1.32,5.51,.045,.60,ink)
+ dot(2.21,5.81,.293,gray)
+ door(4.80,6.09,-.82,0,sage)
+ txt(3.19,5.99,'Estudio',19);txt(3.19,5.71,'al frente',15);txt(3.19,5.46,'6,22 m²',14,green)
+ win(1.94,4.80,4.14,4.80)
+def bath():
+ r(2.22,7.82,.10,1.58);r(2.32,9.30,1.40,.10);r(3.72,7.94,.12,1.46);l(3.84,9.40,3.84,9.90,green,4)
+ r(1.22,6.88,2.62,.12);r(3.72,6.84,.12,1.1)
+ r(1.22,7.00,2.5,.82,blue);r(2.32,7.82,1.4,1.48,blue)
+ r(2.32,7.94,1.4,1.36,'#b6dcd7')
+ r(1.22,7,1.1,.82,high)
+ win(1.12,7.18,1.12,7.58)
+ l(2.32,7.50,2.32,7.82,glass,3);l(2.32,7,2.32,7.50,glass,1.4,[3,2])
+ for y,lab in [(8.85,'I'),(8.18,'B')]:
+  r(2.32,y-.18,.47,.36,white);dot(2.79,y,.18,white);dot(2.79,y,.1,blue);txt(2.52,y-.05,lab,13)
+ r(3.12,8.94,.58,.36,wood);r(3.18,8.98,.46,.28,white)
+ slide(3.78,7.02,3.78,7.82);l(3.79,7.84,3.79,8.68,wood,3)
+ txt(1.77,7.44,'Ducha',15);txt(1.77,7.19,'1,10 × 0,82',13)
+ txt(3.00,7.51,'Baño en L',16);txt(3,7.24,'4,12 m²',14)
+ win(3.88,11,4.72,11)
+assert round(2.5*1.98+1.12*1.13,2)==6.22 and round(2.5*.82+1.4*1.48,2)==4.12
+for j,pa in enumerate(areas):
+ A=j==0
+ name='Con altura' if A else 'Sin altura'
+ key="a" if A else "b"
+ data=model[key]=dict(walls=[],windows=[],doors=[],total=fmt(pa+pb),area=fmt(pa))
+ c=Canvas(name+'.pdf',pagesize=(1020,1340),invariant=1);c.setTitle('P20 | '+name)
+ rect(0,0,1020,1340,paper)
+ t(52,1283,'CASA P20     /     PLANTA ALTA      •      '+('A    CON DOBLE ALTURA' if A else 'B    SIN DOBLE ALTURA'),20,'b',green)
+ t(52,1219,'Opción 3   /   Estudio al frente',43,'s')
+ t(52,1174,'JARDÍN   ↑           Baño con ventana lateral    /    Sin balcón    /    Cotas en metros',18,'b',gray)
+ origin(13,-85,107)
+ r(1.02,4.70,3.82,6.4,pale);r(4.84,3.9,3.32,6.52,pale)
+ r(3.84,6.15,1,4.75,'#d7e7de')
+ r(1.22,7.94,2.62,1.96,soft);r(1.22,9.90,2.325,1,soft)
  if A:
-  r(5.36,10.9,2.8,.30,peach)
-  r(8.16,9.54,.20,1.86,ink);r(5.16,11.20,3.20,.20,ink)
-  r(5.16,10.90,.20,.5,ink);r(1.02,10.90,4.34,.2,ink)
-  win(5.53,11.30,8,11.30)
-  txt(6.67,10.84,'Vidrio alto fijo',14,rust)
-  l(5.04,9.54,5.04,10.90,green,4)
+  r(4.84,10.34,3.12,.56,peach);r(5.16,10.9,2.8,.30,peach)
+  r(7.96,10.34,.2,1.06);r(4.96,11.2,3.2,.2);r(4.96,10.90,.2,.30)
+  win(5.33,11.30,7.8,11.30);l(4.84,10.34,4.84,10.9,green,4)
  else:
-  r(1.02,10.90,4.22,.20,ink);r(5.04,9.62,.20,1.48,ink)
-  r(5.24,9.62,3.12,1.48,soft)
-  for i in range(8):l(5.31,9.75+i*.20,8.30,9.75+i*.20,white,1)
- txt(6.55,10.34,'Vacío sobre living' if A else 'Cubierta de PB',21,rust if A else gray)
- txt(6.55,10.02,'5,08 m²' if A else 'Sin acceso ni piso de PA',16,gray)
- for x,y,w,h in [(1.02,3.77,.2,7.33),(1.02,3.77,1.82,.2),(2.64,3.77,.20,.68),(2.64,4.25,2.52,.20),(4.96,3.10,.20,1.35),(4.96,3.10,3.4,.20),(8.16,3.10,.20,6.52),(5.04,4.45,.12,5.09),(5.04,6.30,3.12,.12),(5.04,9.42,3.32,.12 if A else .20),(1.22,6.20,2.82,.12),(3.92,5.37,.12,2.45),(3.92,5.37,1.12,.12),(1.22,7.82,2.70,.12)]:
-  r(x,y,w,h,ink)
- # Baño girado: pared trasera de 12 cm dentro de la franja de escalera.
- r(1.22,6.32,.8,1.5,high);l(2.02,6.32,2.02,7.82,glass,2)
- win(1.12,6.93,1.12,7.33)
- for x in (2.37,3.07):
-  r(x-.18,7.34,.36,.48,white);dot(x,7.34,.18,white);dot(x,7.34,.10,blue)
- r(3.34,7.42,.55,.40,wood);r(3.40,7.46,.43,.29,white)
- door(3.98,6.36,0,.80,blue,1)
- txt(1.61,6.56,'Ducha',14);txt(2.65,6.80,'Baño',18);txt(2.65,6.54,'2,70 × 1,50',15)
- # Estudio
- r(1.22,5.90,2.70,.30,wood)
- for x in range(1,7):l(1.22+x*.4,5.90,1.22+x*.4,6.20,paper,1)
- txt(2.62,5.99,'Biblioteca',14,white)
- r(1.22,4.16,.60,1.55,wood);dot(2.07,4.88,.20,gray);r(1.32,4.62,.07,.64,ink)
- door(4.99,5.43,-.80,0,sage,1)
- txt(3.22,5.33,'Estudio en L',18);txt(3.22,5.08,'6,53 m²',16)
- win(3.24,4.35,4.74,4.35)
- r(3.10,3.20,1.85,1.05,'#e7cbb1')
- for i in range(7):l(3.10,3.20+i*.15,4.95,3.20+i*.15,wood,1)
- for x in (3.10,4.95):l(x,3.2,x,4.25,green,3)
- l(3.1,3.2,4.95,3.2,green,3)
- txt(4.02,3.81,'Balcón',18);txt(4.02,3.53,'1,85 × 1,05',15)
- # Dos dormitorios
- win(5.76,3.20,7.56,3.20)
- if A:win(8.26,7.33,8.26,9.13)
- else:win(5.76,9.52,7.56,9.52)
- for y,sg,num in [(3.30,1,2),(9.42,-1,3)]:
-  def q(x,a,w,h,col):r(x,min(y+sg*a,y+sg*(a+h)),w,h,col)
-  door(5.10,y+sg*2.96,0,-sg*.80,pale,sg)
-  q(6.51,2.4,1.50,.60,wood);txt(7.26,y+sg*2.70-.05,'Placard',14,white)
-  if A and num==3:
-   q(5.28,.08,1.96,.93,white);q(5.35,.19,.35,.70,soft);q(5.77,.12,1.42,.85,'#b0c1af')
-   q(5.16,1.08,.93,.47,wood);dot(5.62,y+sg*1.78,.17,stone)
-  else:
-   q(6.10,.22,1.96,.93,white);q(7.62,.33,.36,.70,soft);q(6.14,.26,1.30,.85,'#b0c1af')
-   q(5.16,.84,.50,1.02,wood);dot(5.87,y+sg*1.54,.17,stone)
-  txt(7.01,y+sg*1.74-.05,'Dorm. '+str(num),20);txt(7.01,y+sg*1.74-.30,'3,00 × 3,00',16)
- # Escalera y circulación
+  r(4.84,10.42,.20,.68);r(5.04,10.42,3.12,.68,soft)
+ txt(6.5,10.67,'Vacío living · 2,59 m²' if A else 'Cubierta baja · sin acceso',17,rust)
+ for a in [(1.02,10.90,4.02,.2),(1.02,4.70,.20,6.2),(1.02,4.70,3.82,.20),(1.22,7.82,1,.12),(4.76,3.90,.20,1),(4.76,3.90,3.40,.20),(4.84,4.9,.12,5.44),(4.96,7.10,3,.12),(4.84,10.22,3.32,.12 if A else .2),(7.96,4.10,.2,6.32)]:r(*a)
+ officeplan();bath()
+ win(5.56,4,7.36,4)
+ if A:win(8.06,8.12,8.06,9.92)
+ else:win(5.56,10.32,7.36,10.32)
+ door(4.90,7.04,0,-.80,pale);door(4.90,7.28,0,.80,pale,-1)
+ closet(6.50);closet(7.22);front()
+ if A:bed(5.11,9.20);desk(4.96,8.60)
+ else:
+  r(7,8.16,.93,1.96,white);r(7.08,8.24,.77,1.28,'#a2bdaf');r(7.12,9.69,.69,.35,soft)
+  desk(5.08,9.58)
+ txt(6.42,8.68,'Flexible',18);txt(6.42,8.40,'3,00 × 3,00',15)
  for i in range(4,12):l(1.22,6.985+i*.265,2.22,6.985+i*.265,white,3)
- for i in range(6):l(2.22+i*.265,9.9,2.22+i*.265,10.90,white,3)
- # Cuarto sobre el lavadero. Los tres cerramientos nuevos son de Durlock.
- r(2.22,7.94,1.82,1.96,tan)
- for x,y,w,h in [(2.22,7.94,.10,1.96),(2.32,9.80,1.72,.10),(3.94,7.94,.10,.30),(3.94,9.04,.10,.76)]:
-  r(x,y,w,h,green)
- r(2.32,7.94,.40,1.86,wood);r(2.72,9.45,1.22,.35,wood)
- door(3.99,8.24,0,.80,tan)
- txt(3.27,9.55,'Estantes',12,white)
- txt(3.26,9.23,'Guardado',15);txt(3.26,9.04,'1,62 × 1,86',13)
- txt(3.26,8.83,'Durlock',13,rust)
- path([(1.72,8.18),(1.72,10.4),(4.54,10.4),(4.54,5.77)],green)
- for y in [6.82,8.72,9.71]:
-  r(4.06,y-.07,.96,.27,'#d7e7de');txt(4.54,y,'1,00 m',14,ink)
- t(54,316,'CALLE    ↓                                   DORMITORIOS DE 9 m² CON PLACARD INCLUIDO',16,'b',green)
- line(54,284,956,284,'#c6c7bd',1)
- for x,cap,val in [(55,'PB SIN CAMBIOS','98,27 m²'),(283,'PA ESTIMADA',fmt(pa)+' m²'),(515,'TOTAL ESTIMADO',fmt(pa+pb)+' m²'),(758,'SOBRE 140 m²','+'+fmt(pb+pa-140)+' m²')]:
-  t(x,249,cap,15,'b',gray);t(x,201,val,29,'b',rust if x>700 else ink)
- t(54,151,'Ventana lateral del dormitorio 3 y vidrio alto hacia la galería.' if A else 'Ventana posterior del dormitorio 3. Cubierta baja sobre el living.',19,'b',green)
- t(54,109,'Guardado de 3,01 m² útiles · Durlock de piso a techo, 10 cm · Puerta de 80 cm hacia adentro.',18)
- t(54,69,'Pasillo recto de 1 m entre caras. Cielorraso a 2,80 m. Verificar losa, paso e IPV.',18)
+ for i in range(6):l(2.22+i*.265,9.90,2.22+i*.265,10.90,white,3)
+ path([(1.72,8.25),(1.72,10.4),(4.34,10.40),(4.34,7.09)],green)
+ for y in [8.6,7.45]:
+  r(3.88,y-.08,.92,.27,'#d7e7de');txt(4.34,y,'1,00 m',14)
+ txt(2.97,4.38,'Ventanal de 2,20 m  ·  Calle',16,gray)
+ t(52,291,'CALLE   ↓           01   Cambiador       02   Butaca       B   Bidet       I   Inodoro',18,'b',green)
+ line(52,266,953,266,stone,1)
+ for x,cap,val in [(54,'PB ORIGINAL','98,27 m²'),(282,'PLANTA ALTA',fmt(pa)+' m²'),(514,'TOTAL ESTIMADO',fmt(pa+pb)+' m²'),(754,'SALDO A 140',fmt(140-pa-pb)+' m²')]:
+  t(x,226,cap,15,'b',gray);t(x,181,val,29,'b',rust if x>700 else ink)
+ t(52,122,'El cálculo descuenta el vacío de 2,59 m². Margen muy ajustado.' if A else 'La franja de 50 cm junto al descanso queda abierta sobre la escalera.',20,'b',green)
+ t(52,77,'Anteproyecto. Verificar losa, altura de escalera, desagües, ventilación y cómputo IPV.',17)
  c.showPage();c.save()
- doc=fitz.open(str(output/(tag+'.pdf')))
- doc[0].get_pixmap(matrix=fitz.Matrix(.80,.80)).save(str(output/(tag+'.png')))
-book=fitz.open()
-for tag in ('Con altura','Sin altura'):
- book.insert_pdf(fitz.open(str(output/(tag+'.pdf'))))
-book.save(str(output/'Comparacion.pdf'),deflate=True,garbage=4)
+ d=fitz.open(name+'.pdf');d[0].get_pixmap(matrix=fitz.Matrix(.9,.9)).save(name+'.png')
+
+ pdf.insert_pdf(d)
+ shutil.copyfile(name+".png",assets/(key+".png"))
+pdf.save("Comparacion.pdf",no_new_id=True)
+shutil.copyfile("Comparacion.pdf",assets/"plantas.pdf")
+(assets/"datos.js").write_text("const plantas = "+json.dumps(model,indent=2)+";\n")

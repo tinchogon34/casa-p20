@@ -1,57 +1,27 @@
-# P20 · Dos opciones de planta alta
+# Planta alta · Opción 3
 
-[Con altura](Con%20altura.pdf) · [Sin altura](Sin%20altura.pdf) · [Comparar las dos plantas](Comparacion.pdf)
+[Con doble altura](Con%20altura.pdf) · [Sin doble altura](Sin%20altura.pdf) · [Ambas plantas](Comparacion.pdf) · [Versión anterior](../pa-anterior/README.md)
 
-## A · Con altura
+La planta baja conserva el [acceso retranqueado](../P20-Acceso.pdf). El baño ocupa parte del antiguo guardado sobre la lavandería. La ducha de 1,10 × 0,82 m llega a una ventana lateral alta. El baño tiene puerta corrediza, bidet, inodoro y vanitory. La franja de 50 cm junto al descanso queda abierta y requiere protección en ambas variantes. Se suprime el balcón.
 
-![Con altura](Con%20altura.png)
+El estudio suma 2,50 × 1,98 + 1,12 × 1,13 = 6,2156 m². La entrada deja libre el acceso al dormitorio de la bebé. El frente tiene un ventanal de 2,20 m. La biblioteca mide 2,50 m y el escritorio 1,40 × 0,65 m. El baño en L suma 2,50 × 0,82 + 1,40 × 1,48 = 4,122 m². Los dos dormitorios miden 3 × 3 m interiores incluyendo placard. Paso de 1 m.
 
-[Recorrer el pasillo en la galería](../../../visor/galeria/index.html#a/pasillo/1/ver)
-
-| Al subir la escalera | Hacia el estudio |
-|---|---|
-| ![Llegada](../../../visor/galeria/img/P20-a-giro.jpg) | ![Pasillo](../../../visor/galeria/img/P20-a-ida.jpg) |
-
-## B · Sin altura
-
-![Sin altura](Sin%20altura.png)
-
-[Recorrer el pasillo en la galería](../../../visor/galeria/index.html#b/pasillo/1/ver)
-
-| Al subir la escalera | Hacia el estudio |
-|---|---|
-| ![Llegada](../../../visor/galeria/img/P20-b-giro.jpg) | ![Pasillo](../../../visor/galeria/img/P20-b-ida.jpg) |
-
-## Distribución compartida
-
-Se mantienen las versiones anteriores como antecedentes. Esta comparación no modifica la planta baja. Ambas están en el visor como [con altura](../../../visor/index.html#casa=altura&vista=4) y [sin altura](../../../visor/index.html#casa=nivel&vista=4). Ejecutar `python plantas.py` con ReportLab, PyMuPDF y las fuentes DejaVu para regenerar las dos láminas.
-
-Ambas opciones incorporan un guardado de 1,62 × 1,86 m interiores (3,01 m²) sobre el lavadero. Se retiran el armario de blancos y la baranda en el borde del nuevo cuarto. Se conserva la protección al vacío del living en A. Los tres tabiques nuevos son de Durlock de piso a techo, 10 cm nominales, con puerta de 80 cm hacia adentro y estantes en L de 40 y 35 cm. Circulación nominal de 1,00 m entre caras terminadas desde el giro hasta el estudio (X = 4,04 y 5,04 m). Cielorraso continuo a 2,80 m de referencia. Evitar salientes y verificar el ancho efectivo con zócalos y herrajes. Comprobar paso terminado y giro en el descanso.
-
-El frente del guardado ocupa 49,5 cm de la llegada existente. La plataforma adicional mide 1,325 × 1,96 m. El Durlock es cerramiento no portante. La losa, su apoyo, la carga de guardado y los anclajes sismorresistentes requieren cálculo. Verificar especialmente que el cierre del lado de la escalera resista las acciones de protección contra caídas.
-
-El estudio en L suma 2,70 × 1,75 + 1,62 × 0,48 + 1,12 × 0,92 = 6,533 m². El balcón se reduce a 1,85 × 1,05 m para librar el retorno del dormitorio. Comprobar el barrido de la puerta junto a la salida al balcón y las dimensiones terminadas de los marcos.
-
-El baño mide 2,70 × 1,50 m. La biblioteca de 2,70 m ocupa la pared del estudio. Los dormitorios siguen en 3 × 3 m. El movimiento de 11 cm en el borde del vacío o la pared posterior agrega 0,1496 m² a A y 0,1628 m² a B respecto de la versión con guardado anterior. Revisar el anclaje lateral de baranda para no invadir el paso.
-
-## Cómputo preliminar en metros cuadrados
-
-| Medición | A | B |
+| Cómputo preliminar en m² | Con altura | Sin altura |
 |---|---:|---:|
-| Base geométrica común de PA por franjas hasta y = 11,10 | 55,0626 | 55,0626 |
-| Ajuste del perímetro posterior | +0,9600 | −4,6176 |
-| Hueco de escalera libre de tabique | −4,2850 | −4,2850 |
-| Vacío del living | −5,0832 | 0 |
-| PA | 46,6544 | 46,1600 |
-| PB | 98,2694 | 98,2694 |
-| Total estimado | 144,9238 | 144,4294 |
+| PB común | 98,2694 | 98,2694 |
+| Envolvente común de 7,14 × 7,20 menos 3,74 × 0,80 | 48,4160 | 48,4160 |
+| Hueco de escalera menos piso recuperado | −5,0950 | −5,0950 |
+| Extensión trasera de 3,20 × 0,30 | +0,9600 | 0 |
+| Vacío sobre living | −2,5872 | 0 |
+| Cubierta baja sin piso transitable | 0 | −2,1216 |
+| **PA** | **41,6938** | **41,1994** |
+| **Total** | **139,9632** | **139,4688** |
 
-La base suma 1,82 × 7,33 + 2,12 × 6,85 + 3,40 × 8. El hueco en L mide 2,325 × 2,96 menos 1,325 × 1,96 m. Se incluye el tabique de 12 cm del baño. En A se agrega 3,20 × 0,30 y se resta 3,12 × 1,36 + 2,80 × 0,30. En B se recorta 3,12 × 1,48 y queda cubierta baja sin uso superior.
+El hueco neto es 2,62 × 1,96 + 2,325 × 1,00 − 1,62 × 1,46. El vacío de la opción A mide 3,12 × 0,56 + 2,80 × 0,30. Si el IPV lo computa, el total A alcanza 142,5504 m². El cálculo excluye porche, cochera y galería. Verificar con IPV, barrio y municipio los criterios de cómputo, iluminación y ventilación. Revisar losa, sismo, altura de paso, barandas, maniobras reales, desagües y bajadas antes de obra. Los legajos técnicos de las versiones previas no se actualizaron.
 
-El cálculo supone que se excluyen balcón, porche, galería y cochera y que se descuenta el hueco de escalera. Consultar por escrito al IPV por la pregunta 24, el punto 1 de la grilla técnica y el tratamiento de doble altura. Ninguna opción acredita cumplimiento del límite de 140 m².
+![A · Con doble altura](Con%20altura.png)
+![B · Sin doble altura](Sin%20altura.png)
 
-## Verificaciones antes de elegir
+## Reproducción
 
-- Revisar en corte el gálibo de escalera bajo el baño, apoyos sobre PB, resistencia sísmica, posición de bajadas, acústica y ventilación. El desagüe no debe invadir el paso de escalera.
-- Verificar con mensura los 3,10 m al frente del dormitorio, 3,20 m del balcón y la separación lateral. Comprobar el vidrio traslúcido y apertura limitada de la ventana del baño junto al lindero.
-- En A la abertura lateral del dormitorio 3 requiere coordinar la franja de techo de cochera, privacidad, protección solar y ventilación. El vidrio alto fijo del living requiere prever acceso de limpieza y control solar. En B revisar umbral de la ventana trasera sobre la cubierta baja, pendientes, babetas y desagües.
+Desde la raíz, ejecutar `python planos/hall-arco/dos-opciones/plantas.py` con ReportLab, PyMuPDF y fuentes DejaVu. Genera los planos y exporta muros, vanos, puertas y superficies al [visor de PA](../../../visor/pa3/index.html). Usar `python visor/pa3/empaquetar.py P20-Opcion-3.html` para generar el archivo portátil y `python visor/pa3/verificar.py` para probarlo con Playwright y Chromium. El 3D es una maqueta de PA con cámaras fijas y orbital, mobiliario esquemático y alturas de referencia. La escalera representa la llegada. El recorrido de la casa completa la incluye [con altura](../../../visor/index.html#casa=altura3&vista=4) y [sin altura](../../../visor/index.html#casa=nivel3&vista=4). La galería de fotos corresponde a la versión anterior.

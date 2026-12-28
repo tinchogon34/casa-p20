@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>P20 · Planta alta · Opción 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f0;color:#193e36;font:15px/1.45 system-ui}
+header,footer,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:14px 4%;background:white}
+main{max-width:1300px;margin:auto;padding:16px 3%}h1{margin:0;font:normal clamp(21px,3vw,34px) Georgia}
+button,a,select{font:600 14px system-ui;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select{padding:10px 13px;border:1px solid #ccd6d0;border-radius:22px;background:#fff}
+button[aria-pressed=true]{color:white;background:#1e5146}
+#scene{position:relative;background:#edeae0;border-radius:18px;overflow:hidden;margin:12px auto}
+canvas{display:block;width:100%;height:clamp(400px,64dvh,830px);touch-action:none}
+#drawing{display:block;width:min(100%,840px);margin:auto}#drawing[hidden],[hidden]{display:none!important}
+#info{margin:8px 0;color:#4a625c}nav{justify-content:space-between}small{font-size:13px}
+#metric{font-weight:650;color:#994b2c}#hint{padding:6px 12px;text-align:center;font-size:13px}
+@media(max-width:650px){main{padding:10px 2%}button,select{font-size:13px;padding:9px}header{padding:12px}nav,.row{gap:6px}canvas{height:55dvh}}
+</style>
+<header><h1>Casa P20 · Planta alta</h1><div class="row"><button data-id="a">Con doble altura</button><button data-id="b">Sin doble altura</button></div></header>
+<main>
+<nav><div class="row"><b>Opción 3</b><span id="metric"></span></div>
+<div class="row"><button id="model">Ver 3D</button><button id="plan">Plano</button><a href="plantas.pdf" download="P20-PA.pdf">PDF</a></div></nav>
+<div id="scene"><img id="drawing" src="b.png" alt="Opción 3. Dos dormitorios, baño en L y estudio al frente"><canvas hidden aria-label="Modelo de planta alta"></canvas><div id="hint"></div></div>
+<div class="row" id="tools" hidden><select aria-label="Vista" id="view"></select><button id="doors">Abrir puertas</button><button id="light">Encender luces</button><button id="reset">Centrar</button></div>
+<p id="info" aria-live="polite"></p>
+<small>Anteproyecto · PB común de 98,27 m². El cálculo preliminar descuenta el hueco de escalera y, cuando corresponde, el vacío sobre el living. Confirmar cómputo IPV, estructura y ventilación antes de construir.</small>
+</main>
+<footer><a href="../galeria/index.html">Planta baja y galería anterior</a><a id="tour" href="../index.html#casa=nivel3">Recorrer la casa completa en 3D</a></footer>
+<script src="../lib/three.min.js"></script>
+<script src="../lib/rounded.js"></script>
+<script src="../lib/OrbitControls.js"></script>
+<script src="datos.js"></script>
+<script src="modelo.js"></script>
+</html>
