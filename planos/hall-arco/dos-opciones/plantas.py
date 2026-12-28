@@ -110,16 +110,32 @@ def bath():
  txt(3.00,7.51,'Baño en L',16);txt(3,7.24,'4,12 m²',14)
  win(3.88,11,4.72,11)
 assert round(2.5*1.98+1.12*1.13,2)==6.22 and round(2.5*.82+1.4*1.48,2)==4.12
-for j,pa in enumerate(areas):
+# El balcón ocupa la cubierta del acceso, fuera del área interior.
+balcony=dict(x=1.02, y=3.90, width=3.74, depth=.80, wall=.18, fascia=.20, top=3.25)
+gross=balcony['width']*balcony['depth']
+clear=balcony['width']-balcony['wall']
+assert math.isclose(clear,3.56) and math.isclose(gross,2.992)
+assert all(pb+pa+gross>140 for pa in areas)
+model['balcony']=balcony
+for mode,j in [(m,i) for m in ('techo','abierto','base') for i in range(2)]:
+ with_balcony=mode!='base'
+ pa=areas[j]
  A=j==0
  name='Con altura' if A else 'Sin altura'
  key="a" if A else "b"
- data=model[key]=dict(walls=[],windows=[],doors=[],total=fmt(pa+pb),area=fmt(pa))
+ if mode=='abierto':
+  name+=' - abierto'
+  key+='-abierto'
+ if not with_balcony:
+  name+=' - sin balcon'
+  key+='-base'
+ data=dict(walls=[],windows=[],doors=[],total=fmt(pa+pb),area=fmt(pa),full=fmt(pa+pb+gross))
  c=Canvas(name+'.pdf',pagesize=(1020,1340),invariant=1);c.setTitle('P20 | '+name)
  rect(0,0,1020,1340,paper)
  t(52,1283,'CASA P20     /     PLANTA ALTA      •      '+('A    CON DOBLE ALTURA' if A else 'B    SIN DOBLE ALTURA'),20,'b',green)
  t(52,1219,'Opción 3   /   Estudio al frente',43,'s')
- t(52,1174,'JARDÍN   ↑           Baño con ventana lateral    /    Sin balcón    /    Cotas en metros',18,'b',gray)
+ option={'techo':'Balcón con visera grafito','abierto':'Balcón abierto','base':'Sin balcón'}[mode]
+ t(52,1174,'JARDÍN   ↑      /      '+option+'      /      Cotas en metros',18,'b',gray)
  origin(13,-85,107)
  r(1.02,4.70,3.82,6.4,pale);r(4.84,3.9,3.32,6.52,pale)
  r(3.84,6.15,1,4.75,'#d7e7de')
@@ -148,18 +164,69 @@ for j,pa in enumerate(areas):
  path([(1.72,8.25),(1.72,10.4),(4.34,10.40),(4.34,7.09)],green)
  for y in [8.6,7.45]:
   r(3.88,y-.08,.92,.27,'#d7e7de');txt(4.34,y,'1,00 m',14)
- txt(2.97,4.38,'Ventanal de 2,20 m  ·  Calle',16,gray)
+ if with_balcony:
+  x,y,w,d,th=(balcony[k] for k in ('x','y','width','depth','wall'))
+  r(x,y,th,d,dark)
+  r(x+th,y,clear,d,'#e6d2b9')
+  for i in range(1,8):l(x+th,y+i*.1,x+w,y+i*.1,'#d9bc98',1)
+  l(x+th,y+.02,x+w,y+.02,glass,5)
+  l(3,y-.06,3,y+d,rust,2,[5,3])
+  txt(2.07,4.35,'Balcón',16)
+  txt(3.89,4.35,'3,56 × 0,80',15)
+  txt(2.91,4.10,'Corrediza de 2,20 m',14)
+  l(3.08,4.80,4.14,4.80,green,3)
+  if mode=='techo':
+   l(x,y,x+w,y,'#323337',5,[10,3])
+   txt(2.90,3.66,'Visera grafito · 3,74 × 0,80 m · canto 20 cm',14)
+   model[key]=data
+  else:
+   assert data==model[key[0]]
+ else:
+  assert data==model[key[0]]
+  txt(2.97,4.38,'Ventanal de 2,20 m  ·  Calle',16,gray)
  t(52,291,'CALLE   ↓           01   Cambiador       02   Butaca       B   Bidet       I   Inodoro',18,'b',green)
  line(52,266,953,266,stone,1)
- for x,cap,val in [(54,'PB ORIGINAL','98,27 m²'),(282,'PLANTA ALTA',fmt(pa)+' m²'),(514,'TOTAL ESTIMADO',fmt(pa+pb)+' m²'),(754,'SALDO A 140',fmt(140-pa-pb)+' m²')]:
+ last=('BALCÓN BRUTO',fmt(gross)+' m²') if with_balcony else ('SALDO A 140',fmt(140-pa-pb)+' m²')
+ for x,cap,val in [(54,'PB ORIGINAL','98,27 m²'),(282,'PLANTA ALTA',fmt(pa)+' m²'),(514,'SIN BALCÓN',fmt(pa+pb)+' m²'),(754,*last)]:
   t(x,226,cap,15,'b',gray);t(x,181,val,29,'b',rust if x>700 else ink)
- t(52,122,'El cálculo descuenta el vacío de 2,59 m². Margen muy ajustado.' if A else 'La franja de 50 cm junto al descanso queda abierta sobre la escalera.',20,'b',green)
- t(52,77,'Anteproyecto. Verificar losa, altura de escalera, desagües, ventilación y cómputo IPV.',17)
+ if with_balcony:
+  t(52,128,'Lindero a 1,20 m del piso transitable. Regla general de 3 m (art. 2.7).',19,'b',rust)
+  t(52,91,'Consultar al barrio. El muro lateral de 18 cm no acredita una excepción.',17)
+  t(52,56,'Si el IPV computa todo el balcón, la casa suma '+data['full']+' m². Verificar losa y baranda.',17)
+ else:
+  t(52,122,'El cálculo descuenta el vacío de 2,59 m². Margen muy ajustado.' if A else 'La franja de 50 cm junto al descanso queda abierta sobre la escalera.',20,'b',green)
+  t(52,77,'Anteproyecto. Verificar losa, altura de escalera, desagües, ventilación y cómputo IPV.',17)
  c.showPage();c.save()
  d=fitz.open(name+'.pdf');d[0].get_pixmap(matrix=fitz.Matrix(.9,.9)).save(name+'.png')
 
  pdf.insert_pdf(d)
  shutil.copyfile(name+".png",assets/(key+".png"))
+# La fachada propuesta es común a ambas opciones de doble altura.
+c=Canvas(str(assets/'visera.pdf'),pagesize=(1020,1340),invariant=1)
+rect(0,0,1020,1340,paper)
+t(45,1280,'CASA P20      /      OPCIÓN 3      •      ESTUDIO AL FRENTE',19,'b',green)
+t(45,1210,'Visera grafito sobre el balcón',39,'s')
+c.drawImage(str(assets/'frente-techo.png'),45,670,930,498)
+notes=[
+ 'Visera de 3,74 × 0,80 m. Canto propuesto de 20 cm y cara superior a 6,45 m del piso de PB.',
+ 'El frente queda en la línea del dormitorio. El estudio conserva el retranqueo de 80 cm.',
+ 'Pared de 18 cm y ancho entre muros de 3,56 m. Baranda y acabados reducen el fondo útil.',
+ 'Corrediza de dos hojas en un vano de 2,20 m. Verificar paso libre, umbral y cierre infantil.',
+ '',
+ 'Revisión previa a obra',
+ 'El borde transitable está a 1,20 m del lindero. La regla general del art. 2.7 exige 3 m.',
+ 'El muro lateral no acredita una excepción. Solicitar criterio escrito de Las Palmas.',
+ 'El art. 2.2.1 toma aleros al 100 % para FOS. Verificar la proyección ya ocupada en PB.',
+ 'El criterio del IPV es independiente. Consultar cómo computa el balcón cubierto y el vacío.',
+ 'Dimensionar estructura y anclajes, baranda de seguridad, pendiente y desagüe oculto.',
+ '',
+ 'Las páginas siguientes muestran las alternativas sin visera y el detalle en planta.']
+for i,note in enumerate(notes):
+ t(45,600-40*i,note,18,'b' if i==5 else 'a',rust if i==5 else ink)
+c.showPage();c.save()
+with fitz.open(assets/'visera.pdf') as cover: pdf.insert_pdf(cover)
+with fitz.open("Frente.pdf") as front_pdf:
+ pdf.insert_pdf(front_pdf)
 pdf.save("Comparacion.pdf",no_new_id=True)
 shutil.copyfile("Comparacion.pdf",assets/"plantas.pdf")
 (assets/"datos.js").write_text("const plantas = "+json.dumps(model,indent=2)+";\n")

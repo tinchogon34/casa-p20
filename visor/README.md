@@ -4,7 +4,7 @@
 
 [Planos y maqueta 3D](pa3/index.html) · [PDF](pa3/plantas.pdf) · [Superficies y verificación](../planos/hall-arco/dos-opciones/README.md)
 
-El botón PA · 3D abre las dos variantes actuales. El recorrido de casa completa y las galerías siguientes conservan la geometría histórica.
+El botón PA · 3D abre ambas alturas con visera grafito en consulta. Se puede comparar el balcón abierto y la variante sin balcón en Plano, Frente y Ver 3D. El recorrido de casa completa y las galerías siguientes conservan la geometría histórica.
 
 ## Galería de las dos plantas altas
 

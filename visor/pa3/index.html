@@ -22,11 +22,12 @@ canvas{display:block;width:100%;height:clamp(400px,64dvh,830px);touch-action:non
 <header><h1>Casa P20 · Planta alta</h1><div class="row"><button data-id="a">Con doble altura</button><button data-id="b">Sin doble altura</button></div></header>
 <main>
 <nav><div class="row"><b>Opción 3</b><span id="metric"></span></div>
-<div class="row"><button id="model">Ver 3D</button><button id="plan">Plano</button><a href="plantas.pdf" download="P20-PA.pdf">PDF</a></div></nav>
+<div class="row"><button id="model">Ver 3D</button><button id="plan">Plano</button><button id="front">Frente</button><a href="plantas.pdf" download="P20-PA.pdf">PDF</a></div></nav>
+<div class="row" style="margin-top:10px"><button data-balcony="roof">Balcón con visera</button><button data-balcony="yes">Balcón abierto</button><button data-balcony="no">Sin balcón</button><small id="notice" style="color:#904323" role="status"></small></div>
 <div id="scene"><img id="drawing" src="b.png" alt="Opción 3. Dos dormitorios, baño en L y estudio al frente"><canvas hidden aria-label="Modelo de planta alta"></canvas><div id="hint"></div></div>
 <div class="row" id="tools" hidden><select aria-label="Vista" id="view"></select><button id="doors">Abrir puertas</button><button id="light">Encender luces</button><button id="reset">Centrar</button></div>
 <p id="info" aria-live="polite"></p>
-<small>Anteproyecto · PB común de 98,27 m². El cálculo preliminar descuenta el hueco de escalera y, cuando corresponde, el vacío sobre el living. Confirmar cómputo IPV, estructura y ventilación antes de construir.</small>
+<small>Anteproyecto · PB común de 98,27 m². El balcón se informa aparte. El cálculo preliminar descuenta el hueco de escalera y, cuando corresponde, el vacío sobre el living. Confirmar cómputo IPV, estructura y ventilación antes de construir.</small>
 </main>
 <footer><a href="../galeria/index.html">Planta baja y galería anterior</a><a href="../index.html">Recorrido histórico</a></footer>
 <script src="../lib/three.min.js"></script>
