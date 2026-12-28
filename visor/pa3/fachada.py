@@ -48,9 +48,10 @@ for lo,hi in [(1.02,3.10),(5.10,9.1)]:
     d=R(.02,.039)
     B(x,3.90-d,z,w-.006,d+.001,end-z-.006,pick(stones),.005);x+=w
 # PA
-B(1.02,4.70,6,3.74,6.4,.45)
+frontY=3.90 if A else 4.70
+B(1.02,frontY,6,3.74,11.1-frontY,.45)
 B(4.76,3.9,6,3.4,6.52,.45)
-for x,y,w in [(1.02,4.70,3.74),(4.76,3.90,3.4)]:
+for x,y,w in [(1.02,frontY,3.74),(4.76,3.90,3.4)]:
  B(x,y,6.45,w,.2,.025,trav)
  B(x,y+.2,F,.20,5.5,2.8)
  B(x,y+3.54,F,w,.15,2.80,cream)
@@ -62,7 +63,7 @@ def opening(x,y,w,x1,x2,sill):
  B(x1,y,F+2.45,x2-x1,.20,.35)
  win(x1,y+.1,F+sill,x2-x1,2.45-sill)
 opening(4.76,3.9,3.4,5.56,7.36,1)
-for x,y,w in [(5.56,4.23,1.8),(1.94,5.04,2.20)]:
+for x,y,w in [(5.56,4.23,1.8),(2.08,4.23,1.80) if A else (1.94,5.04,2.20)]:
  for i in range(72):
   if x<2 and 13<i<59:continue
   B(x+i*w/72,y+.032*sin(i*1.06),3.23,w/72+.004,.035,2.62,linen,.012)
@@ -119,7 +120,8 @@ for x in [9.55,11.62,13.55]: light((x,3.23,2.53),(x,5,1),12,.42)
 B(3.11,5.4,.11,.35,.1,2.55,wood)
 def variant(bal,roof=False):
  before=set(s.objects)
- opening(1.02,4.70,3.74,1.94,4.14,0 if bal else 1)
+ if A:opening(1.02,frontY,3.74,2.08,3.88,1)
+ else:opening(1.02,frontY,3.74,1.94,4.14,0)
  if bal:
   B(1.02,3.9,F,.18,.80,3.05 if roof else 3.25)
   if roof:B(1.02,3.9,6.25,3.74,.8,.20,mat("323337",None,.62,.18),.007)
@@ -129,11 +131,9 @@ def variant(bal,roof=False):
   for i in (1,2):B(1.2+i*3.56/3,3.92,F,.009,.018,1.09,steel)
   B(1.20,3.90,3.18,3.56,.80,.02,deck)
  return set(s.objects)-before
-var=[variant(False),variant(True),variant(True,True)]
+variant(not A,not A)
 cam=obj(b.data.cameras.new('Frente'),(8.85,-16,2));s.camera=cam
 cam.rotation_euler.x=pi/2;cam.rotation_euler.z=.061;cam.data.lens=44;cam.data.shift_y=.066
-for i,name in enumerate(['frente-base','frente','frente-techo']):
- for j in range(3):
-  for ob in var[j]:ob.hide_render=(j!=i)
- s.render.filepath=str(out/(name+'.png'))
- b.ops.render.render(write_still=True)
+name='frente-a' if A else 'frente-techo'
+s.render.filepath=str(out/(name+'.png'))
+b.ops.render.render(write_still=True)
