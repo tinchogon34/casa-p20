@@ -30,7 +30,10 @@ const links='<h3>Documentación de referencia</h3><p>'+[
 ].map(([url,label])=>source(base+encodeURI(url),label)).join('<br>')+'</p>';
 const climate=window.livingPlan?`<h2>Sol sobre el living</h2>
 <p>La galería mide 3 m. El paño alto fijo de 1,20 × 0,65 m mira al jardín. Probá el 21 de junio y el 21 de diciembre y compará el sol que recibe cada abertura.</p>
-<p>Los medidores estiman la fracción de vidrio soleada con una orientación supuesta de 13°. El corte inferior estudia únicamente el ventanal bajo. La luz difusa y el consumo energético requieren otro cálculo.</p>`:`<h2>Sol y sombra en C6b</h2>
+<p>Los medidores estiman la fracción de vidrio soleada con una orientación supuesta de 13°. El corte inferior estudia únicamente el ventanal bajo. La luz difusa y el consumo energético requieren otro cálculo.</p>`:window.alignedPlan?`<h2>Sol y sombra · ${document.title.replace('P20 · ','')}</h2>
+<p>Elegí la fecha y la hora de Mendoza. La flecha norte usa una rotación estimada de 13°. La orientación debe confirmarse con la mensura.</p>
+<p>La galería de 3 m protege las corredizas del living y del comedor, que tienen cortinas independientes. El estudio recibe luz por su ventana norte. La escalera y la doble altura no tienen ventanas en planta alta.</p>
+<p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`:`<h2>Sol y sombra en C6b</h2>
 <p>Elegí la fecha y la hora de Mendoza. La flecha norte usa una rotación estimada de 13°. La orientación debe confirmarse con la mensura.</p>
 <p>Las cortinas del living y comedor se controlan por separado. Se mantiene la doble altura sobre la mesa. La escalera y el vacío del comedor quedan sin ventanas en la planta alta. La galería protege las aberturas del norte. En invierno el tendedero puede dar sombra al dormitorio.</p>
 <p>Los porcentajes estiman puntos del vidrio con sol directo. No equivalen a iluminancia ni a demanda térmica.</p>`;
@@ -121,23 +124,98 @@ if(window.alignedPlan){
  <h3>Planta alta</h3><img class="drawing" src="c6b/alineado/alta.png" alt="Distribución sin balcón">
  <a download="P20-alineaciones.pdf" href="c6b/alineado/planos.pdf">Descargar las dos variantes en PDF</a>${links}`;
 }
+if(window.arcoPlan){
+ audit=`<h2>P20 · Hall con arco</h2><p>Planta baja con el ingreso y el muro del hall corridos 40 cm hacia la cochera. Cocina de 3,60 m con desayunador de 1,90 × 0,80 m. Escalera en L de 1 m: 12 alzadas al norte, descanso de 1 × 1 m y 6 alzadas al este, sobre el lavadero.</p>
+ <div id="cnav"></div>
+ <p>Toilette de 1,68 × 1,50 m con corrediza de 82 cm. Lavadero de 1,30 × 2,68 m con pileta, lavarropas y mesada, con puerta de 85 cm desde el distribuidor. Distribuidor de 1,05 × 2,54 m detrás de la TV, con arco de 2,40 m al living, puerta de 90 cm al vestidor y vidrio alto de 1,50 × 0,35 m.</p>
+ <p>Supuesto del 3D, pendiente en las láminas: el segundo tramo desembarca en un rellano de planta alta sobre el lavadero y el distribuidor, con baranda hacia el living. La doble altura queda en la franja entre la TV y el estudio. Revisar en corte el hueco de losa, las vigas, los apoyos y la altura libre.</p>
+ <p>Planta alta, estudio y galería como en Estudio alineado. Superficie por ejes con el rellano supuesto: PB 91,89 + PA 51,27 = <b>143,16 m²</b>. Son 4,52 m² más que Estudio alineado y supera los 140 m² de la alternativa I del IPV. Casi todo el aumento viene de cerrar parte de la doble altura para llegar con la escalera en L. Con el mismo criterio de la tabla del proyecto, sin validar por el IPV. Ninguna variante está aprobada.</p>
+ <h3>Planta baja con arco</h3><img class="drawing" src="c6b/arco/planta-baja.png" alt="Planta baja con arco, escalera en L, toilette y lavadero ampliados">
+ <h3>Detalle del hall</h3><img class="drawing" src="c6b/arco/detalle.png" alt="Detalle de tabiques y espacio bajo la escalera">
+ <a download="P20-Hall-L.pdf" href="c6b/arco/P20-Hall-L.pdf">Descargar las dos láminas en PDF</a>${links}`;
+}
+if(window.accesoPlan){
+ audit=`<h2>P20 · Acceso y suite al patio</h2><p>Los ventanales del living y del comedor avanzan 30 cm hacia el jardín. Suman 1,90 m² interiores y la galería queda de 2,60 m. El sector social llega a unos 36,5 m². Vanos de 3,32 m en el living y 2,50 m en el comedor, con 35 cm entre ambos.</p>
+ <div id="cnav"></div>
+ <p>Piedra clara irregular en L de 2,71 m hacia el hall y 1,90 m hacia el living, donde apoya la TV. Termina en el paso a la suite, de 1,47 × 1,00 m, con jambas, dintel y puertas en blanco cálido y armario de roble al fondo. Vestidor con ventana V1 traslúcida de 0,40 × 1,40 m hacia la galería: paño inferior fijo y superior que abre hacia adentro.</p>
+ <p>Lavadero de 2,47 × 1,66 m con pileta, lavarropas y un guardado nuevo de 1,55 × 0,45 m con corredizas. Quedan 1,21 m libres al frente. Puerta de entrada de 1,15 m retranqueada 42 cm. Cocina de 3,60 m con desayunador de 1,90 × 0,80 m.</p>
+ <p>Supuestos del 3D, pendientes en las láminas: la escalera en L desembarca en un rellano de planta alta sobre el lavadero y el paso, y una viga sostiene el muro del estudio sobre el sector ampliado. El vano de 3,32 m ocupa el paño que Estudio alineado reservaba para un apoyo bajo la biblioteca. Un profesional debe definir viga, apoyos y respuesta sísmica antes de adoptarlo.</p>
+ <p>Superficie por ejes con el rellano supuesto: PB 92,93 + PA 51,27 = <b>144,20 m²</b>. Son 5,56 m² más que Estudio alineado y supera los 140 m² de la alternativa I del IPV. El avance del ventanal suma 1,96 m². Con el mismo criterio de la tabla del proyecto, sin validar por el IPV. Ninguna variante está aprobada.</p>
+ <h3>Planta baja</h3><img class="drawing" src="c6b/acceso/planta-baja.png" alt="Planta baja con suite al patio y living ampliado">
+ <h3>Living, comedor y galería</h3><img class="drawing" src="c6b/acceso/sector-social.png" alt="Avance de 30 cm hacia el jardín">
+ <h3>Detalle del acceso</h3><img class="drawing" src="c6b/acceso/detalle.png" alt="Detalle del ingreso y del paso transversal">
+ <h3>Guardado y cochera</h3><img class="drawing" src="c6b/acceso/guardado.png" alt="Guardado del lavadero y alternativa de cochera">
+ <p>La cochera de 5,40 m, que corre la casa 90 cm hacia el fondo, y los ventanales plegables son alternativas en estudio y no están en el 3D.</p>
+ <h3>Planta alta · dos opciones en estudio</h3>
+ <p>Están en el 3D: elegí «Acceso · PA con altura» o «Acceso · PA sin altura» en el selector de diseño. «Con altura» conserva un vacío de 5,08 m² sobre el living y suma 144,92 m². «Sin altura» deja el living a un nivel y suma 144,43 m². Son estimaciones que descuentan el hueco de la escalera, otro criterio que el de los 144,20 m² de Acceso. Ambas superan los 140 m².</p>
+ <img class="drawing" src="c6b/acceso/pa-con-altura.png" alt="Planta alta con vacío sobre el living">
+ <img class="drawing" src="c6b/acceso/pa-sin-altura.png" alt="Planta alta sin vacío sobre el living">
+ <a download="P20-Plantas-altas.pdf" href="c6b/acceso/P20-Plantas-altas.pdf">Las dos plantas altas en PDF</a> · <a download="P20-Acceso.pdf" href="c6b/acceso/P20-Acceso.pdf">Descargar las láminas en PDF</a> · <a download="P20-Plegables.pdf" href="c6b/acceso/P20-Plegables.pdf">Alternativa plegable en PDF</a>${links}`;
+}
+if(window.paPlan){
+ const con=window.paPlan==='altura';
+ audit=audit.replace(/<h2>[\s\S]*?<div id="cnav"><\/div>/,`<h2>P20 · Planta alta ${con?'con altura':'sin altura'}</h2><p>${con?'Un vacío de 5,08 m² sobre el living, con vidrio alto fijo hacia el jardín. El dormitorio 3 ventila al este.':'Living con techo a un nivel y cubierta baja sin acceso. El dormitorio 3 ventila al jardín.'} La planta baja es la de Acceso.</p>
+ <div id="cnav"></div>
+ <p>Dos dormitorios de 3,00 × 3,00 m con placard incluido, baño de 2,70 × 1,50 m, estudio en L de 6,53 m² con balcón de 1,85 × 1,05 m sobre el ingreso, pasillo recto de 1,00 m entre caras y guardado de 1,62 × 1,86 m (3,01 m²) sobre el lavadero.</p>
+ <p>El guardado reemplaza al armario de ropa blanca. Lleva tabiques de Durlock de 10 cm de piso a techo, puerta de 80 cm hacia adentro y estantes en L de 40 y 35 cm. El Durlock es cerramiento, no apoyo: la losa nueva de 1,325 × 1,96 m, su carga y los anclajes requieren cálculo.</p>
+ <p>Superficie estimada: PB 98,27 + PA ${con?'46,65':'46,16'} = <b>${con?'144,92':'144,43'} m²</b>. Descuenta el hueco de la escalera y excluye balcón, galería, porche y cochera. Supera los 140 m². Consultar el criterio al IPV.</p>
+ <p>Supuestos del 3D que las láminas no definen: ${con?'vidrio alto entre 70 cm y 2,40 m del piso de planta alta, ':''}ventanas con antepecho de 1 m, contenido de los estantes y equipos de cubierta corridos 60 cm. El muro este de los dormitorios cae sobre la cocina y el living, sin muro debajo, y los dormitorios vuelan 80 cm sobre el frente: necesitan vigas y apoyos que debe definir un profesional.</p>
+ <img class="drawing" src="c6b/acceso/${con?'pa-con-altura':'pa-sin-altura'}.png" alt="Planta alta ${con?'con':'sin'} altura">`)
+ // El texto de superficie y el rellano corresponden a la planta alta de Acceso.
+ .replace(/<p>Supuestos del 3D, pendientes en las láminas:[\s\S]*?Ninguna variante está aprobada\.<\/p>/,'')
+ .replace(/<h3>Planta alta · dos opciones en estudio<\/h3>[\s\S]*?(?=<a download="P20-Plantas-altas)/,'<h3>Descargas</h3>');
+}
+if(window.dobleAmplia){
+ audit=audit.replace(/<h2>[\s\S]*?(?=<h3>Descargas<\/h3>)/,`<h2>P20 · A · Con doble altura, sin balcón</h2><p>Dos dormitorios al frente, estudio lateral y un vacío de 5,58 m² sobre el living. La planta baja es la de Acceso.</p>
+ <div id="cnav"></div>
+ <p>Dormitorio de la bebé de 3,00 × 3,00 m. Dormitorio 3 de 9,11 m² en L, que ocupa el lugar del balcón, con placard de 1,10 × 0,60 m. Los dos tienen ventana de 1,80 m a la calle. Estudio de 3,00 × 2,04 m con ventana al este, escritorio de 1,60 × 0,70 m y biblioteca de 3,00 m. Baño en L de 4,82 m² con mesada de 1,40 × 0,43 m. Pasillo de 1,00 m.</p>
+ <p>Superficie estimada: PB 98,27 + PA 42,50 = <b>140,77 m²</b>. <b>Supera en 0,77 m² el objetivo de 140 m².</b> Si el IPV computa el vacío, el total llega a 146,35 m². Descuenta el hueco de la escalera y excluye galería, porche y cochera. Confirmar el criterio con el IPV.</p>
+ <p>Supuestos del 3D que las láminas no definen: la mampara telescópica y las alturas de las ventanas. Un profesional debe definir el borde de losa del vacío, su baranda segura para niños, las vigas y los apoyos. Revisar también desagües, altura de paso en la escalera, ventilación y el ancho útil del dormitorio en L.</p>
+ <p><a href="pa3/index.html#a">Maqueta 3D de la planta alta</a></p>
+ <img class="drawing" src="pa3/a.png" alt="Alternativa A con doble altura"><h3>Frente</h3><img class="drawing" src="pa3/frente-a.png" alt="Frente propuesto">`)
+ .replace(/<a download="P20-Plantas-altas\.pdf"[^>]*>[^<]*<\/a>/,'<a download="P20-PA.pdf" href="pa3/plantas.pdf">Alternativas A y B en PDF</a>');
+}else if(window.opcionTres){
+ const con=window.paPlan==='altura',fr=window.frenteEstudio;
+ const drawings={altura:{visera:'pa3-anterior/a.png',abierto:'pa3-anterior/a-abierto.png',base:'pa3-anterior/a-base.png'},nivel:{visera:'pa3/b.png',abierto:'pa3-anterior/b-abierto.png',base:'pa3-anterior/b-base.png'}},fronts={visera:'pa3/frente-techo.png',abierto:'pa3-anterior/frente.png',base:'pa3-anterior/frente-base.png'};
+ const balcony=fr==='base'?'':`<h3>Balcón${fr==='visera'?' con visera grafito':' abierto'} · en consulta</h3><p>Balcón de 3,56 × 0,80 m entre paredes, corrediza de 2,20 m y pared lateral de 18 cm.${fr==='visera'?' Visera de 3,74 × 0,80 m y canto de 20 cm, alineada con el frente y el borde superior del dormitorio.':''}</p><p><b>Falta la autorización del barrio.</b> El piso queda a 1,20 m del lindero y la regla general del art. 2.7 pide 3 m. La pared lateral no garantiza una excepción. Si el IPV computa los 2,99 m² del balcón, la casa llega a ${con?'143,77':'143,27'} m².</p>`;
+ audit=audit.replace(/<h2>[\s\S]*?(?=<h3>Descargas<\/h3>)/,`<h2>P20 · Opción 3 ${con?'con altura':'sin altura'}</h2><p>Estudio al frente, baño en L y dormitorio para la bebé. ${con?'Un vacío de 2,59 m² sobre el living. El dormitorio flexible ventila al este.':'Living con techo a un nivel. El dormitorio flexible ventila al jardín.'} La planta baja es la de Acceso.</p>
+ <div id="cnav"></div>
+ <p>Dos dormitorios de 3,00 × 3,00 m con placard incluido. Estudio de 6,22 m² con ventanal de 2,20 m a la calle, biblioteca de 2,50 m y escritorio de 1,40 × 0,65 m. Baño en L de 4,82 m² sobre el lavadero, con puerta corrediza, mesada de 1,40 × 0,43 m, cajones y estantes para toallas, y ducha de 1,10 × 0,82 m junto a una ventana lateral alta. Pasillo de 1,00 m. Sin cuarto de guardado.</p>${balcony}
+ <p>Superficie estimada${fr==='base'?'':' sin computar el balcón'}: PB 98,27 + PA ${con?'42,50':'42,01'} = <b>${con?'140,77':'140,28'} m²</b>. <b>Supera en ${con?'0,77':'0,28'} m² el objetivo de 140 m².</b>${con?' Si el IPV computa el vacío, el total llega a 143,36 m².':''} Descuenta el hueco de la escalera y excluye galería, porche y cochera. Confirmar el criterio con el IPV.</p>
+ <p>Supuestos del 3D que las láminas no definen: ${fr==='base'?'una cubierta baja sobre el ingreso en lugar del balcón, ':''}la mampara telescópica y las alturas de las ventanas. Los muros de planta alta que no caen sobre muros de planta baja necesitan vigas y apoyos que debe definir un profesional. Revisar también desagües, altura de paso en la escalera y ventilación.</p>
+ <p><a href="${con||fr!=='visera'?'pa3-anterior/index.html':'pa3/index.html'}#${con?'a':'b'}${fr==='visera'?'':'-'+fr}">Maqueta 3D de la planta alta</a></p>
+ <img class="drawing" src="${drawings[window.paPlan][fr]}" alt="Opción 3 ${con?'con':'sin'} doble altura"><h3>Frente</h3><img class="drawing" src="${fronts[fr]}" alt="Frente propuesto">`)
+ .replace(/<a download="P20-Plantas-altas\.pdf"[^>]*>[^<]*<\/a>/,'<a download="P20-Opcion-3.pdf" href="'+(con||fr!=='visera'?'pa3-anterior/plantas.pdf':'pa3/plantas.pdf')+'">Opción 3 en PDF</a>');
+}
 if(window.alignedPlan||window.livingPlan){
  audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
  <h3>Antebaño abierto al vestidor</h3>
- <p>Vanitory de 1 × 0,35 m con 80 cm libres al frente. La puerta corrediza separa los sanitarios del lavamanos. En Controles abrí «Baño suite» y «Ducha suite» para entrar a la ducha.</p>
+ <p>Antebaño de 1,62 × 1,15 m con ventana fija traslúcida V2 al oeste, enfrentada a la V1 del vestidor, que abre arriba hacia adentro. Vanitory de 1 × 0,35 m con 80 cm libres al frente. La puerta corrediza separa los sanitarios del lavamanos. En Controles abrí «Baño suite» y «Ducha suite» para entrar a la ducha.</p>
  <img class="drawing" src="c6b/alineado/antebano.png" alt="Planta del antebaño, baño privado y vestidor">
  <p>La puerta de la suite sigue siendo de abrir. El giro dibujado corresponde a la planta de anteproyecto. La posición exacta del ingreso varía en el visor.</p>
  <h3>Suite al patio · planta baja</h3>
  <img class="drawing" src="c6b/alineado/suite.png" alt="Cabecera al norte y salida al este desde el vestidor">
- <p>Corrediza de 2,20 × 2,40 m. Levantá la cortina «Este · paso» antes de salir al patio. La cara norte queda ciega. Los planos generales anteriores muestran la suite previa.</p>`);
+ <p>Corrediza de 2,20 × 2,40 m. Levantá la cortina «Este · paso» antes de salir al patio. La cara norte queda ciega.${window.accesoPlan?'':' Los planos generales anteriores muestran la suite previa.'}</p>`);
 }
+if(window.plegables)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Opción · ventanales plegables</h3>
+ <p>Cuatro hojas de 3,32 m en el living, que se juntan del lado de la suite, y cuatro de 2,50 m en el comedor, del lado del asador. Abrilas desde Controles con «Living» y «Comedor». Hacia la galería barren hasta 80 cm: para moverlas hay que apartar las tres sillas de ese lado y correr la mesa 10 cm. El 3D no mueve esos muebles. Falta confirmar herrajes, dintel, guía y drenaje.</p>
+ <img class="drawing" src="c6b/acceso/plegables.png" alt="Planta con las hojas plegadas hacia la galería">`);
+if(window.cocheraLarga)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Opción · cochera de 5,40 m</h3>
+ <p>La casa se corre 90 cm hacia el fondo y el estacionamiento pasa de 5,10 × 4,50 a 5,10 × 5,40 m. Los ambientes no cambian y el jardín trasero pierde 90 cm. La ampliación se muestra sin techar. En el 3D el asador sigue junto a la galería. La lámina propone llevarlo a la mitad posterior. El relieve y las visuales de los Andes usan la posición original.</p>
+ <img class="drawing" src="c6b/acceso/implantacion-90.png" alt="Implantación con la casa desplazada hacia el fondo">`);
+if(window.landingPlan)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Ventana de la escalera</h3>
+ <p>Ventana norte de 1,20 × 0,80 m en el descanso. Abrila desde Controles con «Descanso · ventana». Con la ventana cerrada podés elegir ventilar o girar una hoja para limpiarla. El giro de limpieza invade el paso. En C6b original este muro quedó cerrado.</p>
+ <img class="drawing" src="c6b/descanso.png" alt="Ventana de dos hojas con medidas y giro sobre el descanso">`);
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
- for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],...(window.paPlan?[[34,window.opcionTres?'Baño en L':'Guardado PA'],...(['visera','abierto'].includes(window.frenteEstudio)?[[35,'Balcón']]:[])]:[]),[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
-  b.textContent=window.alignedPlan&&i===6?'Alineación':n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
+  b.textContent=window.paPlan&&i===6?'PA jardín':window.paPlan==='nivel'&&i===29?'Cubierta baja':window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?(window.accesoPlan?'Paso':'Arco'):n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);
  }
 };

@@ -15,10 +15,10 @@ const baseViews=[
  ['Descanso','Ventana al jardín junto a la escalera',4.3,8.35,1.6,3.33,10.65,.95],
  ['Balcón','3,56 m entre paredes · 80 cm de fondo bruto',4.50,4.32,1.54,1.45,4.21,.96]
 ];
-if(completa)baseViews.splice(-1,0,['Casa completa','Vista del lote'],['Planta baja','Vista sin cubierta'],...puntos);
 const views=baseViews.slice();
 views.forEach(([v],i)=>$('#view').add(new Option(v,i)));
-let version=params.get('casa')==='b'?'b':'a', view=0, opened=false, lights=false, flat=true;
+// El visor completo enlaza con #a o #b.
+let version=location.hash.startsWith('#b')?'b':'a', view=0, opened=false, lights=false, flat=true;
 let renderer,scene,camera,orbit,roof,sun,ambient,drag,angle,pitch;
 const cream=0xede4d6,oak=0xb88660,walnut=0x855639,iron=0x263633,linen=0xfffaf0,sage=0x849f91;
 function box(x,y,w,d,h,z=0,color=cream,r=0,alpha=1){
@@ -64,11 +64,9 @@ function architecture(data,A){
  if(!A)box(5.04,10.42,3.12,.68,.15,-.22,0xaca89e);
  else rail(4.84,9.38,1.52);
 
- if(!completa){
  for(let i=0;i<7;i++)box(1.22,8.045+i*.265,1,.264,.17,(i-13)*.17,oak);
  box(1.22,9.90,1,1,.17,-7*.17,oak);
  for(let i=0;i<5;i++)box(2.22+i*.265,9.9,.264,1,.17,(i-6)*.17,oak);
- }
  for(const [x,y,w,d] of [[1.22,A?4.1:4.9,3.62,A?1.93:1.13],[1.22,6.03,2.5,.85],[4.96,4.1,3,A?5.16:6.12]])
   box(x,y,w,d,.008,0,0xe1c3a0);
  box(1.22,7,2.5,.82,.012,0,0xc0d1cd);box(2.32,7.82,1.4,1.98,.012,0,0xc0d1cd);
@@ -203,13 +201,12 @@ function furniture(A){
  chair(dx+.47,A?4.82:dy-.22,walnut);
 }
 function dispose(){
- scene?.traverse(o=>{if(o.isInstancedMesh)o.dispose();o.geometry?.dispose();o.material?.dispose();o.shadow?.dispose()});
+ scene?.traverse(o=>{o.geometry?.dispose();o.material?.dispose();o.shadow?.dispose()});
 }
 function render(){
  if(!flat)renderer.render(scene,camera);
 }
 function build(){
- renderer.shadowMap.needsUpdate=true;
  dispose();scene=new T.Scene();scene.background=new T.Color(0xedeae0);
  ambient=new T.HemisphereLight(0xfff9ef,0xd4ccbf,lights?.66:.60);scene.add(ambient);
  sun=new T.DirectionalLight(0xfff1d6,.44);sun.position.set(1,10,-13);
@@ -221,26 +218,22 @@ function build(){
  if(lights)for(const [x,y] of [[2.8,5.6],[3,8],[6.4,5.5],[6.4,8.7],[4.33,9.1]]){
   const bulb=new T.PointLight(0xffdfac,.40,4);bulb.position.set(x,2.58,-y);scene.add(bulb);
  }
- if(completa){buildHouse(version==='a');section()}
  render();
 }
 function look(){
  camera.lookAt(camera.position.x+Math.sin(angle)*Math.cos(pitch),camera.position.y+Math.sin(pitch),camera.position.z-Math.cos(angle)*Math.cos(pitch));render();
 }
 function center(){
- renderer.shadowMap.needsUpdate=true;
  const [, ,x,y,z,u,v,h]=views[view];
- orbit.enabled=view<2||completa&&[9,10].includes(view);roof.visible=view>1;
- if(completa){section();if(orbitHouse()){render();return}}
+ orbit.enabled=view<2;roof.visible=view>1;
  if(view<2){
   camera.fov=40;camera.updateProjectionMatrix();
   const r=(view===1?4.95:5.45)/Math.tan(Math.PI/9)/Math.min(1,camera.aspect);
-  const ref=completa?3.8:.6;
-  orbit.target.set(4.59,ref,-7.65);
-  camera.position.set(4.59+(view?0:r*.24),r+ref,-7.65+(view?.001:r*.42));
+  orbit.target.set(4.59,.6,-7.65);
+  camera.position.set(4.59+(view?0:r*.24),r+.6,-7.65+(view?.001:r*.42));
   orbit.update();
  }else{
-  camera.fov=82;camera.updateProjectionMatrix();camera.position.set(x,completa?(view<=8||view===views.length-1?4.75:1.55):z,-y);
+  camera.fov=82;camera.updateProjectionMatrix();camera.position.set(x,z,-y);
   angle=Math.atan2(u-x,v-y);pitch=Math.atan2(h-z,Math.hypot(u-x,v-y));look();
  }
  render();
@@ -251,12 +244,12 @@ function resize(){
  renderer.setSize(w,h,false);camera.aspect=w/h;center();
 }
 function init(){
- renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(completa?1.5:2,devicePixelRatio));
- renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  camera=new T.PerspectiveCamera(40,1,.03,90);
  orbit=new T.OrbitControls(camera,canvas);orbit.maxPolarAngle=Math.PI*.49;
  orbit.addEventListener('change',render);
- canvas.onpointerdown=e=>{if(!orbit.enabled){canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,pitch]}};
+ canvas.onpointerdown=e=>{if(view>1){canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,angle,pitch]}};
  canvas.onpointermove=e=>{
   if(!drag)return;
   angle=drag[2]-(e.clientX-drag[0])*.006;
@@ -271,21 +264,20 @@ function update(){
  views[2]=balcony?baseViews[2]:['Estudio','6,12 m² · Biblioteca de 3 m y escritorio de 1,60 × 0,70 m',5.16,8.02,1.55,7.55,8.19,1.10];
  views[6]=balcony?baseViews[6]:['Dormitorio flexible','9,11 m² en L · Placard de 1,10 m',4.50,5.77,1.5,1.50,5.44,1];
  views[7]=balcony?baseViews[7]:['Pasillo','Paso de 1 m · Dormitorios al frente',4.32,10.51,1.55,4.32,6.2,1.3];
- $('#sol').hidden=flat||!completa;
- $('#pb').setAttribute('aria-pressed',flat&&planoPB);
- const key=flat&&planoPB?'pb':facade?(balcony?'frente-techo':'frente-a'):version;
+ const key=facade?(balcony?'frente-techo':'frente-a'):version;
  $('#drawing').src=imageUrl(key);
- $('#drawing').alt=planoPB?'Planta baja común':(facade?'Fachada de calle':views[0][0]+(version==='a'?' con doble altura':' sin doble altura'))+(balcony?' con balcón y visera grafito':' sin balcón');
+ $('#drawing').alt=(facade?'Fachada de calle':views[0][0]+(version==='a'?' con doble altura':' sin doble altura'))+(balcony?' con balcón y visera grafito':' sin balcón');
  $('#metric').textContent='PA '+data.area+' m² · Casa '+data.total+' m²'+(balcony?' sin computar balcón':'');
  $('#notice').textContent='Supera los 140 m² en '+data.excess+' m² sin contar el balcón. '+(balcony?'En consulta · Balcón de 2,99 m². Lindero a 1,20 m del piso transitable. Regla general de 3 m.':'');
  $('#view').options[views.length-1].disabled=!balcony;
  $('#front').setAttribute('aria-pressed',facade);
+ if($('#tour'))$('#tour').href='../index.html#casa='+(version==='a'?'altura4':'nivel3');
  $('#drawing').hidden=!flat;canvas.hidden=flat;$('#tools').hidden=flat;
  for(const b of document.querySelectorAll('[data-id]'))b.setAttribute('aria-pressed',b.dataset.id===version);
- $('#plan').setAttribute('aria-pressed',flat&&!facade&&!planoPB);$('#model').setAttribute('aria-pressed',!flat);
+ $('#plan').setAttribute('aria-pressed',flat&&!facade);$('#model').setAttribute('aria-pressed',!flat);
  $('#doors').textContent=opened?'Cerrar puertas':'Abrir puertas';
  $('#light').textContent=lights?'Apagar luces':'Encender luces';
- $('#hint').textContent=flat?'':view<2||completa&&[9,10].includes(view)?'Arrastrá para girar · Pellizcá para acercar':'Arrastrá para mirar alrededor';
+ $('#hint').textContent=flat?'':view<2?'Arrastrá para girar · Pellizcá para acercar':'Arrastrá para mirar alrededor';
  $('#info').textContent=facade?'Fachada de la opción seleccionada. Materiales y paisaje ilustrativos.':(flat?'':views[view][1]+' · ')+(version==='a'?'Vacío de 5,58 m² sobre el living. Dos dormitorios al frente y estudio con ventana lateral.':'Sin doble altura. El dormitorio flexible abre al jardín.');
  if(balcony)$('#info').textContent+=' Visera grafito de 3,74 × 0,80 m y canto de 20 cm.';
  if(balcony)$('#info').textContent+=' Si el IPV computa el balcón completo, el total sería de '+plantas[version].full+' m².';
@@ -299,7 +291,7 @@ for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>{
 $('#front').onclick=()=>{flat=facade=true;update()};
 $('#plan').onclick=()=>{flat=true;facade=false;update()};
 $('#model').onclick=()=>{
- try{if(!renderer)init();planoPB=flat=facade=false;update();build();resize()}
+ try{if(!renderer)init();flat=facade=false;update();build();resize()}
  catch(err){flat=true;update();$('#hint').textContent='No se pudo iniciar el 3D. Podés ver las dos plantas o descargar el PDF.';console.error(err)}
 };
 $('#doors').onclick=()=>{opened=!opened;update();build()};
@@ -307,4 +299,3 @@ $('#light').onclick=()=>{lights=!lights;update();build()};
 $('#view').onchange=e=>{view=Number(e.target.value);update();center()};
 $('#reset').onclick=center;
 update();
-if(completa)houseControls();

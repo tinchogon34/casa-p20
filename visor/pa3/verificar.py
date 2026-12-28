@@ -45,36 +45,5 @@ with sync_playwright() as engine:
         page.click('#reset')
         page.click('#plan')
         assert page.is_visible('#drawing')
-    page.set_default_timeout(30000)
-    page = browser.new_page(viewport={"width":390,"height":844},offline=True)
-    page.on("pageerror",lambda e:errors.append(str(e)))
-    page.set_default_timeout(30000)
-    page.set_content(portable(True))
-    assert page.is_visible('canvas')
-    assert page.evaluate("document.body.scrollWidth<=innerWidth")
-    for key in ('a','b'):
-        page.click('[data-id='+key+']')
-        page.select_option('#view',label='Escalera')
-        route=page.evaluate("""()=>{
-            const positions=[];
-            for(const [a,n] of [[0,78],[Math.PI/2,51],[Math.PI,65]]){
-                angle=a;
-                for(let i=0;i<n;i++)caminar(.05,0);
-                positions.push(camera.position.toArray());
-            }
-            return positions;
-        }""")
-        assert abs(route[-1][1]-4.75)<.01 and abs(route[-1][2]+7.14)<.01,route
-        page.select_option('#view',label='Planta baja')
-        assert page.evaluate('!superior.visible && !techos.visible')
-        page.select_option('#view',label='Living')
-        assert page.evaluate('superior.visible && roof.visible && techos.visible')
-        page.locator('#time').fill('0')
-        assert page.evaluate('sun.intensity===0')
-        page.locator('#time').fill('14')
-        assert page.evaluate('sun.intensity>0')
-        page.click('#pb')
-        assert page.get_attribute('#drawing','alt')=='Planta baja común'
-        page.click('#model')
     assert not errors,errors
     browser.close()

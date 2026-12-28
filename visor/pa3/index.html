@@ -18,28 +18,21 @@ canvas{display:block;width:100%;height:clamp(400px,64dvh,830px);touch-action:non
 #info{margin:8px 0;color:#4a625c}nav{justify-content:space-between}small{font-size:13px}
 #metric{font-weight:650;color:#994b2c}#hint{padding:6px 12px;text-align:center;font-size:13px}
 @media(max-width:650px){main{padding:10px 2%}button,select{font-size:13px;padding:9px}header{padding:12px}nav,.row{gap:6px}canvas{height:55dvh}}
-#move{position:absolute;bottom:36px;left:12px;display:flex;gap:5px}
-#move button{touch-action:none;user-select:none;font-size:19px;width:43px;height:43px;padding:0;font-family:sans-serif;color:#123b32}
-#sol{margin-top:10px}#sol input{width:min(34vw,210px);vertical-align:middle}
 </style>
 <header><h1>Casa P20 · Planta alta</h1><div class="row"><button data-id="a">A · Con doble altura · Sin balcón</button><button data-id="b">B · Sin doble altura · Con balcón</button></div></header>
 <main>
 <nav><div class="row"><b>Dos alternativas</b><span id="metric"></span></div>
-<div class="row"><button id="model">Ver 3D</button><button hidden id="pb">Plano PB</button><button id="plan">Plano</button><button id="front">Frente</button><a href="plantas.pdf" download="P20-PA.pdf">PDF</a></div></nav>
+<div class="row"><button id="model">Ver 3D</button><button id="plan">Plano</button><button id="front">Frente</button><a href="plantas.pdf" download="P20-PA.pdf">PDF</a></div></nav>
 <div class="row" style="margin-top:10px"><small id="notice" style="color:#904323" role="status"></small></div>
-<div id="scene"><img id="drawing" src="a.png" alt="Dos dormitorios al frente y estudio lateral"><canvas hidden aria-label="Modelo de planta alta"></canvas><div hidden id="move"><button data-move="a" aria-label="Izquierda">←</button><button data-move="w" aria-label="Avanzar">↑</button><button data-move="s" aria-label="Retroceder">↓</button><button data-move="d" aria-label="Derecha">→</button></div><div id="hint"></div></div>
+<div id="scene"><img id="drawing" src="a.png" alt="Dos dormitorios al frente y estudio lateral"><canvas hidden aria-label="Modelo de planta alta"></canvas><div id="hint"></div></div>
 <div class="row" id="tools" hidden><select aria-label="Vista" id="view"></select><button id="doors">Abrir puertas</button><button id="light">Encender luces</button><button id="reset">Centrar</button></div>
-<div class="row" id="sol" hidden><label>Día <input type="range" id="day" min="1" max="365" value="80"></label><label>Hora <input type="range" id="time" min="0" max="23.75" step=".25" value="15"></label><output id="sunText"></output><small>Sol estimado · Mendoza · Giro de referencia 13°</small></div>
 <p id="info" aria-live="polite"></p>
 <small>Anteproyecto · PB común de 98,27 m². El balcón se informa aparte. El cálculo preliminar descuenta el hueco de escalera y, cuando corresponde, el vacío sobre el living. Confirmar cómputo IPV, estructura y ventilación antes de construir.</small>
 </main>
-<footer><a href="?casa=a">Casa completa</a><a href="?pa">Maqueta PA</a><a href="../galeria/index.html">Planta baja y galería anterior</a><a href="../index.html#casa=c6b">Recorrido histórico</a></footer>
+<footer><a href="../galeria/index.html">Planta baja y galería anterior</a><a id="tour" href="../index.html#casa=nivel3">Recorrer la casa completa en 3D</a></footer>
 <script src="../lib/three.min.js"></script>
 <script src="../lib/rounded.js"></script>
 <script src="../lib/OrbitControls.js"></script>
 <script src="datos.js"></script>
-<script src="../solar.js"></script>
-<script src="pb.js"></script>
-<script src="casa.js"></script>
 <script src="modelo.js"></script>
 </html>

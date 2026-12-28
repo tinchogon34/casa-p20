@@ -110,4 +110,4 @@ El esquema usa 17,21 × 30,38 m de referencia. Comprobar la mensura, los retiros
 - Coordinar el corte de escalera con el armario, los dinteles y la losa. Verificar doble altura, apoyos, anclajes sismorresistentes y aislamiento acústico de la pared compartida.
 - Resolver ventilación, desagües y salida de servicio de cocina o lavadero. Revisar instalaciones, retiros y normativa con el profesional responsable.
 
-Esta revisión actualiza el anteproyecto de planta baja. La planta alta, el visor 3D y el legajo ejecutivo siguen pendientes de coordinación.
+Esta revisión actualiza el anteproyecto de planta baja y la variante Acceso del visor 3D. La planta alta y el legajo ejecutivo siguen pendientes de coordinación.
