@@ -12,4 +12,6 @@ mkdir "$D/galeria"; cp -r "$R/visor/galeria/index.html" "$R/visor/galeria/img" "
 mkdir "$D/v11"; cp "$R/3d/index.html" "$D/v11/index.html"; cp "$R"/web/* "$D/v11/"; rm "$D/v11/sw-raiz.js"
 cp "$R/web/sw-raiz.js" "$D/sw.js"
 printf '/visor / 301\n/visor/* /:splat 301\n' > "$D/_redirects"
+# Preparación local sin publicar, también para comprobaciones sin credenciales.
+if [ "${1:-}" = "--build" ]; then printf '%s\n' "$D"; exit 0; fi
 cd "$D" && WRANGLER_HIDE_BANNER=true npx wrangler pages deploy . --project-name casa-p20 --branch main --commit-dirty=true

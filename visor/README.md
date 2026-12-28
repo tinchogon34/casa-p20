@@ -1,10 +1,19 @@
 # Casa P20 · C6b
 
-## Planta alta vigente · Opción 3
+## Recorrido vigente
 
-[Planos y maqueta 3D](pa3/index.html) · [PDF](pa3/plantas.pdf) · [Superficies y verificación](../planos/hall-arco/dos-opciones/README.md)
+[Casa A](pa3/index.html?casa=a) · [Casa B](pa3/index.html?casa=b) · [Maqueta de planta alta](pa3/index.html) · [Planos de PA](pa3/plantas.pdf) · [Superficies y controles](../planos/hall-arco/dos-opciones/README.md)
 
-El botón PA · 3D permite alternar entre A (con doble altura de 5,58 m², sin balcón) y B (sin doble altura, con balcón y visera grafito en consulta). El plano, la fachada y el 3D cambian juntos. El recorrido de casa completa y las galerías siguientes conservan la geometría histórica.
+La raíz web sin parámetros abre el recorrido de ambas plantas. A tiene doble altura de 5,58 m² sin balcón. B mantiene el balcón con visera y el estudio al frente sin doble altura. El acceso con parámetros o con `#casa=c6b` conserva el recorrido y las instalaciones anteriores. Esa documentación no representa las instalaciones de las opciones A/B.
+
+Elegí un ambiente, arrastrá para mirar y mantené pulsadas las flechas o WASD para caminar. La apertura de puertas y el encendido son globales. El sol usa día del año, hora argentina y giro de referencia de 13°. La maqueta usa colisiones aproximadas, carpinterías esquemáticas y un entorno ilustrativo. No simula cargas térmicas. Confirmar especialmente la altura libre de la escalera, la losa sobre lavandería, retiros y cómputo.
+
+Desde la raíz del repositorio se pueden regenerar las piezas de PB con `blender -b -P visor/pa3/exportar_pb.py -- a 800`. Se usan los muebles y cerramientos de la galería, con vanos recortados y una sola escalera para ambas plantas. Las dos PA provienen de `planos/hall-arco/dos-opciones/plantas.py`.
+
+- HTML sin conexión con `python visor/pa3/empaquetar.py Casa.html --casa`.
+- Pruebas con `python visor/pa3/verificar.py`.
+- Preparación local con `sh deploy_cloudflare.sh --build`. Imprime el directorio estático y no publica.
+- Publicación al proyecto existente con `sh deploy_cloudflare.sh` desde una sesión autorizada de Wrangler.
 
 ## Galería de las dos plantas altas
 
