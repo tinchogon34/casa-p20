@@ -196,3 +196,15 @@ En Instalaciones, Planos PDF, CAD y Cálculos son las copias publicables del [le
 ## R04 · Redes 3D
 
 Desde Instalaciones, abrí el explorador o tocá un punto del plano. Buscá T46, D28 o E20. Podés seguir el recorrido, aislar cada red, seleccionar tramos y comparar cruces. Superponer en la casa mantiene visibles los ejes sobre la arquitectura. Ver [guía y regeneración](../legajo/REDES.md) para actualizar datos y descargas antes de empaquetar. Las posiciones y secciones son de coordinación, sin validar para ejecución.
+
+## Revisión común de planta baja · A y B
+
+[Sector acotado](c6b/revision-pb.pdf) · [A](index.html#casa=altura4&vista=3) · [B](index.html#casa=nivel3&vista=3)
+
+La cochera se alinea con el muro sur del comedor en el eje 7,60. Estacionamiento base de 4,50 m hasta la cara del muro. Verificar largo real de los autos, apertura de baúles y paso con los cargadores. En la alternativa larga se mantienen los 90 cm adicionales. El tendedero llega a 11,40 y las sogas se corren 65 cm hacia el jardín. El rectángulo de referencia mide 2,15 × 3,65 m antes de descontar terminaciones y columna. Comprobar privacidad y vinculación a servicio (art. 3.14).
+
+Dos vanos fijos altos de 1,80 × 0,80 m con esquina maciza dan a la cochera desde cocina y comedor. La cubierta limita el aporte de luz difusa. Verificar dinteles, arriostramiento y separación contra incendio. Los paños enfrentados de vestidor y antebaño pasan a 0,60 × 1,80 m. V1 tiene apertura superior limitada y V2 es fija. La escalera suma un paño fijo de 0,70 × 1,10 m. Usar vidrio de seguridad traslúcido y validar el retiro oeste (art. 2.7).
+
+La chimenea representa una alternativa de menor altura. Cota de remate +4,65 m en el modelo, cubierta de galería +3,35 m. La parrilla sigue junto a la galería. El art. 3.15 exige la mitad posterior para una parrilla sola. Revisar implantación y clasificación con la Comisión de Arquitectura y verificar conducto, sección, tiraje y viento con un profesional según código municipal. No usar esta altura como medida de ejecución.
+
+La lámina se regenera con `python c6b/revision_pb.py` desde visor. Las miniaturas de los sectores modificados se generaron en el recorrido principal. Las láminas anteriores, instalaciones y archivos de luz precalculada son referencias previas. Para consultar sombras usar Estudio solar. Las rutas antiguas de la maqueta portátil `pa3/?casa=a` y `pa3/?casa=b` abren el recorrido principal.

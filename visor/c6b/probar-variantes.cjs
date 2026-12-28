@@ -55,7 +55,16 @@ if(!one){
  if(one!=='c6b'&&one!=='descanso'){
   const bath=doors.find(d=>d.label==='Baño suite'),screen=doors.find(d=>d.label==='Ducha suite');
   assert(bath.parts.length===1&&Math.abs(bath.parts[0].width-.75)<1e-6,'Corrediza del baño');
-  assert.equal(GEO.wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===11.59&&o[1]===11.99)).length,2,'V1 y V2');
+  const nueva=['altura4','nivel3'].includes(one);
+  const [v1,v2]=nueva?[11.48,12.08]:[11.59,11.99];
+  assert.equal(GEO.wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===v1&&o[1]===v2)).length,2,'V1 y V2');
+  if(nueva){
+   for(const [dir,c,a,b,vidrio] of [['y',1.12,7.12,7.82,'difuso'],['y',9,5.4,7.2,'fijo'],['x',7.6,9.4,11.2,'fijo']])
+    assert(GEO.wall.some(w=>w.dir===dir&&w.c===c&&w.ops.some(o=>o[0]===a&&o[1]===b&&o[5]===vidrio)),vidrio+' '+c);
+   assert(GEO.box.some(b=>b[0]===13.5&&b[1]===13.33&&b[5]===4.65),'Remate');
+   assert(GEO.box.some(b=>b[0]===11.8&&b[1]===7.5&&b[2]===14.1&&b[3]===7.7),'Alineación de cochera');
+   assert(GEO.box.some(b=>b[0]===11.9&&b[1]===7.7&&b[3]===11.4),'Patio de servicio');
+  }
   for(const d of doors)arrange(d,0);
   if(support(2.44,-12.31,.15)!==null||support(2.44,-13.87,.15)!==null)errors.push('Baño o ducha sin cerrar');
   arrange(bath,1);arrange(screen,1);

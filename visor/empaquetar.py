@@ -56,6 +56,6 @@ if args.suite or args.antebano:
     args.casa='estudio'
     page=page.replace("hallParams.get('vista')??(aligned?3:alt?5:19)", "hallParams.get('vista')??" + ('33' if args.antebano else '8'))
 default=args.casa or 'c6b'
-page=page.replace("hallParams.get('casa')||'c6b'", f"hallParams.get('casa')||'{default}'")
+page=page.replace("hallParams.get('casa')||'altura4'", f"hallParams.get('casa')||'{default}'")
 name='P20-Antebano.html' if args.antebano else 'P20-Suite.html' if args.suite else names.get(default,'Casa-P20.html')
 (root.parent.parent/name).write_text(page)

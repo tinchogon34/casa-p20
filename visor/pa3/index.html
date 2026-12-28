@@ -1,6 +1,11 @@
 <!doctype html>
 <html lang="es-AR">
 <meta charset="utf-8">
+<script>
+const casaAnterior=new URLSearchParams(location.search).get('casa');
+if(location.protocol.startsWith('http') && ['a','b'].includes(casaAnterior))
+ location.replace('../index.html#casa='+(casaAnterior==='b'?'nivel3':'altura4'));
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
 <title>P20 · Planta alta · Dos alternativas</title>
