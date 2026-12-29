@@ -430,7 +430,7 @@ wall('x', 5.2, 3.1, 4.7+entry, 0, C1, te, [[3.2+entry, 4.35+entry, FL, 2.95, 'D'
 // Ambos baños comparten eje longitudinal a 4,95 m de la línea municipal.
 const westBath=level=>[[4.75,5.15,level+1.25,level+2.25,'v','baño oeste']];
 wall('y', WX, frontPB, 11.0, 0, S1, te, revisionPB?
- [...westBath(FL),[7.12,7.82,FL+1.52,FL+2.62,'v','difuso']]:westBath(FL), { out: -1 });
+ [...westBath(FL),[6.02,6.52,FL+.40,FL+2.70,'v','difuso']]:westBath(FL), { out: -1 });
 wall('y', 9.0, frontPB, 7.6, 0, S1, te,
  revisionPB?[[5.40,7.20,FL+1.65,FL+2.45,'v','fijo']]:LAV === 'frente' ? [[4.95, 5.65, 1.15, 2.3, 'v'], [6.5, 7.35, FL, 2.3, 'd']] : COC !== 'bahia' && LAV === 'placard' ? [[5.2, 7.2, 1.15, 2.3, 'v']] : [], { out: 1, skin: M.piedra });
 box(2.88, 3.97+shift, 3.12, frontPB, 0, C1 - 0.15, M.piedra, G.pb);
@@ -2043,7 +2043,7 @@ if(compact){
  views[12]=['Baño y antebaño','Baño suite',[2.10,7.65,-12.90],[2.10,.10,-12.91],39,2];
 }
 if(revisionPB){
- views[26]=['Paño fijo sobre el primer tramo','Ventana escalera',[2.18,1.75,-6.31],[1.32,2.05,-7.90],78];
+ views[26]=['Paño fijo del hall antes de la escalera','Ventana escalera',[4.54,1.63,-6.44],[1.25,1.60,-7.43],55];
  views[18]=['Cochera y patio de servicio','Tendedero',[18,12,-6],[11.7,0,-9.45],54];
 }
 if(compact)$('shade').closest('label').hidden=true;

@@ -216,7 +216,7 @@ if(window.dobleAmplia || (window.opcionTres && window.paPlan==='nivel')){
  <a href="c6b/revision-pb.pdf" download="P20-Aberturas.pdf">Descargar la revisión de planta baja</a>
  <p>La pared del fondo de las dos plazas sigue el eje de 7,60 m. El tendedero se extiende hasta 11,40 m y las cuatro sogas se desplazan 65 cm hacia el jardín. La columna de la galería ocupa parte del borde. Comprobar cierres, acceso de servicio y privacidad según el art. 3.14.</p>
  <p>El comedor conserva el ventanal a la galería y el muro ciego hacia la cochera. La cocina mantiene el vidrio fijo alto de 1,80 × 0,80 m. El antepecho de 1,65 m limita las vistas a los autos. La cubierta reduce el aporte de luz. Verificar separación contra incendio con la cochera.</p>
- <p>Vestidor y antebaño · Dos vanos de 0,60 × 1,80 m. V1 ventila por arriba y V2 es fija. En la escalera, paño fijo de 0,70 × 1,10 m. Prever vidrio traslúcido de seguridad y verificar dinteles y retiros (art. 2.7).</p>
+ <p>Vestidor y antebaño · Dos vanos de 0,60 × 1,80 m. V1 ventila por arriba y V2 es fija. En el hall, paño fijo vertical de 0,50 × 2,30 m con antepecho a 0,40 m del piso terminado. Quedan 30 cm desde la pared del toilette y 46,5 cm hasta el primer escalón. Prever vidrio traslúcido de seguridad y verificar dinteles y retiros (art. 2.7).</p>
  <p>El conducto de chapa termina a 4,65 m en la maqueta, 1,30 m sobre la galería. Es una prueba visual. Deben verificarse sección, tiraje, viento, remate y distancias. La parrilla junto a la galería queda por delante de la mitad posterior exigida para una parrilla sola (art. 3.15). Consultar su clasificación con el barrio.</p>
  <p>Los dibujos de detalle anteriores y la iluminación precalculada corresponden a la versión previa de estas aberturas.</p>`);
 }

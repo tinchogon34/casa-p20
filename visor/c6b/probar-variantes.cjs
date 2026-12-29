@@ -60,8 +60,11 @@ if(!one){
   assert.equal(GEO.wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===v1&&o[1]===v2)).length,2,'V1 y V2');
   if(nueva){
    assert(GEO.wall.some(w=>w.dir==='x'&&w.c===7.6&&w.a===9&&w.b===11.8&&w.ops.length===0),'Muro ciego del comedor hacia la cochera');
-   for(const [dir,c,a,b,vidrio] of [['y',1.12,7.12,7.82,'difuso'],['y',9,5.4,7.2,'fijo']])
+   for(const [dir,c,a,b,vidrio] of [['y',1.12,6.02,6.52,'difuso'],['y',9,5.4,7.2,'fijo']])
     assert(GEO.wall.some(w=>w.dir===dir&&w.c===c&&w.ops.some(o=>o[0]===a&&o[1]===b&&o[5]===vidrio)),vidrio+' '+c);
+   const hall=GEO.wall.find(w=>w.dir==='y'&&w.c===1.12&&w.ops.some(o=>o[0]===6.02));
+   assert(hall.ops.some(o=>o[0]===6.02&&Math.abs(o[2]-.55)<1e-6&&Math.abs(o[3]-2.85)<1e-6),'Altura de la ventana del hall');
+   assert(!hall.ops.some(o=>o[0]<7.82&&o[1]>6.985),'Sin ventana sobre los peldaños');
    assert(GEO.box.some(b=>b[0]===13.5&&b[1]===13.33&&b[5]===4.65),'Remate');
    assert(GEO.box.some(b=>b[0]===11.8&&b[1]===7.5&&b[2]===14.1&&b[3]===7.7),'Alineación de cochera');
    assert(GEO.box.some(b=>b[0]===11.9&&b[1]===7.7&&b[3]===11.4),'Patio de servicio');
