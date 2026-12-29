@@ -75,7 +75,8 @@ function architecture(data,A){
   if(!A && y===4.80 && v===y){
    holes.push([x,y,u,v,0,2.45]);slider(x,y,u-x);continue;
   }
-  const side=x===u,low=side&&x<2?1.55:1,high=side&&x<2?2.22:2.45;
+  const side=x===u, bedroom=!side && (x===5.56 || x===2.08);
+  const low=bedroom?1.20:side&&x<2?1.55:1,high=bedroom?2.40:side&&x<2?2.22:2.45;
   holes.push([x,y,u,v,low,high]);
   const pane=(a,b,z,h,c=iron,opacity=1)=>box(x+(side?-.025:a),y+(side?a:-.025),side?.05:b,side?b:.05,h,z,c,0,opacity);
   const length=u-x+v-y;

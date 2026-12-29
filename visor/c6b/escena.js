@@ -29,8 +29,9 @@ const zonesPA=tres?[4.96,7.16,amplia?9.32:10.28,6.94,3.78,6.09]:[5.10,6.36,9.48,
 const frontPA=tres?4:up?3.20:aligned?3.62:3.5, distribution=up?99:aligned?7.12:7;
 // Vanos de planta alta: desde, hasta, antepecho y dintel absolutos.
 const officeDoor=amplia?[7.63,8.95,4.35,5.75]:balcon?[1.94,4.14,3.35,5.80]:tres?[1.94,4.14,4.35,5.75]:up?[3.24,4.74,3.35,5.65]:aligned?[6.645,8.445,4.25,5.65]:alt?[4.05,5.85,4.25,5.65]:[6.575,8.375,3.37,5.47];
-const southPA=amplia?[[5.56,7.36,4.35,5.75],[2.08,3.88,4.35,5.75]]:tres?[[5.56,7.36,4.35,5.75]]:up?[[5.76,7.56,4.35,5.75]]:aligned?[[3.33,5.33,4.35,5.75],[6.42,8.42,4.35,5.75]]:[[3.09,5.09,4.35,5.75],[6.45,8.45,4.35,5.75]];
-const dorm3=amplia?{face:'S',c:4,dims:southPA[1]}:tres?conAltura?{face:'E',c:8.06,dims:[8.12,9.92,4.35,5.75]}:{face:'N',c:10.32,dims:[5.56,7.36,4.35,5.75]}:conAltura?{face:'E',c:8.26,dims:[7.33,9.13,4.35,5.75]}:up?{face:'N',c:9.52,dims:[5.76,7.56,4.35,5.75]}:{face:'S',c:frontPA,dims:southPA[1]};
+const dormitorioPA=(a,b)=>[a,b,revisionPB?4.55:4.35,5.75];
+const southPA=amplia?[dormitorioPA(5.56,7.36),dormitorioPA(2.08,3.88)]:tres?[dormitorioPA(5.56,7.36)]:up?[[5.76,7.56,4.35,5.75]]:aligned?[[3.33,5.33,4.35,5.75],[6.42,8.42,4.35,5.75]]:[[3.09,5.09,4.35,5.75],[6.45,8.45,4.35,5.75]];
+const dorm3=amplia?{face:'S',c:4,dims:southPA[1]}:tres?conAltura?{face:'E',c:8.06,dims:[8.12,9.92,4.35,5.75]}:{face:'N',c:10.32,dims:dormitorioPA(5.56,7.36)}:conAltura?{face:'E',c:8.26,dims:[7.33,9.13,4.35,5.75]}:up?{face:'N',c:9.52,dims:[5.76,7.56,4.35,5.75]}:{face:'S',c:frontPA,dims:southPA[1]};
 const frontPB=window.flushPlan?frontPA:4, shift=frontPB-4;
 // Reservar un paño hasta x=6,30 bajo el eje de biblioteca x=6,13.
 // Acceso: los ventanales del sector social avanzan 30 cm hacia la galería y el del living crece a 3,32 m.

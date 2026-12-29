@@ -211,6 +211,8 @@ if(window.landingPlan)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav
  <img class="drawing" src="c6b/descanso.png" alt="Ventana de dos hojas con medidas y giro sobre el descanso">`);
 if(window.dobleAmplia || (window.opcionTres && window.paPlan==='nivel')){
  audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Ventanas de dormitorios 2 y 3</h3>
+ <p>Dos vanos de 1,80 × 1,20 m, uno por dormitorio. Antepecho a 1,20 m y borde superior a 2,40 m del piso terminado de planta alta.</p>
  <h3>Planta baja · Cochera y aberturas</h3>
  <img class="drawing" src="c6b/revision-pb.png" alt="Sector de planta con los nuevos paños en azul, tendedero y cochera alineada">
  <a href="c6b/revision-pb.pdf" download="P20-Aberturas.pdf">Descargar la revisión de planta baja</a>
