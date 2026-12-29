@@ -1012,7 +1012,7 @@ const post = (x, y, h = 2.85, m = M.anth, s = 0.15) => box(x - s, y - s, x + s, 
 // comedor ampliado hacia el este, alineado con la cocina en y7.6 (sin quiebre en L), con paño a la galería
 slab(9.0, 7.6, XC, 11.0, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
 wall('x', 7.6, 9.0, XC, 0, C1, te,
- revisionPB?[[9.40,11.20,FL+1.65,FL+2.45,'v','fijo']]:COC === 'bahia' || LAV !== 'placard' ? [] : [[9.15, Math.min(XC, 11.85) - 0.1, FL, 2.75, 'p']], { out: -1, skin: M.piedra });
+ revisionPB || COC === 'bahia' || LAV !== 'placard' ? [] : [[9.15, Math.min(XC, 11.85) - 0.1, FL, 2.75, 'p']], { out: -1, skin: M.piedra });
 wall('y',XC,7.6,socialN,0,C1,te,[],{out:1});
 wall('x', socialN, 9.0, XC, 0, C1, te, [[9.15, XC - 0.15, FL, 2.75, 'p']], { out: 1 });
 // Retorno transitable sobre el living, enrasado con el deck principal.

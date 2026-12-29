@@ -59,7 +59,8 @@ if(!one){
   const [v1,v2]=nueva?[11.48,12.08]:[11.59,11.99];
   assert.equal(GEO.wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===v1&&o[1]===v2)).length,2,'V1 y V2');
   if(nueva){
-   for(const [dir,c,a,b,vidrio] of [['y',1.12,7.12,7.82,'difuso'],['y',9,5.4,7.2,'fijo'],['x',7.6,9.4,11.2,'fijo']])
+   assert(GEO.wall.some(w=>w.dir==='x'&&w.c===7.6&&w.a===9&&w.b===11.8&&w.ops.length===0),'Muro ciego del comedor hacia la cochera');
+   for(const [dir,c,a,b,vidrio] of [['y',1.12,7.12,7.82,'difuso'],['y',9,5.4,7.2,'fijo']])
     assert(GEO.wall.some(w=>w.dir===dir&&w.c===c&&w.ops.some(o=>o[0]===a&&o[1]===b&&o[5]===vidrio)),vidrio+' '+c);
    assert(GEO.box.some(b=>b[0]===13.5&&b[1]===13.33&&b[5]===4.65),'Remate');
    assert(GEO.box.some(b=>b[0]===11.8&&b[1]===7.5&&b[2]===14.1&&b[3]===7.7),'Alineación de cochera');
