@@ -72,10 +72,14 @@ function architecture(data,A){
  box(1.22,7,2.5,.82,.012,0,0xc0d1cd);box(2.32,7.82,1.4,1.98,.012,0,0xc0d1cd);
  const holes=[];
  for(const [x,y,u,v] of data.windows){
+  // Cajones de los rollers del estudio, dormitorios y vacío, junto al cielorraso de la maqueta.
+  if(x===u && x>8)box(x-.24,y,.14,v-y,.094,2.706,linen);
+  if(y===v && (y===4 || y===4.8 || y===10.32 || y===11.3))box(x,y<5?y+.10:y-.24,u-x,.14,.094,2.706,linen);
   if(!A && y===4.80 && v===y){
    holes.push([x,y,u,v,0,2.45]);slider(x,y,u-x);continue;
   }
-  const side=x===u,low=side&&x<2?1.55:1,high=side&&x<2?2.22:2.45;
+  const side=x===u, bedroom=!side && (x===5.56 || x===2.13);
+  const low=bedroom?1.20:side&&x<2?1.55:1,high=bedroom?2.40:side&&x<2?2.22:2.45;
   holes.push([x,y,u,v,low,high]);
   const pane=(a,b,z,h,c=iron,opacity=1)=>box(x+(side?-.025:a),y+(side?a:-.025),side?.05:b,side?b:.05,h,z,c,0,opacity);
   const length=u-x+v-y;

@@ -29,8 +29,9 @@ const zonesPA=tres?[4.96,7.16,amplia?9.32:10.28,6.94,3.78,6.09]:[5.10,6.36,9.48,
 const frontPA=tres?4:up?3.20:aligned?3.62:3.5, distribution=up?99:aligned?7.12:7;
 // Vanos de planta alta: desde, hasta, antepecho y dintel absolutos.
 const officeDoor=amplia?[7.63,8.95,4.35,5.75]:balcon?[1.94,4.14,3.35,5.80]:tres?[1.94,4.14,4.35,5.75]:up?[3.24,4.74,3.35,5.65]:aligned?[6.645,8.445,4.25,5.65]:alt?[4.05,5.85,4.25,5.65]:[6.575,8.375,3.37,5.47];
-const southPA=amplia?[[5.56,7.36,4.35,5.75],[2.08,3.88,4.35,5.75]]:tres?[[5.56,7.36,4.35,5.75]]:up?[[5.76,7.56,4.35,5.75]]:aligned?[[3.33,5.33,4.35,5.75],[6.42,8.42,4.35,5.75]]:[[3.09,5.09,4.35,5.75],[6.45,8.45,4.35,5.75]];
-const dorm3=amplia?{face:'S',c:4,dims:southPA[1]}:tres?conAltura?{face:'E',c:8.06,dims:[8.12,9.92,4.35,5.75]}:{face:'N',c:10.32,dims:[5.56,7.36,4.35,5.75]}:conAltura?{face:'E',c:8.26,dims:[7.33,9.13,4.35,5.75]}:up?{face:'N',c:9.52,dims:[5.76,7.56,4.35,5.75]}:{face:'S',c:frontPA,dims:southPA[1]};
+const dormitorioPA=(a,b)=>[a,b,revisionPB?4.55:4.35,5.75];
+const southPA=amplia?[dormitorioPA(5.56,7.36),dormitorioPA(2.13,3.93)]:tres?[dormitorioPA(5.56,7.36)]:up?[[5.76,7.56,4.35,5.75]]:aligned?[[3.33,5.33,4.35,5.75],[6.42,8.42,4.35,5.75]]:[[3.09,5.09,4.35,5.75],[6.45,8.45,4.35,5.75]];
+const dorm3=amplia?{face:'S',c:4,dims:southPA[1]}:tres?conAltura?{face:'E',c:8.06,dims:[8.12,9.92,4.35,5.75]}:{face:'N',c:10.32,dims:dormitorioPA(5.56,7.36)}:conAltura?{face:'E',c:8.26,dims:[7.33,9.13,4.35,5.75]}:up?{face:'N',c:9.52,dims:[5.76,7.56,4.35,5.75]}:{face:'S',c:frontPA,dims:southPA[1]};
 const frontPB=window.flushPlan?frontPA:4, shift=frontPB-4;
 // Reservar un paño hasta x=6,30 bajo el eje de biblioteca x=6,13.
 // Acceso: los ventanales del sector social avanzan 30 cm hacia la galería y el del living crece a 3,32 m.
@@ -430,7 +431,7 @@ wall('x', 5.2, 3.1, 4.7+entry, 0, C1, te, [[3.2+entry, 4.35+entry, FL, 2.95, 'D'
 // Ambos baños comparten eje longitudinal a 4,95 m de la línea municipal.
 const westBath=level=>[[4.75,5.15,level+1.25,level+2.25,'v','baño oeste']];
 wall('y', WX, frontPB, 11.0, 0, S1, te, revisionPB?
- [...westBath(FL),[7.12,7.82,FL+1.52,FL+2.62,'v','difuso']]:westBath(FL), { out: -1 });
+ [...westBath(FL),[6.02,6.52,FL+.40,FL+2.70,'v','difuso']]:westBath(FL), { out: -1 });
 wall('y', 9.0, frontPB, 7.6, 0, S1, te,
  revisionPB?[[5.40,7.20,FL+1.65,FL+2.45,'v','fijo']]:LAV === 'frente' ? [[4.95, 5.65, 1.15, 2.3, 'v'], [6.5, 7.35, FL, 2.3, 'd']] : COC !== 'bahia' && LAV === 'placard' ? [[5.2, 7.2, 1.15, 2.3, 'v']] : [], { out: 1, skin: M.piedra });
 box(2.88, 3.97+shift, 3.12, frontPB, 0, C1 - 0.15, M.piedra, G.pb);
@@ -560,7 +561,9 @@ slab(WX,11,eastWing,SY,0,FL,M.pisoInt,M.int,M.rev,G.pb);
 const lateralSuite=revisionPB?[11.48,12.08,FL+.50,FL+2.30,'v']:[11.59,11.99,FL+.70,FL+2.10,'v'];
 wall('y',WX,11,SY,0,C1,te,[...(compact?[[...lateralSuite,revisionPB?'difuso':'op']]:[]),[13.51,14.5,1.90,2.53,'v','op']],{out:-1});
 // Salida este. La hoja del lado del vestidor corre hacia la cabecera.
-const suiteDoor=compact?[15.06,17.26,FL,FL+2.40]:[16.22,18.05,FL,2.75];
+// Centro entre la cara del tabique del vestidor y el muro del fondo.
+const centroSuite=(YD+ti/2+SY-te/2)/2;
+const suiteDoor=revisionPB?[centroSuite-1.10,centroSuite+1.10,FL,FL+2.40]:compact?[15.06,17.26,FL,FL+2.40]:[16.22,18.05,FL,2.75];
 const [suiteStart,suiteEnd,suiteSill,suiteTop]=suiteDoor, suiteMid=(suiteStart+suiteEnd)/2;
 if(acc){
  // V1 del vestidor hacia la galería: 0,60 × 1,80 m en A/B y 0,40 × 1,40 m en versiones anteriores.
@@ -1591,8 +1594,10 @@ for(const [z,h] of [[.99,.59],[1.55,.42]]){
 for(const x of [7.912,8.888])box(x-.012,4.1,x+.012,4.70,FL,2.85,oak,F);
 box(7.9,4.1,8.9,4.70,2.15,2.22,oak,F);
 function cabinet(a,b,low,high,front,mat){
- box(a,4.1,b,front-.022,low,high,M.anth,F);
- soft((a+b)/2,(4.10+front)/2,(low+high)/2,b-a-.009,front-4.10,high-low-.009,mat,.004);
+ // Canal posterior del doble roller, sin cambiar los frentes.
+ const back=revisionPB&&a>=6.36&&b<=7.86?4.25:4.10;
+ box(a,back,b,front-.022,low,high,M.anth,F);
+ soft((a+b)/2,(back+front)/2,(low+high)/2,b-a-.009,front-back,high-low-.009,mat,.004);
 }
 for(const [a,b] of [[4.90,5.55],[5.55,6.36],[6.36,7.11],[7.11,7.86],[7.86,8.38],[8.38,8.90]])
  cabinet(a,b,2.22,2.85,a<5.55||a>=7.86?4.725:4.45,ivory);
@@ -2043,7 +2048,7 @@ if(compact){
  views[12]=['Baño y antebaño','Baño suite',[2.10,7.65,-12.90],[2.10,.10,-12.91],39,2];
 }
 if(revisionPB){
- views[26]=['Paño fijo sobre el primer tramo','Ventana escalera',[2.18,1.75,-6.31],[1.32,2.05,-7.90],78];
+ views[26]=['Paño fijo del hall antes de la escalera','Ventana escalera',[4.54,1.63,-6.44],[1.25,1.60,-7.43],55];
  views[18]=['Cochera y patio de servicio','Tendedero',[18,12,-6],[11.7,0,-9.45],54];
 }
 if(compact)$('shade').closest('label').hidden=true;
@@ -2245,7 +2250,7 @@ const sampleGroups=[
  ['Suite este',...suiteDoor,5.381,true],
  ['Dormitorio 2 sur',...southPA[0],frontPA-.02,false,true],
  dorm3.face==='S'?['Dormitorio 3 sur',...dorm3.dims,frontPA-.02,false,true]:dorm3.face==='E'?['Dormitorio 3 este',...dorm3.dims,tres?8.181:8.381,true]:['Dormitorio 3 norte',...dorm3.dims,tres?10.441:9.641],
- ...(alt?[['Living · ventana alta',7.95,9.15,4.85,5.50,11.021]]:[])
+ ...(amplia?[['Living · ventana alta',5.33,7.80,4.05,5.75,11.321]]:alt?[['Living · ventana alta',7.95,9.15,4.85,5.50,11.021]]:[])
 ].map(([name,lo,hi,z1,z2,offset,east,south])=>{
  const points=[];
  for(let i=0;i<5;i++)for(let j=0;j<5;j++){
@@ -2673,13 +2678,17 @@ const shadeModes=['Abierta','Filtro solar','Blackout'];
 const ambientShade={value:new Float32Array(7).fill(1)};
 function roller(room,label,probeID,face,c,a,b,bottom,top,pass=false){
  const east=face==='E',sign=face==='S'?1:-1;
+ // Cota del vidrio independiente de la caída de la tela. Cajón de 94 mm enrasado arriba.
+ const glassTop=top,ceiling=bottom>=S1?C2:C1;
+ if(revisionPB)top=ceiling-.051;
  const group=new THREE.Group(),span=b-a,H=top-bottom;
  group.position.set(east?c:(a+b)/2,top,east?-(a+b)/2:-c);
  group.rotation.y=east?Math.PI/2:0;shadeRoot.add(group);
- const sheet={room,label,probeID,face,c,a,b,bottom,top,pass,mode:0,group};
+ const sheet={room,label,probeID,face,c,a,b,bottom,top,glassTop,pass,mode:0,group};
  shades.push(sheet);
  function partShade(x,y,d,w,h,t,mat){
   const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,t),mat);
+  if(revisionPB)d+=.055; // ambas telas del lado interior del muro de 20 cm
   mesh.position.set(x,y,east?-d:-sign*d);
   mesh.userData.roller=sheet;mesh.receiveShadow=true;
   group.add(mesh);return mesh;
@@ -2738,6 +2747,8 @@ roller(socialEast,'Galería · fijo',5,'N',socialN,9.15,alt?10.125:10.4,.15,2.75
 roller(socialEast,'Galería · paso',5,'N',socialN,alt?10.125:10.4,XC-.15,.15,2.75,true);
 
 roller(6,'Sur · mesada',1,'S',frontPB,...kitchenWindow);
+// En el vacío el dintel intermedio divide el paño inferior y el superior.
+if(amplia)roller(4,'Ventana alta',10,'N',11.30,5.33,7.80,4.05,5.75);
 function shadeHit(s,x,y,z){
  if(!s.pass||y>=s.top||y+height<=s.bottom)return false;
  const u=s.face==='E'?-z:x,v=s.face==='E'?x:-z;
@@ -2761,8 +2772,9 @@ function shadeLight(){
  roomsShade.forEach((_,i)=>{
   let area=0,sum=0;
   for(const s of shades)if(s.room===i){
-   const a=(s.b-s.a)*(s.top-s.bottom);
-   area+=a;sum+=a*(1-s.filter*.68-s.dark*.32);
+   const a=(s.b-s.a)*(s.glassTop-s.bottom);
+   const coverage=v=>Math.max(0,1-(1-v)*(s.top-s.bottom)/(s.glassTop-s.bottom));
+   area+=a;sum+=a*(1-coverage(s.filter)*.68-coverage(s.dark)*.32);
   }
   ambientShade.value[i]=.025+.975*sum/area;
  });

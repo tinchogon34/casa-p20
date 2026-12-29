@@ -136,7 +136,7 @@ def con_altura():
  win(5.33,11.30,7.8,11.30)
  for a in [(1.02,10.9,4.02,.2),(1.02,3.9,.2,7),(1.02,3.9,7.14,.2),(1.22,7.82,1,.12),(4.84,4.1,.12,5.28),(4.96,7.1,3,.12),(4.84,9.26,3.32,.12),(7.96,4.1,.2,5.28),(3.72,6.03,.12,.95),(3.72,6.03,1.12,.12)]:r(*a)
  bath()
- win(5.56,4,7.36,4);win(2.08,4,3.88,4);win(8.06,7.63,8.06,8.95)
+ win(5.56,4,7.36,4);win(2.13,4,3.93,4);win(8.06,7.63,8.06,8.95)
  door(4.9,7.04,0,-.80,pale)
  closet(6.50);front()
  r(1.22,4.10,3.62,1.93,tan);r(1.22,6.03,2.5,.85,tan)
@@ -205,6 +205,7 @@ for key,pa,name in zip(('a','b'),areas,('Con altura','Sin altura')):
   txt(2.90,3.66,'Visera grafito · 3,74 × 0,80 m · canto 20 cm',14)
  t(52,291,'CALLE   ↓           01   Cambiador       02   Butaca       B   Bidet       I   Inodoro',18,'b',green)
  line(52,266,953,266,stone,1)
+ t(52,152,"Dormitorios · Ventanas centradas de 1,80 × 1,20 m. Doble roller al cielorraso.",15,"a",green)
  last=('BALCÓN BRUTO',fmt(gross)+' m²') if not A else ('EXCESO S/ 140',fmt(pa+pb-140)+' m²')
  for x,cap,val in [(54,'PB ORIGINAL','98,27 m²'),(282,'PLANTA ALTA',fmt(pa)+' m²'),(514,'SIN BALCÓN',fmt(pa+pb)+' m²'),(754,*last)]:
   t(x,226,cap,15,'b',gray);t(x,181,val,29,'b',rust if x>700 else ink)
