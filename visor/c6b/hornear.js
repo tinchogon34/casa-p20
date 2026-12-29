@@ -207,7 +207,7 @@ window.p20Hornear=async function({R,S,cam,sun,hemi,amb,lamps,skip,state,redraw,s
      if(!m||m.visible===false||m.isShaderMaterial||m.colorWrite===false||m.isMeshBasicMaterial&&m.transparent)continue;
      // El vidrio deja pasar todo; la cortina fina y el follaje, una parte.
      let pass=m.alphaTest||g.type==='IcosahedronGeometry'?.4:0;
-     if(m.transparent&&m.opacity<.95){if(m.opacity<.55)continue;pass=.5}
+     if(m.transparent&&m.opacity<.97){if(m.opacity<.55)continue;pass=.5}
      const n=Math.min(span.count,count-span.start);if(n<=0)continue;
      const c=m.color.clone();if(m.map)c.multiply(average(m.map));
      // El rebote real de estos colores es menos saturado que su valor en pantalla.

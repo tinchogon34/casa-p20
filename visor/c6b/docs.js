@@ -209,11 +209,22 @@ if(window.landingPlan)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav
  <h3>Ventana de la escalera</h3>
  <p>Ventana norte de 1,20 × 0,80 m en el descanso. Abrila desde Controles con «Descanso · ventana». Con la ventana cerrada podés elegir ventilar o girar una hoja para limpiarla. El giro de limpieza invade el paso. En C6b original este muro quedó cerrado.</p>
  <img class="drawing" src="c6b/descanso.png" alt="Ventana de dos hojas con medidas y giro sobre el descanso">`);
+if(window.dobleAmplia || (window.opcionTres && window.paPlan==='nivel')){
+ audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Planta baja · Cochera y aberturas</h3>
+ <img class="drawing" src="c6b/revision-pb.png" alt="Sector de planta con los nuevos paños en azul, tendedero y cochera alineada">
+ <a href="c6b/revision-pb.pdf" download="P20-Aberturas.pdf">Descargar la revisión de planta baja</a>
+ <p>La pared del fondo de las dos plazas sigue el eje de 7,60 m. El tendedero se extiende hasta 11,40 m y las cuatro sogas se desplazan 65 cm hacia el jardín. La columna de la galería ocupa parte del borde. Comprobar cierres, acceso de servicio y privacidad según el art. 3.14.</p>
+ <p>El comedor conserva el ventanal a la galería y el muro ciego hacia la cochera. La cocina mantiene el vidrio fijo alto de 1,80 × 0,80 m. El antepecho de 1,65 m limita las vistas a los autos. La cubierta reduce el aporte de luz. Verificar separación contra incendio con la cochera.</p>
+ <p>Vestidor y antebaño · Dos vanos de 0,60 × 1,80 m. V1 ventila por arriba y V2 es fija. En la escalera, paño fijo de 0,70 × 1,10 m. Prever vidrio traslúcido de seguridad y verificar dinteles y retiros (art. 2.7).</p>
+ <p>El conducto de chapa termina a 4,65 m en la maqueta, 1,30 m sobre la galería. Es una prueba visual. Deben verificarse sección, tiraje, viento, remate y distancias. La parrilla junto a la galería queda por delante de la mitad posterior exigida para una parrilla sola (art. 3.15). Consultar su clasificación con el barrio.</p>
+ <p>Los dibujos de detalle anteriores corresponden a la versión previa de estas aberturas.</p>`);
+}
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{
  openDoc(audit);
  setupEstimate();
- for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],...(window.paPlan?[[34,window.opcionTres?'Baño en L':'Guardado PA'],...(['visera','abierto'].includes(window.frenteEstudio)?[[35,'Balcón']]:[])]:[]),[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
+ for(const [i,n] of [[3,'Planta 3D'],[8,'Suite'],...(window.alignedPlan||window.livingPlan?[[33,'Antebaño'],[12,'Baño suite']]:[]),[19,'Acceso'],[9,'Cocina'],[31,'Dormitorio 2'],[30,'Dormitorio 3'],[32,'Dormitorios PA'],[23,'Estudio'],[24,'Biblioteca'],[25,'Escalera'],[26,window.dobleAmplia||window.opcionTres&&window.paPlan==='nivel'?'Ventana escalera':'Primer tramo'],[27,'Descanso'],[28,'Pasillo PA'],...(window.paPlan?[[34,window.opcionTres?'Baño en L':'Guardado PA'],...(['visera','abierto'].includes(window.frenteEstudio)?[[35,'Balcón']]:[])]:[]),[29,'Doble altura'],[1,'Frente'],[20,'Lateral oeste'],[21,'Toilette'],[22,'Baño PA'],[7,'Churrasquera'],[6,'Balcón en L'],[5,'Living'],[17,'Comedor'],[15,'Vestidor'],[8,'Suite'],[16,'Lavadero'],[18,'Tendedero']]){
   const b=document.createElement('button');
   b.textContent=window.paPlan&&i===6?'PA jardín':window.paPlan==='nivel'&&i===29?'Cubierta baja':window.alignedPlan&&i===6?'Alineación':window.arcoPlan&&i===17?(window.accesoPlan?'Paso':'Arco'):n;b.className='cgo';b.onclick=()=>{el('doc').close();document.querySelectorAll('#views button')[i].click()};
   el('cnav').append(b);

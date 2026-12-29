@@ -36,7 +36,7 @@ const fs=require('node:fs');
    assert.deepEqual(result,{opening:living,bridge:living,broken:0});
    console.log(page.url(),result);
   }
-  await page.goto('http://localhost/index.html',{timeout:90000});
+  await page.goto('http://localhost/index.html#casa=c6b',{timeout:90000});
   await check(false);
   await page.selectOption('#houseChoice','living');
   await check(true);
