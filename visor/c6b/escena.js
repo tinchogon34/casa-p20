@@ -836,9 +836,15 @@ TAG = 'mesa'; box(8.4, 12.2, 10.4, 13.2, 0.84, 0.88, M.wood, G.furn); TAG = 'mue
 TAG=null;
 // ================= COCHERA (3 opciones), COMEDOR ESTE (2 opciones), TENDEDERO =================
 // franja antracita al frente: alero sobre la entrada que sigue hacia la cochera
-// Con las plantas altas nuevas arranca donde termina el volumen de los dormitorios.
-box(tres?8.24:up?8.42:6.2, 3.0, 14.2, 3.5, 2.75, 3.85, M.anth, G.gal);
-if(up)box(tres?8.24:8.42,3.5,9.0,3.88,2.75,3.85,M.anth,G.gal);
+// A/B: mismo nivel visual en el canto de la casa y la cubierta de cochera.
+const remateCochera=revisionPB?S1+.02:3.85;
+if(revisionPB){
+ // Revestimiento sobre el frente existente, sin prolongar la cubierta.
+ box(1,3.82,8.24,3.88,2.75,remateCochera,M.anth,G.gal);
+ box(2.98,3.84,5.05,3.87,2.735,2.75,M.led,G.gal,false);
+}
+box(tres?8.24:up?8.42:6.2, 3.0, 14.2, 3.5, 2.75, remateCochera, M.anth, G.gal);
+if(up)box(tres?8.24:8.42,3.5,9.0,3.88,2.75,remateCochera,M.anth,G.gal);
 else if(!window.flushPlan)box(6.2, 3.5, 9.0, 4.0, 2.75, 3.15, M.anth, G.gal);
 box(up?8.5:6.25, 3.02, 13.65, 3.1, 2.73, 2.75, M.led, G.gal, false);
 // Piezas en coordenadas de planta. La altura siempre es el tercer argumento.
@@ -1065,11 +1071,11 @@ if (LAV === 'frente') {
 let luzCoch;
 if (COC === 'bahia') {
   // A/B cierran ambas plazas en el eje 7,60. Las anteriores conservan el escalón de un metro.
-  box(9.0, 3.5, 13.7, 7.6, 2.85, 3.85, M.anth, G.gal);
-  if(!revisionPB)box(XC+.1, 7.6, 13.7, garageEdge, 2.85, 3.85, M.anth, G.gal);
+  box(9.0, 3.5, 13.7, 7.6, 2.85, remateCochera, M.anth, G.gal);
+  if(!revisionPB)box(XC+.1, 7.6, 13.7, garageEdge, 2.85, remateCochera, M.anth, G.gal);
   // Completar la franja superior sin bajar el cielorraso del living.
   if(!revisionPB)box(voidEdge+.1,7.6,XC+.1,garageEdge,S1,3.85,M.anth,G.gal);
-  box(13.7, 3.0, 14.2, garageEdge, 2.85, 3.85, M.anth, G.gal);
+  box(13.7, 3.0, 14.2, garageEdge, 2.85, remateCochera, M.anth, G.gal);
   [3.25, garageEdge-.20].forEach(y => post(13.95, y));
   box(9.1, -lotDY, 14.1, 3.0-lotDY, 0, 0.05, M.walk, G.ext);
   box(9.0, 3.0-lotDY, lotDY?14.1:13.7, 7.6, 0, 0.06, M.walk, G.ext);
@@ -1078,7 +1084,17 @@ if (COC === 'bahia') {
   const patioW=XC+.1;
   const inicio=revisionPB?7.70:8.80, fondo=revisionPB?11.40:11;
   box(XC,inicio-.20,14.1,inicio,0,revisionPB?2:2.85,M.piedra,G.gal);
-  box(9.6, 4.0, 13.2, 7.3, 2.83, 2.85, M.led, G.gal, false);
+  if(revisionPB){
+    // Faldón liviano suspendido del lado cochera, separado del cierre de 2 m (art. 3.14).
+    // Solape vertical y retorno en el poste para cortar las visuales oblicuas.
+    box(XC-.04,inicio-.26,14.10,inicio-.22,1.96,2.85,M.piedra,G.gal);
+    box(14.06,inicio-.22,14.10,inicio-.20,1.96,2.85,M.piedra,G.gal);
+    // Luz rasante sobre piedra y dos líneas empotradas sobre las plazas.
+    for(const x of [10.63,12.98]){
+      box(x-.56,7.15,x+.56,7.19,2.842,2.85,M.led,G.gal,false);
+      box(x-.02,4.05,x+.02,6.58,2.842,2.85,M.led,G.gal,false);
+    }
+  }else box(9.6, 4.0, 13.2, 7.3, 2.83, 2.85, M.led, G.gal, false);
   const carY=(revisionPB?3.04:3.15)-.6*lotDY;
   car(9.73,carY,0);car(12.08,carY,1);
   // Patio descubierto tras cochera. Dos cierres de 5 cm y dos muros existentes.
@@ -1860,7 +1876,7 @@ const circuits=[
  ['Vestidor',4.06,13.25,3.14,2.8],['Baño suite',2.04,12.9,3.14,2.7],['Suite',3.5,16.65,3.14,3.9],
  ['Escalera',tres?4.34:up?4.54:2.45,up?9.2:8.66,5.99,4],...(tres?[['Baño PA',2.98,8.1,5.99,2.8],['Dormitorio 2',6.46,5.3,5.99,3.3],...(amplia?[['Dormitorio 3',2.7,5.1,5.99,3.4],['Estudio',6.46,8.25,5.99,3.3]]:[['Dormitorio 3',6.46,8.75,5.99,3.35],['Estudio',2.8,5.65,5.99,3.5]])]:up?[['Baño PA',2.8,7.0,5.99,2.6],['Dormitorio 2',6.66,4.6,5.99,3.3],['Dormitorio 3',6.66,8.0,5.99,3.35],['Estudio',2.9,5.1,5.99,3.5]]:
  [['Baño PA',2,5.35,5.99,2.6],['Dormitorio 2',4.31,5.1,5.99,3.3],['Dormitorio 3',7.41,5.28,5.99,3.35],['Estudio',alt?4.86:7.74,9.04,5.99,3.5]]),
- ['Galería',8.2,12.53,2.94,4.6],['Cochera',11.04,4.82,2.79,4.9],['Acceso',3.84+entry,tres?4.7:3.86,2.98,3.4],
+ ['Galería',8.2,12.53,2.94,4.6],['Cochera',11.04,4.82,revisionPB?2.85:2.79,4.9],['Acceso',3.84+entry,tres?4.7:3.86,2.98,3.4],
  ['Pileta',10.5,23,.21,3.35],...(up&&!tres?[['Guardado',3.3,8.75,5.99,2.2]]:[])
 ].map(([name,x,n,h,range],i)=>{
  const lamp=new THREE.PointLight(i===0?'#ffce94':i===17?'#60e7ff':'#ffd298',0,range,2);

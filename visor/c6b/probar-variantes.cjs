@@ -89,7 +89,9 @@ if(!one){
    assert(hall.ops.some(o=>o[0]===6.02&&Math.abs(o[2]-.55)<1e-6&&Math.abs(o[3]-2.85)<1e-6),'Altura de la ventana del hall');
    assert(!hall.ops.some(o=>o[0]<7.82&&o[1]>6.985),'Sin ventana sobre los peldaños');
    assert(GEO.box.some(b=>b[0]===13.5&&b[1]===13.33&&b[5]===4.65),'Remate');
-   assert(GEO.box.some(b=>b[0]===11.8&&b[1]===7.5&&b[2]===14.1&&b[3]===7.7),'Alineación de cochera');
+   assert(GEO.box.some(b=>b[0]===11.8&&b[1]===7.5&&b[2]===14.1&&b[3]===7.7&&b[5]===2),'Cierre de tendedero a 2 m');
+   assert(GEO.box.some(b=>b[0]<=11.8&&b[2]>=14.1&&b[1]>=7.4&&b[3]<7.5&&b[4]<2&&b[5]===2.85&&b[6]==='piedra'),'Faldón independiente sin hueco visible');
+   for(const x of [1,8.24])assert(GEO.box.some(b=>b[0]===x&&b[4]===2.75&&b[5]===3.37&&b[6]==='anth'),'Franja de fachada a nivel');
    assert(GEO.box.some(b=>b[0]===11.9&&b[1]===7.7&&b[3]===11.4),'Patio de servicio');
   }
   for(const d of doors)arrange(d,0);
