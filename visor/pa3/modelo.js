@@ -79,7 +79,13 @@ function architecture(data,A){
    holes.push([x,y,u,v,0,2.45]);slider(x,y,u-x);continue;
   }
   const side=x===u, bedroom=!side && (x===5.56 || x===2.13);
-  const low=bedroom?1.20:side&&x<2?1.55:1,high=bedroom?2.40:side&&x<2?2.22:2.45;
+  const hall=!side && y===11 && x===4.09;
+  if(hall){
+   box(x-.05,y+.13,.60,.014,.70,.40,0xa9d5e0,0,.38);
+   box(x-.05,y+.13,.60,.014,.014,1.10,iron);
+   box(u-.07,y-.07,.018,.05,.12,1.32,iron);
+  }
+  const low=hall?.40:bedroom?1.20:side&&x<2?1.55:1,high=hall||bedroom?2.40:side&&x<2?2.22:2.45;
   holes.push([x,y,u,v,low,high]);
   const pane=(a,b,z,h,c=iron,opacity=1)=>box(x+(side?-.025:a),y+(side?a:-.025),side?.05:b,side?b:.05,h,z,c,0,opacity);
   const length=u-x+v-y;

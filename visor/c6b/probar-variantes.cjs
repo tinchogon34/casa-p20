@@ -59,6 +59,19 @@ if(!one){
   const [v1,v2]=nueva?[11.48,12.08]:[11.59,11.99];
   assert.equal(GEO.wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===v1&&o[1]===v2)).length,2,'V1 y V2');
   if(nueva){
+   const garden=doors.find(d=>d.label==='Pasillo PA · ventana');
+   assert.equal(garden.parts.length,1);
+   assert(Math.abs(garden.w-.50)<1e-6&&garden.H===2&&garden.base.position.x===4.09&&garden.base.position.y===3.75,'Ventana centrada en el pasillo');
+   const leaf=garden.parts[0];
+   arrange(garden,1);
+   assert(Math.abs(Math.sin(leaf.pivot.rotation.x)*1.934-.09)<1e-6,'Apertura superior');
+   assert.notEqual(support(4.34,-10.4,3.35),null,'Ventilación sin bloquear el paso');
+   arrange(garden,0);
+   garden.mode='left';arrange(garden,1);
+   assert.equal(leaf.pivot.rotation.y,-Math.PI/2);
+   assert.equal(support(4.13,-10.56,3.35),null,'Colisión con hoja en limpieza');
+   arrange(garden,0);garden.mode='tilt';
+   assert.notEqual(support(4.13,-10.56,3.35),null,'Paso libre al cerrar');
    const suite=GEO.wall.find(w=>w.dir==='y'&&w.c===5.26&&w.b===18.21).ops.find(o=>o[4]==='p');
    assert(Math.abs(suite[0]-14.84-.535)<1e-6&&Math.abs(18.11-suite[1]-.535)<1e-6,'Suite centrada');
    for(const room of ['Dormitorio 2','Dormitorio 3']){

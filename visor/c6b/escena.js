@@ -256,19 +256,32 @@ function foldingLeaves(d,piece,side){
  }
 }
 // Ventana del descanso: dos hojas que ventilan arriba o giran hacia adentro para la limpieza.
-function landingLeaves(d,piece,frame){
+function landingLeaves(d,piece,frame,single=false){
  d.label='Descanso · ventana';d.mode='tilt';
- const width=d.w/2-.052,height=d.H-.066,depth=.04;
- frame(d.w/2,d.H/2,.028,d.H);
- for(const side of [1,-1]){
+ const width=single?d.w-.076:d.w/2-.052,height=d.H-.066,depth=.04;
+ if(single){
+  d.label='Pasillo PA · ventana';
+  // Protección exterior independiente de la hoja. Anteproyecto, coronación a 1,10 m.
+  piece(d.base,d.w/2,.35,-.135,d.w+.10,.70,.014,M.rail).castShadow=false;
+  piece(d.base,d.w/2,.70,-.135,d.w+.10,.014,.024,M.metal);
+  for(const x of [-.035,d.w+.035])piece(d.base,x,.35,-.135,.028,.70,.04,M.aber);
+ }else frame(d.w/2,d.H/2,.028,d.H);
+ for(const side of single?[1]:[1,-1]){
   const pivot=new THREE.Group();d.base.add(pivot);
   pivot.position.set(side===1?.038:d.w-.038,.028,.096);
   piece(pivot,side*width/2,height/2,0,width,height,.012,M.glass);
   for(const x of [.016,width-.016])piece(pivot,side*x,height/2,0,.032,height,depth,M.aber);
   for(const y of [.016,height-.016])piece(pivot,side*width/2,y,0,width,.032,depth,M.aber);
-  piece(pivot,side*(width-.018),.125,.038,.023,.12,.034,M.metal);
+  let handle;
+  if(single){
+   handle=new THREE.Group();pivot.add(handle);handle.position.set(width-.018,.98,.052);
+   piece(handle,0,0,-.012,.028,.035,.043,M.aber);
+   piece(handle,0,-.052,.012,.018,.122,.018,M.aber);
+   piece(pivot,width-.018,.93,.022,.013,.013,.008,M.metal);
+  }else piece(pivot,side*(width-.018),.125,.038,.023,.12,.034,M.metal);
   const move=v=>{
    const cleaning=d.mode===(side===1?'left':'right');
+   if(handle)handle.rotation.z=-v*(cleaning?Math.PI/2:Math.PI);
    pivot.rotation.set(d.mode==='tilt'?v*Math.asin(.09/height):0,cleaning?-side*v*Math.PI/2:0,0);
   };
   d.parts.push({pivot,width,depth,side,move,inv:new THREE.Matrix4()});
@@ -281,7 +294,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  const w=b-a,H=h-s,hinge=/[dD]/.test(k),pocket=k==='c'&&c!==7.25;
  const shower=k==='mampara', patio=vidrio==='patio';
  const bedroom=/^(Dormitorio |Estudio ·)/.test(vidrio||'');
- const wet=vidrio==='baño oeste',landing=vidrio==='descanso',folding=plegables&&k==='p'&&c===socialN;
+ const wet=vidrio==='baño oeste',landing=vidrio==='descanso'||vidrio==='pasillo PA',folding=plegables&&k==='p'&&c===socialN;
  const slide=shower||(k==='p'&&s<=3.38&&c!==3.5)||k==='c'||(k==='v'&&vidrio!=='op'&&w>=1.4&&s<2);
  const base=new THREE.Group();
  base.position.set(dir==='x'?a:c,s,dir==='x'?-c:-a);
@@ -310,7 +323,7 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  const d={base,label,w,H,value:0,target:0,parts:[]};
  if(hinge||slide||wet||bedroom||landing){doors.push(d);base.userData.door=d}
  if(folding)return foldingLeaves(d,piece,a<9?1:-1);
- if(landing)return landingLeaves(d,piece,frame);
+ if(landing)return landingLeaves(d,piece,frame,vidrio==='pasillo PA');
  if(wet||bedroom){
   // Eje inferior. Sólo se representa el modo inclinado, hacia el ambiente.
   // El desplazamiento de 5 cm es ilustrativo, no certifica el 25 % del R02.
@@ -611,7 +624,7 @@ if(tres){
  }
  ext('x',4,amplia?1.02:4.76,8.16,[[...southPA[0],'v','Dormitorio 2 · sur'],...(amplia?[[...southPA[1],'v','Dormitorio 3 · sur']]:[])],-1,[.02,.02]);
  ext('y',8.06,3.90,conAltura?11.4:10.42,amplia?[[...officeDoor,'v','Estudio · este']]:conAltura?[[...dorm3.dims,'v','Dormitorio 3 · este']]:[],1,[.02,.02]);
- const landing=[[3.88,4.72,S1+1,5.75,'v']];
+ const landing=revisionPB?[[4.09,4.59,S1+.40,S1+2.40,'v','pasillo PA']]:[[3.88,4.72,S1+1,5.75,'v']];
  if(conAltura){
   ext('x',11.30,4.96,8.16,[[5.33,7.80,4.05,5.75,'v']],1,[.02,.02]);
   ext('y',5.06,11.1,11.4,[],-1,[0,.02]);inner('y',5.06,10.9,11.1,[],te);
@@ -2048,6 +2061,7 @@ if(compact){
  views[12]=['Baño y antebaño','Baño suite',[2.10,7.65,-12.90],[2.10,.10,-12.91],39,2];
 }
 if(revisionPB){
+ views[28]=['Pasillo PA · ventana al jardín','Pasillo PA',[4.34,4.91,-8.54],[4.34,4.68,-11],64];
  views[26]=['Paño fijo del hall antes de la escalera','Ventana escalera',[4.54,1.63,-6.44],[1.25,1.60,-7.43],55];
  views[18]=['Cochera y patio de servicio','Tendedero',[18,12,-6],[11.7,0,-9.45],54];
 }
@@ -3005,6 +3019,7 @@ function toggleLight(i){
  circuits[i].override=!circuits[i].lamp.intensity;lighting();refreshPanel();if(walking)hint();
 }
 function setDoor(d,value=1-d.target){
+ if(revisionPB&&d.mode==='left'&&value&&!d.target&&!window.confirm('¿Habilitar el giro de limpieza con llave? Mantené libre el descanso y a los chicos alejados.'))return;
  d.target=value;refreshPanel();schedule();
 }
 function controls(list,id,fn){
@@ -3022,8 +3037,19 @@ $('openall').onclick=()=>doors.forEach(d=>{if(!d.mode||d.mode==='tilt')setDoor(d
 const stairWindow=doors.find(d=>d.mode);
 if(stairWindow){
  $('stairRow').hidden=false;
+ if(revisionPB){
+  const mode=$('stairMode');
+  mode.options[0].text='Oscilante · ventilar';
+  mode.options[1].text='Batiente · limpieza con llave';
+  mode.remove(2);
+  $('stairRow').querySelector('label').textContent='Modo de la ventana del pasillo PA';
+  $('stairRow').querySelector('p').textContent='Elegí el modo con la hoja cerrada y tocá «Pasillo PA · ventana». Usá el giro solo para limpiar con el descanso despejado.';
+ }
  // El modo cambia sólo con la ventana cerrada.
- $('stairMode').onchange=e=>{if(stairWindow.value||stairWindow.target)e.target.value=stairWindow.mode;else stairWindow.mode=e.target.value};
+ $('stairMode').onchange=e=>{
+  if(stairWindow.value||stairWindow.target){e.target.value=stairWindow.mode;return}
+  stairWindow.mode=e.target.value;
+ };
 }
 $('shutall').onclick=()=>doors.forEach(d=>setDoor(d,0));
 $('tv').onclick=()=>{

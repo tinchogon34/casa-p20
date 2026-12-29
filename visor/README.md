@@ -209,4 +209,8 @@ Los dormitorios de PA en A y B tienen ventanas centradas de 1,80 × 1,20 m con a
 
 La chimenea representa una alternativa de menor altura. Cota de remate +4,65 m en el modelo, cubierta de galería +3,35 m. La parrilla sigue junto a la galería. El art. 3.15 exige la mitad posterior para una parrilla sola. Revisar implantación y clasificación con la Comisión de Arquitectura y verificar conducto, sección, tiraje y viento con un profesional según código municipal. No usar esta altura como medida de ejecución.
 
-La lámina se regenera con `python c6b/revision_pb.py` desde visor. Las miniaturas de los sectores modificados se generaron en el recorrido principal. Las láminas anteriores y las instalaciones son referencias previas. La luz precalculada del modo Realista corresponde a estas aberturas y cortinas. Para consultar sombras usar Estudio solar. Las rutas antiguas de la maqueta portátil `pa3/?casa=a` y `pa3/?casa=b` abren el recorrido principal.
+La lámina se regenera con `python c6b/revision_pb.py` desde visor. Las miniaturas de los sectores modificados se generaron en el recorrido principal. Las láminas anteriores y las instalaciones son referencias previas. La luz precalculada del modo Realista es anterior a la nueva ventana del pasillo de PA. Para consultar sombras usar Estudio solar. Las rutas antiguas de la maqueta portátil `pa3/?casa=a` y `pa3/?casa=b` abren el recorrido principal.
+
+### Ventana del pasillo de PA en A y B
+
+En Controles, con la hoja cerrada, elegí el modo y tocá «Pasillo PA · ventana». La posición oscilante separa 9 cm el borde superior. La apertura lateral para limpieza invade unos 42 cm del descanso y pide confirmación. La simulación representa una ventana de 50 × 200 cm con antepecho de 40 cm. Antes de ejecutar, validar proporción de la hoja, herrajes con llave, vidrio de seguridad, protección exterior independiente y paso libre junto a la escalera.

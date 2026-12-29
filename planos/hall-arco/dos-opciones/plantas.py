@@ -118,7 +118,11 @@ def bath():
  slide(3.78,7.02,3.78,7.82);l(3.79,7.84,3.79,8.68,wood,3)
  txt(1.77,7.44,'Ducha',15);txt(1.77,7.19,'1,10 × 0,82',13)
  txt(3.00,7.51,'Baño en L',16);txt(3,7.24,fmt(bathroom)+' m²',14)
- win(3.88,11,4.72,11)
+ win(4.09,11,4.59,11)
+ l(4.04,11.14,4.64,11.14,glass,1.5)
+ l(4.128,10.904,4.128,10.48,wood,2)
+ pts=[(4.128+.424*math.cos(i*math.pi/40),10.904-.424*math.sin(i*math.pi/40)) for i in range(21)]
+ for p,q in zip(pts,pts[1:]):l(*p,*q,wood,.9)
 assert round(2.5*1.98+1.12*1.13,2)==6.22 and round(2.5*.82+1.4*1.98,2)==4.82
 # El balcón ocupa la cubierta del acceso, fuera del área interior.
 balcony=dict(x=1.02, y=3.90, width=3.74, depth=.80, wall=.18, fascia=.20, top=3.25)
@@ -204,7 +208,8 @@ for key,pa,name in zip(('a','b'),areas,('Con altura','Sin altura')):
   l(3.08,4.80,4.14,4.80,green,3)
   txt(2.90,3.66,'Visera grafito · 3,74 × 0,80 m · canto 20 cm',14)
  t(52,291,'CALLE   ↓           01   Cambiador       02   Butaca       B   Bidet       I   Inodoro',18,'b',green)
- line(52,266,953,266,stone,1)
+ t(52,269,"Pasillo PA · Oscilobatiente 0,50 × 2,00 m · Antepecho 0,40 m · Protección exterior a verificar",14,"a",green)
+ line(52,260,953,260,stone,1)
  t(52,152,"Dormitorios · Ventanas centradas de 1,80 × 1,20 m. Doble roller al cielorraso.",15,"a",green)
  last=('BALCÓN BRUTO',fmt(gross)+' m²') if not A else ('EXCESO S/ 140',fmt(pa+pb-140)+' m²')
  for x,cap,val in [(54,'PB ORIGINAL','98,27 m²'),(282,'PLANTA ALTA',fmt(pa)+' m²'),(514,'SIN BALCÓN',fmt(pa+pb)+' m²'),(754,*last)]:
