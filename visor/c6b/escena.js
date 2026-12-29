@@ -2812,6 +2812,9 @@ S.traverse(o=>{
       if(${!compact}&&north>8.3&&loc.x>3.55&&loc.x<5.99) indirect=roomDay[4];
       }
     }
+    // Vacío de A: incluye canto de losa y muro norte. Con las cortinas bajas sólo entra luz desde el pasillo.
+    if(${amplia}&&loc.y>=3.16&&loc.y<6.01&&loc.x>4.84&&loc.x<8.&&north>9.33&&north<11.31)
+      indirect=mix(roomDay[4],1.,(1.-smoothstep(4.84,7.4,loc.x))*smoothstep(3.1,4.2,loc.y));
     reflectedLight.indirectDiffuse*=indirect;
     reflectedLight.indirectSpecular*=indirect;
    `);

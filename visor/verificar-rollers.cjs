@@ -13,10 +13,10 @@ if(process.argv.includes('--c6b')){
  const m=require('./modelo.cjs');variante=m.variante;compacta=m.banderas.alignedPlan;
  Object.assign(world.window,m.banderas);if(m.banderas.arcoPlan)west=4;
 }
-vm.runInNewContext((src.includes('const alt=')?take('const alt=','const cv = document'):'')+(src.includes('const suiteDoor=')?'const FL=.15;'+take('const eastWing=','slab(WX,11,eastWing')+take('const suiteDoor=','if(acc){\n // V1'):'')+take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
+vm.runInNewContext((src.includes('const alt=')?take('const alt=','const cv = document'):'')+(src.includes('const suiteDoor=')?take('const FL = ','\n')+';'+take('const eastWing=','slab(WX,11,eastWing')+take(src.includes('const centroSuite=')?'const centroSuite=':'const suiteDoor=','if(acc){\n // V1'):'')+take('const sampleGroups=','function probes(')+take('// Doble roller interior','for(const panel of shadePanels){\n const select=')+
  ';Object.assign(globalThis,{shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray})',world);
 const {shades,sampleGroups,selectedShades,commandShade,shadeFactor,blocksShade,ambientShade,ray}=world;
-assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?(variante==='living'?[11,5,6,2,1,1,1,3,2,1]:compacta?[10,5,5,2,1,1,1,2,2,1]:[12,7,5,3,1,1,2,2,2,1]):[16,9,7,3,1,2,3,3,3,1]);
+assert.deepEqual(Array.from({length:10},(_,i)=>selectedShades(i).length),process.argv.includes('--c6b')?(['living','altura4'].includes(variante)?[11,5,6,2,1,1,1,3,2,1]:compacta?[10,5,5,2,1,1,1,2,2,1]:[12,7,5,3,1,1,2,2,2,1]):[16,9,7,3,1,2,3,3,3,1]);
 for(const [mode,k] of [[0,1],[1,.32],[2,0],[0,1]]){
  commandShade(shades,mode);
  for(const l of ambientShade.value)assert(Math.abs(l-(.025+.975*k))<1e-6);
