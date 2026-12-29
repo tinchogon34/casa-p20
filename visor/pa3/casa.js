@@ -79,7 +79,7 @@ function buildHouse(A){
   box(left+u-.07,pos-.05,.045,.10,.22,.92,iron);
   obstaculos.push([left,pos-.026,u,v,0]);
  }
- for(const [x,y,w,side] of [[5.48,11.3,3.32,false],[9.15,11.3,2.5,false],[5.26,15.06,2.2,true]]){
+ for(const [x,y,w,side] of [[5.48,11.3,3.32,false],[9.15,11.3,2.5,false],[5.26,15.375,2.2,true]]){
   const frame=(a,b,z,h,col=iron,alpha=1)=>{
    box(x+(side?-.025:a),y+(side?a:-.025),side?.05:b,side?b:.05,h,z,col,0,alpha);
   };

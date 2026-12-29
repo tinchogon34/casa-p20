@@ -212,7 +212,9 @@ if(window.landingPlan)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav
 if(window.dobleAmplia || (window.opcionTres && window.paPlan==='nivel')){
  audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
  <h3>Ventanas de dormitorios 2 y 3</h3>
- <p>Dos vanos de 1,80 × 1,20 m, uno por dormitorio. Antepecho a 1,20 m y borde superior a 2,40 m del piso terminado de planta alta.</p>
+ <p>Vanos centrados de 1,80 × 1,20 m. En la suite, salida de 2,20 m centrada con 53,5 cm de muro a cada lado. Antepecho a 1,20 m y borde superior a 2,40 m del piso terminado de planta alta.</p>
+ <h3>Cortinas al cielorraso</h3>
+ <p>Doble roller con filtro y blackout. En los ventanales llega al piso y en las ventanas, al antepecho. En la cocina se reservan 15 cm detrás de las alacenas sobre la ventana. En A, el paño superior del living tiene mando independiente.</p>
  <h3>Planta baja · Cochera y aberturas</h3>
  <img class="drawing" src="c6b/revision-pb.png" alt="Sector de planta con los nuevos paños en azul, tendedero y cochera alineada">
  <a href="c6b/revision-pb.pdf" download="P20-Aberturas.pdf">Descargar la revisión de planta baja</a>

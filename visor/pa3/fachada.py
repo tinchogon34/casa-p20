@@ -64,10 +64,10 @@ def opening(x,y,w,x1,x2,sill):
  B(x1,y,F+head,x2-x1,.20,2.80-head)
  win(x1,y+.1,F+sill,x2-x1,head-sill)
 opening(4.76,3.9,3.4,5.56,7.36,1.20)
-for x,y,w in [(5.56,4.23,1.8),(2.08,4.23,1.80) if A else (1.94,5.04,2.20)]:
+for x,y,w in [(5.56,4.23,1.8),(2.13,4.23,1.80) if A else (1.94,5.04,2.20)]:
  for i in range(72):
   if x<2 and 13<i<59:continue
-  B(x+i*w/72,y+.032*sin(i*1.06),3.23,w/72+.004,.035,2.62,linen,.012)
+  B(x+i*w/72,y+.032*sin(i*1.06),F+.02,w/72+.004,.035,2.63,linen,.012)
 B(1.22,6.58,3.2,2.5,.3,2.8,wood)
 for i in range(6):
  B(1.22,6.57,3.96+i*.37,2.5,.04,.32,black)
@@ -121,7 +121,7 @@ for x in [9.55,11.62,13.55]: light((x,3.23,2.53),(x,5,1),12,.42)
 B(3.11,5.4,.11,.35,.1,2.55,wood)
 def variant(bal,roof=False):
  before=set(s.objects)
- if A:opening(1.02,frontY,3.74,2.08,3.88,1.20)
+ if A:opening(1.02,frontY,3.74,2.13,3.93,1.20)
  else:opening(1.02,frontY,3.74,1.94,4.14,0)
  if bal:
   B(1.02,3.9,F,.18,.80,3.05 if roof else 3.25)

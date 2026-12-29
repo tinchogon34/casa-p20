@@ -59,10 +59,14 @@ if(!one){
   const [v1,v2]=nueva?[11.48,12.08]:[11.59,11.99];
   assert.equal(GEO.wall.filter(w=>w.dir==='y'&&w.ops.some(o=>o[0]===v1&&o[1]===v2)).length,2,'V1 y V2');
   if(nueva){
+   const suite=GEO.wall.find(w=>w.dir==='y'&&w.c===5.26&&w.b===18.21).ops.find(o=>o[4]==='p');
+   assert(Math.abs(suite[0]-14.84-.535)<1e-6&&Math.abs(18.11-suite[1]-.535)<1e-6,'Suite centrada');
    for(const room of ['Dormitorio 2','Dormitorio 3']){
     const windows=GEO.wall.flatMap(w=>w.ops).filter(o=>o[4]==='v'&&String(o[5]).startsWith(room+' ·'));
     assert.equal(windows.length,1,room);
     const [a,b,sill,head]=windows[0];
+    const [left,right]=one==='altura4'&&room==='Dormitorio 3'?[1.22,4.84]:[4.96,7.96];
+    assert(Math.abs((a-left)-(right-b))<1e-6,room+' centrado');
     assert(Math.abs(b-a-1.80)<1e-6&&sill===4.55&&head===5.75,room+' · ventana 180 × 120');
    }
    assert(GEO.wall.some(w=>w.dir==='x'&&w.c===7.6&&w.a===9&&w.b===11.8&&w.ops.length===0),'Muro ciego del comedor hacia la cochera');
