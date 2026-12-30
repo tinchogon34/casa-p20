@@ -209,7 +209,7 @@ Los dormitorios de PA en A y B tienen ventanas centradas de 1,80 × 1,20 m con a
 
 La chimenea representa una alternativa de menor altura. Cota de remate +4,65 m en el modelo, cubierta de galería +3,35 m. La parrilla sigue junto a la galería. El art. 3.15 exige la mitad posterior para una parrilla sola. Revisar implantación y clasificación con la Comisión de Arquitectura y verificar conducto, sección, tiraje y viento con un profesional según código municipal. No usar esta altura como medida de ejecución.
 
-La lámina se regenera con `python c6b/revision_pb.py` desde visor. Las miniaturas de los sectores modificados se generaron en el recorrido principal. Las láminas anteriores y las instalaciones son referencias previas. La luz precalculada del modo Realista es anterior a la nueva ventana del pasillo de PA y a la revisión de fachada. Para consultar sombras usar Estudio solar. Las rutas antiguas de la maqueta portátil `pa3/?casa=a` y `pa3/?casa=b` abren el recorrido principal.
+La lámina se regenera con `python c6b/revision_pb.py` desde visor. Las miniaturas de los sectores modificados se generaron en el recorrido principal. Las láminas anteriores y las instalaciones son referencias previas. La luz precalculada del modo Realista incluye la ventana del pasillo de PA y la fachada 2. Para consultar sombras usar Estudio solar. Las rutas antiguas de la maqueta portátil `pa3/?casa=a` y `pa3/?casa=b` abren el recorrido principal.
 
 ### Ventana del pasillo de PA en A y B
 
@@ -222,3 +222,5 @@ Se toma del [reel](https://www.instagram.com/reel/C90bftiPqaa/) la continuidad v
 La piedra del frente se concentra en el acceso. La cochera lleva revoque gris beige. La jardinera sostiene una pantalla centrada en el vano de cocina de 1,50 × 0,80 m, con 16 listones de 35 mm cada 14 cm entre ejes. Un marco blanco en U de 14 cm de ancho sobresale 15 cm en la planta alta. Abarca los dos dormitorios frontales de A o el dormitorio junto al balcón de B. Verificar su proyección respecto del retiro de planta alta, el anclaje y la apertura efectiva de la proyectante antes de ejecutar.
 
 Al fondo de la plaza derecha, un faldón independiente con terminación gris beige, de +1,96 a +2,85 m, solapa 4 cm por delante del cierre de 2 m, separado 2 cm de su cara. El patio sigue descubierto. Confirmar con la Comisión su interpretación del art. 3.14 y los retiros, además de revisar privacidad desde vecinos, espacio para el portón del baúl, cargas, fijaciones sísmicas y desagüe de la cubierta con el proyectista.
+
+Las láminas de fachadas y patio están en `vistas-p20/`. El visor las lee por el enlace `laminas`, y el despliegue copia los archivos. Muestran tres terminaciones ilustrativas; el recorrido usa la Dimasi.

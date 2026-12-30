@@ -226,7 +226,12 @@ if(window.dobleAmplia || (window.opcionTres && window.paPlan==='nivel')){
  <p>El comedor conserva el ventanal a la galería y el muro ciego hacia la cochera. La cocina mantiene el vidrio fijo alto de 1,80 × 0,80 m. El antepecho de 1,65 m limita las vistas a los autos. La cubierta reduce el aporte de luz. Verificar separación contra incendio con la cochera.</p>
  <p>Vestidor y antebaño · Dos vanos de 0,60 × 1,80 m. V1 ventila por arriba y V2 es fija. En el hall, paño fijo vertical de 0,50 × 2,30 m con antepecho a 0,40 m del piso terminado. Quedan 30 cm desde la pared del toilette y 46,5 cm hasta el primer escalón. Prever vidrio traslúcido de seguridad y verificar dinteles y retiros (art. 2.7).</p>
  <p>El conducto de chapa termina a 4,65 m en la maqueta, 1,30 m sobre la galería. Es una prueba visual. Deben verificarse sección, tiraje, viento, remate y distancias. La parrilla junto a la galería queda por delante de la mitad posterior exigida para una parrilla sola (art. 3.15). Consultar su clasificación con el barrio.</p>
- <p>Los dibujos de detalle anteriores y la iluminación precalculada corresponden a la versión previa de estas aberturas.</p>`);
+ <h3>Láminas de fachadas y patio</h3>
+ <p>Ilustraciones de terminaciones posibles. El recorrido 3D aplica la opción Dimasi. Para medidas, consultar los planos.</p>
+ <img class="drawing" loading="lazy" src="laminas/${window.dobleAmplia?'Sin':'Con'}-balcon.jpg" alt="Frente en tres terminaciones: minimalista, Dimasi y mediterránea">
+ <img class="drawing" loading="lazy" src="laminas/Patio.jpg" alt="Patio de las alternativas A y B, galería y churrasquera">
+ <a href="laminas/Fachadas.pdf" download="P20-Fachadas.pdf">Descargar las láminas</a>
+ <p>Los dibujos de detalle anteriores corresponden a la versión previa de estas aberturas.</p>`);
 }
 const info=audit;
 el('review').onclick=el('info').onclick=()=>{

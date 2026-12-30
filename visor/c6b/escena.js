@@ -2835,6 +2835,8 @@ S.traverse(o=>{
  for(const mat of [].concat(o.material)){
   if(!mat.isMeshStandardMaterial||treated.has(mat))continue;
   treated.add(mat);
+  // Sombra desde la cara iluminada: con la opuesta el sol se filtra donde el muro toca el techo.
+  if(mat.side===THREE.FrontSide)mat.shadowSide=THREE.FrontSide;
   const previous=mat.onBeforeCompile,key=mat.customProgramCacheKey();
   mat.customProgramCacheKey=()=>key+'-roller';
   mat.onBeforeCompile=function(shader,renderer){
