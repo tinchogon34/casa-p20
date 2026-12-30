@@ -224,3 +224,10 @@ La piedra del frente se concentra en el acceso. La cochera lleva revoque gris be
 Al fondo de la plaza derecha, un faldón independiente con terminación gris beige, de +1,96 a +2,85 m, solapa 4 cm por delante del cierre de 2 m, separado 2 cm de su cara. El patio sigue descubierto. Confirmar con la Comisión su interpretación del art. 3.14 y los retiros, además de revisar privacidad desde vecinos, espacio para el portón del baúl, cargas, fijaciones sísmicas y desagüe de la cubierta con el proyectista.
 
 Las láminas de fachadas y patio están en `vistas-p20/`. El visor las lee por el enlace `laminas`, y el despliegue copia los archivos. Muestran tres terminaciones ilustrativas; el recorrido usa la Dimasi.
+
+### Acceso y torre de cocina · A y B
+
+El lateral grafito llega a la puerta de entrada. La torre de horno y microondas de 65 × 60 cm se ubica dentro de la cocina, al final del retorno de la mesada. Los frentes miran hacia el este. La tecla de cocina queda junto al extremo norte de la península. La iluminación precalculada de Realista y los planos de instalaciones son anteriores a esta reubicación. Verificar conexiones, ventilación y apertura según los equipos definitivos.
+
+![Acceso](c6b/acceso-exterior.webp)
+![Torre](c6b/torre-cocina.webp)

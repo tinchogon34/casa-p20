@@ -92,6 +92,10 @@ if(!one){
    assert(GEO.box.some(b=>b[0]===11.8&&b[1]===7.5&&b[2]===14.1&&b[3]===7.7&&b[5]===2),'Cierre de tendedero a 2 m');
    assert(GEO.box.some(b=>b[0]<=11.8&&b[2]>=14.1&&b[1]>=7.4&&b[3]<7.5&&b[4]<2&&b[5]===2.85&&b[6]==='greige'),'Faldón independiente sin hueco visible');
    for(const x of [1,8.24])assert(GEO.box.some(b=>b[0]===x&&b[4]===2.75&&b[5]===3.37&&b[6]==='anth'),'Franja de fachada a nivel');
+   const torre=GEO.box.filter(b=>b[8]==='torreHornos');
+   assert(torre.length===2&&torre.every(b=>b[0]>=5.30&&b[2]<=5.90&&b[1]===5.08&&b[3]===5.73),'Torre dentro de la cocina');
+   assert(!GEO.box.some(b=>b[7]==='furn'&&b[0]<5.30&&b[2]>4.76&&b[1]<5.5&&b[3]>4.1&&b[4]<3),'Muebles fuera del acceso y su muro');
+   assert(!GEO.box.some(b=>b[8]==='mesada'&&b[3]>5.08&&b[0]<5.90),'Mesada libre de la torre');
    const marco=GEO.box.filter(b=>b[8]==='marcoPA');
    assert(marco.length===3&&marco.every(b=>b[1]===3.73&&b[3]===3.88)&&marco[0][0]===(one==='altura4'?1.02:4.76),'Marco de 15 cm, balcón libre');
    const lamas=GEO.box.filter(b=>b[8]==='celosia'&&b[6]==='slat');

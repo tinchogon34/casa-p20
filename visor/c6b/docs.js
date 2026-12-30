@@ -211,6 +211,10 @@ if(window.landingPlan)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav
  <img class="drawing" src="c6b/descanso.png" alt="Ventana de dos hojas con medidas y giro sobre el descanso">`);
 if(window.dobleAmplia || (window.opcionTres && window.paPlan==='nivel')){
  audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
+ <h3>Acceso y cocina · A y B</h3>
+ <p>El lateral grafito continúa hasta la puerta. La torre de 65 cm de ancho y 60 cm de fondo ocupa el extremo de la mesada lateral y abre hacia el este. Verificar ventilación, conexión y apertura con los modelos de horno y microondas elegidos.</p>
+ <img class="drawing" src="c6b/acceso-exterior.webp" alt="Ingreso visto desde el jardín delantero">
+ <img class="drawing" src="c6b/torre-cocina.webp" alt="Horno y microondas en el retorno de la cocina">
  <h3>Pasillo PA · ventana al jardín</h3>
  <p>Oscilobatiente de una hoja de 0,50 × 2,00 m, con antepecho de 40 cm y 25 cm por lado. En Controles elegí Oscilante o Batiente con la hoja cerrada y tocá «Pasillo PA · ventana». Inclinación superior de 9 cm o giro interior de limpieza sobre el desembarco.</p>
  <p>Prever DVH de seguridad, manija con llave y protección exterior independiente. Confirmar relación de lados y peso con el fabricante. Verificar vidrio, anclajes, altura de protección y circulación con el profesional. La simulación no certifica seguridad infantil.</p>

@@ -436,7 +436,7 @@ const screenEnd=arco?5.20:hallL?4.90:4.85;
 // Con el arco el ingreso y el muro del hall se corren 40 cm hacia la cochera.
 const entry=arco?.4:0;
 wall('y',4.8+entry,frontPB,acc?7.0:hallL?screenN+.02:5.82,0,C1,te);
-box(4.68+entry,3.97+shift,4.70+entry,5.1,0,C1,M.anth,G.pb);
+box(4.68+entry,3.97+shift,4.70+entry,revisionPB?5.50:5.1,0,C1,M.anth,G.pb);
 if(acc){
  // Puerta de 1,15 m retranqueada 42 cm y alineada con el toilette. Sin brazo transversal en el hall.
  wall('x', 5.62, 3.1, 4.7+entry, 0, C1, te, [[3.61, 4.76, FL, 2.95, 'D']], { out: -1, skin: M.slat, open: 1.2 });
@@ -1249,7 +1249,10 @@ const F = G.furn;
 const inodoro = (y0, z0) => tag('inodoro', () => { box(WX + 0.1, y0, WX + 0.8, y0 + 0.4, z0, z0 + 0.42, M.white, F); box(WX + 0.1, y0 - 0.05, WX + 0.3, y0 + 0.45, z0 + 0.42, z0 + 0.82, M.white, F); });
 const ducha = (x1, y1, x2, y2, z0, mx, my2) => { tag('ducha', () => box(x1, y1, x2, y2, z0, z0 + 0.06, M.white, F)); box(mx - 0.02, y1, mx, my2, z0 + 0.06, z0 + 2.0, M.glass, F, false); };
 const lavat = (x1, y1, x2, y2, z0) => tag('lavatorio', () => { box(x1, y1, x2, y2, z0, z0 + 0.78, M.wood, F); box(x1, y1, x2, y2, z0 + 0.78, z0 + 0.88, M.white, F); });
-// Cocina integrada con isla exenta y anafe contra la pared sur.
+// En A/B el lateral de la cocina está en x=5,30. Torre al final del retorno.
+const torreAB={x:5.30,frente:5.90,inicio:5.08,fin:5.73};
+const finRetorno=revisionPB?torreAB.inicio:5.73;
+// Cocina integrada con anafe contra la pared sur.
 {
  const {box,soft,disk,oval,part}=placedFurniture(0,shift);
 tag('mesada',()=>{
@@ -1257,7 +1260,7 @@ tag('mesada',()=>{
  const west=arco?5.30:5.55;
  box(west,4.1,7.90,4.67,FL,1.03,M.anth,F);
  box(west,4.1,7.90,4.70,1.03,1.07,M.top,F);
- if(arco){box(5.30,4.67,5.87,5.73,FL,1.03,M.anth,F);box(5.30,4.70,5.90,5.73,1.03,1.07,M.top,F)}
+ if(arco){box(5.30,4.67,5.87,finRetorno,FL,1.03,M.anth,F);box(5.30,4.70,5.90,finRetorno,1.03,1.07,M.top,F)}
 });
 // Heladera doble de 91 cm en reserva de 100 cm contra la cochera.
 tag('heladera',()=>box(7.925,4.12,8.835,4.79,FL,2.04,M.steel,F));
@@ -1629,15 +1632,29 @@ for(let j=-3;j<=3;j++){
  disk(diningX+.12*Math.sin(a),diningN,1.31,.004,.285,sage).rotation.z=-a;
  oval(diningX+.227*Math.sin(a),diningN,1.31+.145*Math.cos(a),.07,.046,.155,j%2?sage:M.olive).rotation.z=-a;
 }
-// Frente de 4 m visto desde la isla. Coordenada x creciente hacia la izquierda.
+// Frente sur visto desde la isla. En A/B mide 3,60 m y los hornos miran al este.
 const ivory=std('#dad2bd');
 {
  const {box,soft,disk,oval,part}=placedFurniture(0,shift);
+if(revisionPB){
+ const {x,frente,inicio,fin}=torreAB, centro=(inicio+fin)/2;
+ tag('torreHornos',()=>{
+  box(x,inicio,frente,fin,FL,2.22,oak,F);
+  box(x,inicio,frente-.022,fin,2.22,2.85,M.anth,F);
+ });
+ soft(frente-.011,centro,2.535,.022,fin-inicio-.009,.621,ivory,.004);
+ for(const [z,h] of [[.99,.59],[1.55,.42]]){
+  soft(frente+.014,centro,z,.04,.595,h,M.metal,.009);
+  soft(frente+.039,centro,z,.018,.54,h-.08,screen,.008);
+  soft(frente+.072,centro,z+h/2-.085,.055,.45,.023,satin,.006);
+ }
+}else{
 tag('mueble',()=>box(4.90,4.1,5.55,4.70,FL,2.22,oak,F));
 for(const [z,h] of [[.99,.59],[1.55,.42]]){
  soft(5.225,4.714,z,.595,.04,h,M.metal,.009);
  soft(5.225,4.739,z,.54,.018,h-.08,screen,.008);
  soft(5.225,4.772,z+h/2-.085,.45,.055,.023,satin,.006);
+}
 }
 for(const x of [7.912,8.888])box(x-.012,4.1,x+.012,4.70,FL,2.85,oak,F);
 box(7.9,4.1,8.9,4.70,2.15,2.22,oak,F);
@@ -1647,9 +1664,10 @@ function cabinet(a,b,low,high,front,mat){
  box(a,back,b,front-.022,low,high,M.anth,F);
  soft((a+b)/2,(back+front)/2,(low+high)/2,b-a-.009,front-back,high-low-.009,mat,.004);
 }
-for(const [a,b] of [[4.90,5.55],[5.55,6.36],[6.36,7.11],[7.11,7.86],[7.86,8.38],[8.38,8.90]])
- cabinet(a,b,2.22,2.85,a<5.55||a>=7.86?4.725:4.45,ivory);
-cabinet(5.55,5.80,1.75,2.22,4.45,ivory);
+const oesteAlacena=revisionPB?[[5.30,5.80],[5.80,6.36]]:[[4.90,5.55],[5.55,6.36]];
+for(const [a,b] of [...oesteAlacena,[6.36,7.11],[7.11,7.86],[7.86,8.38],[8.38,8.90]])
+ cabinet(a,b,2.22,2.85,(!revisionPB&&a<5.55)||a>=7.86?4.725:4.45,ivory);
+cabinet(revisionPB?5.30:5.55,5.80,1.75,2.22,4.45,ivory);
 cabinet(5.80,6.36,1.81,2.22,4.45,ivory);
 soft(6.08,4.36,1.785,.56,.50,.045,satin,.008);
 soft(6.08,4.56,1.755,.51,.025,.012,M.led,.004);
@@ -1660,11 +1678,22 @@ function fronts(a,b,n,y){
   soft((a+b)/2,y,.25+(i+.5)*h,b-a-.005,.028,h-.006,oak,.004);
  }
 }
-for(const [a,b,n] of [[5.55,5.8,3],[5.8,6.4,3],[6.4,7,1],[7,7.375,1],[7.375,7.75,1],[7.75,7.90,1]])
+if(revisionPB){
+ // Frente ciego de esquina y puerta del módulo corto antes de la torre.
+ soft(5.89,4.89,.64,.028,.37,.774,oak,.004);
+}
+const cajonesOeste=revisionPB?[[5.90,6.4,3]]:[[5.55,5.8,3],[5.8,6.4,3]];
+for(const [a,b,n] of [...cajonesOeste,[6.4,7,1],[7,7.375,1],[7.375,7.75,1],[7.75,7.90,1]])
  fronts(a,b,n,4.683);
 soft(6.70,4.702,1.0,.49,.014,.026,satin,.003);
-fronts(6.23,7.03,3,5.884-shift);
-fronts(7.03,7.83,3,5.884-shift);
+if(revisionPB){
+ fronts(5.33,5.90,1,5.85-shift);
+ fronts(5.90,6.48,3,5.85-shift);
+ fronts(6.48,7.05,3,5.85-shift);
+}else{
+ fronts(6.23,7.03,3,5.884-shift);
+ fronts(7.03,7.83,3,5.884-shift);
+}
 }
 // Respaldo suite
 if(compact){
@@ -1960,7 +1989,7 @@ function power(nt,sky){
 // Cada posición sale de la cara terminada del muro de la variante, fuera del barrido de las hojas.
 for(const [i,x,n,y,rot] of [
  [0,4.687+entry,acc?6.93:hallL?6.5:5.55,1.27,1],
- [1,acc?4.963:arco?4.943:XL+.293,acc?9.78:10.36,1.27,1],[2,4.913+entry,5.66,1.27,1],
+ [1,acc?4.963:arco?4.943:XL+.293,acc?9.78:10.36,1.27,1],[2,4.913+entry,revisionPB?6.81:5.66,1.27,1],
  arco?[4,2.06,5.587,1.27,0]:[4,2.85,5.287,1.27,0],
  acc?[5,4.797,9.6,1.27,1]:arco?[5,3.627,9.35,1.27,1]:[5,XL-.029,8.61,1.27,1],[6,5.145,revisionPB?11.39:11.44,1.27,1],
  [8,5.145,compact?14.95:15.46,1.27,1],
