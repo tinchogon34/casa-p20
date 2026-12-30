@@ -227,7 +227,10 @@ Las láminas de fachadas y patio están en `vistas-p20/`. El visor las lee por e
 
 ### Acceso y torre de cocina · A y B
 
-El lateral grafito llega a la puerta de entrada. La torre de horno y microondas de 65 × 60 cm se ubica dentro de la cocina, al final del retorno de la mesada. Los frentes miran hacia el este. La tecla de cocina queda junto al extremo norte de la península. La iluminación precalculada de Realista y los planos de instalaciones son anteriores a esta reubicación. Verificar conexiones, ventilación y apertura según los equipos definitivos.
+El lateral grafito llega a la puerta de entrada. La torre de horno y microondas de 65 × 60 cm se ubica dentro de la cocina, al final del retorno de la mesada. Los frentes miran hacia el este. La tecla de cocina queda junto al extremo norte de la península. La iluminación precalculada de Realista y los planos de instalaciones son anteriores a la reubicación de la torre y al fijo de entrada. Verificar conexiones, ventilación y apertura según los equipos definitivos.
 
+La puerta conserva la bisagra derecha vista desde la calle. A la izquierda del tirador se incorpora un fijo traslúcido de piso a dintel. De izquierda a derecha hay 21 cm de muro, 30 cm de vano fijo, 115 cm de vano de puerta y 34 cm de muro. Altura nominal de ambos vanos de 2,80 m. Validar vidrio laminado de seguridad, fijaciones, dintel y jambas antes de construir.
+
+![Puerta y lateral fijo](c6b/puerta-fijo.webp)
 ![Acceso](c6b/acceso-exterior.webp)
 ![Torre](c6b/torre-cocina.webp)

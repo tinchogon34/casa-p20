@@ -92,6 +92,15 @@ if(!one){
    assert(GEO.box.some(b=>b[0]===11.8&&b[1]===7.5&&b[2]===14.1&&b[3]===7.7&&b[5]===2),'Cierre de tendedero a 2 m');
    assert(GEO.box.some(b=>b[0]<=11.8&&b[2]>=14.1&&b[1]>=7.4&&b[3]<7.5&&b[4]<2&&b[5]===2.85&&b[6]==='greige'),'Faldón independiente sin hueco visible');
    for(const x of [1,8.24])assert(GEO.box.some(b=>b[0]===x&&b[4]===2.75&&b[5]===3.37&&b[6]==='anth'),'Franja de fachada a nivel');
+   const acceso=GEO.wall.find(w=>w.dir==='x'&&w.c===5.62);
+   assert.deepEqual(JSON.parse(JSON.stringify(acceso.ops)),[[3.31,3.61,.15,2.95,'v','difuso'],[3.61,4.76,.15,2.95,'D']]);
+   const entrada=doors.find(d=>d.label==='Entrada');
+   arrange(entrada,0);
+   assert(support(4.17,-5.62,.15)===null,'La puerta cerrada bloquea el paso');
+   arrange(entrada,1);
+   assert(support(3.65,-5.62,.15)===null,'El fijo de entrada bloquea el paso');
+   for(let n=5.20;n<6.10;n+=.04)assert(support(4.17,-n,.15)!==null,'Paso con puerta abierta');
+   arrange(entrada,0);
    const torre=GEO.box.filter(b=>b[8]==='torreHornos');
    assert(torre.length===2&&torre.every(b=>b[0]>=5.30&&b[2]<=5.90&&b[1]===5.08&&b[3]===5.73),'Torre dentro de la cocina');
    assert(!GEO.box.some(b=>b[7]==='furn'&&b[0]<5.30&&b[2]>4.76&&b[1]<5.5&&b[3]>4.1&&b[4]<3),'Muebles fuera del acceso y su muro');

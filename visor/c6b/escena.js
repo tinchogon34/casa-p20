@@ -317,6 +317,8 @@ function fill(dir,c,a,b,s,h,t,k,grp,openAng,vidrio){
  if(vidrio==='difuso'||vidrio==='fijo'){
   const mat=vidrio==='difuso'?M.difuso:M.glass;
   piece(base,w/2,H/2,0,w-.076,H-.062,.016,mat).castShadow=false;
+  // El lateral de entrada llega al piso. Incluir el fijo en las colisiones de PB.
+  if(s===FL){grp.add(base);base.updateWorldMatrix(true,true)}
   return;
  }
  const label=leaf0?leaf0.label:vidrio==='balcón'?'Balcón del estudio':bedroom?vidrio:patio?'Tendedero':shower?(s<3?'Ducha suite':'Ducha PA'):hinge?(compact&&c===8.24?'Estudio':alt&&c===11&&s>3?'Terraza':c===5.2||c===5.62?'Entrada':c===8.3||arco&&c===3.7||acc&&c===9.84?'Lavandería':c===11?'Vestidor':c===distribution?(a<5?'Dormitorio 2':'Dormitorio 3'):c===7.13?'Estudio':'Vestidor'):
@@ -439,7 +441,10 @@ wall('y',4.8+entry,frontPB,acc?7.0:hallL?screenN+.02:5.82,0,C1,te);
 box(4.68+entry,3.97+shift,4.70+entry,revisionPB?5.50:5.1,0,C1,M.anth,G.pb);
 if(acc){
  // Puerta de 1,15 m retranqueada 42 cm y alineada con el toilette. Sin brazo transversal en el hall.
- wall('x', 5.62, 3.1, 4.7+entry, 0, C1, te, [[3.61, 4.76, FL, 2.95, 'D']], { out: -1, skin: M.slat, open: 1.2 });
+ const acceso=[[3.61,4.76,FL,2.95,'D']];
+ // 21 cm de muro + 30 cm de fijo + 115 cm de puerta + 34 cm de muro.
+ if(revisionPB)acceso.unshift([3.31,3.61,FL,2.95,'v','difuso']);
+ wall('x', 5.62, 3.1, 4.7+entry, 0, C1, te, acceso, { out: -1, skin: M.slat, open: 1.2 });
 }else{
 wall('x',screenN+.08,screenX,screenEnd,FL,C1,.12);
 box(screenX,screenN,arco?5.10:hallL?4.70:screenEnd,screenN+.02,FL,C1,arco?M.trav:M.piedra,G.pb);

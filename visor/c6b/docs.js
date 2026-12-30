@@ -212,6 +212,8 @@ if(window.landingPlan)audit=audit.replace('<div id="cnav"></div>',`<div id="cnav
 if(window.dobleAmplia || (window.opcionTres && window.paPlan==='nivel')){
  audit=audit.replace('<div id="cnav"></div>',`<div id="cnav"></div>
  <h3>Acceso y cocina · A y B</h3>
+ <p>Desde la calle, el paño fijo traslúcido queda a la izquierda, junto al tirador. Vano del fijo de 30 × 280 cm y de la puerta de 115 × 280 cm. Prever vidrio laminado de seguridad y validar perfiles, anclajes y dintel con el proyectista.</p>
+ <img class="drawing" src="c6b/puerta-fijo.webp" alt="Puerta principal con paño fijo traslúcido a la izquierda">
  <p>El lateral grafito continúa hasta la puerta. La torre de 65 cm de ancho y 60 cm de fondo ocupa el extremo de la mesada lateral y abre hacia el este. Verificar ventilación, conexión y apertura con los modelos de horno y microondas elegidos.</p>
  <img class="drawing" src="c6b/acceso-exterior.webp" alt="Ingreso visto desde el jardín delantero">
  <img class="drawing" src="c6b/torre-cocina.webp" alt="Horno y microondas en el retorno de la cocina">
