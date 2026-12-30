@@ -215,8 +215,10 @@ La lámina se regenera con `python c6b/revision_pb.py` desde visor. Las miniatur
 
 En Controles, con la hoja cerrada, elegí el modo y tocá «Pasillo PA · ventana». La posición oscilante separa 9 cm el borde superior. La apertura lateral para limpieza invade unos 42 cm del descanso y pide confirmación. La simulación representa una ventana de 50 × 200 cm con antepecho de 40 cm. Antes de ejecutar, validar proporción de la hoja, herrajes con llave, vidrio de seguridad, protección exterior independiente y paso libre junto a la escalera.
 
-### Fachada A y B · referencia Dimasi LXXVIII
+### Fachada 2 en A y B · referencia Dimasi LXXVIII
 
 Se toma del [reel](https://www.instagram.com/reel/C90bftiPqaa/) la continuidad visual de la franja grafito sobre piedra. La banda va de +2,75 a +3,37 m, con un retorno entre los dos planos del frente. No se desplazan las carpinterías ni se amplía la planta de la cochera.
 
-Al fondo de la plaza derecha, un faldón independiente con terminación símil piedra, de +1,96 a +2,85 m, solapa 4 cm por delante del cierre de 2 m, separado 2 cm de su cara. El patio sigue descubierto. Confirmar con la Comisión su interpretación del art. 3.14 y los retiros, además de revisar privacidad desde vecinos, espacio para el portón del baúl, cargas, fijaciones sísmicas y desagüe de la cubierta con el proyectista.
+La piedra del frente se concentra en el acceso. La cochera lleva revoque gris beige. La jardinera sostiene una pantalla centrada en el vano de cocina de 1,50 × 0,80 m, con 16 listones de 35 mm cada 14 cm entre ejes. Un marco blanco en U de 14 cm de ancho sobresale 15 cm en la planta alta. Abarca los dos dormitorios frontales de A o el dormitorio junto al balcón de B. Verificar su proyección respecto del retiro de planta alta, el anclaje y la apertura efectiva de la proyectante antes de ejecutar.
+
+Al fondo de la plaza derecha, un faldón independiente con terminación gris beige, de +1,96 a +2,85 m, solapa 4 cm por delante del cierre de 2 m, separado 2 cm de su cara. El patio sigue descubierto. Confirmar con la Comisión su interpretación del art. 3.14 y los retiros, además de revisar privacidad desde vecinos, espacio para el portón del baúl, cargas, fijaciones sísmicas y desagüe de la cubierta con el proyectista.

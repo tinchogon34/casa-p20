@@ -114,7 +114,10 @@ const T = {
 // ---------- materiales ----------
 const std = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.85 }, o));
 const M = {
-  rev: std('#efebe3', { map: T.plaster }),
+  greige: std('#b7a995',{map:T.plaster}),
+  frenteCocina: std('#c8bfaf',{map:T.plaster}),
+  marcoPA: std('#fbf8ef',{map:T.plaster}),
+  rev: std(revisionPB?'#f8f5ed':'#efebe3', { map: T.plaster }),
   int: std('#f4f2ed', { map: T.plaster }),
   slat: std('#b07a4c', { roughness: 0.7 }),
   piedra: std('#ffffff', { map: T.stoneC }), trav: std('#cdbfa6', { map: T.plaster, roughness: .5 }),
@@ -422,8 +425,9 @@ slab(WX, frontPB, 9.0, 11, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
 // frente sur: toilette con vano lateral, zaguán, cocina
 wall('x', frontPB, WX, 3.0, 0, S1, te, [], { out: -1, skin: M.piedra });
 // Antepecho a 1,20 m del piso. Una geometría para vano, roller y estudio solar.
+const acabadoCochera=revisionPB?M.greige:M.piedra;
 const kitchenWindow=[6.36,7.86,FL+1.20,FL+2.00];
-wall('x', frontPB, arco?5.2:4.8, 9.0, 0, S1, te, [[...kitchenWindow,'v','proyectante']], { out: -1, skin: M.piedra });
+wall('x', frontPB, arco?5.2:4.8, 9.0, 0, S1, te, [[...kitchenWindow,'v','proyectante']], { out: -1, skin: revisionPB?M.frenteCocina:M.piedra });
 wall('y', 3.0, frontPB, arco?5.72:5.3, 0, C1, te, [], { out: 1, skin: M.piedra });
 // Dos alternativas del hall. Las medidas se expresan en metros.
 const screenN=hallL?6.86:7.16;
@@ -446,7 +450,7 @@ const westBath=level=>[[4.75,5.15,level+1.25,level+2.25,'v','baño oeste']];
 wall('y', WX, frontPB, 11.0, 0, S1, te, revisionPB?
  [...westBath(FL),[6.02,6.52,FL+.40,FL+2.70,'v','difuso']]:westBath(FL), { out: -1 });
 wall('y', 9.0, frontPB, 7.6, 0, S1, te,
- revisionPB?[[5.40,7.20,FL+1.65,FL+2.45,'v','fijo']]:LAV === 'frente' ? [[4.95, 5.65, 1.15, 2.3, 'v'], [6.5, 7.35, FL, 2.3, 'd']] : COC !== 'bahia' && LAV === 'placard' ? [[5.2, 7.2, 1.15, 2.3, 'v']] : [], { out: 1, skin: M.piedra });
+ revisionPB?[[5.40,7.20,FL+1.65,FL+2.45,'v','fijo']]:LAV === 'frente' ? [[4.95, 5.65, 1.15, 2.3, 'v'], [6.5, 7.35, FL, 2.3, 'd']] : COC !== 'bahia' && LAV === 'placard' ? [[5.2, 7.2, 1.15, 2.3, 'v']] : [], { out: 1, skin: acabadoCochera });
 box(2.88, 3.97+shift, 3.12, frontPB, 0, C1 - 0.15, M.piedra, G.pb);
 box(4.7+entry, 3.7+shift, 5.0+entry, 4.02+shift, 0, C1 - 0.15, M.anth, G.pb);
 // Sector social y acceso directo al vestidor.
@@ -792,8 +796,14 @@ box(1.0,frontPA-(flush?.13:.12),9.12,frontPA,C1,S1,M.rev,G.pa);
 box(flush?3.13:1.0,frontPA-(flush?.10:.12),flush?4.68:6.2,4.0,C1-.15,C1,M.rev,G.pa);
 box(flush?3.2:1.05,frontPA-.02,flush?4.6:6.15,frontPA+.06,C1-.17,C1-.15,M.led,G.pa,false);
 }
-// Esquina de piedra entre el frente y la cochera.
-box(9.03,frontPB-.12,9.12,frontPB-.03,0,2.85,M.piedra,G.pb);
+// Fachada 2. Marco en U sobre la cara exterior de los dormitorios.
+if(revisionPB)tag('marcoPA',()=>{
+ const a=amplia?1.02:4.76,b=8.16;
+ for(const x of [a,b-.14])box(x,3.73,x+.14,3.88,S1+.02,P2,M.marcoPA,G.pa);
+ box(a+.14,3.73,b-.14,3.88,P2-.14,P2,M.marcoPA,G.pa);
+});
+// Retorno del revestimiento en la esquina de la cochera.
+box(9.03,frontPB-.12,9.12,frontPB-.03,0,2.85,acabadoCochera,G.pb);
 // tanque escondido tras el parapeto
 // Reserva de agua pendiente de proyecto sanitario
 
@@ -1034,7 +1044,7 @@ const post = (x, y, h = 2.85, m = M.anth, s = 0.15) => box(x - s, y - s, x + s, 
 // comedor ampliado hacia el este, alineado con la cocina en y7.6 (sin quiebre en L), con paño a la galería
 slab(9.0, 7.6, XC, 11.0, 0, FL, M.pisoInt, M.int, M.rev, G.pb);
 wall('x', 7.6, 9.0, XC, 0, C1, te,
- revisionPB || COC === 'bahia' || LAV !== 'placard' ? [] : [[9.15, Math.min(XC, 11.85) - 0.1, FL, 2.75, 'p']], { out: -1, skin: M.piedra });
+ revisionPB || COC === 'bahia' || LAV !== 'placard' ? [] : [[9.15, Math.min(XC, 11.85) - 0.1, FL, 2.75, 'p']], { out: -1, skin: acabadoCochera });
 wall('y',XC,7.6,socialN,0,C1,te,[],{out:1});
 wall('x', socialN, 9.0, XC, 0, C1, te, [[9.15, XC - 0.15, FL, 2.75, 'p']], { out: 1 });
 // Retorno transitable sobre el living, enrasado con el deck principal.
@@ -1083,13 +1093,13 @@ if (COC === 'bahia') {
   // El fondo de la cochera llega al muro este del estar y cierra el tendedero.
   const patioW=XC+.1;
   const inicio=revisionPB?7.70:8.80, fondo=revisionPB?11.40:11;
-  box(XC,inicio-.20,14.1,inicio,0,revisionPB?2:2.85,M.piedra,G.gal);
+  box(XC,inicio-.20,14.1,inicio,0,revisionPB?2:2.85,acabadoCochera,G.gal);
   if(revisionPB){
     // Faldón liviano suspendido del lado cochera, separado del cierre de 2 m (art. 3.14).
     // Solape vertical y retorno en el poste para cortar las visuales oblicuas.
-    box(XC-.04,inicio-.26,14.10,inicio-.22,1.96,2.85,M.piedra,G.gal);
-    box(14.06,inicio-.22,14.10,inicio-.20,1.96,2.85,M.piedra,G.gal);
-    // Luz rasante sobre piedra y dos líneas empotradas sobre las plazas.
+    box(XC-.04,inicio-.26,14.10,inicio-.22,1.96,2.85,acabadoCochera,G.gal);
+    box(14.06,inicio-.22,14.10,inicio-.20,1.96,2.85,acabadoCochera,G.gal);
+    // Luz rasante sobre el revoque y dos líneas empotradas sobre las plazas.
     for(const x of [10.63,12.98]){
       box(x-.56,7.15,x+.56,7.19,2.842,2.85,M.led,G.gal,false);
       box(x-.02,4.05,x+.02,6.58,2.842,2.85,M.led,G.gal,false);
@@ -1178,7 +1188,7 @@ for(let q of [[.5,4,1,19.18],[1,18.68,5.88,19.18],[5.38,14.4,5.88,18.68]])
 [[1.0, 2.9], [5.0, 8.9]].forEach(([a, b]) => {
   const back=Math.min(3.95,frontPB-.12); // el cantero termina en la cara de la piedra
   box(a, 3.25, b, back, 0, 0.45, M.anth, G.ext); box(a + 0.05, 3.3, b - 0.05, back-.05, 0.45, 0.47, M.dry, G.ext);
-  for (let x = a + 0.3; x < b - 0.1; x += 0.45) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.28, 0.4), 0), rand() < .5 ? M.leafA : M.vine); m.position.set(x + r(-.1, .1), r(0.75, 1.0), -r(3.45, 3.75)+(back<3.9?.22:0)); m.scale.set(back<3.9?.7:1, r(1.6, 2.4), back<3.9?.45:.8); if(a===5){m.position.y=.61;m.scale.y=.85} m.rotation.y = r(0, 3); m.castShadow = true; G.ext.add(m); }
+  for (let x = a + 0.3; x < b - 0.1; x += 0.45) { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r(0.28, 0.4), 0), rand() < .5 ? M.leafA : M.vine); m.position.set(x + r(-.1, .1), r(0.75, 1.0), -r(3.45, 3.75)+(back<3.9?.22:0)); m.scale.set(back<3.9?.7:1, r(1.6, 2.4), back<3.9?.45:.8); if(a===5){m.position.y=.61;m.scale.y=.85;if(revisionPB){m.position.z=-3.62;m.scale.set(.82,1.05,.45)}} m.rotation.y = r(0, 3); m.castShadow = true; G.ext.add(m); }
 });
 
 // ---------- árboles ----------
@@ -1256,7 +1266,16 @@ for(const x of [8.151,8.609]){
  soft(x+(x<8.38?.18:-.18),4.864,1.24,.024,.04,.87,M.aber,.006);
 }
 }
-// Celosía fija bajo el alero existente. Separación entre ejes de 15 cm.
+// Fachada 2. Pantalla centrada sobre la ventana, entre jardinera y dintel.
+if(revisionPB)tag('celosia',()=>{
+ const centro=(kitchenWindow[0]+kitchenWindow[1])/2;
+ for(let i=0;i<16;i++){
+  const x=centro+(i-7.5)*.14;
+  box(x-.0175,3.31,x+.0175,3.405,.50,2.72,M.slat,G.gal).rotation.y=.30;
+ }
+ for(const h of [.47,2.72])box(centro-1.11,3.30,centro+1.11,3.418,h,h+.03,M.anth,G.gal);
+});
+else
 tag('celosia',()=>{
  for(let i=0;i<18;i++){
   const x=6.25+i*.15;
@@ -2594,7 +2613,7 @@ finish('oak_veneer_01',1.3,'#a17e57',[[M.door,'#a9825c',.5,.6],[M.extDoor,'#8a60
 finish('wood_floor_deck',2.15,'#6e340e',[[M.deck,'#8f5a30',.7,1]]);
 finish('stone_wall_02',2.4,'#5e5046',[[M.piedra,'#a18f7a',.9,1.3]]);
 if(arco&&!acc)finish('marble_01',2.4,'#b19d7a',[[M.trav,'#cdbfa6',.5,.9]]);
-finish('plastered_wall_02',3,'#bbb1a3',[[M.rev,'#ece7dd',.92,.35]]);
+finish('plastered_wall_02',3,'#bbb1a3',[[M.rev,revisionPB?'#f8f5ed':'#ece7dd',.92,.35],...(revisionPB?[[M.greige,'#b7a995',.92,.35],[M.frenteCocina,'#c8bfaf',.92,.35],[M.marcoPA,'#fbf8ef',.92,.35]]:[])]);
 finish('concrete_pavement',2.6,'#7f7466',[[M.pisoExt,'#b5afa5',.85,.8],[M.walk,'#bdb7ab',.9,.8]]);
 finish('plastered_wall_04',3,'',[[M.int,'',.93,.1]],false);
 M.int.map=null;M.int.color.set('#f3efe7');M.pisoInt.color.set('#e9e1d3');

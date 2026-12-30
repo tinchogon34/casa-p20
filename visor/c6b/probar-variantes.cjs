@@ -90,8 +90,13 @@ if(!one){
    assert(!hall.ops.some(o=>o[0]<7.82&&o[1]>6.985),'Sin ventana sobre los peldaños');
    assert(GEO.box.some(b=>b[0]===13.5&&b[1]===13.33&&b[5]===4.65),'Remate');
    assert(GEO.box.some(b=>b[0]===11.8&&b[1]===7.5&&b[2]===14.1&&b[3]===7.7&&b[5]===2),'Cierre de tendedero a 2 m');
-   assert(GEO.box.some(b=>b[0]<=11.8&&b[2]>=14.1&&b[1]>=7.4&&b[3]<7.5&&b[4]<2&&b[5]===2.85&&b[6]==='piedra'),'Faldón independiente sin hueco visible');
+   assert(GEO.box.some(b=>b[0]<=11.8&&b[2]>=14.1&&b[1]>=7.4&&b[3]<7.5&&b[4]<2&&b[5]===2.85&&b[6]==='greige'),'Faldón independiente sin hueco visible');
    for(const x of [1,8.24])assert(GEO.box.some(b=>b[0]===x&&b[4]===2.75&&b[5]===3.37&&b[6]==='anth'),'Franja de fachada a nivel');
+   const marco=GEO.box.filter(b=>b[8]==='marcoPA');
+   assert(marco.length===3&&marco.every(b=>b[1]===3.73&&b[3]===3.88)&&marco[0][0]===(one==='altura4'?1.02:4.76),'Marco de 15 cm, balcón libre');
+   const lamas=GEO.box.filter(b=>b[8]==='celosia'&&b[6]==='slat');
+   assert(lamas.length===16&&Math.abs(lamas[0][0]-6.0425)<.001&&Math.abs(lamas[15][2]-8.1775)<.001,'Listones frente a cocina');
+   assert(!GEO.box.some(b=>b[6]==='piedra'&&b[0]>=9&&b[1]<7.71),'Cochera sin piedra');
    assert(GEO.box.some(b=>b[0]===11.9&&b[1]===7.7&&b[3]===11.4),'Patio de servicio');
   }
   for(const d of doors)arrange(d,0);
